@@ -17,7 +17,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 ## Premiers pas
 
 1. [Ouvre LusoFlow](https://secaicandido.github.io/lusoflow/), indique un prénom ou un pseudo et choisis un avatar. Kiala, l’hippotrague noir d’Angola, t’accompagne.
-2. Choisis ta langue maternelle, puis ton point de départ. Si tu connais seulement quelques salutations, sélectionne **Je pars de zéro**. Si tu hésites, **Je ne sais pas** ouvre huit questions facultatives.
+2. Choisis ta langue maternelle, puis ton point de départ. Si tu connais seulement quelques salutations, sélectionne **Je pars de zéro**. Si tu hésites, **Je ne sais pas** ouvre un test facultatif de 2 à 12 questions. Deux bonnes réponses permettent de passer au palier suivant. Deux erreurs au même palier arrêtent le test. En cas d’égalité, une troisième question départage les réponses.
 3. Choisis ton objectif et ton rythme, de 5 à 30 minutes par jour. À partir du niveau A1, les thèmes liés à ton objectif passent en premier.
 4. Découvre cinq expressions, écoute-les et réponds au quiz. Consulte ton bilan, puis revois tes erreurs dans **Révision du jour**.
 
@@ -33,7 +33,7 @@ Les **38 leçons et 190 entrées bilingues** forment un parcours de pratique. Ce
 
 ### Progrès et confidentialité
 
-- Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. La dernière réponse enregistre la séance. Une séance interrompue avant cette réponse ne compte pas.
+- Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
 - Les erreurs sont à revoir immédiatement. Les bonnes réponses reviennent après 1, 3, 7, 14 puis 30 jours. Chaque révision propose jusqu’à cinq expressions.
 - **Progrès** affiche le temps, la précision, les XP et l’historique des jours de pratique. Le temps inclut la découverte des phrases, avec l’onglet visible.
 - Le profil reste dans ce navigateur. Avant de changer d’appareil ou d’effacer tes données, choisis **Avatar → Compte et sauvegarde → Exporter mon profil**. Sur le nouvel appareil, sélectionne **Importer**. Garde ce fichier privé.
@@ -49,7 +49,7 @@ cd lusoflow
 python3 -m http.server 8000
 ```
 
-Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Altera a versão da cache em `sw.js` sempre que actualizares recursos da aplicação. Se houver uma versão antiga aberta, volta a carregar a página após a actualização.
+Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
@@ -59,7 +59,7 @@ Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da 
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A escrita aceita diferenças de acentuação e pontuação, mas pode rejeitar sinónimos. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de `alternatives` em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. A lista `tips` segue a ordem das 190 entradas. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
 
 ## Testes
 
@@ -71,7 +71,7 @@ python3 -m playwright install chromium
 python3 tests/audit.py
 ```
 
-A bateria verifica o perfil, as nove pontuações possíveis do teste, as 190 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 190 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
 ## Contas opcionais
 
