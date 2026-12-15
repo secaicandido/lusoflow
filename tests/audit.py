@@ -315,6 +315,68 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     }""")
     print('PASS legacy mapping, reordered curriculum, rejection of malformed lessons')
 
+    # Pré-A1 has a common foundation regardless of the learner's goal.
+    page.set_viewport_size({'width':320,'height':760})
+    assert ev("""()=>{
+      const beginner=byLevel.get('Pré-A1')
+      const added=corpus.slice(190,260)
+      if(beginner.length!==20 || added.length!==70 ||
+         new Set(added.map(x=>tips[x.key])).size!==70 ||
+         added.some(x=>corpus.some(y=>y.key<x.key && y.pt===x.pt)))return false
+      p={...fresh(),ready:true,name:'Test',sound:false}
+      stage=p.level
+      return goals.every((_,i)=>{
+        p.goal=i
+        go('home')
+        const cards=[...document.querySelectorAll('.grid button')]
+        return cards.length===20 && beginner.every((l,j)=>
+          l.id===32+j && cards[j].textContent.endsWith(l.title))
+      })
+    }""")
+    # Simulate an existing learner who finished the six original lessons.
+    ev("""()=>{
+      p.logs=lessons.slice(32,38).map(l=>({
+        id:l.id,sec:10,date:day(),answers:l.items.map(x=>({k:x.key,ok:true}))
+      }))
+      save()
+    }""")
+    page.context.set_offline(True)
+    page.reload()
+    assert ev("total(p.logs).xp===300 && $('.hero h2').textContent===lessons[38].title")
+    click('.hero .primary')
+    click('main .primary')
+    click('#answers button')
+    old=ev("quiz.items[1].key")
+    page.reload()
+    click('text=Reprendre · Compter de six à dix')
+    assert ev("quiz.x.key")==old
+    assert ev("""()=>{
+      if(total(p.logs).xp!==300 || quiz.answers.length!==1)return false
+      p.drafts={}
+      for(let id=38;id<=51;id++){
+        start(id)
+        if(document.documentElement.scrollWidth>innerWidth)return false
+        ask()
+        for(let n=0;n<5;n++){
+          const options=[...document.querySelectorAll('#answers button')]
+          if(options.length!==3)return false
+          const x=quiz.x
+          options.find(b=>![x.pt,x.fr].includes(b.textContent)).click()
+          if(!$('#feedback .hint')?.textContent.includes(tips[x.key]) ||
+             document.documentElement.scrollWidth>innerWidth)return false
+          $('#feedback .primary').click()
+        }
+      }
+      return due().length===70 && total(p.logs).xp===300 && valid(p)
+    }""")
+    page.reload()
+    assert ev("due().length===70 && p.logs.length===20")
+    ev("go('book')")
+    page.fill('input','paragem')
+    assert 'L’arrêt' in page.inner_text('#results')
+    page.context.set_offline(False)
+    print('PASS Pré-A1 order for all goals, six-lesson migration, offline resume, 70 tips and reviews at 320px')
+
     # Test-only capacity fixture. No synthetic lessons ship in the app.
     large=browser.new_page(service_workers='block',viewport={'width':320,'height':760})
     large.on('pageerror',lambda e:errors.append(str(e)))
