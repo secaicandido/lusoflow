@@ -25,11 +25,11 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 | --- | ---: | --- |
 | Pré-A1 | 20 | Compter jusqu’à dix, acheter du pain, prendre un taxi collectif, trouver sa salle |
 | A1 | 40 | Décrire son logement, acheter un billet, suivre un cours, accueillir un collègue |
-| A2 | 8 | Prendre un candongueiro, téléphoner, fixer un rendez-vous |
+| A2 | 50 | Raconter une visite, signaler un retard, organiser un travail de groupe, vérifier une livraison |
 | B1 | 8 | Raconter un souvenir, préparer un exposé, expliquer un malentendu |
 | B2 | 8 | Nuancer un désaccord, négocier un délai, rédiger un courriel |
 
-Les **84 leçons et 420 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
+Les **126 leçons et 630 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
 
 ### Progrès et confidentialité
 
@@ -85,6 +85,17 @@ O nível reúne 40 lições de cinco entradas cada. Há dez por objectivo, com p
 | Études | Fazer a inscrição, seguir instruções, estudar com um colega |
 | Travail | Receber visitantes, explicar horários, preparar uma reunião |
 
+### A2
+
+O A2 reúne 50 lições e 250 entradas. As oito lições originais mantêm os IDs 8 a 15. As 42 novas lições usam os IDs 84 a 125 e as chaves 420 a 629. Cada nova entrada inclui uma explicação em francês. Há 186 variantes de tradução escrita para 184 destas entradas.
+
+| Objectivo | Lições A2 | Exemplos de tarefas |
+| --- | ---: | --- |
+| Vie quotidienne | 13 | Contar como foi uma visita, descrever uma avaria e mudar de planos |
+| Voyage | 13 | Reservar lugares, pedir indicações no Lobito e contar uma viagem a Benguela |
+| Études | 12 | Tratar da matrícula, pedir esclarecimentos e organizar um trabalho de grupo |
+| Travail | 12 | Trocar de turno, conferir uma encomenda e deixar um recado |
+
 ## Testes
 
 O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
@@ -95,15 +106,17 @@ python3 -m playwright install chromium
 python3 tests/audit.py
 ```
 
-A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 420 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 630 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
 Os testes do A1 simulam a conclusão do Pré-A1, a recuperação de um perfil com as oito lições A1 originais, a retoma na quinta pergunta e a passagem para A2 sem ligação à internet. Também verificam a ordem das lições nos quatro objectivos e o feedback dos 160 erros provocados nas novas entradas.
+
+No A2, os testes verificam a prioridade de cada objectivo, a recuperação das oito lições originais e a retoma na quinta pergunta sem rede. O percurso de erro provoca 210 respostas incorrectas para verificar as explicações e a persistência das revisões. O teste procura expressões nas duas línguas e confirma a passagem para B1 após a conclusão das lições.
 
 ### Capacidade e compatibilidade
 
 A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. Uma alteração intencional a uma tradução exige revisão dessa referência. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
 
-Num navegador isolado, o teste completa o currículo com dados sintéticos até 20, 40, 50, 60 e 80 lições por nível. Percorre as 1.250 entradas, valida o total de 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico. Os exemplos de teste só existem durante a execução de `tests/audit.py`. A aplicação contém 84 lições reais.
+Num navegador isolado, o teste completa o currículo com dados sintéticos até 20, 40, 50, 60 e 80 lições por nível. Percorre as 1.250 entradas, valida o total de 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico. Os exemplos de teste só existem durante a execução de `tests/audit.py`. A aplicação contém 126 lições reais.
 
 ## Contas opcionais
 
