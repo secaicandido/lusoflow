@@ -1,4 +1,4 @@
-const cacheName = 'lusoflow-2'
+const cacheName = 'lusoflow-3'
 const assets = [
   './',
   'index.html',
@@ -12,22 +12,20 @@ const assets = [
   '400Regular.ttf',
   '700Bold.ttf',
 ]
-self.oninstall = (e) =>
-  e.waitUntil(
-    caches
-      .open(cacheName)
-      .then((c) =>
-        c.addAll(
-          assets.map(
-            (path) =>
-              new Request(new URL(path, self.registration.scope), {
-                cache: 'reload',
-              }),
-          ),
-        ),
-      )
-      .then(() => self.skipWaiting()),
-  )
+// Cache.addAll commits the entire set or keeps the previous offline copy.
+async function refresh() {
+  const cache = await caches.open(cacheName)
+  await cache.addAll(assets.map(path => new Request(
+    new URL(path, self.registration.scope), {cache: 'no-cache'}
+  )))
+}
+self.oninstall = e => e.waitUntil(refresh().then(() => self.skipWaiting()))
+let pending
+self.onmessage = e => {
+  if (e.data !== 'refresh') return
+  pending ??= refresh().catch(() => {}).finally(() => { pending = null })
+  e.waitUntil(pending)
+}
 self.onactivate = (e) =>
   e.waitUntil(
     caches
