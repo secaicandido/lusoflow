@@ -39,12 +39,27 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     click('.primary')
     fits()
     click('text=Je ne sais pas')
-    for _ in range(8):click('dialog > .ghost:last-child')
-    assert '0 / 8 · Pré-A1' in page.inner_text('dialog')
+    for _ in range(2):click('dialog > .ghost:last-child')
+    assert 'conseillé · Pré-A1' in page.inner_text('dialog')
     click('text=Compris')
-    for score in range(9):
-        result=ev("""score=>{assess();for(let i=1;i<=8;i++)assess(i,i<=score?placement[i-1][2]:-1);dialog.close();return p.level}""",score)
-        assert result==['Pré-A1','A1','A2','B1','B2'][score//2]
+    for band in range(5):
+        for split in [False,True]:
+            result=ev("""([target, split])=>{
+              assess()
+              for(let i=0;i<target;i++){
+                assess(current[2])
+                if(split) assess(-1)
+                assess(current[2])
+              }
+              if(target<4){
+                assess(-1)
+                if(split) assess(current[2])
+                assess(-1)
+              }
+              dialog.close()
+              return [p.level,asked]
+            }""",[band,split])
+            assert result==[['Pré-A1','A1','A2','B1','B2'][band],min(4,band+1)*(3 if split else 2)]
     page.get_by_role("button",name="Je pars de zéro · Pré-A1").click()
     click('.primary')
     click('text=Travail')
@@ -54,7 +69,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     fits()
 
     assert ev("p.goal===3 && p.time===15 && stage==='Pré-A1' && !document.querySelector('test')")
-    print('PASS onboarding, avatars, test 0–8, escapes')
+    print('PASS onboarding, avatars, adaptive placement, escapes')
     click('.hero .primary')
     click('#mic')
     page.wait_for_function("document.querySelector('#mic').textContent.includes('Arrêter')")
@@ -231,6 +246,47 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     mock.wait_for_selector('text=Progression synchronisée')
     assert len(store[0]['data']['logs'])==1
     print('PASS simulated signup, sign-in, push, pull, deduplication')
+    # Exercise a real interruption after four answers, including offline reload.
+    ev("""()=>{
+      p.drafts={};p.logs=[];sound=false;save();go('home');start(4);ask()
+      for(let i=0;i<4;i++){answer(false);ask()}
+    }""")
+    assert ev("tips.length===corpus.length && tips.every(t=>t.trim())")
+    expected=ev("quiz.x.key")
+    page.context.set_offline(True)
+    page.reload()
+    assert ev("!p.logs.length && p.drafts[4].answers.length===4")
+    click('text=Reprendre · À table')
+    assert ev('quiz.x.key')==expected
+    page.fill('#reply',ev('alternatives[quiz.x.key]?.[0] || quiz.x.pt'))
+    click('#answers .primary')
+    assert 'Boa !' in page.inner_text('#feedback')
+    page.reload()
+    assert ev("p.logs.length===1 && total(p.logs).xp===10 && !p.drafts[4]")
+    ev("start(-1);answer(false)")
+    assert 'À retenir' in page.inner_text('#feedback')
+    page.reload()
+    click('text=Reprendre · Révision')
+    assert ev('quiz.answers.length===1 && quiz.id===-1')
+    ev("go('home');p.drafts[0]={id:0,keys:[0,0,1,2,3],ms:1,answers:[{k:0,ok:true}]};save()")
+    page.reload()
+    assert ev("!p.drafts[0] && p.drafts[-1] && p.logs.length===1")
+    assert ev("""()=>Object.entries(alternatives).every(([k,values]) =>
+      values.every(s=>accepts(corpus[k],s)) && !accepts(corpus[k],'xyz')) &&
+      accepts(corpus[25],'NAO ENTENDO!') && !accepts(corpus[25],'Entendo')""")
+    page.context.set_offline(False)
+    page.on('dialog',lambda d:d.accept())
+    click('text=Recommencer')
+    assert ev("!p.drafts[-1] && !quiz.answers.length")
+    print('PASS offline resume, single XP credit, review, restart, corrupt draft, alternatives')
+    # A successful refresh replaces stale data.
+    ev("""async()=>{
+      const c=await caches.open('lusoflow-3')
+      await c.put('icon.svg',new Response('stale'))
+      navigator.serviceWorker.controller.postMessage('refresh')
+    }""")
+    page.wait_for_function("""async()=> (await (await caches.match('icon.svg')).text()).includes('<svg')""")
+    print('PASS background cache refresh')
     assert not errors,errors
     browser.close()
 server.shutdown()
