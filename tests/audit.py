@@ -114,7 +114,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         fits()
         ev("go('home')")
     print('PASS responsive layouts')
-    result=ev("""()=>{
+    run_course="""()=>{
       p.logs=[];sound=false
       for(const l of lessons){
         start(l.id);ask()
@@ -141,9 +141,11 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         }
       }
       return [p.logs.length,total(p.logs).xp,total(p.logs).words,due().length,valid(p)]
-    }""")
-    assert result==[38,1900,190,0,True],result
-    print('PASS all 190 prompts via DOM, validation, XP, totals')
+    }"""
+    count=ev("lessons.length")
+    result=ev(run_course)
+    assert result==[count,count*50,count*5,0,True],result
+    print('PASS all',count*5,'prompts via DOM, validation, XP, totals')
     assert ev("""()=>{
       let copy=structuredClone(p),first=p.logs[0]
       first.answers[0].ok=false
@@ -170,12 +172,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     page.wait_for_function("document.querySelector('#notice').textContent.includes('invalide')")
     page.set_input_files('input[type=file]',str(path))
     page.wait_for_selector('.hero')
-    assert ev("p.logs.length") == 38
+    assert ev("p.logs.length") == count
     ev('navigator.serviceWorker.ready.then(()=>true)')
     page.context.set_offline(True)
     page.reload()
     page.wait_for_selector('.hero')
-    assert ev("p.logs.length") == 38
+    assert ev("p.logs.length") == count
     print('PASS revision, streak, export, invalid/valid import, offline reload')
     page.context.set_offline(False)
     ev("""()=>{
@@ -287,6 +289,98 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     }""")
     page.wait_for_function("""async()=> (await (await caches.match('icon.svg')).text()).includes('<svg')""")
     print('PASS background cache refresh')
+    # Published key -> expression mapping, independent of teaching order.
+    import hashlib
+    mapping=ev("JSON.stringify(corpus.slice(0,190).map(x=>[x.key,x.id,lessons[x.id].level,x.pt,x.fr]))")
+    assert hashlib.sha256(mapping.encode()).hexdigest()=='637333f272c71f9c5e741a7ab2248aef8df49ebd3bca93224ada53019c424a27'
+    assert ev("""()=>{
+      const reordered = buildCurriculum([...courseData].reverse())
+      if(!corpus.every(x => reordered.corpus[x.key].pt === x.pt)) return false
+      const corruptions = [
+        rows => rows[0].id = rows[1].id,
+        rows => rows[0].entries.pop(),
+        rows => rows[0].level = 'XYZ',
+        rows => rows[0].entries[0][0] = rows[0].entries[1][0],
+        rows => rows[0].entries[0][2] = ' ',
+        rows => rows[0].entries[0][3] = '',
+        rows => rows[0].entries[0][4] = [null],
+        rows => rows[0].entries[1][1] = rows[0].entries[0][1]
+      ]
+      return corruptions.every(change=>{
+        const rows=structuredClone(courseData)
+        change(rows)
+        try{buildCurriculum(rows)}catch(e){return e.message.startsWith('Invalid curriculum')}
+        return false
+      })
+    }""")
+    print('PASS legacy mapping, reordered curriculum, rejection of malformed lessons')
+
+    # Test-only capacity fixture. No synthetic lessons ship in the app.
+    large=browser.new_page(service_workers='block',viewport={'width':320,'height':760})
+    large.on('pageerror',lambda e:errors.append(str(e)))
+    large.set_default_timeout(5000)
+    fixture_js="""
+    const targets = [20,40,50,60,80]
+    levels.forEach((level,index)=>{
+      const existing=courseData.filter(row=>row.level===level).length
+      for(let n=existing;n<targets[index];n++){
+        const id=courseData.length
+        courseData.push({id,level,g:n%4,title:'Test '+id,note:'Test',
+          entries:Array.from({length:5},(_,i)=>{
+            const k=id*5+i
+            return [k,'Expressão '+k,'Traduction '+k,'Note '+k]
+          })})
+      }
+    })
+    """
+    marker='const { lessons, corpus, tips, alternatives, byLevel }'
+    source=Path('cours.js').read_text()
+    assert source.count(marker)==1
+    large.route('**/cours.js',lambda route:route.fulfill(
+        body=source.replace(marker,fixture_js+marker),content_type='application/javascript'))
+    large.goto(url)
+    le=large.evaluate
+    le("""()=>{
+      const legacy={...fresh(),ready:true,name:'Ana',sound:false,
+        logs:[{id:0,date:'2025-01-01',sec:10,answers:[0,1,2,3,4].map(k=>({k,ok:true}))}],
+        drafts:{32:{id:32,keys:[160,161,162,163,164],ms:30,answers:[{k:160,ok:true}]}}}
+      applyProfile(legacy)
+    }""")
+    large.reload()
+    large.get_by_text('Reprendre · Mes tout premiers mots',exact=False).click()
+    assert le("quiz.x.key===161 && quiz.x.pt==='Não.' && total(p.logs).xp===50 && due().length===5")
+    assert le("""()=>{
+      p.drafts={}
+      return levels.map(level=>{
+        chooseLevel(level)
+        return document.querySelectorAll('.grid button').length
+      })
+    }""")==[20,40,50,60,80]
+    le("go('book')")
+    assert le("document.documentElement.scrollWidth<=innerWidth")
+    large.get_by_text('Suivant',exact=True).click()
+    assert 'Page 2 / 25' in large.inner_text('#results')
+    large.get_by_text('Précédent',exact=True).click()
+    assert 'Page 1 / 25' in large.inner_text('#results')
+    assert le("""()=>{
+      const titles=new Set()
+      for(let i=0;i<25;i++){
+        showPage(i)
+        const cards=document.querySelectorAll('#results .card h2')
+        if(cards.length!==10)return false
+        cards.forEach(card=>titles.add(card.textContent))
+      }
+      return titles.size===250
+    }""")
+    large.fill('input','expressao 1249')
+    assert 'Traduction 1249' in large.inner_text('#results')
+    large.fill('input','Traduction 1249')
+    assert 'Expressão 1249' in large.inner_text('#results')
+    assert le(run_course)==[250,12500,1250,0,True]
+    large.reload()
+    assert le("p.logs.length===250 && total(p.logs).xp===12500 && valid(p)")
+    large.close()
+    print('PASS simulated 250 lessons, 1250 prompts, lexicon, legacy draft, persistence')
     assert not errors,errors
     browser.close()
 server.shutdown()
