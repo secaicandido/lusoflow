@@ -378,8 +378,7 @@ function go(where) {
   let done = new Set(
       p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
     ),
-    list = lessons
-      .filter((l) => l.level === stage)
+    list = [...byLevel.get(stage)]
       .sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
     l = list.find((x) => !done.has(x.id)),
     t = total(p.logs.filter((x) => x.date === day())),
@@ -398,13 +397,41 @@ function book() {
     ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><div id="results"></div></div>'
   search('')
 }
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+// Index once. The lexicon only renders ten matching lessons at a time.
+const lexicon = levels.flatMap(level => byLevel.get(level)).map(lesson => ({
+  lesson,
+  rows: lesson.items.map(item => ({
+    item, query: norm(item.pt + ' ' + item.fr)
+  }))
+}))
+let matches = []
 function search(s) {
-  $('#results').innerHTML =
-    [...lessons]
-      .sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level))
-      .map((l) => {
-        let rows = l.items
-          .filter((x) => norm(x.pt + ' ' + x.fr).includes(norm(s)))
+  const query = norm(s)
+  matches = lexicon.map(({ lesson, rows }) => ({
+    lesson, rows: rows.filter(row => row.query.includes(query))
+  })).filter(group => group.rows.length)
+  showPage(0)
+}
+function showPage(page) {
+  const size = 10
+  const pages = Math.ceil(matches.length / size)
+  const controls = pages > 1
+    ? '<div class="row wrap spread">' +
+      (page ? button('Précédent', 'showPage(' + (page - 1) + ')') : '') +
+      '<span aria-live="polite">Page ' + (page + 1) + ' / ' + pages + '</span>' +
+      (page + 1 < pages ? button('Suivant', 'showPage(' + (page + 1) + ')') : '') +
+      '</div>'
+    : ''
+  const cards = matches.slice(page * size, (page + 1) * size)
+      .map(({ lesson: l, rows: results }) => {
+        const rows = results.map(row => row.item)
           .map(
             (x) =>
               '<div class="row spread"><div><b>' +
@@ -416,8 +443,7 @@ function search(s) {
               '</div>',
           )
           .join('')
-        return rows
-          ? '<div class="card"><small>' +
+        return '<div class="card"><small>' +
               l.level +
               '</small><h2>' +
               l.title +
@@ -426,9 +452,9 @@ function search(s) {
               '</p><hr>' +
               rows +
               '</div>'
-          : ''
       })
-      .join('') || '<p>Aucune expression trouvée.</p>'
+      .join('')
+  $('#results').innerHTML = controls + (cards || '<p>Aucune expression trouvée.</p>')
 }
 function metrics(t) {
   return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words === 1 ? ' réussie' : 's réussies'}</div>`
@@ -477,13 +503,6 @@ function stats(last) {
    .join('')}</div>
  <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
-const norm = (s) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
 function shuffle(items) {
   let a = items.slice()
   for (let i = a.length - 1; i > 0; i--) {
