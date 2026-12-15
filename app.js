@@ -378,8 +378,9 @@ function go(where) {
   let done = new Set(
       p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
     ),
-    list = [...byLevel.get(stage)]
-      .sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
+    list = stage === levels[0]
+      ? byLevel.get(stage)
+      : [...byLevel.get(stage)].sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
     l = list.find((x) => !done.has(x.id)),
     t = total(p.logs.filter((x) => x.date === day())),
     rev = due().length
