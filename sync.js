@@ -74,7 +74,28 @@ function valid(v) {
     })
   })
 }
+// A damaged checkpoint must never invalidate completed sessions.
+function cleanDrafts(data) {
+  const drafts = {}
+  for (const [key, d] of Object.entries(data.drafts || {})) {
+    if (!d || !Number.isInteger(d.id) || String(d.id) !== key ||
+      (d.id !== -1 && !lessons[d.id]) ||
+      !Number.isSafeInteger(d.ms) || d.ms < 0 ||
+      !Array.isArray(d.keys) || d.keys.length > 5 ||
+      (d.id >= 0 && d.keys.length !== 5) ||
+      new Set(d.keys).size !== d.keys.length ||
+      !d.keys.every(k => Number.isInteger(k) && corpus[k] &&
+        (d.id === -1 || corpus[k].id === d.id)) ||
+      !Array.isArray(d.answers) || !d.answers.length ||
+      d.answers.length >= d.keys.length ||
+      !d.answers.every((a,i) => a && a.k === d.keys[i] && typeof a.ok === 'boolean')) continue
+    drafts[key] = d
+  }
+  data.drafts = drafts
+  return data
+}
 function applyProfile(data) {
+  cleanDrafts(data)
   data.logs.sort((a, b) => a.date.localeCompare(b.date))
   localStorage.setItem('luso-v1', JSON.stringify(data))
   p = data

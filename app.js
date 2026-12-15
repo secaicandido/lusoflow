@@ -25,7 +25,7 @@ function loadProfile() {
     const raw = localStorage.getItem('luso-v1')
     if (!raw) return fresh()
     const data = JSON.parse(raw)
-    if (valid(data)) return data
+    if (valid(data)) return cleanDrafts(data)
     throw Error()
   } catch {
     warning =
@@ -251,7 +251,7 @@ function intro() {
       'A2 · Je me débrouille au quotidien',
       'B1 · Je peux discuter',
       'B2 · Je veux me perfectionner',
-      'Je ne sais pas · Faire le test (8 questions)',
+      'Je ne sais pas · Faire le test (2 à 12 questions)',
     ],
     goals,
     choices.map((v) => v + ' minutes par jour'),
@@ -385,6 +385,7 @@ function go(where) {
     t = total(p.logs.filter((x) => x.date === day())),
     rev = due().length
   main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
+ ${resumeCards()}
  <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
  ${rev ? button('Révision du jour · ' + rev + ' expressions ' + icon('next'), 'start(-1)', 'opt spread') : ''}
  <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
@@ -491,8 +492,41 @@ function shuffle(items) {
   }
   return a
 }
+function resumeCards() {
+  return Object.values(p.drafts || {}).map(d => {
+    const title = d.id < 0 ? 'Révision' : lessons[d.id].title
+    return '<div class="row wrap card">' +
+      button('Reprendre · ' + title + ' · ' + d.answers.length + '/' + d.keys.length,
+        'start(' + d.id + ')', 'primary') +
+      button('Recommencer', 'restart(' + d.id + ')', 'ghost') + '</div>'
+  }).join('')
+}
+function restart(id) {
+  if (!confirm('Effacer les réponses de cette séance et recommencer ?')) return
+  delete p.drafts[id]
+  save()
+  start(id)
+}
+function elapsed(q) {
+  return q.ms + (q.since === null ? 0 : Math.max(0, Date.now() - q.since))
+}
+function checkpoint(q) {
+  p.drafts ??= {}
+  p.drafts[q.id] = {
+    id: q.id, keys: q.items.map(x => x.key),
+    answers: q.answers.slice(), ms: elapsed(q)
+  }
+  save()
+}
 function start(id) {
   window.speechSynthesis?.cancel()
+  const d = p.drafts?.[id]
+  if (d) {
+    quiz = { id, items: d.keys.map(k => corpus[k]), answers: d.answers.slice(),
+      ms: d.ms, since: Date.now() }
+    topbar()
+    return ask()
+  }
   let l = lessons[id],
     items = id < 0 ? due().slice(0, 5) : shuffle(l.items)
   if (!items.length) return go('home')
@@ -591,7 +625,7 @@ function ask() {
   }
   if (type === 4)
     body =
-      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(norm($('#reply').value)===norm(quiz.x.pt))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Reproduis la phrase de la leçon. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
       button('Un indice', "this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
@@ -630,6 +664,7 @@ function answer(ok, b) {
   const progress = $('.panel progress')
   if (progress) progress.value = q.answers.length
   if (q.answers.length === q.items.length) commitSession(q)
+  else checkpoint(q)
   chime(ok)
   document
     .querySelectorAll('#answers button,#answers input')
@@ -645,6 +680,7 @@ function answer(ok, b) {
     audioButton('say(quiz.x.pt)') +
     '</div>' +
     q.x.fr +
+    (ok ? '' : '<p class="hint"><strong>À retenir · </strong>' + (tips[q.x.key] || lessons[q.x.id].note) + '</p>') +
     '</div>' +
     next(
       q.answers.length === q.items.length ? 'Voir mon bilan' : 'Continuer',
@@ -660,7 +696,8 @@ function answer(ok, b) {
 document.addEventListener('visibilitychange', () => {
   if (!quiz) return
   if (document.hidden) {
-    quiz.ms += Date.now() - quiz.since
+    quiz.ms = elapsed(quiz)
+    quiz.since = null
   } else quiz.since = Date.now()
 })
 async function explanation(el) {
@@ -677,9 +714,10 @@ function commitSession(q) {
     id: q.id,
     answers: q.answers,
     date: day(),
-    sec: Math.max(1, Math.round((q.ms + Date.now() - q.since) / 1000)),
+    sec: Math.max(1, Math.round(elapsed(q) / 1000)),
   }
   q.log = log
+  if (p.drafts) delete p.drafts[q.id]
   p.logs.push(log)
   save()
 }
@@ -722,8 +760,13 @@ function profile() {
   )
 }
 p.ready ? go('home') : intro()
-if ('serviceWorker' in navigator && location.protocol !== 'file:')
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  // Refresh after load so an open lesson keeps its original resources.
+  window.addEventListener('load', () => {
+    if (navigator.onLine) navigator.serviceWorker.controller?.postMessage('refresh')
+  })
   navigator.serviceWorker.register('./sw.js').catch(() => {})
+}
 // Point d’extension facultatif pour un tuteur externe, désactivé par défaut.
 window.LusoFlow = {
   installTutor(fn) {
@@ -760,34 +803,37 @@ const placement = [
     0,
   ],
 ]
-let score = 0
-function assess(i = 0, a) {
-  if (!i) score = 0
-  else score += Number(placement[i - 1][2] === a)
-  if (i === placement.length) {
-    p.level = levels[Math.floor(score / 2)]
-    intro()
-    return modal(
-      '<h2>' +
-        score +
-        ' / 8 · ' +
-        p.level +
-        '</h2><p>Point de départ conseillé. Ce test rapide ne certifie pas ton niveau. Tu peux modifier la sélection.</p>' +
-        button('Compris', 'dialog.close()', 'primary'),
-    )
+const tieBreakers = [
+  ['Complète « Nós ___ em Luanda. »', ['mora', 'moramos', 'moras'], 1],
+  ['« Vou sair daqui a dez minutos. » Quand ?', ['Il y a dix minutes', 'Depuis dix minutes', 'Dans dix minutes'], 2],
+  ['« Quando cheguei, o táxi já tinha partido. » Que s’est-il passé en premier ?', ['Le départ du taxi', 'Mon arrivée', 'Les deux en même temps'], 0],
+  ['« A medida teria sido aprovada. » Quelle nuance apporte le conditionnel dans ce titre ?', ['Une obligation', 'Une information à confirmer', 'Un ordre'], 1],
+]
+let band, attempts, hits, asked, current
+function assess(choice) {
+  if (choice === undefined) {
+    band = attempts = hits = asked = 0
+  } else {
+    hits += Number(choice === current[2])
+    attempts++
+    if (hits === 2) {
+      band++
+      attempts = hits = 0
+    }
+    if (band === 4 || attempts - hits === 2) {
+      p.level = levels[band]
+      intro()
+      return modal('<h2>Point de départ conseillé · ' + p.level +
+        '</h2><p>' + asked + ' questions. Ce test indicatif ne certifie pas ton niveau. Tu peux modifier la sélection.</p>' +
+        button('Compris', 'dialog.close()', 'primary'))
+    }
   }
-  let [question, answers] = placement[i]
-  modal(
-    '<small>Test rapide · ' +
-      (i + 1) +
-      ' / 8</small><h2>' +
-      question +
-      '</h2>' +
-      answers
-        .map((v, j) => button(v, 'assess(' + (i + 1) + ',' + j + ')', 'opt'))
-        .join('') +
-      button('Je ne sais pas', 'assess(' + (i + 1) + ',-1)', 'ghost'),
-  )
+  current = attempts === 2 ? tieBreakers[band] : placement[band * 2 + attempts]
+  asked++
+  const [question, answers] = current
+  modal('<small>Test adaptatif · Question ' + asked + '</small><h2>' + question + '</h2>' +
+    answers.map((v,j) => button(v, 'assess(' + j + ')', 'opt')).join('') +
+    button('Je ne sais pas', 'assess(-1)', 'ghost'))
 }
 async function recordPhrase() {
   let status = $('#mic')

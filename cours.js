@@ -55,3 +55,89 @@ Ma première conversation|0|Imagine que tu arrives à Luanda. Lis les cinq répl
       }
     })
 const corpus = lessons.flatMap((l) => l.items)
+
+// Only explicit equivalents for translation. Word ordering stays literal.
+const alternatives = {
+  5: ['Como é que te chamas?', 'Qual é o teu nome?'],
+  6: ['Eu chamo-me Ana.', 'O meu nome é Ana.'],
+  7: ['Eu sou de Luanda.'],
+  9: ['Onde vives?', 'Onde é que moras?'],
+  10: ['Quanto é que custa?'],
+  11: ['São 100 kwanzas.', 'São cem Kz.'],
+  12: ['Eu quero duas mangas.'],
+  15: ['Onde é o banco?', 'Onde é que fica o banco?'],
+  17: ['Continue em frente.'],
+  20: ['Gostaria de água.', 'Eu queria água.'],
+  21: ['Eu gosto de funge.'],
+  22: ['Estou com fome.', 'Eu tenho fome.'],
+  23: ['A conta, se faz favor.'],
+  25: ['Não entendo.', 'Eu não percebo.'],
+  26: ['Pode repetir, por favor?'],
+  30: ['Eu sou técnico.'],
+  32: ['Eu estou no escritório.'],
+  38: ['Moramos em Benguela.'],
+  41: ['Quanto custa a corrida?'],
+  43: ['Tem lugar?'],
+  52: ['Tirei muitas fotos.'],
+  54: ['Voltei de comboio.'],
+  61: ['Quem está a falar?'],
+  64: ['Volto a ligar mais tarde.'],
+  67: ['Não posso hoje.'],
+  70: ['Posso experimentar isto?'],
+  77: ['Pode confirmar o horário?'],
+  78: ['Temos de adiar.'],
+  93: ['Concordo parcialmente.'],
+  99: ['Vou pensar sobre isso.'],
+  103: ['Gostaria de saber mais sobre isso.'],
+  104: ['Quando é que posso começar?'],
+  109: ['Há perguntas?', 'Alguma pergunta?'],
+  113: ['Se chover, vamos ficar em casa.'],
+  118: ['Peço desculpas pela confusão.'],
+  124: ['Mesmo assim, prefiro esperar.'],
+  132: ['É importante salientar que a amostra é pequena.'],
+  148: ['Agradeço antecipadamente a atenção dispensada.'],
+  154: ['Em resumo, é preciso rever o plano.'],
+}
+function accepts(x, input) {
+  const value = norm(input)
+  return [x.pt, ...(alternatives[x.key] || [])].some(s => norm(s) === value)
+}
+// Une ligne par leçon, dans le même ordre que les expressions.
+const tips = `Olá s’emploie à toute heure.|Dia est masculin, d’où bom.|Tarde est féminin, d’où boa.|Boa noite sert aussi à prendre congé.|Até marque ici le prochain rendez-vous.
+Avec tu, chamar prend la terminaison -as. Le pronom te se place avant le verbe après como.|Dans chamo-me, le pronom suit le verbe affirmatif.|Sou de indique l’origine.|Muito renforce le nom prazer.|Onde demande le lieu. Avec tu, morar devient moras.
+Quanto interroge sur le prix au singulier.|São s’accorde ici avec le montant au pluriel.|Manga est féminin. Deux se traduit donc par duas et non dois.|Tem peut s’adresser poliment à une personne.|Muito renforce caro et reste invariable.
+Ficar situe un lieu fixe.|Vire est un impératif de politesse de virar.|Siga vient de seguir et donne une direction.|Daqui réunit de et aqui.|À réunit la préposition a et l’article a.
+Queria est un imparfait de politesse, comme « je voudrais ».|Gostar se construit avec de.|Ter fome correspond à « avoir faim ». Tenho est la forme de ter avec eu.|Por favor peut suivre la demande.|Está exprime ici une appréciation du plat.
+La négation não précède le verbe percebo, comme dans não entendo.|Pode précède un infinitif sans préposition.|Tenho vient de ter. Dúvida est féminin.|Se donne ici un sens général, comme « on ».|Abra est un impératif de politesse de abrir.
+Ser introduit la profession sans article ici.|La terminaison -o de trabalho indique eu.|No réunit em et o.|Chegou indique une arrivée achevée.|Começa s’accorde avec reunião au singulier.
+Esta et minha s’accordent avec mãe.|Meu s’accorde avec irmão, pas avec la personne qui parle.|Irmãs est féminin pluriel. Le nombre dois devient duas.|La terminaison -emos de vivemos indique nós.|Cozinha est ici un verbe et non le nom « cuisine ».
+Ao réunit a et o devant centro.|Quanto interroge sur le montant de la course.|Vou suivi de descer exprime une intention.|Há indique ici une existence. Il reste au singulier même dans há lugares.|Ali désigne un lieu éloigné, contrairement à aqui.
+Às précède une heure au pluriel.|Sair de indique le lieu que l’on quitte.|À uma est au singulier, contrairement à às duas.|À tarde situe l’action dans l’après-midi.|Dans deito-me, le pronom renvoie au sujet.
+Fui est ici le passé de ir. Ao réunit la préposition a et l’article o.|Visitei indique une visite terminée.|Muitas s’accorde au féminin pluriel avec fotografias.|Grelhado s’accorde avec peixe.|De introduit le moyen de transport sans article.
+Vou suivi d’un infinitif annonce un projet.|Vamos indique que le locuteur s’inclut dans le groupe.|Vai est au singulier comme a aula.|Pedir prend directement le nom de la chose demandée.|Vais correspond à tu. À réunit a et l’article a.
+Estou a suivi de ligar décrit une action en cours.|Quem appelle ici le verbe au singulier.|Fraca s’accorde avec rede au féminin.|Mais alto modifie la manière de parler.|Ligo est un présent à valeur future grâce à mais tarde.
+Queres correspond à tu. Comigo signifie « avec moi ».|Une question avec vamos peut servir d’invitation.|Não précède le verbe conjugué posso.|Que tal introduit une suggestion sans verbe exprimé.|Fica combinado est une formule pour confirmer un accord.
+Posso est suivi directement de l’infinitif.|Maior exprime déjà le comparatif de grande.|A remplace ici le nom féminin camisa devant azul.|Mais… do que relie les deux éléments comparés.|Esta reprend le nom féminin d’un objet proche.
+Podemos suivi d’un infinitif propose une action commune.|Na réunit em et a devant terça-feira.|Pode suivi d’un infinitif adoucit la demande.|Precisar se construit ici avec de et un infinitif.|Próxima s’accorde avec semana.
+Era et brincava décrivent une habitude passée.|Era est l’imparfait de ser.|Íamos est l’imparfait de ir avec nós.|Havia au sens de « il y avait » reste au singulier.|Mudou marque un changement ponctuel dans le récit.
+Tinha partido situe le départ avant l’arrivée.|Tinha et le participe perdido expriment l’antériorité.|Ter de suivi d’un infinitif exprime une obligation.|Por isso introduit la conséquence. Ao réunit a et o.|Acabar por suivi d’un infinitif exprime le résultat final.
+Acho que affirmatif est suivi ici de l’indicatif é.|Não acho que introduit ici le subjonctif seja.|Minha s’accorde avec opinião au féminin.|Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.|Podes est la forme de poder avec tu.
+Farias est le conditionnel de fazer avec tu.|Se fosse exprime une hypothèse. Esperava a ici valeur conditionnelle.|Sugiro que appelle le subjonctif fales.|É melhor que appelle le subjonctif saias.|Nisso réunit em et isso après pensar.
+Le présent avec há indique une durée qui continue.|Candidatei-me est le passé de candidatar-se. A introduit le poste.|Saber suivi de l’infinitif exprime une compétence.|Gostaria de permet de formuler un souhait poli.|Posso est suivi de l’infinitif começar.
+Agradeço prend directement le nom de ce pour quoi on remercie.|Para suivi de mostrar introduit le but.|Para que introduit le subjonctif percebam.|Passemos invite tout le groupe à avancer.|Há demande si quelque chose existe.
+Quando suivi du futur du subjonctif situe une action à venir.|Tiver est le futur du subjonctif de ter après se.|Puder est le futur du subjonctif de poder.|Se chover exprime une condition future possible.|Quiser est le futur du subjonctif de querer.
+Estava transpose un état au passé après disse.|Era rapporte ce que la personne croyait.|Quis est le passé de querer. Quis dizer signifie « voulais dire ».|Pela réunit por et a pour indiquer la raison des excuses.|Vamos suivi d’un infinitif propose une action collective.
+Embora appelle le subjonctif concorde.|Termos est un infinitif personnel dont le sujet est nós.|La négation favorise ici le subjonctif seja.|Tens est la forme de ter avec tu dans ter razão.|Ainda assim relie une objection à une décision maintenue, comme « malgré cela ».
+Desde que pose une condition et appelle le subjonctif revejam.|Caso appelle le subjonctif haja, au singulier malgré atrasos.|Seria est le conditionnel de politesse de ser.|Prescindir se construit avec de. Desta réunit de et esta.|Pagariam est un futur vu depuis un moment passé.
+Sugerem s’accorde avec os dados au pluriel.|É provável que appelle le subjonctif haja.|Convém suivi d’un infinitif formule une recommandation.|Se donne une valeur passive à excluir.|Necessário se rapporte ici à l’action de répéter.
+Se tivesse sabido exprime une condition passée non réalisée.|Devia ter suivi du participe exprime un regret.|Quem me dera exprime un souhait difficile à réaliser.|Por pouco não marque un événement évité de justesse.|Do que introduit la comparaison avec le résultat attendu.
+Segundo introduit la source. Foi suspensa est une forme passive.|Teria sido présente ici une information à confirmer.|Ainda não signifie « pas encore ».|Haverá est le futur impersonnel de haver.|Quem introduit une question indirecte après saber.
+Venho suivi de solicitar est une formule de demande écrite.|Da réunit de et a devant nossa conversa.|Segue s’accorde avec o relatório placé après le verbe.|Dispensada s’accorde au féminin avec atenção.|Ficar a suivi d’un infinitif indique une action qui se prolonge.
+Por um lado introduit le premier aspect d’un raisonnement.|Por outro lado introduit un second point de vue.|Daí que introduit une conséquence au subjonctif.|Não implica que appelle le subjonctif concordem.|É preciso suivi d’un infinitif exprime une nécessité.
+Bué de indique une grande quantité dans un registre familier.|Foi est ici le passé de ser. Fixe est familier.|Me désigne la personne qui reçoit le conseil.|Aquela désigne un élément féminin éloigné.|Diria est le conditionnel de dizer.
+Sim confirme une réponse. Pour la nier, emploie não.|Não suffit comme réponse négative. Devant un verbe, on dit par exemple não quero.|Por favor peut précéder ou suivre une demande.|Desculpa s’adresse ici à une personne que l’on tutoie.|Adeus sert à prendre congé.
+Olá est une salutation sans indication d’heure.|La forme traditionnelle dépend de la personne qui remercie, ici un homme.|La forme traditionnelle dépend de la personne qui remercie, ici une femme.|De nada répond à un remerciement.|Tudo bem est une question courante sans verbe exprimé.
+Um devient uma devant un nom féminin.|Dois devient duas devant un nom féminin.|Três garde la même forme au masculin et au féminin.|Quatro ne varie pas selon le genre.|Cinco ne varie pas selon le genre.
+Água est féminin, d’où l’article a.|Pão est masculin, d’où l’article o.|A précède ici le nom féminin casa.|Táxi est masculin, d’où l’article o.|Rua est féminin, d’où l’article a.
+Quero est la forme de querer avec eu.|Água sans article désigne ici une quantité indéterminée.|Não précède quero pour nier le souhait.|Mais renforce l’adverbe devagar.|Dans ajudar-me, me désigne la personne qui demande de l’aide.
+Dia est masculin malgré le -a final. On dit donc bom dia.|Estás est la forme de estar avec tu. Elle sert ici à demander comment va quelqu’un.|Estou est la forme de estar avec eu. Bem décrit ici un état.|E signifie « et ». Avec un accent, é est une forme du verbe ser.|Até introduit ici un moment futur. Até logo signifie « à tout à l’heure ».`.split(/\n|\|/)
