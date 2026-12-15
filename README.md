@@ -1,45 +1,84 @@
-# LusoFlow
+# LusoFlow 🇦🇴
 
-Aplicação web em francês para aprender português de Angola. JavaScript nativo, sem compilação. As fontes Nunito estão incluídas sob a licença OFL. A Kiala e os avatares são desenhados em SVG.
+**Apprendre le portugais d’Angola en français, gratuitement, à son rythme.**
 
-## Testar
+[Commencer une leçon](https://secaicandido.github.io/lusoflow/) · [Guide en français](#premiers-pas) · [História do projecto](#como-nasceu-o-lusoflow) · [Testes](#testes)
 
-No directório com index.html, executar `python3 -m http.server 8000` e abrir http://localhost:8000/. Para uma versão portátil, abrir o HTML autónomo fornecido em separado. A instalação como PWA e o cache do site exigem HTTPS ou localhost. A gravação depende da autorização do microfone. A voz sintética dá prioridade a pt-AO, depois pt-PT e pt-BR. Na falta de voz, usar a frase escrita. Não há avaliação automática da pronúncia.
+## Como nasceu o LusoFlow
 
-## Publicar no GitHub Pages
+Um vizinho meu, que vive em Angola, pediu-me ajuda para melhorar o seu francês. Contou-me que as aplicações que encontrava eram pagas ou ofereciam muito pouco na versão gratuita. Queria estudar, mas tinha dificuldade em encontrar uma ferramenta que lhe permitisse continuar a praticar.
 
-1. Com a conta secaicandido, criar o repositório público lusoflow em https://github.com/new .
-2. Descompactar o ZIP. Em Add file → Upload files, arrastar os ficheiros para a raiz do repositório. Confirmar que index.html está na raiz e guardar em main.
-3. Em Settings → Pages → Build and deployment, escolher Deploy from a branch, main, /(root), Save.
-4. Quando a publicação terminar, abrir https://secaicandido.github.io/lusoflow/ e testar uma sessão. Ao publicar alterações, mudar cacheName no sw.js para actualizar a cache.
+Essa conversa deu-me a ideia de criar uma aplicação gratuita para aprender línguas. Comecei por uma necessidade que também faz parte do dia-a-dia em Angola. Como pode alguém que fala francês aprender a pedir uma informação, apanhar um candongueiro ou participar numa aula em português?
 
-Alternativa para quem já tem Git e GitHub CLI autenticado e ainda não criou o repositório, dentro do directório extraído:
+Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o português de Angola para as conversas. Quis que até alguém que só sabe dizer «olá» pudesse começar, cometer erros, voltar no dia seguinte e perceber o que já consegue dizer.
 
-    git init -b main
-    git add .
-    git commit -m "LusoFlow v1"
-    gh repo create secaicandido/lusoflow --public --source=. --push
-    gh api -X POST repos/secaicandido/lusoflow/pages -f 'source[branch]=main' -f 'source[path]=/'
+**Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-## Perfis e contas
+## Premiers pas
 
-O perfil local usa localStorage, um por navegador e origem. A limpeza do navegador apaga os dados locais. O menu do avatar permite exportar e importar JSON. O ficheiro contém o nome e o histórico, deve ser guardado em privado. Não carregar cópias pessoais no GitHub.
+1. [Ouvre LusoFlow](https://secaicandido.github.io/lusoflow/), indique un prénom ou un pseudo et choisis un avatar. Kiala, l’hippotrague noir d’Angola, t’accompagne.
+2. Choisis ta langue maternelle, puis ton point de départ. Si tu connais seulement quelques salutations, sélectionne **Je pars de zéro**. Si tu hésites, **Je ne sais pas** ouvre huit questions facultatives.
+3. Choisis ton objectif et ton rythme, de 5 à 30 minutes par jour. À partir du niveau A1, les thèmes liés à ton objectif passent en premier.
+4. Découvre cinq expressions, écoute-les et réponds au quiz. Consulte ton bilan, puis revois tes erreurs dans **Révision du jour**.
 
-Para activar autenticação e sincronização manual, criar um projecto Supabase, executar setup.sql no SQL Editor, activar email e senha e definir a URL do site na configuração de autenticação. Em sync.js preencher endpoint com o URL HTTPS do projecto sem barra final e publicKey com a chave publicável. Nunca usar chave secreta ou service_role. Actualizar cacheName e publicar novamente. Testar com duas contas independentes antes de disponibilizar ao público. Definir informação de privacidade, retenção e eliminação de dados antes de recolher dados de menores.
+| Parcours | Leçons | Exemples |
+| --- | ---: | --- |
+| Pré-A1 | 6 | Reconnaître les premiers mots, compter, demander de l’eau |
+| A1 | 8 | Se présenter, demander son chemin, payer en kwanzas |
+| A2 | 8 | Prendre un candongueiro, téléphoner, fixer un rendez-vous |
+| B1 | 8 | Raconter un souvenir, préparer un exposé, expliquer un malentendu |
+| B2 | 8 | Nuancer un désaccord, négocier un délai, rédiger un courriel |
 
-Após criar o perfil, abrir o avatar → Compte et sauvegarde. Criar conta, confirmar o e-mail se necessário e entrar. Cada entrada sincroniza as sessões locais com o histórico remoto. O perfil remoto tem prioridade. Voltar a entrar para enviar sessões novas. Evitar edições simultâneas. O perfil local permanece neste navegador. O token não é guardado. Usar apenas em dispositivo pessoal. A ligação real ao Supabase requer configuração externa.
+Les **38 leçons et 190 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
 
-## Conteúdo
+### Progrès et confidentialité
 
-cours.js contém 32 lições de cinco frases. Cada linha segue título | objectivo | nota | frase=tradução. Os quatro grupos de oito lições correspondem a A1, A2, B1 e B2. Preservar a ordem dos identificadores em futuras versões. O nível é orientativo, sem certificação. O teste de oito perguntas oferece uma sugestão inicial. Exercícios de escrita comparam a frase-modelo normalizada e podem rejeitar sinónimos. A sessão só é registada ao terminar as perguntas. Cada acerto vale 10 XP. Revisões de erros são imediatas. Os acertos passam por intervalos de 1, 3, 7, 14 e 30 dias. O tempo inclui o estudo com o separador visível.
+- Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. La dernière réponse enregistre la séance. Une séance interrompue avant cette réponse ne compte pas.
+- Les erreurs sont à revoir immédiatement. Les bonnes réponses reviennent après 1, 3, 7, 14 puis 30 jours. Chaque révision propose jusqu’à cinq expressions.
+- **Progrès** affiche le temps, la précision, les XP et l’historique des jours de pratique. Le temps inclut la découverte des phrases, avec l’onglet visible.
+- Le profil reste dans ce navigateur. Avant de changer d’appareil ou d’effacer tes données, choisis **Avatar → Compte et sauvegarde → Exporter mon profil**. Sur le nouvel appareil, sélectionne **Importer**. Garde ce fichier privé.
+- Les leçons fonctionnent hors ligne après le premier chargement complet. Les voix dépendent de l’appareil. Le micro est facultatif. Tu peux réécouter ta voix localement, sans note automatique de prononciation.
 
-## Extensão
+## Desenvolvimento
 
-Depois de app.js, registar opcionalmente window.LusoFlow.installTutor(async ({pt,fr}) => ...) com uma função que devolva texto. O botão de explicação adicional só aparece quando esse adaptador está instalado. Manter segredos num servidor externo. Por omissão não há IA nem chamadas de tutoria.
+O projecto usa HTML, CSS, SVG e JavaScript nativo. Não requer compilação, chaves de API ou IA. Para executar localmente com Python 3, usa os seguintes comandos.
 
-## Verificação manual
+```sh
+git clone https://github.com/secaicandido/lusoflow.git
+cd lusoflow
+python3 -m http.server 8000
+```
 
-- Criar perfil com cada nível. Confirmar que a finalidade escolhida coloca as lições relevantes no início.
-- Concluir uma lição com erro. Conferir o resumo, a revisão e a persistência ao recarregar.
-- Exportar JSON e importar noutro navegador. Testar pesquisa por palavras com e sem acentos.
-- Após a primeira visita, desligar a Internet e recarregar a página inicial.
+Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Altera a versão da cache em `sw.js` sempre que actualizares recursos da aplicação. Se houver uma versão antiga aberta, volta a carregar a página após a actualização.
+
+| Ficheiro | Responsabilidade |
+| --- | --- |
+| `cours.js` | Lições, notas e traduções. Preserva a ordem dos IDs antigos. O Pré-A1 usa os IDs 32 a 37 para manter o histórico da versão anterior. |
+| `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
+| `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
+| `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
+
+A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A escrita aceita diferenças de acentuação e pontuação, mas pode rejeitar sinónimos. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+
+## Testes
+
+O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+python3 tests/audit.py
+```
+
+A bateria verifica o perfil, as nove pontuações possíveis do teste, as 190 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+
+## Contas opcionais
+
+A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. Nunca publiques uma chave secreta ou `service_role`.
+
+A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
+
+## Como contribuir
+
+Para sugerir uma correcção, abre uma [issue](https://github.com/secaicandido/lusoflow/issues) com o nome da lição, a frase original, a alternativa proposta e uma situação em que a usarias. São especialmente úteis exemplos de diferentes regiões de Angola. Evita publicar dados pessoais ou cópias do teu perfil.

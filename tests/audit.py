@@ -1,0 +1,236 @@
+"""Launch from the repository root using Python and Playwright."""
+import os, threading, json, tempfile
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+server=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=server.serve_forever,daemon=True).start()
+url='http://127.0.0.1:%s/'%server.server_port
+with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROME'),args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
+    page=browser.new_page(viewport={'width':320,'height':760},reduced_motion='reduce')
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.set_default_timeout(5000)
+    page.goto(url)
+    ev=page.evaluate
+    click=page.click
+    def fits():
+        assert ev("document.documentElement.scrollWidth<=innerWidth"),page.inner_text('main')[:70]
+    ev("localStorage.setItem('luso-v1','{')")
+    page.reload()
+    assert page.is_visible('#storage')
+    ev('localStorage.clear()')
+    page.reload()
+    click('.primary')
+    assert page.is_visible('#name')
+    page.fill('#name','   ')
+    click('.primary')
+    assert page.is_visible('#name')
+    page.fill('#name','Élodie <test>')
+    for i in range(5):
+        page.locator('.avatar').nth(i).click()
+        assert ev('p.avatar')==i
+    click('.primary')
+    click('text=Français et une autre langue')
+    click('.primary')
+    fits()
+    click('text=Je ne sais pas')
+    for _ in range(8):click('dialog > .ghost:last-child')
+    assert '0 / 8 · Pré-A1' in page.inner_text('dialog')
+    click('text=Compris')
+    for score in range(9):
+        result=ev("""score=>{assess();for(let i=1;i<=8;i++)assess(i,i<=score?placement[i-1][2]:-1);dialog.close();return p.level}""",score)
+        assert result==['Pré-A1','A1','A2','B1','B2'][score//2]
+    page.get_by_role("button",name="Je pars de zéro · Pré-A1").click()
+    click('.primary')
+    click('text=Travail')
+    click('.primary')
+    click('text=15 minutes')
+    click('.primary')
+    fits()
+
+    assert ev("p.goal===3 && p.time===15 && stage==='Pré-A1' && !document.querySelector('test')")
+    print('PASS onboarding, avatars, test 0–8, escapes')
+    click('.hero .primary')
+    click('#mic')
+    page.wait_for_function("document.querySelector('#mic').textContent.includes('Arrêter')")
+    page.wait_for_timeout(450)
+    click('#mic')
+    page.wait_for_selector('#listen:visible')
+    page.wait_for_function("document.querySelector('#listen').readyState>=1")
+    click('.primary')
+    for i in range(5):
+        fits()
+        assert page.locator('#answers button').count()==3
+        click('#answers button')
+        if i<4:click('#feedback .primary')
+    assert ev("JSON.parse(localStorage.getItem('luso-v1')).logs.length") == 1
+    click('#feedback .primary')
+    assert ev('p.logs.length')==1
+    fits()
+    print('PASS recording (virtual microphone), beginner quiz, final answer autosave')
+    click('nav .profile')
+    click('text=Sons ·')
+    click('text=Modifier mon parcours')
+    page.fill('#name','Lost')
+    click('text=Annuler')
+    assert ev('p.name')=='Élodie <test>'
+    click('nav button[aria-label=Parcours]')
+    page.get_by_role('button',name='B2',exact=True).click()
+    page.reload()
+    assert ev("!sound && stage==='B2'")
+    assert 'Négocier' in page.inner_text('.hero')
+    click('nav button[aria-label=Lexique]')
+    page.fill('input','agua')
+    assert 'água' in page.inner_text('#results')
+    page.fill('input','xxxxxxx')
+    assert 'Aucune' in page.inner_text('#results')
+    print('PASS profile editing, level persistence, priority, search')
+    for width in [320,375,768,1024,1440]:
+        page.set_viewport_size({'width':width,'height':820})
+        for route in ['home','stats','book']:
+            ev("r=>go(r)",route)
+            fits()
+        ev('start(26)')
+        fits()
+        ev("go('home')")
+    print('PASS responsive layouts')
+    result=ev("""()=>{
+      p.logs=[];sound=false
+      for(const l of lessons){
+        start(l.id);ask()
+        for(let i=0;i<5;i++){
+          const x=quiz.x
+          if(!x||!x.pt||!x.fr)throw Error('Missing phrase')
+          if($('#reply')){
+            $('#reply').value=norm(x.pt)
+            $('#answers form').requestSubmit()
+          }else if($('#tokens')){
+            if(!$('#answers .primary').disabled)throw Error('Empty order')
+            for(const w of x.pt.split(' ')){
+              const el=[...document.querySelectorAll('#tokens .row:last-child button')].find(b=>b.textContent===w)
+              el.click()
+            }
+            $('#answers .primary').click()
+          }else{
+            if($('#heard'))$('#heard').click()
+            const options=[...document.querySelectorAll('#answers button')]
+            options.find(b=>[x.pt,x.fr].includes(b.textContent)).click()
+          }
+          if(!quiz.answers[i]?.ok)throw Error('Failed '+x.pt)
+          $('#feedback .primary').click()
+        }
+      }
+      return [p.logs.length,total(p.logs).xp,total(p.logs).words,due().length,valid(p)]
+    }""")
+    assert result==[38,1900,190,0,True],result
+    print('PASS all 190 prompts via DOM, validation, XP, totals')
+    assert ev("""()=>{
+      let copy=structuredClone(p),first=p.logs[0]
+      first.answers[0].ok=false
+      if(due().length!==1)return false
+      start(-1);answer(true);ask()
+      if(due().length)return false
+      p.logs=[...Array(7)].map((_,i)=>{let d=new Date();d.setDate(d.getDate()-i);return {...first,uid:'d'+i,date:day(d)}}).reverse()
+      let ok=streak()===7&&longest()===7
+      p=copy;save();go('home');return ok
+    }""")
+    click('nav .profile')
+    click('text=Compte et sauvegarde')
+    path=Path(work)/'profile.json'
+    with page.expect_download() as download:click('text=Exporter mon profil')
+    download.value.save_as(path)
+    ev('localStorage.clear()')
+    page.reload()
+    click('.login')
+    invalid=json.loads(path.read_text())
+    invalid['logs'][0]['date']='2026-02-30'
+    broken=Path(work)/'bad.json'
+    broken.write_text(json.dumps(invalid))
+    page.set_input_files('input[type=file]',str(broken))
+    page.wait_for_function("document.querySelector('#notice').textContent.includes('invalide')")
+    page.set_input_files('input[type=file]',str(path))
+    page.wait_for_selector('.hero')
+    assert ev("p.logs.length") == 38
+    ev('navigator.serviceWorker.ready.then(()=>true)')
+    page.context.set_offline(True)
+    page.reload()
+    page.wait_for_selector('.hero')
+    assert ev("p.logs.length") == 38
+    print('PASS revision, streak, export, invalid/valid import, offline reload')
+    page.context.set_offline(False)
+    ev("""()=>{
+      const legacy={name:'Ana',avatar:1,lang:'Français',goal:2,level:'A1',time:10,ready:true,
+      logs:[{id:0,sec:45,date:'2026-01-01',answers:[0,1,2,3,4].map(k=>({k,ok:true}))}]}
+      localStorage.setItem('luso-v1',JSON.stringify(legacy))
+    }""")
+    page.reload()
+    assert ev("p.level==='A1' && total(p.logs).xp===50 && lessons[0].title==='Saluer à Luanda' && due().length===5")
+    assert ev("""()=>{
+     const saveAs=Storage.prototype.setItem
+     Storage.prototype.setItem=()=>{throw Error()}
+     save();const warned=!$('#storage').hidden
+     Storage.prototype.setItem=saveAs;save()
+     return warned && $('#storage').hidden
+    }""")
+    ev("""()=>{
+      Object.defineProperty(window,'speechSynthesis',{value:undefined})
+      start(0);ask();answer(true);ask();answer(true);ask()
+    }""")
+    assert ev("$('#heard').textContent===quiz.x.pt")
+    ev("go('home');start(3);ask();answer(false);ask();answer(false);ask();answer(false);ask();answer(false);ask()")
+    click('#answers button.ghost')
+    assert '…' in page.inner_text('#answers button.ghost')
+    page.fill('#reply','   ')
+    click('#answers .primary')
+    assert not ev('quiz.lock')
+    ev('go("home")')
+    assert ev('p.logs.length')==1
+    print('PASS v1 migration, storage quota, missing audio, hints, blank input, exit')
+    # Test only the client contract, with no outgoing requests or actual account.
+    mock=browser.new_page(service_workers='block')
+    mock.on('pageerror',lambda e:errors.append(str(e)))
+    mock.set_default_timeout(4500)
+    template=Path('sync.js').read_text()
+    import re
+    template=re.sub(r"""const endpoint\s*=\s*['"]['"],\s*publicKey\s*=\s*['"]['"]""","const endpoint='https://mock.invalid',publicKey='test'",template)
+    mock.route('**/sync.js',lambda r:r.fulfill(body=template,content_type='application/javascript'))
+    store=[]
+    def fixture(route):
+        req=route.request
+        if req.method=='OPTIONS':data={}
+        elif '/signup' in req.url:data={'user':{'id':'test'}}
+        elif '/token?' in req.url:data={'user':{'id':'test'},'access_token':'fixture'}
+        elif req.method=='GET':data=store
+        else:
+            store[:]=[req.post_data_json]
+            data={}
+        route.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,GET,OPTIONS'})
+    mock.route('https://mock.invalid/**',fixture)
+    mock.goto(url)
+    mock.evaluate("v=>applyProfile(v)",ev('p'))
+    mock.on('dialog',lambda d:d.accept())
+    def login():
+        mock.click('nav .profile')
+        mock.click('text=Compte et sauvegarde')
+        mock.fill('#email','test@example.invalid')
+        mock.fill('#pass','fixture-only')
+    login()
+    mock.click('button[value=signup]')
+    mock.wait_for_function("document.querySelector('#notice').textContent.includes('mail')")
+    mock.click('button[value=login]')
+    mock.wait_for_selector('text=Progression synchronisée')
+    assert len(store[0]['data']['logs'])==1
+    mock.reload()
+    login()
+    mock.click('button[value=login]')
+    mock.wait_for_selector('text=Progression synchronisée')
+    assert len(store[0]['data']['logs'])==1
+    print('PASS simulated signup, sign-in, push, pull, deduplication')
+    assert not errors,errors
+    browser.close()
+server.shutdown()

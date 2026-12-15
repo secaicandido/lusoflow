@@ -1,197 +1,834 @@
-const $=s=>document.querySelector(s),main=$('main'),dialog=$('dialog'),header=$('header')
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;').replaceAll('>','&gt;')
-const fresh=()=>({name:'',avatar:0,lang:'Français',level:'A1',goal:0,time:10,logs:[],ready:false})
-let p=JSON.parse(localStorage.getItem('luso-v1')||'null')||fresh(), step=0, sound=true, stage=p.level, route='home',quiz=null
-function save(){localStorage.setItem('luso-v1',JSON.stringify(p))}
-const button=(text,click,c='')=>`<button type="button" class="${c}" onclick="${click}">${text}</button>`
-const next=(t,f)=>button(t+icon('next'),f,'primary')
-const audioButton=(fn)=>button(icon('sound'),fn,'round').replace('<button','<button aria-label="Écouter"')
-function say(pt){
- const fallback=()=>{if(quiz?.x?.pt===pt&&$('#heard')){$('#heard').textContent=pt;return}
- modal('<p>Lecture indisponible. Installe une voix portugaise sur cet appareil.</p>')}
- if(!window.speechSynthesis)return fallback()
+const $ = (s) => document.querySelector(s),
+  main = $('main'),
+  dialog = $('dialog'),
+  header = $('header')
+const esc = (s) =>
+  String(s)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll('>', '&gt;')
+const fresh = () => ({
+  name: '',
+  avatar: 0,
+  lang: 'Français',
+  level: 'Pré-A1',
+  goal: 0,
+  time: 10,
+  logs: [],
+  ready: false,
+})
+let warning = '',
+  editing = null
+function loadProfile() {
+  try {
+    const raw = localStorage.getItem('luso-v1')
+    if (!raw) return fresh()
+    const data = JSON.parse(raw)
+    if (valid(data)) return data
+    throw Error()
+  } catch {
+    warning =
+      'Profil illisible ou stockage indisponible. Importe une sauvegarde ou crée un nouveau profil.'
+    return fresh()
+  }
+}
+let p = loadProfile(),
+  step = 0,
+  sound = p.sound !== false,
+  stage = p.level,
+  route = 'home',
+  quiz = null
+function save() {
+  p.sound = sound
+  try {
+    localStorage.setItem('luso-v1', JSON.stringify(p))
+    warning = ''
+  } catch {
+    warning =
+      'Enregistrement local impossible. Exporte ton profil avant de quitter.'
+  }
+  const notice = document.querySelector('#storage')
+  notice.hidden = !warning
+  notice.textContent = warning
+}
+function toggleSound() {
+  sound = !sound
+  if (p.ready) save()
+  topbar()
+  chime(true)
+}
+function chooseLevel(level) {
+  stage = p.level = level
+  save()
+  go('home')
+}
+function setChoice(key, value) {
+  if (value === 'unknown') return assess()
+  p[key] = value
+  intro()
+  document.querySelector('.stack .selected')?.focus({ preventScroll: true })
+}
+function editProfile() {
+  editing = structuredClone(p)
+  dialog.close()
+  p.ready = false
+  step = 0
+  intro()
+}
+function cancelEdit() {
+  p = editing
+  editing = null
+  go('home')
+}
 
- let voice=new SpeechSynthesisUtterance(pt),voices=speechSynthesis.getVoices()
- voice.voice=['pt-AO','pt-PT','pt-BR'].map(l=>voices.find(v=>v.lang===l)).find(Boolean)||null
- voice.lang=voice.voice?.lang||'pt-PT';voice.rate=.86
- voice.onerror=e=>{if(!['canceled','interrupted'].includes(e.error)&&!dialog.open)fallback()}
- speechSynthesis.cancel();speechSynthesis.speak(voice)
+const button = (text, click, c = '') =>
+  `<button type="button" class="${c}" onclick="${click}">${text}</button>`
+const next = (t, f) => button(t + icon('next'), f, 'primary')
+const audioButton = (fn) =>
+  button(icon('sound'), fn, 'round').replace(
+    '<button',
+    '<button aria-label="Écouter"',
+  )
+function say(pt) {
+  const fallback = () => {
+    if (quiz?.x?.pt === pt && $('#heard')) {
+      $('#heard').textContent = pt
+      return
+    }
+    modal(
+      '<p>Lecture indisponible. Installe une voix portugaise sur cet appareil.</p>',
+    )
+  }
+  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance)
+    return fallback()
+
+  let voice = new SpeechSynthesisUtterance(pt),
+    voices = speechSynthesis.getVoices()
+  voice.voice =
+    ['pt-AO', 'pt-PT', 'pt-BR']
+      .map((l) => voices.find((v) => v.lang === l))
+      .find(Boolean) || null
+  voice.lang = voice.voice?.lang || 'pt-PT'
+  voice.rate = 0.86
+  voice.onerror = (e) => {
+    if (!['canceled', 'interrupted'].includes(e.error) && !dialog.open)
+      fallback()
+  }
+  speechSynthesis.cancel()
+  speechSynthesis.speak(voice)
 }
-function chime(ok){
- if(!sound||!window.AudioContext)return
- const a=window.music||=new AudioContext()
- ;(ok?[530,790]:[320,260]).forEach((f,i)=>{let o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.11;o.frequency.value=f;o.connect(g).connect(a.destination);g.gain.setValueAtTime(.075,t);g.gain.exponentialRampToValueAtTime(.0001,t+.26);o.start(t);o.stop(t+.27)})
+function chime(ok) {
+  if (!sound || !window.AudioContext) return
+  let a
+  try {
+    a = window.music ||= new AudioContext()
+  } catch {
+    return
+  }
+  ;(ok ? [530, 790] : [320, 260]).forEach((f, i) => {
+    let o = a.createOscillator(),
+      g = a.createGain(),
+      t = a.currentTime + i * 0.11
+    o.frequency.value = f
+    o.connect(g).connect(a.destination)
+    g.gain.setValueAtTime(0.075, t)
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26)
+    o.start(t)
+    o.stop(t + 0.27)
+  })
 }
-function modal(content){
- dialog.innerHTML='<div class="row spread"><b>LusoFlow</b>'+button('Fermer '+icon('close',16),'dialog.close()','ghost')+'</div>'+content
- dialog.showModal()
+function modal(content) {
+  dialog.innerHTML =
+    '<div class="row spread"><b>LusoFlow</b>' +
+    button('Fermer ' + icon('close', 16), 'dialog.close()', 'ghost') +
+    '</div>' +
+    content
+  dialog.showModal()
 }
-function topbar(){
- header.innerHTML='<div class="brand"><img src="icon.svg" alt="">Luso<span>Flow</span></div><nav>'+
- (p.ready&&!quiz?['home','book','stats'].map((n,i)=>button(icon(n)+'<span>'+['Parcours','Lexique','Progrès'][i]+'</span>',"go('"+n+"')",'ghost '+(n===route?'active':'')).replace('<button','<button aria-label="'+['Parcours','Lexique','Progrès'][i]+'"')).join('')+button(face(p.avatar),'profile()','profile').replace('<button','<button aria-label="Profil"'):
- button(icon(sound?'sound':'mute'),"sound=!sound;topbar();chime(true)",'round').replace('<button','<button aria-label="Effets sonores" aria-pressed="'+sound+'"')+(!p.ready?button('Se connecter','account()','login'):''))+'</nav>'
+function topbar() {
+  $('#storage').hidden = !warning
+  $('#storage').textContent = warning
+  header.innerHTML =
+    '<div class="brand"><img src="icon.svg" alt="">Luso<span>Flow</span></div><nav>' +
+    (p.ready && !quiz
+      ? ['home', 'book', 'stats']
+          .map((n, i) =>
+            button(
+              icon(n) +
+                '<span>' +
+                ['Parcours', 'Lexique', 'Progrès'][i] +
+                '</span>',
+              "go('" + n + "')",
+              'ghost ' + (n === route ? 'active' : ''),
+            ).replace(
+              '<button',
+              '<button aria-label="' +
+                ['Parcours', 'Lexique', 'Progrès'][i] +
+                '"',
+            ),
+          )
+          .join('') +
+        button(face(p.avatar), 'profile()', 'profile').replace(
+          '<button',
+          '<button aria-label="Profil"',
+        )
+      : button(
+          icon(sound ? 'sound' : 'mute'),
+          'toggleSound()',
+          'round',
+        ).replace(
+          '<button',
+          '<button aria-label="Effets sonores" aria-pressed="' + sound + '"',
+        ) +
+        (!p.ready
+          ? editing
+            ? button('Annuler', 'cancelEdit()', 'login')
+            : button(
+                endpoint && publicKey ? 'Se connecter' : 'Importer',
+                'account()',
+                'login',
+              )
+          : '')) +
+    '</nav>'
 }
-const avatarList=()=>'<div class="choices">'+avatars.map((a,i)=>button(face(i),'pick('+i+')','avatar '+(p.avatar===i?'chosen':'')).replace('<button','<button aria-label="'+a+'" aria-pressed="'+(p.avatar===i)+'"')).join('')+'</div>'
-function pick(i){p.avatar=i;$('.choices').outerHTML=avatarList();chime(true);if(p.ready)save();topbar()}
-function intro(){
- topbar()
- let titles=['Comment tu t’appelles ?','Ta langue maternelle ?','Ton niveau de portugais ?','Pourquoi le portugais ?','Ton objectif quotidien ?']
- let notes=['Moi, c’est Kiala ! Je vais t’accompagner dans ton apprentissage du portugais d’Angola.','Les explications et les consignes sont en français.','Tu peux changer de niveau à tout moment.','On placera ces leçons en priorité dans ton parcours.','Un peu de pratique chaque jour fait la différence.']
- let key=['','lang','level','goal','time'][step]
- let choices=[[],['Français','Français et une autre langue','Autre langue'],levels,goals.map((_,i)=>i),[5,10,15,20,30]][step]
- let labels=[[],choices,['A1 · Je débute','A2 · Je connais les bases','B1 · Je peux discuter','B2 · Je veux me perfectionner'],goals,choices.map(v=>v+' minutes par jour')][step]
- main.innerHTML=`<div class="intro">${scene}<section><form onsubmit="advance(event)">
- <div class="steps">${Array.from({length:5},(_,i)=>'<i class="'+(i<=step?'on':'')+'"></i>').join('')}<b>${step+1} / 5</b></div>
- <small>${['Bienvenue','Langue','Niveau','Motivation','Rythme'][step]}</small><h1>${titles[step]}</h1><p>${notes[step]}</p>
- ${step?'<div class="stack">'+choices.map((v,i)=>button(labels[i]+(p[key]===v?icon('check'):''),"p.'KEY'="+(typeof v=='string'?"'"+v+"'":v)+";intro()", 'opt spread '+(p[key]===v?'selected':'')).replace("'KEY'",key)).join('')+'</div>':
- '<label for="name">Ton prénom ou pseudo</label><input id="name" placeholder="Ex. Camille" autocomplete="given-name" maxlength="28" required value="'+esc(p.name)+'" oninput="this.setCustomValidity(\'\')"><div class="label">Choisis ton avatar</div>'+avatarList()}
- ${step===2?button('Évaluer mon niveau · 8 questions','assess()','ghost'):''}
- <div class="row">${step?button(icon('back'),'step--;intro()').replace('<button','<button aria-label="Retour"'):''}<button class="primary">${step===4?'Commencer':'Continuer'} ${icon('next')}</button></div>
- ${!step?'<div class="row sub">'+icon('lock',15)+' Gratuit et sans compte obligatoire</div>':''}</form></section></div>`
+const avatarList = () =>
+  '<div class="choices">' +
+  avatars
+    .map((a, i) =>
+      button(
+        face(i),
+        'pick(' + i + ')',
+        'avatar ' + (p.avatar === i ? 'chosen' : ''),
+      ).replace(
+        '<button',
+        '<button aria-label="' +
+          a +
+          '" aria-pressed="' +
+          (p.avatar === i) +
+          '"',
+      ),
+    )
+    .join('') +
+  '</div>'
+function pick(i) {
+  p.avatar = i
+  $('.choices').outerHTML = avatarList()
+  chime(true)
+  if (p.ready) save()
+  topbar()
 }
-function advance(e){
- e.preventDefault()
- if(!step){p.name=$('#name').value.trim();if(!p.name){$('#name').setCustomValidity('Indique ton prénom ou ton pseudo.');return $('#name').reportValidity()}}
- if(step<4){step++;intro()}else{p.ready=true;stage=p.level;save();go('home')}
- chime(true);scrollTo(0,0)
-}
-function day(date=new Date()){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
-function total(a){
- const n=a.flatMap(l=>l.answers),ok=n.filter(x=>x.ok).length,sec=a.reduce((s,l)=>s+l.sec,0)
- return {sec,xp:ok*10,n:n.length,ok,rate:n.length?Math.round(ok/n.length*100)+' %':'—',words:new Set(n.filter(x=>x.ok).map(x=>x.k)).size}
-}
-const duration=s=>Math.floor(s/60)+' min '+s%60+' s'
-function streak(){let d=new Date(),n=0,set=new Set(p.logs.map(l=>l.date));if(!set.has(day(d)))d.setDate(d.getDate()-1);while(set.has(day(d))){n++;d.setDate(d.getDate()-1)}return n}
-function due(){
- let m={}
- for(let l of p.logs)for(let {k,ok} of l.answers){
- let count=ok?(m[k]?.count||0)+1:0,date=new Date(l.date+'T12:00:00')
- date.setDate(date.getDate()+[0,1,3,7,14,30][Math.min(5,count)])
- m[k]={count,date:day(date),k}
+function intro() {
+  topbar()
+  let titles = [
+    'Comment tu t’appelles ?',
+    'Ta langue maternelle ?',
+    'Ton niveau de portugais ?',
+    'Pourquoi le portugais ?',
+    'Ton objectif quotidien ?',
+  ]
+  let notes = [
+    'Moi, c’est Kiala ! Je vais t’accompagner dans ton apprentissage du portugais d’Angola.',
+    'Les explications et les consignes sont en français.',
+    'Tu connais seulement quelques salutations ? Choisis « Je pars de zéro ».',
+    'On placera ces leçons en priorité dans ton parcours.',
+    'Un peu de pratique chaque jour fait la différence.',
+  ]
+  let key = ['', 'lang', 'level', 'goal', 'time'][step]
+  let choices = [
+    [],
+    ['Français', 'Français et une autre langue', 'Autre langue'],
+    [...levels, 'unknown'],
+    goals.map((_, i) => i),
+    [5, 10, 15, 20, 30],
+  ][step]
+  let labels = [
+    [],
+    choices,
+    [
+      'Je pars de zéro · Pré-A1',
+      'A1 · Je connais quelques phrases',
+      'A2 · Je me débrouille au quotidien',
+      'B1 · Je peux discuter',
+      'B2 · Je veux me perfectionner',
+      'Je ne sais pas · Faire le test (8 questions)',
+    ],
+    goals,
+    choices.map((v) => v + ' minutes par jour'),
+  ][step]
+  main.innerHTML = `<div class="intro">${scene}<section><form onsubmit="advance(event)">
+ <div class="steps">${Array.from({ length: 5 }, (_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('')}<b>${step + 1} / 5</b></div>
+ <small>${['Bienvenue', 'Langue', 'Niveau', 'Motivation', 'Rythme'][step]}</small><h1>${titles[step]}</h1><p>${notes[step]}</p>
+ ${
+   step
+     ? '<div class="stack">' +
+       choices
+         .map((v, i) =>
+           button(
+             labels[i] + (p[key] === v ? icon('check') : ''),
+             "setChoice('" +
+               key +
+               "'," +
+               (typeof v == 'string' ? "'" + v + "'" : v) +
+               ')',
+             'opt spread ' + (p[key] === v ? 'selected' : ''),
+           ),
+         )
+         .join('') +
+       '</div>'
+     : '<label for="name">Ton prénom ou pseudo</label><input id="name" placeholder="Ex. Camille" autocomplete="given-name" maxlength="28" required value="' +
+       esc(p.name) +
+       '" oninput="this.setCustomValidity(\'\')"><div class="label">Choisis ton avatar</div>' +
+       avatarList()
  }
- return Object.values(m).filter(v=>v.date<=day()).sort((a,b)=>a.count-b.count||a.date.localeCompare(b.date)).map(x=>corpus[x.k])
+ 
+ <div class="row">${step ? button(icon('back'), 'step--;intro()').replace('<button', '<button aria-label="Retour"') : ''}<button class="primary">${step === 4 ? 'Commencer' : 'Continuer'} ${icon('next')}</button></div>
+ ${!step ? '<div class="row sub">' + icon('lock', 15) + ' Gratuit et sans compte obligatoire</div>' : ''}</form></section></div>`
 }
-function go(where){
- quiz=null;route=where;topbar();scrollTo(0,0)
- if(where==='stats')return stats()
- if(where==='book')return book()
- let done=new Set(p.logs.filter(l=>l.id>=0&&total([l]).ok>=4).map(l=>l.id)),list=lessons.filter(l=>l.level===stage).sort((a,b)=>(b.g===p.goal)-(a.g===p.goal)),l=list.find(x=>!done.has(x.id)),t=total(p.logs.filter(x=>x.date===day())),rev=due().length
- main.innerHTML=`<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
- <div class="hero card">${animal}<small>${stage} · ${l?'Prochaine leçon':'Niveau terminé'}</small><h2>${l?l.title:'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec/60)} / ${p.time} min</p><progress max="${p.time*60}" value="${t.sec}"></progress>${l?next('Commencer','start('+l.id+')'):next('Voir mes progrès',"go('stats')")}</div>
- ${rev?button('Révision du jour · '+rev+' expressions '+icon('next'),'start(-1)','opt spread'):''}
- <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row">${levels.map(x=>button(x,"stage='"+x+"';go('home')",stage===x?'selected':'')).join('')}</div></div>
- <div class="grid">${list.map((x,i)=>button('<small>'+(done.has(x.id)?'✓ Acquise':stage+' · '+(i+1))+'</small>'+x.title,'start('+x.id+')',done.has(x.id)?'good':'')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
+function advance(e) {
+  e.preventDefault()
+  if (!step) {
+    p.name = $('#name').value.trim()
+    if (!p.name) {
+      $('#name').setCustomValidity('Indique ton prénom ou ton pseudo.')
+      return $('#name').reportValidity()
+    }
+  }
+  if (step < 4) {
+    step++
+    intro()
+  } else {
+    editing = null
+    p.ready = true
+    stage = p.level
+    save()
+    go('home')
+  }
+  chime(true)
+  scrollTo(0, 0)
 }
-function book(){
- main.innerHTML='<div class="panel"><h1>Mon lexique</h1><p>160 expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><div id="results"></div></div>';search('')
+function day(date = new Date()) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
 }
-function search(s){$('#results').innerHTML=lessons.map(l=>{let rows=l.items.filter(x=>norm(x.pt+' '+x.fr).includes(norm(s))).map(x=>'<div class="row spread"><div><b>'+x.pt+'</b><p>'+x.fr+'</p></div>'+audioButton('say(corpus['+x.key+'].pt)')+'</div>').join('');return rows?'<div class="card"><small>'+l.level+'</small><h2>'+l.title+'</h2><p>'+l.note+'</p><hr>'+rows+'</div>':''}).join('')||'<p>Aucune expression trouvée.</p>'}
-function metrics(t){return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words===1?' réussie':'s réussies'}</div>`}
-function stats(last){
- let dates=[...new Set(p.logs.map(l=>l.date))].sort().reverse(),today=total(p.logs.filter(l=>l.date===day())),all=total(p.logs)
- main.innerHTML=`<div class="panel">${last?'<div class="center">'+animal+'<h1>'+(total([last]).ok>=last.answers.length*.8?'Muito bem !':'Continua !')+'</h1><p>Session terminée · '+(last.id<0?'Révision':lessons[last.id].title)+'</p></div><div class="card">'+metrics(total([last]))+last.answers.filter(a=>!a.ok).map(a=>'<div class="bad">'+corpus[a.k].pt+' · '+corpus[a.k].fr+'</div>').join('')+'</div>'+next('Retour au parcours',"go(\'home\')"):'<h1>Mes progrès</h1>'}
- <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress max="${p.time*60}" value="${today.sec}"></progress><p>Objectif de ${p.time} min ${today.sec>=p.time*60?'atteint !':'· '+Math.ceil((p.time*60-today.sec)/60)+' min restantes'}</p></div>
+function total(a) {
+  const n = a.flatMap((l) => l.answers),
+    ok = n.filter((x) => x.ok).length,
+    sec = a.reduce((s, l) => s + l.sec, 0)
+  return {
+    sec,
+    xp: ok * 10,
+    n: n.length,
+    ok,
+    rate: n.length ? Math.round((ok / n.length) * 100) + ' %' : '—',
+    words: new Set(n.filter((x) => x.ok).map((x) => x.k)).size,
+  }
+}
+const duration = (s) => Math.floor(s / 60) + ' min ' + (s % 60) + ' s'
+function longest() {
+  let previous = '',
+    best = 0,
+    count = 0
+  for (const d of [...new Set(p.logs.map((l) => l.date))].sort()) {
+    const yesterday = new Date(d + 'T12:00:00')
+    yesterday.setDate(yesterday.getDate() - 1)
+    count = day(yesterday) === previous ? count + 1 : 1
+    previous = d
+    best = Math.max(best, count)
+  }
+  return best
+}
+function streak() {
+  let d = new Date(),
+    n = 0,
+    set = new Set(p.logs.map((l) => l.date))
+  if (!set.has(day(d))) d.setDate(d.getDate() - 1)
+  while (set.has(day(d))) {
+    n++
+    d.setDate(d.getDate() - 1)
+  }
+  return n
+}
+function due() {
+  let m = {}
+  for (let l of p.logs)
+    for (let { k, ok } of l.answers) {
+      let count = ok ? (m[k]?.count || 0) + 1 : 0,
+        date = new Date(l.date + 'T12:00:00')
+      date.setDate(date.getDate() + [0, 1, 3, 7, 14, 30][Math.min(5, count)])
+      m[k] = { count, date: day(date), k }
+    }
+  return Object.values(m)
+    .filter((v) => v.date <= day())
+    .sort((a, b) => a.count - b.count || a.date.localeCompare(b.date))
+    .map((x) => corpus[x.k])
+}
+function go(where) {
+  window.speechSynthesis?.cancel()
+  if ($('#listen')?.src) URL.revokeObjectURL($('#listen').src)
+  quiz = null
+  route = where
+  topbar()
+  scrollTo(0, 0)
+  if (where === 'stats') return stats()
+  if (where === 'book') return book()
+  let done = new Set(
+      p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
+    ),
+    list = lessons
+      .filter((l) => l.level === stage)
+      .sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
+    l = list.find((x) => !done.has(x.id)),
+    t = total(p.logs.filter((x) => x.date === day())),
+    rev = due().length
+  main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
+ <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
+ ${rev ? button('Révision du jour · ' + rev + ' expressions ' + icon('next'), 'start(-1)', 'opt spread') : ''}
+ <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
+ <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
+}
+function book() {
+  main.innerHTML =
+    '<div class="panel"><h1>Mon lexique</h1><p>' +
+    corpus.length +
+    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><div id="results"></div></div>'
+  search('')
+}
+function search(s) {
+  $('#results').innerHTML =
+    [...lessons]
+      .sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level))
+      .map((l) => {
+        let rows = l.items
+          .filter((x) => norm(x.pt + ' ' + x.fr).includes(norm(s)))
+          .map(
+            (x) =>
+              '<div class="row spread"><div><b>' +
+              x.pt +
+              '</b><p>' +
+              x.fr +
+              '</p></div>' +
+              audioButton('say(corpus[' + x.key + '].pt)') +
+              '</div>',
+          )
+          .join('')
+        return rows
+          ? '<div class="card"><small>' +
+              l.level +
+              '</small><h2>' +
+              l.title +
+              '</h2><p>' +
+              l.note +
+              '</p><hr>' +
+              rows +
+              '</div>'
+          : ''
+      })
+      .join('') || '<p>Aucune expression trouvée.</p>'
+}
+function metrics(t) {
+  return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words === 1 ? ' réussie' : 's réussies'}</div>`
+}
+function stats(last) {
+  let dates = [...new Set(p.logs.map((l) => l.date))].sort().reverse(),
+    today = total(p.logs.filter((l) => l.date === day())),
+    all = total(p.logs)
+  main.innerHTML = `<div class="panel">${
+    last
+      ? '<div class="center">' +
+        animal +
+        '<h1>' +
+        (total([last]).ok >= last.answers.length * 0.8
+          ? 'Muito bem !'
+          : 'Continua !') +
+        '</h1><p>Session terminée · ' +
+        (last.id < 0 ? 'Révision' : lessons[last.id].title) +
+        '</p></div><div class="card">' +
+        metrics(total([last])) +
+        last.answers
+          .filter((a) => !a.ok)
+          .map(
+            (a) =>
+              '<div class="bad">' +
+              corpus[a.k].pt +
+              ' · ' +
+              corpus[a.k].fr +
+              '</div>',
+          )
+          .join('') +
+        '</div>' +
+        next('Retour au parcours', "go(\'home\')")
+      : '<h1>Mes progrès</h1>'
+  }
+ <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress max="${p.time * 60}" value="${today.sec}"></progress><p>Objectif de ${p.time} min ${today.sec >= p.time * 60 ? 'atteint !' : '· ' + Math.ceil((p.time * 60 - today.sec) / 60) + ' min restantes'}</p></div>
  <div class="card"><h2>Depuis le début</h2>${metrics(all)}<hr>🔥 ${streak()} j de suite · ${dates.length} j de pratique · ${p.logs.length} sessions
- ${[['Premier pas',all.n>0],['Sans faute',p.logs.some(l=>l.answers.every(a=>a.ok))],['100 XP',all.xp>=100],['7 jours',streak()>=7]].filter(b=>b[1]).map(b=>'<div class="good">🏅 '+b[0]+'</div>').join('')}</div>
- <h2>Historique quotidien</h2>${dates.map(d=>'<div class="card"><h3>'+d.split('-').reverse().join('/')+'</h3>'+metrics(total(p.logs.filter(l=>l.date===d)))+'</div>').join('')||'<p>Ta première séance apparaîtra ici.</p>'}</div>`
+ ${[
+   ['Premier pas', all.n > 0],
+   ['Sans faute', p.logs.some((l) => l.answers.every((a) => a.ok))],
+   ['100 XP', all.xp >= 100],
+   ['7 jours', longest() >= 7],
+ ]
+   .filter((b) => b[1])
+   .map((b) => '<div class="good">🏅 ' + b[0] + '</div>')
+   .join('')}</div>
+ <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
-function shuffle(items){let a=items.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function start(id){
- let l=lessons[id],items=id<0?due().slice(0,5):shuffle(l.items)
- if(!items.length)return go('home')
- if(id>=0&&!items[3].pt.includes(' ')){let j=items.findIndex(x=>x.pt.includes(' '));if(j>=0)[items[j],items[3]]=[items[3],items[j]]}
- quiz={id,items,answers:[],ms:0,since:Date.now()};topbar()
- if(id<0)return ask()
- main.innerHTML='<div class="panel">'+button(icon('back')+' Parcours',"go('home')",'ghost')+'<div class="card"><small>'+l.level+' · Découverte</small><h1>'+l.title+'</h1><div class="hint">'+l.note+'</div>'+l.items.map(x=>'<div class="row spread"><div><b lang="pt-AO">'+x.pt+'</b><p>'+x.fr+'</p></div>'+audioButton('say(corpus['+x.key+'].pt)')+'</div>').join('')+'<hr><h3>À toi de parler</h3><p>Répète une phrase et compare ta voix au modèle. Enregistrement local de 12 secondes maximum, sans envoi.</p>'+button('Enregistrer ma voix','recordPhrase()','opt').replace('<button','<button id="mic"')+'<audio hidden controls id="listen" style="max-width:100%"></audio></div>'+next('Passer au quiz','ask()')+'</div>';scrollTo(0,0)
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+function shuffle(items) {
+  let a = items.slice()
+  for (let i = a.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
 }
-function ask(){
- let q=quiz,i=q.answers.length,x=q.items[i]
- if(!x)return finish()
- q.x=x;q.lock=false
- let type=q.id<0?Math.floor(Math.random()*4):[0,1,2,3,4][i]
- if(type===3&&!x.pt.includes(' '))type=1
- let prop=type===1?'pt':'fr'
- let options=shuffle([x,...shuffle(lessons[x.id].items.filter(y=>y!==x)).slice(0,3)])
- let title=['Que signifie cette phrase ?','Comment le dire en portugais ?','Écoute et choisis la traduction','Remets les mots dans l’ordre','Écris en portugais'][type]
- let prompt=type===2?audioButton('say(quiz.x.pt)')+button('Afficher la phrase','this.textContent=quiz.x.pt','ghost').replace('<button','<button id="heard"'):type===0?x.pt+audioButton('say(quiz.x.pt)'):x.fr
- let body=options.map(a=>button(a[prop],'answer('+a.key+'===quiz.x.key,this)','opt')).join('')
- if(type===3){q.words=shuffle(x.pt.split(' '));q.order=[];body='<div id="tokens"></div>'+next('Vérifier',"answer(norm(quiz.order.map(i=>quiz.words[i]).join(' '))===norm(quiz.x.pt))")}
- if(type===4)body=`<form onsubmit="event.preventDefault();answer(norm($('#reply').value)===norm(quiz.x.pt))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Reproduis la phrase de la leçon. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>`+button('Un indice','this.textContent=quiz.x.pt.slice(0,3)+"…"'.replace('"…"'," '…' "),'ghost')
- main.innerHTML=`<div class="panel"><div class="row">${button('Quitter',"go('home')",'ghost')}<progress value="${i}" max="${q.items.length}"></progress><b>${i+1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
- if(type===3)tokens()
- if(type===2&&sound)say(x.pt)
- scrollTo(0,0)
+function start(id) {
+  window.speechSynthesis?.cancel()
+  let l = lessons[id],
+    items = id < 0 ? due().slice(0, 5) : shuffle(l.items)
+  if (!items.length) return go('home')
+  if (id >= 0 && !items[3].pt.includes(' ')) {
+    let j = items.findIndex((x) => x.pt.includes(' '))
+    if (j >= 0) [items[j], items[3]] = [items[3], items[j]]
+  }
+  quiz = { id, items, answers: [], ms: 0, since: Date.now() }
+  topbar()
+  if (id < 0) return ask()
+  main.innerHTML =
+    '<div class="panel">' +
+    button(icon('back') + ' Parcours', "go('home')", 'ghost') +
+    '<div class="card"><small>' +
+    l.level +
+    ' · Découverte</small><h1>' +
+    l.title +
+    '</h1><div class="hint">' +
+    l.note +
+    '</div>' +
+    l.items
+      .map(
+        (x) =>
+          '<div class="row spread"><div><b lang="pt-AO">' +
+          x.pt +
+          '</b><p>' +
+          x.fr +
+          '</p></div>' +
+          audioButton('say(corpus[' + x.key + '].pt)') +
+          '</div>',
+      )
+      .join('') +
+    '<hr><h3>À toi de parler</h3><p>Répète une phrase et compare ta voix au modèle. Enregistrement local de 12 secondes maximum, sans envoi.</p>' +
+    button('Enregistrer ma voix', 'recordPhrase()', 'opt').replace(
+      '<button',
+      '<button id="mic"',
+    ) +
+    '<audio hidden controls id="listen" style="max-width:100%"></audio></div>' +
+    next('Passer au quiz', 'ask()') +
+    '</div>'
+  scrollTo(0, 0)
 }
-function tokens(){
- let q=quiz
- $('#tokens').innerHTML='<div class="words row wrap">'+q.order.map((i,j)=>button(q.words[i],'quiz.order.splice('+j+',1);tokens()','selected')).join('')+'</div><div class="row wrap">'+q.words.map((w,i)=>q.order.includes(i)?'':button(w,'quiz.order.push('+i+');tokens()')).join('')+'</div>'
+function ask() {
+  window.speechSynthesis?.cancel()
+  if ($('#listen')?.src) URL.revokeObjectURL($('#listen').src)
+  let q = quiz,
+    i = q.answers.length,
+    x = q.items[i]
+  if (!x) return finish()
+  q.x = x
+  q.lock = false
+  let type = q.id < 0 ? Math.floor(Math.random() * 4) : [0, 1, 2, 3, 4][i]
+  if (lessons[x.id].level === levels[0]) type = [0, 1, 2, 0, 1][i]
+  if (type === 3 && !x.pt.includes(' ')) type = 1
+  let prop = type === 1 ? 'pt' : 'fr'
+  let options = shuffle([
+    x,
+    ...shuffle(lessons[x.id].items.filter((y) => y !== x)).slice(
+      0,
+      lessons[x.id].level === levels[0] ? 2 : 3,
+    ),
+  ])
+  let title = [
+    'Que signifie cette phrase ?',
+    'Comment le dire en portugais ?',
+    'Écoute et choisis la traduction',
+    'Remets les mots dans l’ordre',
+    'Écris en portugais',
+  ][type]
+  let prompt =
+    type === 2
+      ? audioButton('say(quiz.x.pt)') +
+        button(
+          'Afficher la phrase',
+          'this.textContent=quiz.x.pt',
+          'ghost',
+        ).replace('<button', '<button id="heard"')
+      : type === 0
+        ? x.pt + audioButton('say(quiz.x.pt)')
+        : x.fr
+  let body = options
+    .map((a) =>
+      button(a[prop], 'answer(' + a.key + '===quiz.x.key,this)', 'opt'),
+    )
+    .join('')
+  if (type === 3) {
+    q.words = shuffle(x.pt.split(' '))
+    if (q.words.join(' ') === x.pt) q.words.push(q.words.shift())
+    q.order = []
+    body =
+      '<div id="tokens"></div>' +
+      next(
+        'Vérifier',
+        "answer(norm(quiz.order.map(i=>quiz.words[i]).join(' '))===norm(quiz.x.pt))",
+      )
+  }
+  if (type === 4)
+    body =
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(norm($('#reply').value)===norm(quiz.x.pt))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Reproduis la phrase de la leçon. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      button('Un indice', "this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
+  main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
+  if (type === 3) tokens()
+  if (type === 2 && sound) say(x.pt)
+  scrollTo(0, 0)
 }
-function answer(ok,b){
- let q=quiz;if(q.lock)return;q.lock=true
- q.answers.push({k:q.x.key,ok});chime(ok)
- document.querySelectorAll('#answers button,#answers input').forEach(el=>el.disabled=true)
- if(b)b.classList.add('selected')
- $('#feedback').innerHTML='<div class="'+(ok?'good':'bad')+'"><b>'+(ok?'Boa ! +10 XP':'À revoir · La phrase attendue')+'</b><div class="row spread">'+q.x.pt+audioButton('say(quiz.x.pt)')+'</div>'+q.x.fr+'</div>'+next(q.answers.length===q.items.length?'Voir mon bilan':'Continuer','ask()')
- if(window.LusoFlow.explain)$('#feedback').insertAdjacentHTML('beforeend',button('Explication supplémentaire','explanation(this)','ghost'))
- $('#feedback').scrollIntoView({block:'nearest'})
+function tokens() {
+  let q = quiz
+  $('#answers .primary').disabled = q.order.length !== q.words.length
+  $('#tokens').innerHTML =
+    '<div class="words row wrap">' +
+    q.order
+      .map((i, j) =>
+        button(
+          q.words[i],
+          'quiz.order.splice(' + j + ',1);tokens()',
+          'selected',
+        ),
+      )
+      .join('') +
+    '</div><div class="row wrap">' +
+    q.words
+      .map((w, i) =>
+        q.order.includes(i)
+          ? ''
+          : button(w, 'quiz.order.push(' + i + ');tokens()'),
+      )
+      .join('') +
+    '</div>'
 }
-document.addEventListener('visibilitychange',()=>{if(!quiz)return;if(document.hidden){quiz.ms+=Date.now()-quiz.since}else quiz.since=Date.now()})
-async function explanation(el){
- el.disabled=true
- try{el.textContent=await window.LusoFlow.explain({...quiz.x})}catch{el.textContent='Explication indisponible.'}
+function answer(ok, b) {
+  let q = quiz
+  if (q.lock) return
+  q.lock = true
+  q.answers.push({ k: q.x.key, ok })
+  const progress = $('.panel progress')
+  if (progress) progress.value = q.answers.length
+  if (q.answers.length === q.items.length) commitSession(q)
+  chime(ok)
+  document
+    .querySelectorAll('#answers button,#answers input')
+    .forEach((el) => (el.disabled = true))
+  if (b) b.classList.add('selected')
+  $('#feedback').innerHTML =
+    '<div class="' +
+    (ok ? 'good' : 'bad') +
+    '"><b>' +
+    (ok ? 'Boa ! +10 XP' : 'À revoir · La phrase attendue') +
+    '</b><div class="row spread">' +
+    q.x.pt +
+    audioButton('say(quiz.x.pt)') +
+    '</div>' +
+    q.x.fr +
+    '</div>' +
+    next(
+      q.answers.length === q.items.length ? 'Voir mon bilan' : 'Continuer',
+      'ask()',
+    )
+  if (window.LusoFlow.explain)
+    $('#feedback').insertAdjacentHTML(
+      'beforeend',
+      button('Explication supplémentaire', 'explanation(this)', 'ghost'),
+    )
+  $('#feedback').scrollIntoView({ block: 'nearest' })
 }
-function finish(){
- let q=quiz,log={uid:crypto.randomUUID?.()||String(Date.now()),id:q.id,answers:q.answers,date:day(),sec:Math.max(1,Math.round((q.ms+Date.now()-q.since)/1000))}
- p.logs.push(log);save();quiz=null;route='stats';topbar();stats(log);scrollTo(0,0)
+document.addEventListener('visibilitychange', () => {
+  if (!quiz) return
+  if (document.hidden) {
+    quiz.ms += Date.now() - quiz.since
+  } else quiz.since = Date.now()
+})
+async function explanation(el) {
+  el.disabled = true
+  try {
+    el.textContent = await window.LusoFlow.explain({ ...quiz.x })
+  } catch {
+    el.textContent = 'Explication indisponible.'
+  }
 }
-function profile(){
- modal('<h2>'+esc(p.name)+'</h2>'+avatarList()+'<label>Objectif quotidien<select onchange="p.time=+this.value;save();go(route)">'+[5,10,15,20,30].map(t=>'<option '+(p.time===t?'selected':'')+' value="'+t+'">'+t+' min</option>').join('')+'</select></label>'+button('Modifier mon parcours','dialog.close();p.ready=false;step=0;intro()','opt')+button('Sons · '+(sound?'activés':'désactivés'),'sound=!sound;profile()','opt')+button('Compte et sauvegarde','account()','opt')+'<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>')
+function commitSession(q) {
+  const log = {
+    uid: crypto.randomUUID?.() || String(Date.now()),
+    id: q.id,
+    answers: q.answers,
+    date: day(),
+    sec: Math.max(1, Math.round((q.ms + Date.now() - q.since) / 1000)),
+  }
+  q.log = log
+  p.logs.push(log)
+  save()
 }
-p.ready?go('home'):intro()
-if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{})
+function finish() {
+  const log = quiz.log
+  quiz = null
+  route = 'stats'
+  topbar()
+  stats(log)
+  scrollTo(0, 0)
+}
+function profile() {
+  modal(
+    '<h2>' +
+      esc(p.name) +
+      '</h2>' +
+      avatarList() +
+      '<label>Objectif quotidien<select onchange="p.time=+this.value;save();go(route)">' +
+      [5, 10, 15, 20, 30]
+        .map(
+          (t) =>
+            '<option ' +
+            (p.time === t ? 'selected' : '') +
+            ' value="' +
+            t +
+            '">' +
+            t +
+            ' min</option>',
+        )
+        .join('') +
+      '</select></label>' +
+      button('Modifier mon parcours', 'editProfile()', 'opt') +
+      button(
+        'Sons · ' + (sound ? 'activés' : 'désactivés'),
+        'toggleSound();profile()',
+        'opt',
+      ) +
+      button('Compte et sauvegarde', 'account()', 'opt') +
+      '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>',
+  )
+}
+p.ready ? go('home') : intro()
+if ('serviceWorker' in navigator && location.protocol !== 'file:')
+  navigator.serviceWorker.register('./sw.js').catch(() => {})
 // Point d’extension facultatif pour un tuteur externe, désactivé par défaut.
-window.LusoFlow={installTutor(fn){if(typeof fn==='function')this.explain=fn}}
-const placement=[
- ['Que signifie « Até amanhã » ?',['À bientôt','À demain','À ce soir'],1],
- ['Complète « Eu ___ de Luanda. »',['sou','é','somos'],0],
- ['Comment dire « Hier je suis allé à Lobito » ?',['Amanhã vou ao Lobito.','Hoje estou no Lobito.','Ontem fui ao Lobito.'],2],
- ['« Estamos a estudar » signifie…',['Nous allons étudier.','Nous sommes en train d’étudier.','Nous avons étudié.'],1],
- ['Completa « Quando eu ___ tempo, vou ligar. »',['tiver','tenho','tinha'],0],
- ['Completa « Sugiro que tu ___ com ela. »',['falas','falar','fales'],2],
- ['Completa « Embora ___ tarde, ficámos. »',['está','fosse','será'],1],
- ['Completa « Se tivesse sabido, ___ mais cedo. »',['teria vindo','venho','viesse'],0]]
-let score=0
-function assess(i=0,a){
- if(!i)score=0
- else score+=Number(placement[i-1][2]===a)
- if(i===placement.length){
- p.level=levels[Math.min(3,Math.floor(score/2))]
- intro()
- return modal('<h2>'+score+' / 8 · '+p.level+'</h2><p>Point de départ conseillé. Ce test rapide ne certifie pas ton niveau. Tu peux modifier la sélection.</p>'+button('Compris','dialog.close()','primary'))
- }
- let [question,answers]=placement[i]
- modal('<small>Test rapide · '+(i+1)+' / 8</small><h2>'+question+'</h2>'+answers.map((v,j)=>button(v,'assess('+(i+1)+','+j+')','opt')).join('')+button('Je ne sais pas','assess('+(i+1)+',-1)','ghost'))
+window.LusoFlow = {
+  installTutor(fn) {
+    if (typeof fn === 'function') this.explain = fn
+  },
 }
-async function recordPhrase(){
- let status=$('#mic')
- status.disabled=true
- let stream
- try{
- stream=await navigator.mediaDevices.getUserMedia({audio:true})
- if(!document.contains(status)){stream.getTracks().forEach(t=>t.stop());return}
- let r=new MediaRecorder(stream),parts=[]
- r.ondataavailable=e=>parts.push(e.data)
- r.onstop=()=>{
- stream.getTracks().forEach(t=>t.stop())
- if(!document.contains(status))return
- let a=$('#listen');if(a.src)URL.revokeObjectURL(a.src)
- a.src=URL.createObjectURL(new Blob(parts,{type:r.mimeType}));a.hidden=false
- status.textContent='Réessayer';status.onclick=recordPhrase
- }
- r.start();status.disabled=false;status.textContent='Arrêter et réécouter'
- status.onclick=()=>{if(r.state==='recording')r.stop()}
- let timer=setInterval(()=>{if(!document.contains(status)||r.state!=='recording'){if(r.state==='recording')r.stop();clearInterval(timer)}},200)
- setTimeout(()=>{if(r.state==='recording')r.stop()},12000)
- }catch{stream?.getTracks().forEach(t=>t.stop());status.textContent='Micro indisponible · Répète à voix haute'}
+const placement = [
+  ['Que signifie « Até amanhã » ?', ['À bientôt', 'À demain', 'À ce soir'], 1],
+  ['Complète « Eu ___ de Luanda. »', ['sou', 'é', 'somos'], 0],
+  [
+    'Comment dire « Hier je suis allé à Lobito » ?',
+    ['Amanhã vou ao Lobito.', 'Hoje estou no Lobito.', 'Ontem fui ao Lobito.'],
+    2,
+  ],
+  [
+    '« Estamos a estudar » signifie…',
+    [
+      'Nous allons étudier.',
+      'Nous sommes en train d’étudier.',
+      'Nous avons étudié.',
+    ],
+    1,
+  ],
+  [
+    'Completa « Quando eu ___ tempo, vou ligar. »',
+    ['tiver', 'tenho', 'tinha'],
+    0,
+  ],
+  ['Completa « Sugiro que tu ___ com ela. »', ['falas', 'falar', 'fales'], 2],
+  ['Completa « Embora ___ tarde, ficámos. »', ['está', 'fosse', 'será'], 1],
+  [
+    'Completa « Se tivesse sabido, ___ mais cedo. »',
+    ['teria vindo', 'venho', 'viesse'],
+    0,
+  ],
+]
+let score = 0
+function assess(i = 0, a) {
+  if (!i) score = 0
+  else score += Number(placement[i - 1][2] === a)
+  if (i === placement.length) {
+    p.level = levels[Math.floor(score / 2)]
+    intro()
+    return modal(
+      '<h2>' +
+        score +
+        ' / 8 · ' +
+        p.level +
+        '</h2><p>Point de départ conseillé. Ce test rapide ne certifie pas ton niveau. Tu peux modifier la sélection.</p>' +
+        button('Compris', 'dialog.close()', 'primary'),
+    )
+  }
+  let [question, answers] = placement[i]
+  modal(
+    '<small>Test rapide · ' +
+      (i + 1) +
+      ' / 8</small><h2>' +
+      question +
+      '</h2>' +
+      answers
+        .map((v, j) => button(v, 'assess(' + (i + 1) + ',' + j + ')', 'opt'))
+        .join('') +
+      button('Je ne sais pas', 'assess(' + (i + 1) + ',-1)', 'ghost'),
+  )
+}
+async function recordPhrase() {
+  let status = $('#mic')
+  status.disabled = true
+  let stream
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    if (!document.contains(status)) {
+      stream.getTracks().forEach((t) => t.stop())
+      return
+    }
+    let r = new MediaRecorder(stream),
+      parts = []
+    r.ondataavailable = (e) => parts.push(e.data)
+    r.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop())
+      if (!document.contains(status)) return
+      let a = $('#listen')
+      if (a.src) URL.revokeObjectURL(a.src)
+      a.src = URL.createObjectURL(new Blob(parts, { type: r.mimeType }))
+      a.hidden = false
+      status.textContent = 'Réessayer'
+      status.onclick = recordPhrase
+    }
+    r.start()
+    status.disabled = false
+    status.textContent = 'Arrêter et réécouter'
+    status.onclick = () => {
+      if (r.state === 'recording') r.stop()
+    }
+    let timer = setInterval(() => {
+      if (!document.contains(status) || r.state !== 'recording') {
+        if (r.state === 'recording') r.stop()
+        clearInterval(timer)
+      }
+    }, 200)
+    setTimeout(() => {
+      if (r.state === 'recording') r.stop()
+    }, 12000)
+  } catch {
+    stream?.getTracks().forEach((t) => t.stop())
+    status.textContent = 'Micro indisponible · Répète à voix haute'
+  }
 }
