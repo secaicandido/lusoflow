@@ -377,6 +377,94 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     page.context.set_offline(False)
     print('PASS Pré-A1 order for all goals, six-lesson migration, offline resume, 70 tips and reviews at 320px')
 
+    # Exercise the full beginner transition and the original A1 profile offline.
+    ev("""()=>{
+      p={...fresh(),ready:true,name:'Ana',sound:false}
+      p.logs=byLevel.get('Pré-A1').map(l=>({
+        id:l.id,date:day(),sec:30,answers:l.items.map(x=>({k:x.key,ok:true}))
+      }))
+      save()
+    }""")
+    page.context.set_offline(True)
+    page.reload()
+    click('text=Passer au niveau A1')
+    assert ev("stage==='A1' && total(p.logs).xp===1000")
+    assert ev("""()=>{
+      const rows=byLevel.get('A1')
+      return rows.length===40 && goals.every((goal,g)=>{
+        p.goal=g
+        go('home')
+        const priority=rows.filter(l=>l.g===g)
+        const cards=[...document.querySelectorAll('.grid button')]
+        return cards.length===40 && priority.length===10 &&
+          priority.every((l,i)=>cards[i].textContent.endsWith(l.title))
+      })
+    }""")
+    ev("""()=>{
+      p.goal=0
+      for(const l of lessons.slice(0,8))p.logs.push({
+        id:l.id,date:day(),sec:10,answers:l.items.map(x=>({k:x.key,ok:true}))
+      })
+      save()
+    }""")
+    page.reload()
+    assert ev("$('.hero h2').textContent===lessons[52].title && total(p.logs).xp===1400")
+    click('.hero .primary')
+    click('main .primary')
+    ev("for(let i=0;i<4;i++){answer(true);ask()}")
+    last=ev("quiz.x.key")
+    page.reload()
+    click('text=Reprendre · Mes coordonnées')
+    assert ev("quiz.x.key") == last
+    assert ev("total(p.logs).xp===1400 && quiz.answers.length===4")
+    page.fill('#reply',ev('alternatives[quiz.x.key][0]'))
+    click('#answers .primary')
+    page.reload()
+    assert ev("total(p.logs).xp===1450 && !p.drafts[52] && p.logs.length===29")
+    checks=ev("""()=>{
+      const seen=new Set()
+      for(const l of lessons.slice(52,84)){
+        start(l.id)
+        if(document.documentElement.scrollWidth>innerWidth)return 'intro '+l.id
+        ask()
+        for(let i=0;i<5;i++){
+          const x=quiz.x
+          seen.add(x.key)
+          if($('#reply')){
+            $('#reply').value='xyz'
+            $('#answers form').requestSubmit()
+          }else if($('#tokens')){
+            quiz.order=quiz.words.map((_,j)=>j).sort((a,b)=>
+              x.pt.split(' ').indexOf(quiz.words[b])-x.pt.split(' ').indexOf(quiz.words[a]))
+            tokens()
+            $('#answers .primary').click()
+          }else{
+            const choices=[...document.querySelectorAll('#answers button')]
+            choices.find(b=>![x.pt,x.fr].includes(b.textContent)).click()
+          }
+          if(!$('#feedback .hint')?.textContent.includes(tips[x.key]))return 'feedback '+x.key
+          if(document.documentElement.scrollWidth>innerWidth)return 'width '+x.key
+          $('#feedback .primary').click()
+        }
+      }
+      return [seen.size,due().length,total(p.logs).xp,valid(p)]
+    }""")
+    assert checks==[160,160,1450,True],checks
+    page.reload()
+    assert ev("due().length===160 && total(p.logs).xp===1450")
+    ev("""()=>{
+      for(const l of lessons.slice(53,84)){
+        start(l.id);ask()
+        for(let i=0;i<5;i++){answer(true);ask()}
+      }
+      go('home')
+    }""")
+    click('text=Passer au niveau A2')
+    page.reload()
+    assert ev("stage==='A2' && total(p.logs).xp===3000")
+    page.context.set_offline(False)
+    print('PASS A1 goals, offline transitions, original XP, fifth answer, 160 error explanations and reviews')
+
     # Test-only capacity fixture. No synthetic lessons ship in the app.
     large=browser.new_page(service_workers='block',viewport={'width':320,'height':760})
     large.on('pageerror',lambda e:errors.append(str(e)))
