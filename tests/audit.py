@@ -421,9 +421,9 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     click('#answers .primary')
     page.reload()
     assert ev("total(p.logs).xp===1450 && !p.drafts[52] && p.logs.length===29")
-    checks=ev("""()=>{
+    error_path="""([startId,endId])=>{
       const seen=new Set()
-      for(const l of lessons.slice(52,84)){
+      for(const l of lessons.slice(startId,endId)){
         start(l.id)
         if(document.documentElement.scrollWidth>innerWidth)return 'intro '+l.id
         ask()
@@ -448,7 +448,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         }
       }
       return [seen.size,due().length,total(p.logs).xp,valid(p)]
-    }""")
+    }"""
+    checks=ev(error_path,[52,84])
     assert checks==[160,160,1450,True],checks
     page.reload()
     assert ev("due().length===160 && total(p.logs).xp===1450")
@@ -464,6 +465,68 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     assert ev("stage==='A2' && total(p.logs).xp===3000")
     page.context.set_offline(False)
     print('PASS A1 goals, offline transitions, original XP, fifth answer, 160 error explanations and reviews')
+
+    # A2 upgrade: original A2 sessions must stay linked to IDs 8–15.
+    page.context.set_offline(True)
+    assert ev("""()=>{
+      const rows=byLevel.get('A2')
+      const added=corpus.slice(420,630)
+      if(rows.length!==50 || added.length!==210 ||
+        new Set(added.map(x=>tips[x.key])).size!==210 ||
+        added.some(x=>corpus.slice(0,x.key).some(y=>norm(x.pt)===norm(y.pt))))return false
+      return goals.every((_,g)=>{
+        p.goal=g
+        go('home')
+        const priority=rows.filter(l=>l.g===g)
+        const cards=[...document.querySelectorAll('.grid button')]
+        return cards.length===50 && priority.length===[13,13,12,12][g] &&
+          priority.every((l,i)=>cards[i].textContent.endsWith(l.title))
+      })
+    }""")
+    ev("""()=>{
+      p.goal=0
+      p.logs=lessons.filter(l=>['Pré-A1','A1'].includes(l.level) ||
+        (l.id>=8 && l.id<=15)).map(l=>({
+          id:l.id,date:day(),sec:20,answers:l.items.map(x=>({k:x.key,ok:true}))
+        }))
+      save()
+    }""")
+    page.reload()
+    assert ev("stage==='A2' && total(p.logs).xp===3400 && $('.hero h2').textContent===lessons[84].title")
+    click('.hero .primary')
+    click('main .primary')
+    ev("for(let i=0;i<4;i++){answer(true);ask()}")
+    last=ev('quiz.x.key')
+    page.reload()
+    click('text=Reprendre · Ma matinée')
+    assert ev('quiz.x.key')==last
+    assert ev('quiz.answers.length===4 && total(p.logs).xp===3400')
+    page.fill('#reply',ev('alternatives[quiz.x.key][0]'))
+    click('#answers .primary')
+    page.reload()
+    assert ev("total(p.logs).xp===3450 && !p.drafts[84] && p.logs.length===69")
+    checks=ev(error_path,[84,126])
+    assert checks==[210,210,3450,True],checks
+    page.reload()
+    assert ev("due().length===210 && total(p.logs).xp===3450")
+    ev("go('book')")
+    page.fill('input','encomenda')
+    assert 'colis' in page.inner_text('#results')
+    page.fill('input','plombier')
+    assert 'canalizador' in page.inner_text('#results')
+    ev("""()=>{
+      for(const l of lessons.slice(84,126)){
+        start(l.id);ask()
+        for(let i=0;i<5;i++){answer(true);ask()}
+      }
+      go('home')
+    }""")
+    assert ev("!due().length && total(p.logs).xp===5550 && valid(p)")
+    click('text=Passer au niveau B1')
+    page.reload()
+    assert ev("stage==='B1' && total(p.logs).xp===5550")
+    page.context.set_offline(False)
+    print('PASS A2 goals, eight original lessons, offline fifth answer, 210 tips and reviews, lexicon and B1 transition')
 
     # Test-only capacity fixture. No synthetic lessons ship in the app.
     large=browser.new_page(service_workers='block',viewport={'width':320,'height':760})
