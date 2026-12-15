@@ -53,13 +53,22 @@ Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da 
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
-| `cours.js` | Lições, notas e traduções. Preserva a ordem dos IDs antigos. O Pré-A1 usa os IDs 32 a 37 para manter o histórico da versão anterior. |
+| `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de `alternatives` em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. A lista `tips` segue a ordem das 190 entradas. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+
+## Como acrescentar lições
+
+Em `cours.js`, cada objecto de `courseData` declara o nível em `level` e o objectivo em `g` (índice em `goals`). A ordem dos objectos define a sequência dentro de cada nível, respeitando a prioridade do objectivo seleccionado. O léxico pesquisa todas as entradas em português e francês e apresenta até dez lições por página.
+
+1. Usa o próximo `id` livre, em sequência a partir de zero. As 38 lições originais ocupam os IDs 0 a 37, incluindo o Pré-A1 de 32 a 37. Podes inserir a nova lição na posição pedagógica adequada sem renumerar as restantes.
+2. Define `title` e `note` em francês. Cria cinco entradas com o formato `[chave, português, francês, explicação, variantes]`. A lista de variantes é opcional. As cinco chaves vão de `5 * id` a `5 * id + 4`.
+3. Mantém as chaves ligadas às mesmas expressões ao mudar a ordem. As respostas, as revisões e as sessões interrompidas usam esses identificadores.
+4. Executa os testes antes de propor a alteração. O carregamento rejeita identificadores repetidos, níveis ou objectivos desconhecidos, traduções ou explicações vazias e opções repetidas na mesma lição.
 
 ## Testes
 
@@ -72,6 +81,12 @@ python3 tests/audit.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 190 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+
+### Capacidade e compatibilidade
+
+A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. Uma alteração intencional a uma tradução exige revisão dessa referência. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
+
+Num navegador isolado, o teste completa o currículo com dados sintéticos até 20, 40, 50, 60 e 80 lições por nível. Percorre as 1.250 entradas, valida o total de 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico. Os exemplos de teste só existem durante a execução de `tests/audit.py`. A aplicação mantém as 38 lições reais.
 
 ## Contas opcionais
 
