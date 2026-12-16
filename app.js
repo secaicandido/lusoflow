@@ -107,7 +107,7 @@ const audioButton = (fn) =>
 function localPortugueseVoice() {
   const voices = window.speechSynthesis?.getVoices() || []
   return ['pt-AO', 'pt-PT', 'pt-BR']
-    .map(lang => voices.find(v => v.lang === lang && v.localService))
+    .map(lang => voices.find(v => v.lang.replaceAll('_', '-').toLowerCase() === lang.toLowerCase() && v.localService === true))
     .find(Boolean) || null
 }
 function say(pt) {
@@ -241,6 +241,8 @@ function pick(i) {
   topbar()
 }
 function intro() {
+  stopRecording()
+  window.speechSynthesis?.cancel()
   topbar()
   let titles = [
     'Comment tu t’appelles ?',
@@ -393,14 +395,14 @@ function reviewCard(showAction = true) {
 }
 function go(where) {
   stopRecording()
-  window.speechSynthesis?.cancel()
-  if ($('#listen')?.src) URL.revokeObjectURL($('#listen').src)
+  labStopSpeech()
   quiz = null
   route = where
   topbar()
   scrollTo(0, 0)
   if (where === 'stats') { stats(); return focusPage() }
   if (where === 'book') { book(); return focusPage() }
+  if (where === 'pronunciation') { pronunciationHome(); return focusPage() }
   if (where === 'assessment') { assessmentHome(); return focusPage() }
   let done = new Set(
       p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
@@ -415,6 +417,7 @@ function go(where) {
  <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
  ${reviewCard()}
  ${assessmentCard()}
+ ${pronunciationCard()}
  <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
  <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
   focusPage()
@@ -532,6 +535,7 @@ function stats(last) {
    .join('')}</div>
  ${reviewCard(false)}
  ${assessmentCard()}
+ ${pronunciationCard()}
  <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
 function shuffle(items) {
@@ -582,6 +586,7 @@ function practiceTask(l) {
 function start(id) {
   stopRecording()
   window.speechSynthesis?.cancel()
+  route = 'home'
   const d = p.drafts?.[id]
   if (d) {
     quiz = { id, items: d.keys.map(k => corpus[k]), answers: d.answers.slice(),
@@ -626,7 +631,7 @@ function start(id) {
       '<button',
       '<button id="mic"',
     ) +
-    '<audio hidden controls id="listen" style="max-width:100%"></audio><div class="hint"><h3>Défi libre (facultatif)</h3><p>'+esc(practiceTask(l))+' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p><p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div></div>' +
+    '<audio hidden controls id="listen" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt')+'<div class="hint"><h3>Défi libre (facultatif)</h3><p>'+esc(practiceTask(l))+' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p><p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div></div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
   focusPage()
@@ -635,7 +640,6 @@ function start(id) {
 function ask() {
   stopRecording()
   window.speechSynthesis?.cancel()
-  if ($('#listen')?.src) URL.revokeObjectURL($('#listen').src)
   let q = quiz,
     i = q.answers.length,
     x = q.items[i]
@@ -760,8 +764,9 @@ function answer(ok, b) {
   $('#feedback').scrollIntoView({ block: 'nearest' })
   $('#feedback .primary').focus({preventScroll:true})
 }
+window.addEventListener('pagehide', () => { stopRecording(); window.speechSynthesis?.cancel() })
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { stopRecording(); window.speechSynthesis?.cancel() }
+  if (document.hidden) { stopRecording(); labStopSpeech() }
   if (!quiz) return
   if (document.hidden) {
     quiz.ms = elapsed(quiz)
@@ -799,6 +804,8 @@ function finish() {
   scrollTo(0, 0)
 }
 function profile() {
+  stopRecording()
+  labStopSpeech()
   modal(
     '<h2>' +
       esc(p.name) +
@@ -911,50 +918,96 @@ function assess(choice) {
     answers.map((v,j) => button(v, 'assess(' + j + ')', 'opt')).join('') +
     button('Je ne sais pas', 'assess(-1)', 'ghost'))
 }
+// Audio is ephemeral; invalidate pending permission and onstop callbacks on exit.
+function clearRecordingAudio() {
+  const audio = $('#listen')
+  if (audio) {
+    audio.pause()
+    if (audio.getAttribute('src')) {
+      URL.revokeObjectURL(audio.src)
+      audio.removeAttribute('src')
+      audio.load()
+    }
+    audio.hidden = true
+  }
+  if ($('#lab-delete')) $('#lab-delete').disabled = true
+}
+function resetRecordingButton() {
+  const control = $('#mic')
+  if (control) {
+    control.disabled = false
+    control.textContent = 'Enregistrer ma voix'
+    control.onclick = recordPhrase
+  }
+}
+function finishRecording() {
+  const active = activeRecording
+  if (!active) return
+  activeRecording = null
+  clearTimeout(active.timer)
+  try {
+    if (active.recorder.state !== 'inactive') active.recorder.stop()
+  } finally { active.stream.getTracks().forEach(t => t.stop()) }
+}
 function stopRecording() {
   recordingEpoch++
-  const active = activeRecording
-  activeRecording = null
-  if (!active) return
-  clearTimeout(active.timer)
-  if (active.recorder.state !== 'inactive') active.recorder.stop()
-  active.stream.getTracks().forEach(t=>t.stop())
+  finishRecording()
+  clearRecordingAudio()
+  resetRecordingButton()
+  if ($('#lab-record-status')) $('#lab-record-status').textContent = 'Aucun enregistrement conservé.'
 }
 async function recordPhrase() {
   stopRecording()
+  labStopSpeech()
   const epoch = recordingEpoch, status = $('#mic')
+  if (!status) return
+  const report = msg => { if ($('#lab-record-status')) $('#lab-record-status').textContent = msg }
   status.disabled = true
+  status.textContent = 'Autorisation du micro…'
   let stream
   try {
+    if (!window.MediaRecorder || !navigator.mediaDevices?.getUserMedia) throw Error()
     stream = await navigator.mediaDevices.getUserMedia({ audio: true })
     if (epoch !== recordingEpoch || !document.contains(status) || document.hidden) {
-      stream.getTracks().forEach(t=>t.stop())
-      if (document.contains(status)) status.disabled=false
+      stream.getTracks().forEach(t => t.stop())
       return
     }
     const recorder = new MediaRecorder(stream), parts = []
-    recorder.ondataavailable = e=>parts.push(e.data)
+    recorder.ondataavailable = e => { if (e.data.size) parts.push(e.data) }
     recorder.onstop = () => {
-      stream.getTracks().forEach(t=>t.stop())
+      stream.getTracks().forEach(t => t.stop())
       if (activeRecording?.recorder === recorder) {
-        clearTimeout(activeRecording.timer); activeRecording=null
+        clearTimeout(activeRecording.timer)
+        activeRecording = null
       }
-      if (!document.contains(status)) return
-      const a=$('#listen')
-      if (a.src) URL.revokeObjectURL(a.src)
-      a.src=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType}))
-      a.hidden=false
-      status.textContent='Réessayer'
-      status.onclick=recordPhrase
-      status.disabled=false
+      if (epoch !== recordingEpoch || !document.contains(status) || document.hidden) return
+      const a = $('#listen')
+      if (!a) return
+      resetRecordingButton()
+      if (!parts.length) { report('Aucun son enregistré. Réessaie.'); return }
+      clearRecordingAudio()
+      a.src = URL.createObjectURL(new Blob(parts, {type: recorder.mimeType}))
+      a.hidden = false
+      status.textContent = 'Réessayer'
+      if ($('#lab-delete')) $('#lab-delete').disabled = false
+      report('Enregistrement disponible uniquement sur cette page.')
+    }
+    recorder.onerror = () => {
+      if (epoch !== recordingEpoch) return
+      stopRecording()
+      report('Enregistrement interrompu. Réessaie ou répète à voix haute.')
     }
     recorder.start()
-    activeRecording={recorder,stream,timer:setTimeout(stopRecording,12000)}
-    status.disabled=false
-    status.textContent='Arrêter et réécouter'
-    status.onclick=stopRecording
+    activeRecording = {recorder, stream, timer: setTimeout(finishRecording, 12000)}
+    status.disabled = false
+    status.textContent = 'Arrêter et réécouter'
+    status.onclick = finishRecording
+    report('Enregistrement en cours · 12 secondes maximum.')
   } catch {
-    stream?.getTracks().forEach(t=>t.stop())
-    if(document.contains(status)) status.textContent='Micro indisponible · Répète à voix haute'
+    stream?.getTracks().forEach(t => t.stop())
+    if (epoch !== recordingEpoch || !document.contains(status)) return
+    resetRecordingButton()
+    status.textContent = $('#lab-record-status') ? 'Réessayer le micro' : 'Micro indisponible · Réessayer'
+    report('Micro indisponible ou refusé. Tu peux répéter à voix haute.')
   }
 }

@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.1.0 (proposition de la phase 3.2).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 2.2.0 (proposition de la phase 3.3).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -52,6 +52,18 @@ Dans **Mes révisions**, tu vois les expressions à revoir, celles programmées 
 
 Ce calendrier est une aide pratique, non une mesure scientifique de mémorisation ou de maîtrise linguistique. [Rapport technique et tests](AUDIT-PHASE-3-2.md).
 
+### Laboratoire de prononciation (phase 3.3)
+
+Depuis **Parcours → Laboratoire de prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 250 entrées du Pré-A1 au B2 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
+
+1. Écoute le modèle à vitesse normale ou lente. L’application privilégie une voix **locale pt-AO**. À défaut, elle indique explicitement si la voix locale est pt-PT ou pt-BR (accent de remplacement). Sans voix compatible, le texte reste disponible.
+2. Répète à voix haute. Si tu le souhaites, autorise le micro et enregistre jusqu’à 12 secondes ; tu peux arrêter plus tôt. Réécoute ta voix avec le lecteur intégré et compare le rythme, les syllabes et les pauses au modèle.
+3. Efface l’enregistrement, réessaie ou passe à une autre expression. Le changement d’expression, la sortie du laboratoire et la mise en arrière-plan effacent l’audio et ferment les pistes du micro.
+
+Aucun abonnement, serveur audio, reconnaissance vocale, service d’IA ou score automatique. L’audio temporaire n’entre ni dans le profil, ni dans les sauvegardes, ni dans la synchronisation. Les exercices oraux sont facultatifs et ne modifient ni XP ni calendrier de révision. Le micro nécessite un navigateur compatible et HTTPS (ou localhost). La synthèse dépend du système : l’étiquette pt-AO ne garantit pas une prononciation validée par un locuteur angolais. Les accents en Angola sont variés.
+
+[Rapport technique et tests de la phase 3.3](AUDIT-PHASE-3-3.md).
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
@@ -77,6 +89,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
+| `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
@@ -175,6 +188,7 @@ python3 tests/quality.py
 python3 tests/release.py
 python3 tests/editorial.py
 python3 tests/srs.py
+python3 tests/pronunciation.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -200,11 +214,11 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - O modo normal não cria contas nem envia o perfil a serviços externos. Nome/pseudónimo, preferências, progresso, sessões interrompidas e avaliações são guardados no armazenamento local do navegador.
 - **Profil → Compte et sauvegarde** exporta/importa o ficheiro JSON. A importação valida a estrutura e remove campos extra; o ficheiro não deve exceder 10 MB. Não partilhes a tua cópia com desconhecidos.
 - **Profil → Effacer mes données locales** elimina o perfil após confirmação, sem afectar outros dados do domínio, ficheiros exportados ou eventuais contas online. A eliminação local não é recuperação de conta nem eliminação de dados remotos.
-- O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas ao sair ou ocultar a página. Não existe avaliação automática da pronúncia.
+- O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas e o áudio descartado ao mudar de expressão, sair ou ocultar a página. A aplicação não envia nem persiste a voz; o acesso depende das permissões do dispositivo. Não existe avaliação automática da pronúncia.
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 7 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 8 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
