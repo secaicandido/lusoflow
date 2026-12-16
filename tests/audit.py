@@ -286,7 +286,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS offline resume, single XP credit, review, restart, corrupt draft, alternatives')
     # A successful refresh replaces stale data.
     ev("""async()=>{
-      const c=await caches.open('lusoflow-10')
+      const c=await caches.open('lusoflow-11')
       await c.put('icon.svg',new Response('stale'))
       navigator.serviceWorker.controller.postMessage('refresh')
     }""")

@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.4.0 (proposition de la phase 3.5).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 2.5.0 (proposition de la phase 3.6).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -92,6 +92,21 @@ Les sujets liés aux leçons contenant des expressions à revoir sont prioritair
 
 [Rapport technique et tests de la phase 3.5](AUDIT-PHASE-3-5.md).
 
+### Lecture et écriture (phase 3.6)
+
+Depuis **Parcours → Lecture et écriture**, choisis l’un des cinq niveaux. Chaque niveau propose quatre documents originaux fictifs correspondant aux objectifs vie quotidienne, voyage, études et travail. Les 20 textes progressent d’une courte pancarte ou d'un message à une lettre formelle, un récit ou une analyse (80 activités nouvelles, distinctes des 1 250 expressions du parcours).
+
+1. Lis le document en portugais d’Angola. La traduction française est disponible à la demande ; les réponses soumises après consultation sont identifiées dans le bilan.
+2. Réponds aux deux questions de compréhension et complète une expression du texte. La correction de la complétion conserve les accents, mais normalise la casse, les espaces et Unicode.
+3. Rédige un texte en t’appuyant sur la consigne (message, recette, récit, résumé, courriel, réclamation ou analyse). Le compteur de mots et la fourchette sont indicatifs, sans seuil de réussite.
+4. Compare ta rédaction avec un exemple possible et coche les trois critères de relecture personnelle. Si tu modifies le texte, les critères sont réinitialisés. Le bilan sépare les trois activités corrigées de la rédaction auto-évaluée, sans score de qualité linguistique.
+
+Les documents sont des exemples pédagogiques, pas des annonces, horaires ou nouvelles réels. Les brouillons et bilans sont temporaires, non enregistrés dans le profil ou exportés ; le brouillon est effacé en quittant le texte, en terminant la rédaction ou en rechargeant la page. Évite toute donnée personnelle. Il n’y a ni IA, ni envoi de rédaction, ni correction automatique du texte libre. Les consignes, critères et exemples sont structurés pour permettre une future évaluation pédagogique facultative, à concevoir avec consentement explicite.
+
+Les documents liés aux leçons avec des expressions à revoir sont recommandés en premier ; l’objectif départage les égalités. Le bilan donne accès à la leçon et aux révisions existantes sans ajouter d’XP, de journal ou d’échéance.
+
+[Rapport de tests de la phase 3.6](AUDIT-PHASE-3-6.md).
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
@@ -120,6 +135,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
 | `dialogues.js` | 20 contextos bilingues, escuta, ditado, conversa guiada e recomendações de revisão |
 | `grammar.js` | 25 tópicos contrastivos, tabelas de conjugação, exercícios e recomendações de revisão |
+| `literacy.js` | 20 documentos fictícios bilingues, interpretação, completamento, escrita orientada e critérios de auto-avaliação |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
@@ -221,6 +237,7 @@ python3 tests/srs.py
 python3 tests/pronunciation.py
 python3 tests/dialogues.py
 python3 tests/grammar.py
+python3 tests/literacy.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -250,7 +267,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 10 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 11 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
