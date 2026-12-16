@@ -72,11 +72,11 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS onboarding, avatars, adaptive placement, escapes')
     click('.hero .primary')
     click('#mic')
-    page.wait_for_function("document.querySelector('#mic').textContent.includes('Arrêter')")
+    page.wait_for_function("()=>document.querySelector('#mic').textContent.includes('Arrêter')")
     page.wait_for_timeout(450)
     click('#mic')
     page.wait_for_selector('#listen:visible')
-    page.wait_for_function("document.querySelector('#listen').readyState>=1")
+    page.wait_for_function("()=>document.querySelector('#listen').readyState>=1")
     click('.primary')
     for i in range(5):
         fits()
@@ -171,7 +171,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     broken=Path(work)/'bad.json'
     broken.write_text(json.dumps(invalid))
     page.set_input_files('input[type=file]',str(broken))
-    page.wait_for_function("document.querySelector('#notice').textContent.includes('invalide')")
+    page.wait_for_function("()=>document.querySelector('#notice').textContent.includes('invalide')")
     page.set_input_files('input[type=file]',str(path))
     page.wait_for_selector('.hero')
     assert ev("p.logs.length") == count
@@ -230,6 +230,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
             data={}
         route.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,GET,OPTIONS'})
     mock.route('https://mock.invalid/**',fixture)
+    mock.route(url,lambda r:r.fulfill(body=Path('index.html').read_text().replace('https://*.supabase.co','https://mock.invalid'),content_type='text/html'))
     mock.goto(url)
     mock.evaluate("v=>applyProfile(v)",ev('p'))
     mock.on('dialog',lambda d:d.accept())
@@ -240,7 +241,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         mock.fill('#pass','fixture-only')
     login()
     mock.click('button[value=signup]')
-    mock.wait_for_function("document.querySelector('#notice').textContent.includes('mail')")
+    mock.wait_for_function("()=>document.querySelector('#notice').textContent.includes('mail')")
     mock.click('button[value=login]')
     mock.wait_for_selector('text=Progression synchronisée')
     assert len(store[0]['data']['logs'])==1
@@ -285,7 +286,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS offline resume, single XP credit, review, restart, corrupt draft, alternatives')
     # A successful refresh replaces stale data.
     ev("""async()=>{
-      const c=await caches.open('lusoflow-4')
+      const c=await caches.open('lusoflow-5')
       await c.put('icon.svg',new Response('stale'))
       navigator.serviceWorker.controller.postMessage('refresh')
     }""")
