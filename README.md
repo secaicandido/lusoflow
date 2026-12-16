@@ -14,6 +14,8 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
+> **Version 2.0.0 · 16 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+
 ## Premiers pas
 
 1. [Ouvre LusoFlow](https://secaicandido.github.io/lusoflow/), indique un prénom ou un pseudo et choisis un avatar. Kiala, l’hippotrague noir d’Angola, t’accompagne.
@@ -23,13 +25,13 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 | Parcours | Leçons | Exemples |
 | --- | ---: | --- |
-| Pré-A1 | 6 | Reconnaître les premiers mots, compter, demander de l’eau |
-| A1 | 8 | Se présenter, demander son chemin, payer en kwanzas |
-| A2 | 8 | Prendre un candongueiro, téléphoner, fixer un rendez-vous |
-| B1 | 8 | Raconter un souvenir, préparer un exposé, expliquer un malentendu |
-| B2 | 8 | Nuancer un désaccord, négocier un délai, rédiger un courriel |
+| Pré-A1 | 20 | Compter jusqu’à dix, acheter du pain, prendre un taxi collectif, trouver sa salle |
+| A1 | 40 | Décrire son logement, acheter un billet, suivre un cours, accueillir un collègue |
+| A2 | 50 | Raconter une visite, signaler un retard, organiser un travail de groupe, vérifier une livraison |
+| B1 | 60 | Raconter un imprévu, résumer une lecture, défendre une idée, expliquer une panne |
+| B2 | 80 | Argumenter, contester une facture, interpréter des résultats, négocier et rédiger un compte rendu |
 
-Les **38 leçons et 190 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
+Les **250 leçons et 1 250 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
 
 ### Progrès et confidentialité
 
@@ -49,17 +51,96 @@ cd lusoflow
 python3 -m http.server 8000
 ```
 
-Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
+Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a raiz da branch `main` no GitHub Pages. O teste de lançamento verifica também a instalação num subdirectório, como `/lusoflow/`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano, no máximo uma vez por 24 horas por perfil de navegador. Uma nova versão de cache é instalada ao alterar o service worker. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
-| `cours.js` | Lições, notas e traduções. Preserva a ordem dos IDs antigos. O Pré-A1 usa os IDs 32 a 37 para manter o histórico da versão anterior. |
+| `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de `alternatives` em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. A lista `tips` segue a ordem das 190 entradas. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+
+## Como acrescentar lições
+
+Em `cours.js`, cada objecto de `courseData` declara o nível em `level` e o objectivo em `g` (índice em `goals`). A ordem dos objectos define a sequência dentro de cada nível, com prioridade ao objectivo seleccionado a partir de A1. O léxico pesquisa todas as entradas em português e francês e apresenta até dez lições por página.
+
+1. Usa o próximo `id` livre, em sequência a partir de zero. As 38 lições originais ocupam os IDs 0 a 37, incluindo o Pré-A1 de 32 a 37. Podes inserir a nova lição na posição pedagógica adequada sem renumerar as restantes.
+2. Define `title` e `note` em francês. Cria cinco entradas com o formato `[chave, português, francês, explicação, variantes]`. A lista de variantes é opcional. As cinco chaves vão de `5 * id` a `5 * id + 4`.
+3. Mantém as chaves ligadas às mesmas expressões ao mudar a ordem. As respostas, as revisões e as sessões interrompidas usam esses identificadores.
+4. Executa os testes antes de propor a alteração. O carregamento rejeita identificadores repetidos, níveis ou objectivos desconhecidos, traduções ou explicações vazias e opções repetidas na mesma lição.
+
+### Pré-A1
+
+As 20 lições seguem a mesma sequência para os quatro objectivos. Os IDs 38 a 51 acrescentam 70 expressões com as chaves 190 a 259. Quem já concluiu as seis lições iniciais pode escolher Pré-A1 para continuar a partir de « Compter de six à dix ». Os níveis mais avançados continuam disponíveis.
+
+### A1
+
+O nível reúne 40 lições de cinco entradas cada. Há dez por objectivo, com prioridade para o objectivo escolhido. As oito lições originais conservam os IDs 0 a 7. As 32 novas usam os IDs 52 a 83 e as chaves 260 a 419. Incluem 160 explicações em francês e 115 variantes adicionais de tradução escrita.
+
+| Objectivo | Situações de prática |
+| --- | --- |
+| Vie quotidienne | Descrever a casa, comprar numa cantina, combinar um jogo de futebol |
+| Voyage | Chegar a Luanda, comprar um bilhete para Benguela, pedir uma refeição |
+| Études | Fazer a inscrição, seguir instruções, estudar com um colega |
+| Travail | Receber visitantes, explicar horários, preparar uma reunião |
+
+### A2
+
+O A2 reúne 50 lições e 250 entradas. As oito lições originais mantêm os IDs 8 a 15. As 42 novas lições usam os IDs 84 a 125 e as chaves 420 a 629. Cada nova entrada inclui uma explicação em francês. Há 186 variantes de tradução escrita para 184 destas entradas.
+
+| Objectivo | Lições A2 | Exemplos de tarefas |
+| --- | ---: | --- |
+| Vie quotidienne | 13 | Contar como foi uma visita, descrever uma avaria e mudar de planos |
+| Voyage | 13 | Reservar lugares, pedir indicações no Lobito e contar uma viagem a Benguela |
+| Études | 12 | Tratar da matrícula, pedir esclarecimentos e organizar um trabalho de grupo |
+| Travail | 12 | Trocar de turno, conferir uma encomenda e deixar um recado |
+
+### B1
+
+O percurso inclui 60 lições, com 15 por objectivo. As oito anteriores conservam os IDs 16 a 23. As 52 novas usam os IDs 126 a 177 e as chaves 630 a 889. As 260 novas entradas têm explicações em francês e 182 admitem uma variante adicional de tradução escrita.
+
+| Objectivo | Tarefa de prática |
+| --- | --- |
+| Vie quotidienne | Contar uma mudança de bairro e distinguir uma situação habitual de um acontecimento pontual |
+| Voyage | Relatar um desvio na estrada e justificar a escolha de outro percurso |
+| Études | Resumir uma leitura, distinguir factos de opiniões e responder a perguntas |
+| Travail | Explicar uma avaria, comparar soluções e transmitir tarefas a um colega |
+
+As instruções em francês propõem uma tarefa oral ou escrita a partir das cinco expressões. A aplicação corrige os exercícios de cada lição. A produção livre fica a cargo do aluno e não recebe classificação automática.
+
+### B2
+
+O nível reúne 80 lições e 400 entradas, com 20 lições para cada objectivo. As oito lições anteriores conservam os IDs 24 a 31. As 72 novas usam os IDs 178 a 249 e as chaves 890 a 1249; incluem 360 explicações contextualizadas em francês e 22 variantes adicionais de tradução escrita.
+
+| Objectivo | Lições | Tarefas |
+| --- | ---: | --- |
+| Vie quotidienne | 20 | Resolver conflitos, contestar facturas, discutir tradições e avaliar informação |
+| Voyage | 20 | Negociar reservas, comunicar imprevistos e comparar itinerários |
+| Études | 20 | Avaliar fontes, argumentar, interpretar resultados e defender um trabalho |
+| Travail | 20 | Conduzir reuniões, explicar incidentes, negociar responsabilidades e apresentar propostas |
+
+A prática inclui concessão, condição, discurso indirecto, conjuntivo, conectores argumentativos, registos e vocabulário contextualizado. As actividades sugerem produção oral e escrita, mas a aplicação não avalia automaticamente a produção livre nem certifica o nível B2. A validação de conteúdos com falantes e docentes de português de Angola e de francês permanece recomendada.
+
+## Avaliações de fim de nível (Fase 2.7)
+
+No percurso ou nas estatísticas, abre **Évaluation de fin de niveau**. É possível seleccionar qualquer nível (Pré-A1 a B2), sem bloquear o percurso nem o teste de posicionamento. O questionário sorteia 20 entradas distintas do nível escolhido, a partir das 1.250 existentes; não adiciona entradas fictícias nem altera os identificadores do currículo.
+
+| Tipo de tarefa | Perguntas |
+| --- | ---: |
+| Compreensão escrita (português → francês) | 4 |
+| Reconhecimento de vocabulário (francês → português) | 4 |
+| Escuta assistida (português → francês) | 4 |
+| Ordenação de palavras | 4 |
+| Tradução escrita (francês → português) | 4 |
+
+Cada tipo inclui uma situação de cada objectivo (quotidiano, viagem, estudos, trabalho). Cada tentativa corresponde a uma amostra diferente possível; não há limite de tempo. A meta interna é de **16/20 (80%) e pelo menos 2/4 em cada tipo de tarefa**. A classificação não equivale a uma certificação CECRL. A escuta usa a voz disponível no dispositivo e disponibiliza transcrição; as perguntas em que esta foi mostrada são contabilizadas como assistidas, inclusive após retoma. Não é feita avaliação automática de pronúncia, conversação espontânea ou escrita livre.
+
+O balanço mostra a classificação, o desempenho por tipo de tarefa e situação, as respostas esperadas nas perguntas erradas, as respectivas explicações e ligações às lições de revisão. As correcções aparecem somente no final. É possível passar uma pergunta (conta como errada), retomar a tentativa após recarregar a página ou repeti-la. As avaliações não acrescentam XP, não alteram as estatísticas diárias das lições e não desbloqueiam níveis automaticamente.
+
+As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil local, a exportação/importação e a cache offline. A sincronização opcional combina tentativas pelo identificador e conserva o rascunho mais recente ainda não concluído. Ao iniciar outra tentativa com uma em curso, é pedida confirmação. O perfil antigo continua válido; registos de avaliação inválidos são descartados sem invalidar as lições anteriores.
 
 ## Testes
 
@@ -69,15 +150,47 @@ O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis iso
 python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/audit.py
+python3 tests/assessment.py
+python3 tests/quality.py
+python3 tests/release.py
 ```
 
-A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 190 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+
+Os testes do A1 simulam a conclusão do Pré-A1, a recuperação de um perfil com as oito lições A1 originais, a retoma na quinta pergunta e a passagem para A2 sem ligação à internet. Também verificam a ordem das lições nos quatro objectivos e o feedback dos 160 erros provocados nas novas entradas.
+
+No A2, os testes verificam a prioridade de cada objectivo, a recuperação das oito lições originais e a retoma na quinta pergunta sem rede. O percurso de erro provoca 210 respostas incorrectas para verificar as explicações e a persistência das revisões. O teste procura expressões nas duas línguas e confirma a passagem para B1 após a conclusão das lições.
+
+O teste do B1 reproduz a actualização de um perfil com 118 lições concluídas. Verifica a prioridade dos quatro objectivos, a retoma offline, as 260 explicações após respostas erradas, a pesquisa nos dois idiomas e a passagem para B2. Os pontos da repetição de uma lição completa contam como nova prática.
+
+### Capacidade e compatibilidade
+
+A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. Uma alteração intencional a uma tradução exige revisão dessa referência. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
+
+A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 250 lições e 1.250 entradas reais, sem injectar lições sintéticas, valida 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico.
+
+O [teste de avaliações](tests/assessment.py) exercita os cinco níveis através da interface, a amostragem equilibrada, os limites de aprovação, a correcção e a recomendação de lições, o funcionamento offline, a recuperação de uma tentativa, a ausência de XP extra, o fallback de áudio, os perfis inválidos, a exportação/importação e a sincronização simulada.
+
+O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma o acesso às estatísticas após concluir o último nível.
+
+## Privacidade, acessibilidade e preparação para publicação
+
+- O modo normal não cria contas nem envia o perfil a serviços externos. Nome/pseudónimo, preferências, progresso, sessões interrompidas e avaliações são guardados no armazenamento local do navegador.
+- **Profil → Compte et sauvegarde** exporta/importa o ficheiro JSON. A importação valida a estrutura e remove campos extra; o ficheiro não deve exceder 10 MB. Não partilhes a tua cópia com desconhecidos.
+- **Profil → Effacer mes données locales** elimina o perfil após confirmação, sem afectar outros dados do domínio, ficheiros exportados ou eventuais contas online. A eliminação local não é recuperação de conta nem eliminação de dados remotos.
+- O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas ao sair ou ocultar a página. Não existe avaliação automática da pronúncia.
+- Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
+- A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
+- O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
+- A cache de versão 5 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+
+Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
 ## Contas opcionais
 
-A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. Nunca publiques uma chave secreta ou `service_role`.
+A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. A política de conteúdo permite `https://*.supabase.co`; uma instalação com domínio personalizado necessita de configurar explicitamente esse domínio em `connect-src` no `index.html`. Nunca publiques uma chave secreta ou `service_role`.
 
-A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
+A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos de sessões e avaliações são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
 
 ## Como contribuir
 

@@ -92,13 +92,39 @@ function cleanDrafts(data) {
     drafts[key] = d
   }
   data.drafts = drafts
-  return data
+  return cleanAssessments(data)
+}
+// Copy only the fields LusoFlow actually uses; never upload extra imported metadata.
+function sanitizeProfile(data) {
+  const source = cleanDrafts(structuredClone(data))
+  const {name, avatar, lang, level, goal, time, ready} = source
+  const pickAnswers = answers => answers.map(({k,ok})=>({k,ok}))
+  const copyAttempt = ({version,uid,level,created,finished,revealed,plan,answers}) => ({
+    version,uid,level,created,...(finished!==undefined?{finished}:{}),...(revealed===true?{revealed}:{}),
+    plan:plan.map(({k,mode})=>({k,mode})),answers:answers.map(({ok,assisted})=>({ok,assisted}))
+  })
+  const result = {name,avatar,lang,level,goal,time,ready,sound:source.sound!==false,
+    logs:source.logs.map(({id,uid,date,sec,answers})=>({id,...(uid!==undefined?{uid}:{}),date,sec,answers:pickAnswers(answers)})),
+    drafts:Object.fromEntries(Object.entries(source.drafts).map(([key,{id,keys,answers,ms}])=>[key,{id,keys,answers:pickAnswers(answers),ms}])),
+    assessments:source.assessments.map(copyAttempt)}
+  if(source.assessmentDraft) result.assessmentDraft=copyAttempt(source.assessmentDraft)
+  return result
+}
+function eraseLocalProfile() {
+  if (!confirm('Effacer définitivement le profil, les séances et les évaluations de ce navigateur ? Les sauvegardes exportées et les comptes en ligne ne sont pas effacés.')) return
+  try { localStorage.removeItem(profileKey); localStorage.removeItem('luso-refresh') }
+  catch { return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>') }
+  stopRecording()
+  window.speechSynthesis?.cancel()
+  storageConflict=false; p=fresh(); editing=null; step=0; sound=true; stage=p.level; quiz=null; route='home'; warning=''
+  dialog.close(); intro(); focusPage()
 }
 function applyProfile(data) {
-  cleanDrafts(data)
+  data=sanitizeProfile(data)
   data.logs.sort((a, b) => a.date.localeCompare(b.date))
-  localStorage.setItem('luso-v1', JSON.stringify(data))
+  localStorage.setItem(profileKey, JSON.stringify(data))
   p = data
+  storageConflict = false
   stage = p.level
   sound = p.sound !== false
   warning = ''
@@ -107,6 +133,7 @@ function applyProfile(data) {
 }
 async function restore(file) {
   if (!file) return
+  if (file.size > 10 * 1024 * 1024) { $('#notice').textContent='Fichier trop volumineux (10 Mo maximum).'; return }
   try {
     let data = JSON.parse(await file.text())
     if (!valid(data)) throw Error()
@@ -118,6 +145,7 @@ async function restore(file) {
 }
 async function connect(e) {
   e.preventDefault()
+  if(storageConflict) { $('#notice').textContent='Recharge la page avant de synchroniser.'; return }
   const signup = e.submitter.value === 'signup',
     notice = $('#notice'),
     form = e.target,
@@ -153,7 +181,7 @@ async function connect(e) {
     }
     const local = p.ready ? p : fresh()
     if (
-      local.logs.length &&
+      (local.logs.length || local.assessments?.length || local.assessmentDraft) &&
       !confirm('Envoyer tes séances locales vers ce compte ?')
     ) {
       notice.textContent = 'Synchronisation annulée.'
@@ -167,7 +195,7 @@ async function connect(e) {
         ]),
       ).values(),
     ].sort((a, b) => a.date.localeCompare(b.date))
-    const data = { ...(remote || local), logs }
+    const data = sanitizeProfile(mergeAssessments(remote, local, { ...(remote || local), logs }))
     if (!valid(data)) throw Error()
     res = await fetch(url, {
       method: 'POST',

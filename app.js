@@ -1,3 +1,4 @@
+const profileKey = 'luso-v1'
 const $ = (s) => document.querySelector(s),
   main = $('main'),
   dialog = $('dialog'),
@@ -18,14 +19,16 @@ const fresh = () => ({
   logs: [],
   ready: false,
 })
+let recordingEpoch = 0, activeRecording = null
+let storageConflict = false
 let warning = '',
   editing = null
 function loadProfile() {
   try {
-    const raw = localStorage.getItem('luso-v1')
+    const raw = localStorage.getItem(profileKey)
     if (!raw) return fresh()
     const data = JSON.parse(raw)
-    if (valid(data)) return cleanDrafts(data)
+    if (valid(data)) return sanitizeProfile(data)
     throw Error()
   } catch {
     warning =
@@ -41,8 +44,13 @@ let p = loadProfile(),
   quiz = null
 function save() {
   p.sound = sound
+  if (storageConflict) {
+    warning='Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
+    $('#storage').hidden=false; $('#storage').textContent=warning
+    return
+  }
   try {
-    localStorage.setItem('luso-v1', JSON.stringify(p))
+    localStorage.setItem(profileKey, JSON.stringify(p))
     warning = ''
   } catch {
     warning =
@@ -52,6 +60,12 @@ function save() {
   notice.hidden = !warning
   notice.textContent = warning
 }
+window.addEventListener('storage', e => {
+  if (e.key !== profileKey && e.key !== null) return
+  storageConflict = true
+  warning = 'Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
+  $('#storage').hidden = false; $('#storage').textContent = warning
+})
 function toggleSound() {
   sound = !sound
   if (p.ready) save()
@@ -90,33 +104,40 @@ const audioButton = (fn) =>
     '<button',
     '<button aria-label="Écouter"',
   )
+function localPortugueseVoice() {
+  const voices = window.speechSynthesis?.getVoices() || []
+  return ['pt-AO', 'pt-PT', 'pt-BR']
+    .map(lang => voices.find(v => v.lang === lang && v.localService))
+    .find(Boolean) || null
+}
 function say(pt) {
+  const source = quiz, question = quiz?.x, screen = main.firstElementChild
   const fallback = () => {
-    if (quiz?.x?.pt === pt && $('#heard')) {
+    if (screen !== main.firstElementChild || quiz !== source || quiz?.x !== question) return
+    if (question?.pt === pt && $('#heard')) {
       $('#heard').textContent = pt
       return
     }
-    modal(
-      '<p>Lecture indisponible. Installe une voix portugaise sur cet appareil.</p>',
-    )
+    if (!dialog.open) modal('<p>Voix portugaise locale indisponible. Installe une voix pt-AO, pt-PT ou pt-BR sur cet appareil.</p>')
   }
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance)
-    return fallback()
-
-  let voice = new SpeechSynthesisUtterance(pt),
-    voices = speechSynthesis.getVoices()
-  voice.voice =
-    ['pt-AO', 'pt-PT', 'pt-BR']
-      .map((l) => voices.find((v) => v.lang === l))
-      .find(Boolean) || null
-  voice.lang = voice.voice?.lang || 'pt-PT'
-  voice.rate = 0.86
-  voice.onerror = (e) => {
-    if (!['canceled', 'interrupted'].includes(e.error) && !dialog.open)
-      fallback()
-  }
-  speechSynthesis.cancel()
-  speechSynthesis.speak(voice)
+  try {
+    const selected = localPortugueseVoice()
+    if (!selected || !window.SpeechSynthesisUtterance) return fallback()
+    const voice = new SpeechSynthesisUtterance(pt)
+    voice.voice = selected
+    voice.lang = selected.lang
+    voice.rate = 0.86
+    voice.onerror = e => {
+      if (!['canceled', 'interrupted'].includes(e.error)) fallback()
+    }
+    speechSynthesis.cancel()
+    speechSynthesis.speak(voice)
+  } catch { fallback() }
+}
+function focusPage(scope = main) {
+  const heading = scope.querySelector('h1, h2') || scope
+  heading.tabIndex = -1
+  heading.focus({ preventScroll: true })
 }
 function chime(ok) {
   if (!sound || !window.AudioContext) return
@@ -144,13 +165,14 @@ function modal(content) {
     button('Fermer ' + icon('close', 16), 'dialog.close()', 'ghost') +
     '</div>' +
     content
-  dialog.showModal()
+  if (!dialog.open) dialog.showModal()
+  focusPage(dialog)
 }
 function topbar() {
   $('#storage').hidden = !warning
   $('#storage').textContent = warning
   header.innerHTML =
-    '<div class="brand"><img src="icon.svg" alt="">Luso<span>Flow</span></div><nav>' +
+    '<div class="brand"><img src="icon.svg" alt="">Luso<span>Flow</span></div><nav aria-label="Navigation principale">' +
     (p.ready && !quiz
       ? ['home', 'book', 'stats']
           .map((n, i) =>
@@ -163,7 +185,7 @@ function topbar() {
               'ghost ' + (n === route ? 'active' : ''),
             ).replace(
               '<button',
-              '<button aria-label="' +
+              '<button aria-current="' + (n === route ? 'page' : 'false') + '" aria-label="' +
                 ['Parcours', 'Lexique', 'Progrès'][i] +
                 '"',
             ),
@@ -305,6 +327,7 @@ function advance(e) {
     go('home')
   }
   chime(true)
+  focusPage()
   scrollTo(0, 0)
 }
 function day(date = new Date()) {
@@ -367,29 +390,33 @@ function due() {
     .map((x) => corpus[x.k])
 }
 function go(where) {
+  stopRecording()
   window.speechSynthesis?.cancel()
   if ($('#listen')?.src) URL.revokeObjectURL($('#listen').src)
   quiz = null
   route = where
   topbar()
   scrollTo(0, 0)
-  if (where === 'stats') return stats()
-  if (where === 'book') return book()
+  if (where === 'stats') { stats(); return focusPage() }
+  if (where === 'book') { book(); return focusPage() }
+  if (where === 'assessment') { assessmentHome(); return focusPage() }
   let done = new Set(
       p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
     ),
-    list = lessons
-      .filter((l) => l.level === stage)
-      .sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
+    list = stage === levels[0]
+      ? byLevel.get(stage)
+      : [...byLevel.get(stage)].sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
     l = list.find((x) => !done.has(x.id)),
     t = total(p.logs.filter((x) => x.date === day())),
     rev = due().length
   main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
  ${resumeCards()}
- <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
+ <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
  ${rev ? button('Révision du jour · ' + rev + ' expressions ' + icon('next'), 'start(-1)', 'opt spread') : ''}
+ ${assessmentCard()}
  <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
  <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
+  focusPage()
 }
 function book() {
   main.innerHTML =
@@ -398,13 +425,41 @@ function book() {
     ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><div id="results"></div></div>'
   search('')
 }
+const norm = (s) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+// Index once. The lexicon only renders ten matching lessons at a time.
+const lexicon = levels.flatMap(level => byLevel.get(level)).map(lesson => ({
+  lesson,
+  rows: lesson.items.map(item => ({
+    item, query: norm(item.pt + ' ' + item.fr)
+  }))
+}))
+let matches = []
 function search(s) {
-  $('#results').innerHTML =
-    [...lessons]
-      .sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level))
-      .map((l) => {
-        let rows = l.items
-          .filter((x) => norm(x.pt + ' ' + x.fr).includes(norm(s)))
+  const query = norm(s)
+  matches = lexicon.map(({ lesson, rows }) => ({
+    lesson, rows: rows.filter(row => row.query.includes(query))
+  })).filter(group => group.rows.length)
+  showPage(0)
+}
+function showPage(page) {
+  const size = 10
+  const pages = Math.ceil(matches.length / size)
+  const controls = pages > 1
+    ? '<div class="row wrap spread">' +
+      (page ? button('Précédent', 'showPage(' + (page - 1) + ')') : '') +
+      '<span aria-live="polite">Page ' + (page + 1) + ' / ' + pages + '</span>' +
+      (page + 1 < pages ? button('Suivant', 'showPage(' + (page + 1) + ')') : '') +
+      '</div>'
+    : ''
+  const cards = matches.slice(page * size, (page + 1) * size)
+      .map(({ lesson: l, rows: results }) => {
+        const rows = results.map(row => row.item)
           .map(
             (x) =>
               '<div class="row spread"><div><b>' +
@@ -416,8 +471,7 @@ function search(s) {
               '</div>',
           )
           .join('')
-        return rows
-          ? '<div class="card"><small>' +
+        return '<div class="card"><small>' +
               l.level +
               '</small><h2>' +
               l.title +
@@ -426,9 +480,9 @@ function search(s) {
               '</p><hr>' +
               rows +
               '</div>'
-          : ''
       })
-      .join('') || '<p>Aucune expression trouvée.</p>'
+      .join('')
+  $('#results').innerHTML = controls + (cards || '<p>Aucune expression trouvée.</p>')
 }
 function metrics(t) {
   return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words === 1 ? ' réussie' : 's réussies'}</div>`
@@ -464,7 +518,7 @@ function stats(last) {
         next('Retour au parcours', "go(\'home\')")
       : '<h1>Mes progrès</h1>'
   }
- <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress max="${p.time * 60}" value="${today.sec}"></progress><p>Objectif de ${p.time} min ${today.sec >= p.time * 60 ? 'atteint !' : '· ' + Math.ceil((p.time * 60 - today.sec) / 60) + ' min restantes'}</p></div>
+ <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p>Objectif de ${p.time} min ${today.sec >= p.time * 60 ? 'atteint !' : '· ' + Math.ceil((p.time * 60 - today.sec) / 60) + ' min restantes'}</p></div>
  <div class="card"><h2>Depuis le début</h2>${metrics(all)}<hr>🔥 ${streak()} j de suite · ${dates.length} j de pratique · ${p.logs.length} sessions
  ${[
    ['Premier pas', all.n > 0],
@@ -475,15 +529,9 @@ function stats(last) {
    .filter((b) => b[1])
    .map((b) => '<div class="good">🏅 ' + b[0] + '</div>')
    .join('')}</div>
+ ${assessmentCard()}
  <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
-const norm = (s) =>
-  s
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9]+/g, ' ')
-    .trim()
 function shuffle(items) {
   let a = items.slice()
   for (let i = a.length - 1; i > 0; i--) {
@@ -519,6 +567,7 @@ function checkpoint(q) {
   save()
 }
 function start(id) {
+  stopRecording()
   window.speechSynthesis?.cancel()
   const d = p.drafts?.[id]
   if (d) {
@@ -567,9 +616,11 @@ function start(id) {
     '<audio hidden controls id="listen" style="max-width:100%"></audio></div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
+  focusPage()
   scrollTo(0, 0)
 }
 function ask() {
+  stopRecording()
   window.speechSynthesis?.cancel()
   if ($('#listen')?.src) URL.revokeObjectURL($('#listen').src)
   let q = quiz,
@@ -603,13 +654,13 @@ function ask() {
           'Afficher la phrase',
           'this.textContent=quiz.x.pt',
           'ghost',
-        ).replace('<button', '<button id="heard"')
+        ).replace('<button', '<button id="heard" aria-live="polite"')
       : type === 0
-        ? x.pt + audioButton('say(quiz.x.pt)')
+        ? '<span lang="pt-AO">' + esc(x.pt) + '</span>' + audioButton('say(quiz.x.pt)')
         : x.fr
   let body = options
     .map((a) =>
-      button(a[prop], 'answer(' + a.key + '===quiz.x.key,this)', 'opt'),
+      button(prop === 'pt' ? '<span lang="pt-AO">'+esc(a[prop])+'</span>' : esc(a[prop]), 'answer(' + a.key + '===quiz.x.key,this)', 'opt'),
     )
     .join('')
   if (type === 3) {
@@ -627,9 +678,10 @@ function ask() {
     body =
       `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
       button('Un indice', "this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
-  main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
+  main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
   if (type === 2 && sound) say(x.pt)
+  focusPage()
   scrollTo(0, 0)
 }
 function tokens() {
@@ -640,7 +692,7 @@ function tokens() {
     q.order
       .map((i, j) =>
         button(
-          q.words[i],
+          '<span lang="pt-AO">'+esc(q.words[i])+'</span>',
           'quiz.order.splice(' + j + ',1);tokens()',
           'selected',
         ),
@@ -651,7 +703,7 @@ function tokens() {
       .map((w, i) =>
         q.order.includes(i)
           ? ''
-          : button(w, 'quiz.order.push(' + i + ');tokens()'),
+          : button('<span lang="pt-AO">'+esc(w)+'</span>', 'quiz.order.push(' + i + ');tokens()'),
       )
       .join('') +
     '</div>'
@@ -676,10 +728,10 @@ function answer(ok, b) {
     '"><b>' +
     (ok ? 'Boa ! +10 XP' : 'À revoir · La phrase attendue') +
     '</b><div class="row spread">' +
-    q.x.pt +
+    '<span lang="pt-AO">'+esc(q.x.pt)+'</span>' +
     audioButton('say(quiz.x.pt)') +
     '</div>' +
-    q.x.fr +
+    esc(q.x.fr) +
     (ok ? '' : '<p class="hint"><strong>À retenir · </strong>' + (tips[q.x.key] || lessons[q.x.id].note) + '</p>') +
     '</div>' +
     next(
@@ -692,8 +744,10 @@ function answer(ok, b) {
       button('Explication supplémentaire', 'explanation(this)', 'ghost'),
     )
   $('#feedback').scrollIntoView({ block: 'nearest' })
+  $('#feedback .primary').focus({preventScroll:true})
 }
 document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { stopRecording(); window.speechSynthesis?.cancel() }
   if (!quiz) return
   if (document.hidden) {
     quiz.ms = elapsed(quiz)
@@ -727,6 +781,7 @@ function finish() {
   route = 'stats'
   topbar()
   stats(log)
+  focusPage()
   scrollTo(0, 0)
 }
 function profile() {
@@ -756,14 +811,21 @@ function profile() {
         'opt',
       ) +
       button('Compte et sauvegarde', 'account()', 'opt') +
+      button('Effacer mes données locales', 'eraseLocalProfile()', 'opt') +
       '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>',
   )
 }
 p.ready ? go('home') : intro()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  // Refresh after load so an open lesson keeps its original resources.
+  // A new worker updates the versioned shell; avoid downloading it on every reload.
   window.addEventListener('load', () => {
-    if (navigator.onLine) navigator.serviceWorker.controller?.postMessage('refresh')
+    if (!navigator.onLine || !navigator.serviceWorker.controller) return
+    try {
+      const last=Number(localStorage.getItem('luso-refresh'))||0
+      if (Date.now()-last < 86400000) return
+      localStorage.setItem('luso-refresh',String(Date.now()))
+      navigator.serviceWorker.controller.postMessage('refresh')
+    } catch {}
   })
   navigator.serviceWorker.register('./sw.js').catch(() => {})
 }
@@ -835,46 +897,50 @@ function assess(choice) {
     answers.map((v,j) => button(v, 'assess(' + j + ')', 'opt')).join('') +
     button('Je ne sais pas', 'assess(-1)', 'ghost'))
 }
+function stopRecording() {
+  recordingEpoch++
+  const active = activeRecording
+  activeRecording = null
+  if (!active) return
+  clearTimeout(active.timer)
+  if (active.recorder.state !== 'inactive') active.recorder.stop()
+  active.stream.getTracks().forEach(t=>t.stop())
+}
 async function recordPhrase() {
-  let status = $('#mic')
+  stopRecording()
+  const epoch = recordingEpoch, status = $('#mic')
   status.disabled = true
   let stream
   try {
     stream = await navigator.mediaDevices.getUserMedia({ audio: true })
-    if (!document.contains(status)) {
-      stream.getTracks().forEach((t) => t.stop())
+    if (epoch !== recordingEpoch || !document.contains(status) || document.hidden) {
+      stream.getTracks().forEach(t=>t.stop())
+      if (document.contains(status)) status.disabled=false
       return
     }
-    let r = new MediaRecorder(stream),
-      parts = []
-    r.ondataavailable = (e) => parts.push(e.data)
-    r.onstop = () => {
-      stream.getTracks().forEach((t) => t.stop())
-      if (!document.contains(status)) return
-      let a = $('#listen')
-      if (a.src) URL.revokeObjectURL(a.src)
-      a.src = URL.createObjectURL(new Blob(parts, { type: r.mimeType }))
-      a.hidden = false
-      status.textContent = 'Réessayer'
-      status.onclick = recordPhrase
-    }
-    r.start()
-    status.disabled = false
-    status.textContent = 'Arrêter et réécouter'
-    status.onclick = () => {
-      if (r.state === 'recording') r.stop()
-    }
-    let timer = setInterval(() => {
-      if (!document.contains(status) || r.state !== 'recording') {
-        if (r.state === 'recording') r.stop()
-        clearInterval(timer)
+    const recorder = new MediaRecorder(stream), parts = []
+    recorder.ondataavailable = e=>parts.push(e.data)
+    recorder.onstop = () => {
+      stream.getTracks().forEach(t=>t.stop())
+      if (activeRecording?.recorder === recorder) {
+        clearTimeout(activeRecording.timer); activeRecording=null
       }
-    }, 200)
-    setTimeout(() => {
-      if (r.state === 'recording') r.stop()
-    }, 12000)
+      if (!document.contains(status)) return
+      const a=$('#listen')
+      if (a.src) URL.revokeObjectURL(a.src)
+      a.src=URL.createObjectURL(new Blob(parts,{type:recorder.mimeType}))
+      a.hidden=false
+      status.textContent='Réessayer'
+      status.onclick=recordPhrase
+      status.disabled=false
+    }
+    recorder.start()
+    activeRecording={recorder,stream,timer:setTimeout(stopRecording,12000)}
+    status.disabled=false
+    status.textContent='Arrêter et réécouter'
+    status.onclick=stopRecording
   } catch {
-    stream?.getTracks().forEach((t) => t.stop())
-    status.textContent = 'Micro indisponible · Répète à voix haute'
+    stream?.getTracks().forEach(t=>t.stop())
+    if(document.contains(status)) status.textContent='Micro indisponible · Répète à voix haute'
   }
 }

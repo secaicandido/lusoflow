@@ -1,143 +1,3052 @@
 const levels = ['Pré-A1', 'A1', 'A2', 'B1', 'B2'],
   goals = ['Vie quotidienne', 'Voyage', 'Études', 'Travail']
-const lessons =
-  `Saluer à Luanda|0|Bom dia se dit le matin. Boa noite sert aussi à prendre congé le soir.|Olá !=Salut !|Bom dia !=Bonjour !|Boa tarde !=Bon après-midi !|Boa noite !=Bonsoir !|Até amanhã !=À demain !
-Faire connaissance|0|Chamo-me signifie littéralement « je m’appelle ». Le pronom sujet est souvent omis.|Como te chamas ?=Comment t’appelles-tu ?|Chamo-me Ana.=Je m’appelle Ana.|Sou de Luanda.=Je suis de Luanda.|Muito prazer !=Enchanté !|Onde moras ?=Où habites-tu ?
-Au marché|0|Dis quanto custa pour un article et quanto custam pour plusieurs. La monnaie angolaise est le kwanza.|Quanto custa ?=Combien ça coûte ?|São cem kwanzas.=Ça fait cent kwanzas.|Quero duas mangas.=Je veux deux mangues.|Tem troco ?=Vous avez de la monnaie ?|É muito caro.=C’est très cher.
-En ville|1|Ficar sert à situer un lieu. À est la contraction de a et a.|Onde fica o banco ?=Où se trouve la banque ?|Vire à esquerda.=Tournez à gauche.|Siga em frente.=Continuez tout droit.|É perto daqui.=C’est près d’ici.|Fica à direita.=C’est à droite.
-À table|1|En Angola, le funge est une pâte à base de farine de manioc ou de maïs. Queria adoucit une demande.|Queria água.=Je voudrais de l’eau.|Gosto de funge.=J’aime le funge.|Tenho fome.=J’ai faim.|A conta, por favor.=L’addition, s’il vous plaît.|Está delicioso !=C’est délicieux !
-En classe|2|Pode introduit une demande polie. Dans une phrase négative, não précède le verbe.|Não percebo.=Je ne comprends pas.|Pode repetir ?=Pouvez-vous répéter ?|Tenho uma dúvida.=J’ai une question.|Como se escreve ?=Comment ça s’écrit ?|Abra o livro.=Ouvrez le livre.
-Premier emploi|3|Ser décrit la profession. Estar indique ici une présence temporaire.|Sou técnico.=Je suis technicien.|Trabalho aqui.=Je travaille ici.|Estou no escritório.=Je suis au bureau.|O chefe chegou.=Le responsable est arrivé.|A reunião começa agora.=La réunion commence maintenant.
-Les proches|0|Le possessif s’accorde avec le nom qui suit. Minha est féminin et meu masculin.|Esta é a minha mãe.=Voici ma mère.|O meu irmão estuda.=Mon frère étudie.|Tenho duas irmãs.=J’ai deux sœurs.|Vivemos em Benguela.=Nous habitons à Benguela.|O meu pai cozinha.=Mon père cuisine.
-En candongueiro|1|À Luanda, un candongueiro est un taxi collectif. Descer signifie ici sortir du véhicule.|Este táxi vai ao centro ?=Ce taxi va au centre ?|Quanto é a corrida ?=Combien coûte la course ?|Vou descer aqui.=Je vais descendre ici.|Há lugar ?=Il reste de la place ?|Pode parar ali ?=Pouvez-vous vous arrêter là-bas ?
-Organiser sa journée|0|Às se place devant les heures au pluriel. Pour une heure, on dit à uma.|Acordo às seis.=Je me réveille à six heures.|Saio de casa cedo.=Je quitte la maison tôt.|Almoço à uma.=Je déjeune à une heure.|Volto à tarde.=Je rentre l’après-midi.|Deito-me tarde.=Je me couche tard.
-Hier à Lobito|1|Le pretérito perfeito portugais exprime une action achevée. Fui est une forme de ir ou de ser selon le contexte.|Ontem fui ao Lobito.=Hier je suis allé à Lobito.|Visitei a Restinga.=J’ai visité la Restinga.|Tirei muitas fotografias.=J’ai pris beaucoup de photos.|Comi peixe grelhado.=J’ai mangé du poisson grillé.|Regressei de comboio.=Je suis rentré en train.
-Sur le campus|2|Ir au présent suivi d’un infinitif exprime un projet proche.|Vou estudar amanhã.=Je vais étudier demain.|Vamos fazer um trabalho.=Nous allons faire un devoir.|A aula vai começar.=Le cours va commencer.|Vou pedir os apontamentos.=Je vais demander les notes de cours.|Vais à biblioteca ?=Tu vas à la bibliothèque ?
-Au téléphone|3|Estar a suivi de l’infinitif décrit une action en cours. Telemóvel désigne un téléphone portable.|Estou a ligar de Luanda.=J’appelle de Luanda.|Quem fala ?=Qui est à l’appareil ?|A rede está fraca.=Le signal est faible.|Pode falar mais alto ?=Pouvez-vous parler plus fort ?|Ligo mais tarde.=Je rappellerai plus tard.
-Inviter un ami|0|Queres est la forme de querer avec tu. Comigo signifie « avec moi ».|Queres sair comigo ?=Tu veux sortir avec moi ?|Vamos à praia ?=On va à la plage ?|Hoje não posso.=Aujourd’hui je ne peux pas.|Que tal sábado ?=Et si on se voyait samedi ?|Fica combinado !=C’est entendu !
-En boutique|0|Mais… do que permet de comparer. Esta indique un objet proche de la personne qui parle.|Posso experimentar ?=Je peux essayer ?|Esta camisa é maior.=Cette chemise est plus grande.|Prefiro a azul.=Je préfère la bleue.|É mais barata do que a outra.=Elle est moins chère que l’autre.|Vou levar esta.=Je vais prendre celle-ci.
-Prendre rendez-vous|3|Podemos permet de faire une proposition. Adiar signifie reporter à plus tard.|Podemos marcar uma reunião ?=Pouvons-nous fixer une réunion ?|Estou livre na terça-feira.=Je suis libre mardi.|Pode confirmar a hora ?=Pouvez-vous confirmer l’heure ?|Precisamos de adiar.=Nous devons reporter.|Até à próxima semana !=À la semaine prochaine !
-Souvenirs du bairro|0|L’imparfait décrit une habitude passée. Le mot bairro désigne un quartier.|Quando era criança, brincava aqui.=Quand j’étais enfant, je jouais ici.|O bairro era tranquilo.=Le quartier était calme.|Íamos a pé para a escola.=Nous allions à l’école à pied.|Havia poucas lojas.=Il y avait peu de boutiques.|Um dia, tudo mudou.=Un jour, tout a changé.
-Imprévus en route|1|Já avec le plus-que-parfait indique une action antérieure à une autre action passée.|Quando cheguei, o autocarro já tinha partido.=Quand je suis arrivé, le bus était déjà parti.|Tinha perdido o bilhete.=J’avais perdu le billet.|Tive de esperar duas horas.=J’ai dû attendre deux heures.|Por isso, liguei ao hotel.=J’ai donc appelé l’hôtel.|Acabei por chegar a tempo.=J’ai fini par arriver à temps.
-Défendre son avis|2|Acho que affirmatif appelle généralement l’indicatif. Não acho que prend souvent le subjonctif.|Acho que o curso é útil.=Je pense que le cours est utile.|Não acho que seja fácil.=Je ne pense pas que ce soit facile.|Na minha opinião, falta tempo.=À mon avis, le temps manque.|Concordo em parte.=Je suis en partie d’accord.|Podes dar um exemplo ?=Peux-tu donner un exemple ?
-Demander conseil|0|Sugiro que et é melhor que introduisent le subjonctif. Se fosse a ti introduit une hypothèse.|O que farias no meu lugar ?=Que ferais-tu à ma place ?|Se fosse a ti, esperava.=À ta place, j’attendrais.|Sugiro que fales com ela.=Je te suggère de lui parler.|É melhor que saias cedo.=Tu ferais mieux de partir tôt.|Vou pensar nisso.=Je vais y réfléchir.
-Entretien professionnel|3|Há suivi d’une durée avec un présent correspond souvent à « depuis ».|Trabalho nesta área há três anos.=Je travaille dans ce domaine depuis trois ans.|Candidatei-me a esta vaga.=J’ai postulé à ce poste.|Sei trabalhar em equipa.=Je sais travailler en équipe.|Gostaria de saber mais.=J’aimerais en savoir davantage.|Quando posso começar ?=Quand puis-je commencer ?
-Préparer un exposé|2|Para suivi de l’infinitif exprime un but. Para que introduit un verbe au subjonctif.|Antes de mais, agradeço a presença de todos.=Tout d’abord, je remercie tout le monde d’être présent.|Escolhemos este tema para mostrar o problema.=Nous avons choisi ce sujet pour montrer le problème.|Vou resumir para que todos percebam.=Je vais résumer pour que tout le monde comprenne.|Passemos ao segundo ponto.=Passons au deuxième point.|Há alguma pergunta ?=Y a-t-il une question ?
-Projets de week-end|1|Pour un événement futur après quando ou se, le portugais emploie souvent le futur du subjonctif.|Quando chegar, aviso.=Quand j’arriverai, je préviendrai.|Se tiver tempo, vou ao Mussulo.=Si j’ai le temps, j’irai à Mussulo.|Assim que puder, telefono.=Dès que je pourrai, je téléphonerai.|Se chover, ficamos em casa.=S’il pleut, nous restons à la maison.|Quem quiser pode vir.=Qui veut peut venir.
-Résoudre un malentendu|3|Le discours indirect au passé peut faire passer le présent à l’imparfait.|Disse que estava ocupado.=Il a dit qu’il était occupé.|Pensei que a entrega era hoje.=Je pensais que la livraison était aujourd’hui.|Não foi isso que eu quis dizer.=Ce n’est pas ce que je voulais dire.|Peço desculpa pela confusão.=Je m’excuse pour la confusion.|Vamos esclarecer a situação.=Clarifions la situation.
-Nuancer un désaccord|0|Embora appelle le subjonctif. Apesar de peut être suivi d’un infinitif personnel.|Embora concorde contigo, tenho dúvidas.=Bien que je sois d’accord avec toi, j’ai des doutes.|Apesar de termos pouco tempo, vale a pena tentar.=Même si nous avons peu de temps, cela vaut la peine d’essayer.|Não me parece que seja suficiente.=Cela ne me semble pas suffisant.|Até certo ponto, tens razão.=Dans une certaine mesure, tu as raison.|Ainda assim, prefiro esperar.=Malgré tout, je préfère attendre.
-Négocier un délai|3|Desde que signifie ici « à condition que » et exige le subjonctif.|Aceitamos, desde que revejam o prazo.=Nous acceptons à condition que vous revoyiez le délai.|Caso haja atrasos, avisaremos.=En cas de retard, nous préviendrons.|Seria possível antecipar a entrega ?=Serait-il possible d’avancer la livraison ?|Não podemos prescindir desta cláusula.=Nous ne pouvons pas nous passer de cette clause.|Ficou acordado que pagariam em prestações.=Il a été convenu qu’ils paieraient en plusieurs fois.
-Analyser des résultats|2|Os dados est une expression au pluriel. Les tournures impersonnelles permettent de distinguer une hypothèse d’un constat.|Os dados sugerem uma melhoria.=Les données suggèrent une amélioration.|É provável que haja outras causas.=Il est probable qu’il y ait d’autres causes.|Convém salientar que a amostra é pequena.=Il convient de souligner que l’échantillon est petit.|Não se pode excluir essa hipótese.=On ne peut pas exclure cette hypothèse.|Torna-se necessário repetir o estudo.=Il devient nécessaire de répéter l’étude.
-Regrets de voyage|1|Se tivesse suivi du participe passé exprime une condition passée non réalisée. Teria introduit sa conséquence.|Se tivesse sabido, teria reservado antes.=Si j’avais su, j’aurais réservé plus tôt.|Devia ter confirmado o horário.=J’aurais dû confirmer l’horaire.|Quem me dera ter ficado mais tempo !=Si seulement j’étais resté plus longtemps !|Por pouco não perdi o voo.=J’ai failli rater le vol.|Acabou por correr melhor do que esperava.=Cela s’est finalement mieux passé que prévu.
-Lire la presse|0|Le conditionnel peut rapporter une information non confirmée. Segundo indique la source.|Segundo o jornal, a obra foi suspensa.=Selon le journal, les travaux ont été suspendus.|A medida teria sido aprovada ontem.=La mesure aurait été approuvée hier.|Ainda não se sabe ao certo.=On ne sait pas encore avec certitude.|Tudo indica que haverá mudanças.=Tout indique qu’il y aura des changements.|Resta saber quem vai pagar.=Reste à savoir qui va payer.
-Courriel formel|3|Les formules de politesse écrites privilégient souvent la troisième personne. Em anexo signifie « en pièce jointe ».|Venho por este meio solicitar uma reunião.=Je vous écris pour solliciter une réunion.|Na sequência da nossa conversa, envio a proposta.=Suite à notre conversation, je vous envoie la proposition.|Segue em anexo o relatório.=Vous trouverez le rapport en pièce jointe.|Agradeço desde já a atenção dispensada.=Je vous remercie par avance de votre attention.|Fico a aguardar a sua resposta.=Je reste dans l’attente de votre réponse.
-Structures de l’argumentation|2|Por um lado est souvent associé à por outro lado. Logo introduit une déduction.|Por um lado, o custo diminuiu.=D’un côté, le coût a diminué.|Por outro lado, a procura aumentou.=De l’autre, la demande a augmenté.|Daí que seja preciso agir.=D’où la nécessité d’agir.|Isso não implica que todos concordem.=Cela n’implique pas que tout le monde soit d’accord.|Em suma, é preciso rever o plano.=En somme, il faut revoir le plan.
-Parler comme à Luanda|0|Bué et fixe sont familiers. En Angola, um kota peut désigner une personne plus âgée. Le registre dépend de la relation.|Havia bué de gente.=Il y avait énormément de monde.|A festa foi fixe.=La fête était sympa.|O kota deu-me um conselho.=L’aîné m’a donné un conseil.|Aquela música é uma boa onda.=Cette musique dégage une bonne énergie.|Num contexto formal, diria de outra maneira.=Dans un contexte formel, je le dirais autrement.
-Mes tout premiers mots|0|Commence par reconnaître les mots. Écoute-les si tu peux et répète-les doucement. Oui et non suffisent pour tes premières réponses.|Sim.=Oui.|Não.=Non.|Por favor.=S’il vous plaît.|Desculpa.=Excuse-moi.|Adeus !=Au revoir !
-Je salue et je remercie|0|Dis Olá à toute heure. Pour remercier, le locuteur emploie traditionnellement obrigado au masculin et obrigada au féminin.|Olá !=Salut !|Obrigado !=Merci ! (dit par un homme)|Obrigada !=Merci ! (dit par une femme)|De nada.=De rien.|Tudo bem ?=Ça va ?
-Compter jusqu’à cinq|0|Montre les quantités avec tes doigts. Um et dois deviennent uma et duas devant un nom féminin, comme duas mangas.|Um.=Un.|Dois.=Deux.|Três.=Trois.|Quatro.=Quatre.|Cinco.=Cinq.
-Les choses autour de moi|0|Montre un objet et dis son nom. A et o correspondent souvent à la et le, mais le genre peut changer entre les deux langues.|A água=L’eau|O pão=Le pain|A casa=La maison|O táxi=Le taxi|A rua=La rue
-Mes premières demandes|0|Associe quero à « je veux ». Ajoute por favor à la fin de ta demande pour être plus poli.|Quero pão.=Je veux du pain.|Quero água.=Je veux de l’eau.|Não quero.=Je ne veux pas.|Mais devagar !=Plus lentement !|Pode ajudar-me ?=Pouvez-vous m’aider ?
-Ma première conversation|0|Imagine que tu arrives à Luanda. Lis les cinq répliques à voix haute, puis essaie de répondre sans regarder.|Bom dia !=Bonjour !|Como estás ?=Comment vas-tu ?|Estou bem.=Je vais bien.|E tu ?=Et toi ?|Até logo !=À tout à l’heure !`
-    .split('\n')
-    .map((row, id) => {
-      const [title, g, note, ...lines] = row.split('|')
-      return {
-        id,
-        title,
-        g: +g,
-        note,
-        level: id >= 32 ? levels[0] : levels[1 + (id >> 3)],
-        items: lines.map((l, i) => {
-          const [pt, fr] = l.split('=')
-          return { key: id * 5 + i, id, pt: pt.replace(/ ([?!])/g, '$1'), fr }
-        }),
-      }
-    })
-const corpus = lessons.flatMap((l) => l.items)
 
-// Only explicit equivalents for translation. Word ordering stays literal.
-const alternatives = {
-  5: ['Como é que te chamas?', 'Qual é o teu nome?'],
-  6: ['Eu chamo-me Ana.', 'O meu nome é Ana.'],
-  7: ['Eu sou de Luanda.'],
-  9: ['Onde vives?', 'Onde é que moras?'],
-  10: ['Quanto é que custa?'],
-  11: ['São 100 kwanzas.', 'São cem Kz.'],
-  12: ['Eu quero duas mangas.'],
-  15: ['Onde é o banco?', 'Onde é que fica o banco?'],
-  17: ['Continue em frente.'],
-  20: ['Gostaria de água.', 'Eu queria água.'],
-  21: ['Eu gosto de funge.'],
-  22: ['Estou com fome.', 'Eu tenho fome.'],
-  23: ['A conta, se faz favor.'],
-  25: ['Não entendo.', 'Eu não percebo.'],
-  26: ['Pode repetir, por favor?'],
-  30: ['Eu sou técnico.'],
-  32: ['Eu estou no escritório.'],
-  38: ['Moramos em Benguela.'],
-  41: ['Quanto custa a corrida?'],
-  43: ['Tem lugar?'],
-  52: ['Tirei muitas fotos.'],
-  54: ['Voltei de comboio.'],
-  61: ['Quem está a falar?'],
-  64: ['Volto a ligar mais tarde.'],
-  67: ['Não posso hoje.'],
-  70: ['Posso experimentar isto?'],
-  77: ['Pode confirmar o horário?'],
-  78: ['Temos de adiar.'],
-  93: ['Concordo parcialmente.'],
-  99: ['Vou pensar sobre isso.'],
-  103: ['Gostaria de saber mais sobre isso.'],
-  104: ['Quando é que posso começar?'],
-  109: ['Há perguntas?', 'Alguma pergunta?'],
-  113: ['Se chover, vamos ficar em casa.'],
-  118: ['Peço desculpas pela confusão.'],
-  124: ['Mesmo assim, prefiro esperar.'],
-  132: ['É importante salientar que a amostra é pequena.'],
-  148: ['Agradeço antecipadamente a atenção dispensada.'],
-  154: ['Em resumo, é preciso rever o plano.'],
+// Published IDs and keys are permanent. Source order sets teaching order.
+// Entry fields: key, Portuguese, French, feedback, optional alternatives.
+const courseData = [
+  // Pré-A1
+  {
+    id: 32, level: "Pré-A1", g: 0,
+    title: "Mes tout premiers mots",
+    note: "Commence par reconnaître les mots. Écoute-les si tu peux et répète-les doucement. Oui et non suffisent pour tes premières réponses.",
+    entries: [
+      [160,"Sim.","Oui.","Sim confirme une réponse. Pour la nier, emploie não."],
+      [161,"Não.","Non.","Não suffit comme réponse négative. Devant un verbe, on dit par exemple não quero."],
+      [162,"Por favor.","S’il vous plaît.","Por favor peut précéder ou suivre une demande."],
+      [163,"Desculpa.","Excuse-moi.","Desculpa s’adresse ici à une personne que l’on tutoie."],
+      [164,"Adeus!","Au revoir !","Adeus sert à prendre congé."],
+    ],
+  },
+  {
+    id: 33, level: "Pré-A1", g: 0,
+    title: "Je salue et je remercie",
+    note: "Dis Olá à toute heure. Pour remercier, le locuteur emploie traditionnellement obrigado au masculin et obrigada au féminin.",
+    entries: [
+      [165,"Olá!","Salut !","Olá est une salutation sans indication d’heure."],
+      [166,"Obrigado!","Merci ! (dit par un homme)","La forme traditionnelle dépend de la personne qui remercie, ici un homme."],
+      [167,"Obrigada!","Merci ! (dit par une femme)","La forme traditionnelle dépend de la personne qui remercie, ici une femme."],
+      [168,"De nada.","De rien.","De nada répond à un remerciement."],
+      [169,"Tudo bem?","Ça va ?","Tudo bem est une question courante sans verbe exprimé."],
+    ],
+  },
+  {
+    id: 34, level: "Pré-A1", g: 0,
+    title: "Compter jusqu’à cinq",
+    note: "Montre les quantités avec tes doigts. Um et dois deviennent uma et duas devant un nom féminin, comme duas mangas.",
+    entries: [
+      [170,"Um.","Un.","Um devient uma devant un nom féminin."],
+      [171,"Dois.","Deux.","Dois devient duas devant un nom féminin."],
+      [172,"Três.","Trois.","Três garde la même forme au masculin et au féminin."],
+      [173,"Quatro.","Quatre.","Quatro ne varie pas selon le genre."],
+      [174,"Cinco.","Cinq.","Cinco ne varie pas selon le genre."],
+    ],
+  },
+  {
+    id: 35, level: "Pré-A1", g: 0,
+    title: "Les choses autour de moi",
+    note: "Montre un objet et dis son nom. A et o correspondent souvent à la et le, mais le genre peut changer entre les deux langues.",
+    entries: [
+      [175,"A água","L’eau","Água est féminin, d’où l’article a."],
+      [176,"O pão","Le pain","Pão est masculin, d’où l’article o."],
+      [177,"A casa","La maison","A précède ici le nom féminin casa."],
+      [178,"O táxi","Le taxi","Táxi est masculin, d’où l’article o."],
+      [179,"A rua","La rue","Rua est féminin, d’où l’article a."],
+    ],
+  },
+  {
+    id: 36, level: "Pré-A1", g: 0,
+    title: "Mes premières demandes",
+    note: "Associe quero à « je veux ». Ajoute por favor à la fin de ta demande pour être plus poli.",
+    entries: [
+      [180,"Quero pão.","Je veux du pain.","Quero est la forme de querer avec eu."],
+      [181,"Quero água.","Je veux de l’eau.","Água sans article désigne ici une quantité indéterminée."],
+      [182,"Não quero.","Je ne veux pas.","Não précède quero pour nier le souhait."],
+      [183,"Mais devagar!","Plus lentement !","Mais renforce l’adverbe devagar."],
+      [184,"Pode ajudar-me?","Pouvez-vous m’aider ?","Dans ajudar-me, me désigne la personne qui demande de l’aide."],
+    ],
+  },
+  {
+    id: 37, level: "Pré-A1", g: 0,
+    title: "Ma première conversation",
+    note: "Imagine que tu arrives à Luanda. Lis les cinq répliques à voix haute, puis essaie de répondre sans regarder.",
+    entries: [
+      [185,"Bom dia!","Bonjour !","Dia est masculin malgré le -a final. On dit donc bom dia."],
+      [186,"Como estás?","Comment vas-tu ?","Estás est la forme de estar avec tu. Elle sert ici à demander comment va quelqu’un."],
+      [187,"Estou bem.","Je vais bien.","Estou est la forme de estar avec eu. Bem décrit ici un état."],
+      [188,"E tu?","Et toi ?","E signifie « et ». Avec un accent, é est une forme du verbe ser."],
+      [189,"Até logo!","À tout à l’heure !","Até introduit ici un moment futur. Até logo signifie « à tout à l’heure »."],
+    ],
+  },
+  {
+    id: 38, level: "Pré-A1", g: 0,
+    title: "Compter de six à dix",
+    note: "Compte de un à cinq sur une main, puis de six à dix sur l’autre. Dis ensuite les nombres dans le désordre.",
+    entries: [
+      [190, "Seis.", "Six.", "Seis vient juste après cinco. Le s final fait partie du nombre."],
+      [191, "Sete.", "Sept.", "Sete commence comme seis mais se termine par une voyelle."],
+      [192, "Oito.", "Huit.", "Le groupe oi de oito se prononce en une seule syllabe, comme dans noite."],
+      [193, "Nove.", "Neuf.", "Nove indique ici le nombre 9. Pour un objet neuf, on dit novo ou nova."],
+      [194, "Dez.", "Dix.", "Dez se termine par z. Deux groupes de cinq font dez."],
+    ],
+  },
+  {
+    id: 39, level: "Pré-A1", g: 0,
+    title: "Je me présente",
+    note: "Écoute la présentation de Bia. Remplace ensuite Bia et Viana par ton prénom et ton lieu de résidence.",
+    entries: [
+      [195, "Eu sou a Bia.", "Je suis Bia.", "Eu signifie « je ». En portugais, on peut placer un article devant un prénom."],
+      [196, "Moro em Viana.", "J’habite à Viana.", "Devant Viana, em indique le lieu où l’on habite."],
+      [197, "Falo francês.", "Je parle français.", "Falo signifie « je parle ». Le nom de la langue commence par une minuscule."],
+      [198, "Falo um pouco de português.", "Je parle un peu portugais.", "Um pouco de indique une petite quantité. Garde de devant português."],
+      [199, "E você?", "Et vous ?", "Você s’adresse ici à une seule personne. Pour plusieurs personnes, on dit vocês."],
+    ],
+  },
+  {
+    id: 40, level: "Pré-A1", g: 0,
+    title: "Ma famille en photo",
+    note: "Montre une photo de famille et nomme chaque personne. Répète le petit mot o ou a avec le nom.",
+    entries: [
+      [200, "O pai", "Le père", "Pai désigne le père. Le i final se prononce avec le a."],
+      [201, "A mãe", "La mère", "Le signe au-dessus du a de mãe indique un son nasal."],
+      [202, "O irmão", "Le frère", "Irmão se termine par le son nasal ão. Le mot commence par i."],
+      [203, "A irmã", "La sœur", "Pour passer de irmão à irmã, écoute la différence entre ão et ã."],
+      [204, "A avó", "La grand-mère", "Avó avec un ó ouvert désigne la grand-mère. Avô avec ô désigne le grand-père."],
+    ],
+  },
+  {
+    id: 41, level: "Pré-A1", g: 2,
+    title: "Dans mon sac",
+    note: "Sors un objet de ton sac quand tu entends son nom. Puis cache-le et essaie de le nommer.",
+    entries: [
+      [205, "O livro", "Le livre", "Livro désigne un livre. O est l’article masculin singulier."],
+      [206, "O caderno", "Le cahier", "On écrit dans un caderno. Ne le confonds pas avec le livro que tu lis."],
+      [207, "A caneta", "Le stylo", "Caneta est féminin en portugais, même si « stylo » est masculin."],
+      [208, "O lápis", "Le crayon", "Lápis garde son s au singulier. O lápis désigne un seul crayon."],
+      [209, "A mochila", "Le sac à dos", "Dans mochila, ch se prononce comme dans le mot français « chat »."],
+    ],
+  },
+  {
+    id: 42, level: "Pré-A1", g: 0,
+    title: "À midi à Luanda",
+    note: "Imagine ton assiette du midi. Montre ou dessine les aliments que tu reconnais.",
+    entries: [
+      [210, "O arroz", "Le riz", "Arroz commence par a mais prend l’article masculin o."],
+      [211, "O feijão", "Les haricots", "Feijão au singulier peut désigner les haricots servis dans un plat."],
+      [212, "O peixe", "Le poisson", "Dans peixe, le x se prononce comme le ch français."],
+      [213, "O frango", "Le poulet", "Frango désigne ici le poulet que l’on mange. Le groupe an est nasal."],
+      [214, "O funge", "Le funge", "Le funge est une pâte à base de farine de manioc ou de maïs. En Angola, on le sert souvent avec une sauce."],
+    ],
+  },
+  {
+    id: 43, level: "Pré-A1", g: 0,
+    title: "Je compte au marché",
+    note: "Au marché, montre la quantité avec les doigts et répète le groupe entier. Écoute surtout um, uma, dois et duas.",
+    entries: [
+      [215, "Uma banana", "Une banane", "Uma accompagne le nom féminin banana."],
+      [216, "Duas laranjas", "Deux oranges", "Devant laranjas, féminin pluriel, on dit duas et non dois."],
+      [217, "Um tomate", "Une tomate", "Tomate est masculin en portugais. On dit um tomate."],
+      [218, "Dois pães", "Deux pains", "Le pluriel de pão est pães. Dois accompagne ce nom masculin."],
+      [219, "Três ovos", "Trois œufs", "Três reste identique au masculin et au féminin. Ovo prend un s au pluriel."],
+    ],
+  },
+  {
+    id: 44, level: "Pré-A1", g: 0,
+    title: "Je reconnais les montants",
+    note: "Imagine cinq étiquettes en kwanzas. Associe chaque montant entendu à son écriture en chiffres.",
+    entries: [
+      [220, "Dez kwanzas.", "Dix kwanzas.", "Dez correspond à 10. Après dez, kwanza prend un s."],
+      [221, "Vinte kwanzas.", "Vingt kwanzas.", "Vinte correspond à 20, soit deux groupes de dix."],
+      [222, "Cinquenta kwanzas.", "Cinquante kwanzas.", "Cinquenta correspond à 50. Ne le confonds pas avec cinco, qui vaut 5."],
+      [223, "Cem kwanzas.", "Cent kwanzas.", "Pour 100 exactement devant un nom, on emploie cem."],
+      [224, "Mil kwanzas.", "Mille kwanzas.", "Mil correspond à 1 000. On dit simplement mil kwanzas, sans um."],
+    ],
+  },
+  {
+    id: 45, level: "Pré-A1", g: 0,
+    title: "Un achat au marché",
+    note: "Joue les deux rôles. Le client choisit du pain, demande le prix puis paie. Les montants de ce dialogue sont fictifs.",
+    entries: [
+      [225, "Quero dois pães.", "Je veux deux pains.", "Quero indique ce que tu veux acheter. Deux pains se dit dois pães."],
+      [226, "Quanto é?", "Ça fait combien ?", "Au moment de payer, quanto é demande le montant total."],
+      [227, "São cinquenta kwanzas.", "Ça fait cinquante kwanzas.", "São est la forme plurielle de ser. Elle accompagne ici cinquenta kwanzas."],
+      [228, "Aqui tem.", "Tenez.", "On peut dire aqui tem en tendant de l’argent ou un objet à quelqu’un."],
+      [229, "É tudo.", "C’est tout.", "Tudo signifie « tout ». Cette réponse indique que ta commande est terminée."],
+    ],
+  },
+  {
+    id: 46, level: "Pré-A1", g: 1,
+    title: "Je me repère",
+    note: "Place ton sac près de toi, puis plus loin. Montre ensuite la gauche et la droite en répétant les expressions.",
+    entries: [
+      [230, "Aqui.", "Ici.", "Aqui désigne un endroit proche de la personne qui parle."],
+      [231, "Ali.", "Là-bas.", "Ali permet de montrer un endroit plus éloigné, souvent visible."],
+      [232, "À esquerda.", "À gauche.", "Esquerda signifie « gauche ». Le premier à indique ici la direction."],
+      [233, "À direita.", "À droite.", "Direita indique le côté droit. Ne la confonds pas avec esquerda."],
+      [234, "Em frente.", "Tout droit.", "Pour indiquer le chemin, em frente signifie « tout droit ». Les deux mots restent séparés."],
+    ],
+  },
+  {
+    id: 47, level: "Pré-A1", g: 1,
+    title: "En candongueiro à Luanda",
+    note: "Un candongueiro est un taxi collectif. Imagine que tu attends à un arrêt et que tu veux aller au centre.",
+    entries: [
+      [235, "A paragem", "L’arrêt", "Paragem est féminin. C’est le lieu où tu attends le transport."],
+      [236, "Vai para o centro?", "Vous allez au centre ?", "Vai est une forme de ir. Para introduit la destination."],
+      [237, "Posso entrar?", "Je peux monter ?", "Entrar signifie « entrer ». Ici, il s’agit de monter dans le véhicule."],
+      [238, "Uma pessoa.", "Une personne.", "Pessoa est toujours féminin, quelle que soit la personne qui voyage."],
+      [239, "Fico aqui.", "Je descends ici.", "Dans un taxi collectif, fico aqui signale que tu souhaites descendre à cet endroit."],
+    ],
+  },
+  {
+    id: 48, level: "Pré-A1", g: 3,
+    title: "Quand se retrouver ?",
+    note: "Un collègue propose un rendez-vous. Montre sur un calendrier ou une horloge quand tu es disponible.",
+    entries: [
+      [240, "Hoje.", "Aujourd’hui.", "Hoje désigne le jour où tu parles. Son h initial est muet."],
+      [241, "Amanhã.", "Demain.", "Amanhã en un mot signifie « demain ». A manhã en deux mots signifie « le matin »."],
+      [242, "Agora.", "Maintenant.", "Agora indique le moment où tu parles, plutôt que la journée entière."],
+      [243, "Mais tarde.", "Plus tard.", "Mais devant tarde donne « plus tard ». À tarde signifie « l’après-midi »."],
+      [244, "Às oito.", "À huit heures.", "Às précède ici une heure au pluriel. On peut omettre horas."],
+    ],
+  },
+  {
+    id: 49, level: "Pré-A1", g: 3,
+    title: "Mon premier appel",
+    note: "Imagine un appel avec une collègue. Lis une réplique, fais une pause et laisse l’autre personne répondre.",
+    entries: [
+      [245, "Estou?", "Allô ?", "Au téléphone, estou peut servir à répondre à un appel en portugais."],
+      [246, "É a Ana?", "C’est Ana ?", "La voix monte à la fin pour demander si Ana est à l’appareil."],
+      [247, "Sou eu.", "C’est moi.", "Le portugais emploie sou, la forme de ser qui va avec eu."],
+      [248, "Não ouço bem.", "Je n’entends pas bien.", "Ouço signifie « j’entends ». Le ç devant o se prononce comme un s."],
+      [249, "Até já!", "À tout de suite !", "Até já annonce que vous allez bientôt vous retrouver ou vous reparler."],
+    ],
+  },
+  {
+    id: 50, level: "Pré-A1", g: 2,
+    title: "Quand je ne comprends pas",
+    note: "Imagine que la personne en face de toi parle trop vite. Choisis une phrase pour lui demander de t’aider.",
+    entries: [
+      [250, "Não sei.", "Je ne sais pas.", "Sei vient de saber. Place não avant le verbe pour dire que tu ne sais pas."],
+      [251, "Não entendi.", "Je n’ai pas compris.", "Entendi indique ce que tu as compris à l’instant. Não inverse le sens."],
+      [252, "Outra vez, por favor.", "Encore une fois, s’il vous plaît.", "Outra vez demande une répétition. Por favor rend la demande plus polie."],
+      [253, "Pode escrever?", "Pouvez-vous écrire ?", "Après pode, garde le verbe à l’infinitif, ici escrever."],
+      [254, "O que significa?", "Qu’est-ce que ça veut dire ?", "O que sert à demander « quoi ». Significa permet de demander le sens d’un mot."],
+    ],
+  },
+  {
+    id: 51, level: "Pré-A1", g: 2,
+    title: "Ma première visite à l’école",
+    note: "À l’entrée d’une école de Luanda, salue la personne, présente-toi et cherche ta salle. Rejoue ensuite la scène sans lire.",
+    entries: [
+      [255, "Boa tarde, professora!", "Bonjour, Madame la professeure !", "Boa tarde se dit l’après-midi. Professora désigne une enseignante."],
+      [256, "Chamo-me Rui.", "Je m’appelle Rui.", "Dans chamo-me, le pronom me vient après le verbe et s’écrit avec un trait d’union."],
+      [257, "Onde é a sala dois?", "Où est la salle numéro deux ?", "Onde demande le lieu. Dois désigne ici le numéro de la salle."],
+      [258, "É ali à direita.", "C’est là-bas à droite.", "Ali indique le lieu. À direita précise de quel côté regarder."],
+      [259, "Muito obrigado, professora!", "Merci beaucoup, Madame la professeure !", "Rui dit obrigado parce que c’est lui qui remercie. Muito renforce le remerciement."],
+    ],
+  },
+  // A1
+  {
+    id: 0, level: "A1", g: 0,
+    title: "Saluer à Luanda",
+    note: "Bom dia se dit le matin. Boa noite sert aussi à prendre congé le soir.",
+    entries: [
+      [0,"Olá!","Salut !","Olá s’emploie à toute heure."],
+      [1,"Bom dia!","Bonjour !","Dia est masculin, d’où bom."],
+      [2,"Boa tarde!","Bon après-midi !","Tarde est féminin, d’où boa."],
+      [3,"Boa noite!","Bonsoir !","Boa noite sert aussi à prendre congé."],
+      [4,"Até amanhã!","À demain !","Até marque ici le prochain rendez-vous."],
+    ],
+  },
+  {
+    id: 1, level: "A1", g: 0,
+    title: "Faire connaissance",
+    note: "Chamo-me signifie littéralement « je m’appelle ». Le pronom sujet est souvent omis.",
+    entries: [
+      [5,"Como te chamas?","Comment t’appelles-tu ?","Avec tu, chamar prend la terminaison -as. Le pronom te se place avant le verbe après como.",["Como é que te chamas?","Qual é o teu nome?"]],
+      [6,"Chamo-me Ana.","Je m’appelle Ana.","Dans chamo-me, le pronom suit le verbe affirmatif.",["Eu chamo-me Ana.","O meu nome é Ana."]],
+      [7,"Sou de Luanda.","Je suis de Luanda.","Sou de indique l’origine.",["Eu sou de Luanda."]],
+      [8,"Muito prazer!","Enchanté !","Muito renforce le nom prazer."],
+      [9,"Onde moras?","Où habites-tu ?","Onde demande le lieu. Avec tu, morar devient moras.",["Onde vives?","Onde é que moras?"]],
+    ],
+  },
+  {
+    id: 2, level: "A1", g: 0,
+    title: "Au marché",
+    note: "Dis quanto custa pour un article et quanto custam pour plusieurs. La monnaie angolaise est le kwanza.",
+    entries: [
+      [10,"Quanto custa?","Combien ça coûte ?","Quanto interroge sur le prix au singulier.",["Quanto é que custa?"]],
+      [11,"São cem kwanzas.","Ça fait cent kwanzas.","São s’accorde ici avec le montant au pluriel.",["São 100 kwanzas.","São cem Kz."]],
+      [12,"Quero duas mangas.","Je veux deux mangues.","Manga est féminin. Deux se traduit donc par duas et non dois.",["Eu quero duas mangas."]],
+      [13,"Tem troco?","Vous avez de la monnaie ?","Tem peut s’adresser poliment à une personne."],
+      [14,"É muito caro.","C’est très cher.","Muito renforce caro et reste invariable."],
+    ],
+  },
+  {
+    id: 3, level: "A1", g: 1,
+    title: "En ville",
+    note: "Ficar sert à situer un lieu. À est la contraction de a et a.",
+    entries: [
+      [15,"Onde fica o banco?","Où se trouve la banque ?","Ficar situe un lieu fixe.",["Onde é o banco?","Onde é que fica o banco?"]],
+      [16,"Vire à esquerda.","Tournez à gauche.","Vire est un impératif de politesse de virar."],
+      [17,"Siga em frente.","Continuez tout droit.","Siga vient de seguir et donne une direction.",["Continue em frente."]],
+      [18,"É perto daqui.","C’est près d’ici.","Daqui réunit de et aqui."],
+      [19,"Fica à direita.","C’est à droite.","À réunit la préposition a et l’article a."],
+    ],
+  },
+  {
+    id: 4, level: "A1", g: 1,
+    title: "À table",
+    note: "En Angola, le funge est une pâte à base de farine de manioc ou de maïs. Queria adoucit une demande.",
+    entries: [
+      [20,"Queria água.","Je voudrais de l’eau.","Queria est un imparfait de politesse, comme « je voudrais ».",["Gostaria de água.","Eu queria água."]],
+      [21,"Gosto de funge.","J’aime le funge.","Gostar se construit avec de.",["Eu gosto de funge."]],
+      [22,"Tenho fome.","J’ai faim.","Ter fome correspond à « avoir faim ». Tenho est la forme de ter avec eu.",["Estou com fome.","Eu tenho fome."]],
+      [23,"A conta, por favor.","L’addition, s’il vous plaît.","Por favor peut suivre la demande.",["A conta, se faz favor."]],
+      [24,"Está delicioso!","C’est délicieux !","Está exprime ici une appréciation du plat."],
+    ],
+  },
+  {
+    id: 5, level: "A1", g: 2,
+    title: "En classe",
+    note: "Pode introduit une demande polie. Dans une phrase négative, não précède le verbe.",
+    entries: [
+      [25,"Não percebo.","Je ne comprends pas.","La négation não précède le verbe percebo, comme dans não entendo.",["Não entendo.","Eu não percebo."]],
+      [26,"Pode repetir?","Pouvez-vous répéter ?","Pode précède un infinitif sans préposition.",["Pode repetir, por favor?"]],
+      [27,"Tenho uma dúvida.","J’ai une question.","Tenho vient de ter. Dúvida est féminin."],
+      [28,"Como se escreve?","Comment ça s’écrit ?","Se donne ici un sens général, comme « on »."],
+      [29,"Abra o livro.","Ouvrez le livre.","Abra est un impératif de politesse de abrir."],
+    ],
+  },
+  {
+    id: 6, level: "A1", g: 3,
+    title: "Premier emploi",
+    note: "Ser décrit la profession. Estar indique ici une présence temporaire.",
+    entries: [
+      [30,"Sou técnico.","Je suis technicien.","Ser introduit la profession sans article ici.",["Eu sou técnico."]],
+      [31,"Trabalho aqui.","Je travaille ici.","La terminaison -o de trabalho indique eu."],
+      [32,"Estou no escritório.","Je suis au bureau.","No réunit em et o.",["Eu estou no escritório."]],
+      [33,"O chefe chegou.","Le responsable est arrivé.","Chegou indique une arrivée achevée."],
+      [34,"A reunião começa agora.","La réunion commence maintenant.","Começa s’accorde avec reunião au singulier."],
+    ],
+  },
+  {
+    id: 7, level: "A1", g: 0,
+    title: "Les proches",
+    note: "Le possessif s’accorde avec le nom qui suit. Minha est féminin et meu masculin.",
+    entries: [
+      [35,"Esta é a minha mãe.","Voici ma mère.","Esta et minha s’accordent avec mãe."],
+      [36,"O meu irmão estuda.","Mon frère étudie.","Meu s’accorde avec irmão, pas avec la personne qui parle."],
+      [37,"Tenho duas irmãs.","J’ai deux sœurs.","Irmãs est féminin pluriel. Le nombre dois devient duas."],
+      [38,"Vivemos em Benguela.","Nous habitons à Benguela.","La terminaison -emos de vivemos indique nós.",["Moramos em Benguela."]],
+      [39,"O meu pai cozinha.","Mon père cuisine.","Cozinha est ici un verbe et non le nom « cuisine »."],
+    ],
+  },
+  {
+    id: 52, level: "A1", g: 0,
+    title: "Mes coordonnées",
+    note: "Présente-toi à un voisin. Remplace les indications par les tiennes et invente un numéro pour t’entraîner.",
+    entries: [
+      [260, "Tenho vinte anos.", "J’ai vingt ans.", "En portugais aussi, on emploie avoir pour l’âge. Tenho vient de ter.", ["Eu tenho vinte anos."]],
+      [261, "Sou de Cabinda.", "Je viens de Cabinda.", "Ser de indique ici l’origine et non un déplacement.", ["Eu sou de Cabinda."]],
+      [262, "Vivo no Kilamba.", "J’habite à Kilamba.", "No réunit em et o devant Kilamba.", ["Moro no Kilamba."]],
+      [263, "A minha rua é pequena.", "Ma rue est petite.", "Pequena prend un a pour s’accorder avec rua.", ["Minha rua é pequena."]],
+      [264, "Qual é o teu número?", "Quel est ton numéro ?", "Qual sert à demander une information précise, comme un numéro.", ["Qual é o teu número de telefone?"]],
+    ],
+  },
+  {
+    id: 53, level: "A1", g: 0,
+    title: "Chez moi",
+    note: "Fais visiter une maison. Montre une pièce ou un objet à chaque phrase.",
+    entries: [
+      [265, "Esta é a sala.", "Voici le salon.", "Esta reprend le nom féminin sala, ici la pièce où l’on reçoit."],
+      [266, "Há dois quartos.", "Il y a deux chambres.", "Há reste au singulier même devant dois quartos."],
+      [267, "A cozinha fica aqui.", "La cuisine est ici.", "Ficar indique l’emplacement d’une pièce.", ["A cozinha é aqui."]],
+      [268, "A porta está aberta.", "La porte est ouverte.", "Está décrit un état qui peut changer. Aberta s’accorde avec porta."],
+      [269, "O quintal é grande.", "La cour est grande.", "Quintal désigne ici une cour derrière ou autour de la maison."],
+    ],
+  },
+  {
+    id: 54, level: "A1", g: 0,
+    title: "Où sont mes affaires ?",
+    note: "Pose une clé et un livre sur une table. Change leur place et décris ce que tu vois.",
+    entries: [
+      [270, "Onde está a chave?", "Où est la clé ?", "On utilise estar pour localiser un objet que l’on peut déplacer.", ["Onde é que está a chave?"]],
+      [271, "Está na mesa.", "C’est sur la table.", "Na peut signifier « sur la » quand un objet repose sur une surface.", ["Está em cima da mesa."]],
+      [272, "O livro está no chão.", "Le livre est par terre.", "Chão désigne le sol. No associe em et o."],
+      [273, "A mala está vazia.", "Le sac est vide.", "Vazia est le féminin de vazio et s’accorde avec mala."],
+      [274, "Os óculos estão aqui.", "Les lunettes sont ici.", "Óculos est au pluriel. On choisit estão au lieu de está."],
+    ],
+  },
+  {
+    id: 55, level: "A1", g: 0,
+    title: "Mon petit déjeuner",
+    note: "Compose un petit déjeuner et demande à une autre personne ce qu’elle préfère.",
+    entries: [
+      [275, "Tomo o pequeno-almoço cedo.", "Je prends le petit déjeuner tôt.", "Cedo indique que l’action a lieu de bonne heure.", ["Tomo pequeno-almoço cedo."]],
+      [276, "Bebo chá sem açúcar.", "Je bois du thé sans sucre.", "Sem indique l’absence. Avec du sucre se dit com açúcar.", ["Eu bebo chá sem açúcar."]],
+      [277, "Queres leite?", "Tu veux du lait ?", "Queres est la forme de querer avec tu.", ["Tu queres leite?"]],
+      [278, "Prefiro café.", "Je préfère le café.", "Prefiro est la première personne de preferir.", ["Eu prefiro café."]],
+      [279, "O pão está quente.", "Le pain est chaud.", "Quente garde la même forme avec pão et avec água."],
+    ],
+  },
+  {
+    id: 56, level: "A1", g: 0,
+    title: "À la boutique du quartier",
+    note: "À Luanda, une cantina peut être une petite boutique. Demande un produit et vérifie la monnaie.",
+    entries: [
+      [280, "Tem sabão?", "Vous avez du savon ?", "Sabão sert à laver. Ne confonds pas ce mot avec sopa, la soupe."],
+      [281, "Quero um saco de arroz.", "Je veux un sac de riz.", "De relie le contenant saco à son contenu arroz.", ["Eu quero um saco de arroz."]],
+      [282, "Quanto custa o óleo?", "Combien coûte l’huile ?", "Óleo commence par une voyelle et garde l’article o.", ["Quanto é que custa o óleo?"]],
+      [283, "Pago em dinheiro.", "Je paie en espèces.", "Em dinheiro indique le moyen de paiement.", ["Vou pagar em dinheiro."]],
+      [284, "Falta o troco.", "Il manque la monnaie.", "Troco est la somme que le vendeur doit rendre."],
+    ],
+  },
+  {
+    id: 57, level: "A1", g: 0,
+    title: "Une partie de football",
+    note: "Propose une partie à un ami. Choisis ensemble le lieu et l’heure.",
+    entries: [
+      [285, "Gostas de futebol?", "Tu aimes le football ?", "En portugais, gostar demande la préposition de.", ["Tu gostas de futebol?"]],
+      [286, "Vamos jogar hoje?", "On joue aujourd’hui ?", "Vamos suivi d’un infinitif peut servir à faire une proposition."],
+      [287, "Tenho uma bola.", "J’ai un ballon.", "Bola est féminin, même si « ballon » est masculin.", ["Eu tenho uma bola."]],
+      [288, "O campo fica perto.", "Le terrain est tout près.", "Perto indique une courte distance.", ["O campo é perto."]],
+      [289, "Jogamos às cinco.", "Nous jouons à cinq heures.", "Jogamos se rapporte à nous. Às introduit l’heure du match.", ["Nós jogamos às cinco."]],
+    ],
+  },
+  {
+    id: 58, level: "A1", g: 1,
+    title: "À l’arrivée à Luanda",
+    note: "Cherche tes bagages à l’aéroport, puis la sortie. Répète la question avec le nom d’un autre lieu.",
+    entries: [
+      [290, "Chego hoje a Luanda.", "J’arrive aujourd’hui à Luanda.", "Chegar se construit ici avec a devant la ville.", ["Chego a Luanda hoje."]],
+      [291, "Este é o meu passaporte.", "Voici mon passeport.", "Este et meu sont masculins comme passaporte."],
+      [292, "A minha mala é azul.", "Ma valise est bleue.", "Azul ne change pas de forme au féminin.", ["Minha mala é azul."]],
+      [293, "Onde é a saída?", "Où est la sortie ?", "Dans saída, l’accent sur í sépare les sons a et i.", ["Onde fica a saída?"]],
+      [294, "O meu irmão espera por mim.", "Mon frère m’attend.", "Après por, « moi » se traduit par mim.", ["O meu irmão está à minha espera."]],
+    ],
+  },
+  {
+    id: 59, level: "A1", g: 1,
+    title: "À la gare routière",
+    note: "Au guichet, demande un billet pour Benguela et vérifie le départ.",
+    entries: [
+      [295, "Um bilhete para Benguela, por favor.", "Un billet pour Benguela, s’il vous plaît.", "Para introduit la destination du voyage."],
+      [296, "A que horas sai o autocarro?", "À quelle heure part le bus ?", "A que horas est au pluriel même quand on demande une seule heure.", ["A que horas parte o autocarro?"]],
+      [297, "Sai às nove.", "Il part à neuf heures.", "Sai vient de sair. Le sujet autocarro est déjà connu.", ["Parte às nove."]],
+      [298, "Há lugares livres?", "Il y a des places disponibles ?", "Livres s’accorde au pluriel avec lugares."],
+      [299, "Quero ir hoje.", "Je veux partir aujourd’hui.", "Après quero, le verbe ir reste à l’infinitif.", ["Quero partir hoje."]],
+    ],
+  },
+  {
+    id: 60, level: "A1", g: 1,
+    title: "Choisir le bon taxi",
+    note: "Demande le trajet avant de monter dans un taxi collectif à Luanda.",
+    entries: [
+      [300, "Vai para o Benfica?", "Vous allez à Benfica ?", "Ici, Benfica désigne un quartier. Para o marque la destination."],
+      [301, "Passa pelo mercado?", "Vous passez par le marché ?", "Pelo est la contraction de por et de o."],
+      [302, "Quanto pago até lá?", "Combien dois-je payer jusque-là ?", "Até lá marque la fin du trajet.", ["Quanto é que pago até lá?"]],
+      [303, "Somos três.", "Nous sommes trois.", "Somos correspond à nós, même quand ce pronom est absent.", ["Nós somos três."]],
+      [304, "Vou sair na próxima paragem.", "Je vais descendre au prochain arrêt.", "Próxima vient avant paragem et s’accorde avec ce nom.", ["Vou descer na próxima paragem."]],
+    ],
+  },
+  {
+    id: 61, level: "A1", g: 1,
+    title: "Retrouver un ami",
+    note: "Indique un point de rencontre facile à reconnaître. Imagine que ton ami ne voit pas encore le bâtiment.",
+    entries: [
+      [305, "Estou à porta do banco.", "Je suis à l’entrée de la banque.", "À porta de signifie « à l’entrée de ». Do réunit de et o.", ["Estou à entrada do banco."]],
+      [306, "Vês a ponte?", "Tu vois le pont ?", "Vês vient de ver. Ponte est féminin en portugais.", ["Tu vês a ponte?"]],
+      [307, "A loja fica ao lado.", "La boutique est à côté.", "Ao lado peut s’employer seul quand le repère est déjà connu.", ["A loja é mesmo ao lado."]],
+      [308, "Estou de camisa branca.", "Je porte une chemise blanche.", "Estar de peut décrire les vêtements que l’on porte.", ["Estou a usar uma camisa branca."]],
+      [309, "Já te vejo!", "Maintenant, je te vois !", "Já indique que la situation vient de changer. Te désigne ton ami."],
+    ],
+  },
+  {
+    id: 62, level: "A1", g: 1,
+    title: "À la pension",
+    note: "Demande une chambre pour une nuit. Vérifie le prix et les services.",
+    entries: [
+      [310, "Tem um quarto livre?", "Avez-vous une chambre libre ?", "Livre indique ici que la chambre est disponible.", ["Há um quarto livre?"]],
+      [311, "É para uma noite.", "C’est pour une nuit.", "Uma s’accorde avec noite, un nom féminin."],
+      [312, "Quanto custa por noite?", "Combien ça coûte par nuit ?", "Por indique ici le prix pour chaque nuit.", ["Qual é o preço por noite?"]],
+      [313, "Há água quente?", "Il y a de l’eau chaude ?", "Há sert à demander si quelque chose existe."],
+      [314, "Aqui está a chave.", "Voici la clé.", "Aqui está sert à présenter ou à remettre un objet."],
+    ],
+  },
+  {
+    id: 63, level: "A1", g: 1,
+    title: "Commander au restaurant",
+    note: "Commande un plat et une boisson. Indique aussi ce que tu ne veux pas.",
+    entries: [
+      [315, "O que há hoje?", "Qu’est-ce qu’il y a aujourd’hui ?", "O que demande une chose et há signifie « il y a ».", ["O que é que há hoje?"]],
+      [316, "Quero peixe com arroz.", "Je veux du poisson avec du riz.", "Com relie le plat principal à son accompagnement.", ["Eu quero peixe com arroz."]],
+      [317, "Sem gindungo, por favor.", "Sans piment, s’il vous plaît.", "En Angola, gindungo désigne un piment ou une préparation pimentée.", ["Sem picante, por favor."]],
+      [318, "Uma garrafa de água, por favor.", "Une bouteille d’eau, s’il vous plaît.", "Garrafa est féminin. De introduit la boisson."],
+      [319, "Posso pagar agora?", "Je peux payer maintenant ?", "Posso sert à demander la permission et précède pagar."],
+    ],
+  },
+  {
+    id: 64, level: "A1", g: 1,
+    title: "Une sortie à la plage",
+    note: "Prépare une sortie à la plage. Dis ce que tu emportes et décris le temps.",
+    entries: [
+      [320, "Hoje está calor.", "Il fait chaud aujourd’hui.", "Pour parler du temps, on peut dire está calor sans sujet exprimé.", ["Está calor hoje."]],
+      [321, "Levo uma toalha.", "J’emporte une serviette.", "Levo vient de levar, emporter quelque chose avec soi.", ["Eu levo uma toalha."]],
+      [322, "Tens água?", "Tu as de l’eau ?", "Tens correspond à tu. Tem correspond à ele ou ela.", ["Tu tens água?"]],
+      [323, "A praia está cheia.", "La plage est pleine de monde.", "Cheia au féminin s’accorde avec praia."],
+      [324, "Voltamos às quatro.", "Nous rentrons à quatre heures.", "La terminaison de voltamos indique que le groupe inclut celui qui parle.", ["Nós voltamos às quatro."]],
+    ],
+  },
+  {
+    id: 65, level: "A1", g: 1,
+    title: "Un objet perdu",
+    note: "Décris un objet perdu en donnant sa couleur et le dernier endroit où tu l’as vu.",
+    entries: [
+      [325, "Perdi o meu saco.", "J’ai perdu mon sac.", "Perdi indique une action passée et terminée.", ["Eu perdi o meu saco."]],
+      [326, "É preto e pequeno.", "Il est noir et petit.", "Les deux adjectifs prennent la forme masculine pour décrire saco."],
+      [327, "Tem o meu nome.", "Il porte mon nom.", "Tem a ici pour sujet le sac, et non la personne qui parle."],
+      [328, "Está no carro?", "Il est dans la voiture ?", "No indique ici l’intérieur du carro.", ["Está dentro do carro?"]],
+      [329, "Já encontrei o saco.", "J’ai retrouvé le sac.", "Já souligne que la recherche a abouti.", ["Encontrei o saco."]],
+    ],
+  },
+  {
+    id: 66, level: "A1", g: 2,
+    title: "Je m’inscris au cours",
+    note: "Au secrétariat, indique ton nom et demande le formulaire d’inscription.",
+    entries: [
+      [330, "Quero estudar português.", "Je veux étudier le portugais.", "Après quero, on utilise estudar à l’infinitif.", ["Eu quero estudar português."]],
+      [331, "O meu apelido é Silva.", "Mon nom de famille est Silva.", "Dans ce formulaire, apelido désigne le nom de famille.", ["O meu sobrenome é Silva."]],
+      [332, "Tenho o meu bilhete de identidade.", "J’ai ma carte d’identité.", "En Angola, on entend aussi les initiales BI pour bilhete de identidade.", ["Tenho o meu BI."]],
+      [333, "Onde assino?", "Où est-ce que je signe ?", "Assino est la forme de assinar avec eu.", ["Onde é que assino?"]],
+      [334, "Preciso de um formulário.", "J’ai besoin d’un formulaire.", "Precisar de exprime un besoin. Garde la préposition de.", ["Eu preciso de um formulário."]],
+    ],
+  },
+  {
+    id: 67, level: "A1", g: 2,
+    title: "Mon emploi du temps",
+    note: "Lis une semaine de cours à voix haute. Remplace les jours par ceux de ton emploi du temps.",
+    entries: [
+      [335, "Hoje é segunda-feira.", "Aujourd’hui, c’est lundi.", "Le nom du jour s’écrit en minuscules avec un trait d’union."],
+      [336, "Tenho aula de manhã.", "J’ai cours le matin.", "De manhã désigne le matin. Demain se dit amanhã.", ["De manhã tenho aula."]],
+      [337, "A aula começa às dez.", "Le cours commence à dix heures.", "Começa est au singulier parce que aula est singulier.", ["Às dez começa a aula."]],
+      [338, "Na quarta-feira não há aulas.", "Le mercredi, il n’y a pas cours.", "Não há est la forme négative de há.", ["Não há aulas na quarta-feira."]],
+      [339, "Estudo à noite.", "J’étudie le soir.", "À noite peut désigner le soir ou la nuit selon le contexte.", ["Eu estudo à noite."]],
+    ],
+  },
+  {
+    id: 68, level: "A1", g: 2,
+    title: "Dans la salle de cours",
+    note: "Écoute les consignes d’une enseignante qui parle à toute la classe. Mime chaque action.",
+    entries: [
+      [340, "Abram os livros.", "Ouvrez les livres.", "Abram s’adresse ici à plusieurs élèves."],
+      [341, "Leiam a frase.", "Lisez la phrase.", "Leiam est une consigne au pluriel du verbe ler."],
+      [342, "Escrevam a data.", "Écrivez la date.", "Escrevam vient de escrever. Data peut désigner le jour inscrit sur la page."],
+      [343, "Ouçam com atenção.", "Écoutez attentivement.", "Ouçam est une forme de ouvir. Com atenção signifie « avec attention ».", ["Escutem com atenção."]],
+      [344, "Fechem os cadernos.", "Fermez les cahiers.", "Fechem vient de fechar, le contraire de abrir."],
+    ],
+  },
+  {
+    id: 69, level: "A1", g: 2,
+    title: "Un peu de matériel",
+    note: "Demande du matériel à la personne assise à côté de toi et remercie-la.",
+    entries: [
+      [345, "Tens uma caneta?", "Tu as un stylo ?", "Uma convient à caneta, qui est féminin.", ["Tu tens uma caneta?"]],
+      [346, "Posso usar o teu lápis?", "Je peux utiliser ton crayon ?", "Teu s’accorde avec lápis et non avec la personne qui le possède.", ["Posso utilizar o teu lápis?"]],
+      [347, "Não tenho papel.", "Je n’ai pas de papier.", "Não se place devant tenho. On peut omettre l’article devant papel.", ["Eu não tenho papel."]],
+      [348, "Aqui tens a régua.", "Voici la règle.", "Aqui tens permet de tendre un objet à une personne que l’on tutoie."],
+      [349, "A borracha é tua?", "La gomme est à toi ?", "Tua au féminin reprend borracha.", ["Esta borracha é tua?"]],
+    ],
+  },
+  {
+    id: 70, level: "A1", g: 2,
+    title: "J’apprends un mot",
+    note: "Pose une question sur un mot que tu entends pour la première fois. Répète ensuite la réponse lentement.",
+    entries: [
+      [350, "Como se diz isto?", "Comment dit-on ceci ?", "Isto sert à désigner quelque chose près de toi sans le nommer.", ["Como é que se diz isto?"]],
+      [351, "Que letra é esta?", "Quelle est cette lettre ?", "Esta est féminin parce que letra l’est aussi.", ["Esta letra é qual?"]],
+      [352, "É com dois esses.", "Ça s’écrit avec deux s.", "Le nom de la lettre s est esse. Au pluriel, on écrit esses."],
+      [353, "Pode falar devagar?", "Pouvez-vous parler lentement ?", "Devagar indique la manière de parler.", ["Pode falar lentamente?"]],
+      [354, "Agora percebo.", "Maintenant, je comprends.", "Percebo peut signifier « je comprends » dans une conversation.", ["Agora entendo."]],
+    ],
+  },
+  {
+    id: 71, level: "A1", g: 2,
+    title: "À la bibliothèque",
+    note: "Cherche un livre, demande une place et renseigne-toi sur l’heure de fermeture.",
+    entries: [
+      [355, "Procuro um dicionário.", "Je cherche un dictionnaire.", "Procurar prend directement le nom de l’objet recherché.", ["Estou à procura de um dicionário."]],
+      [356, "Os livros estão ali.", "Les livres sont là-bas.", "Avec os livros, on emploie estão au pluriel."],
+      [357, "Este lugar está livre?", "Cette place est libre ?", "Este accompagne le nom masculin lugar.", ["Este lugar está disponível?"]],
+      [358, "Posso levar este livro?", "Je peux emporter ce livre ?", "Levar signifie ici emporter le livre avec soi."],
+      [359, "A biblioteca fecha às seis.", "La bibliothèque ferme à six heures.", "Fecha correspond à a biblioteca. Às seis indique l’heure."],
+    ],
+  },
+  {
+    id: 72, level: "A1", g: 2,
+    title: "Sur le campus de Luanda",
+    note: "Oriente une nouvelle étudiante sur le campus. Utilise les bâtiments comme points de repère.",
+    entries: [
+      [360, "Onde fica a secretaria?", "Où est le secrétariat ?", "Secretaria sans accent désigne le service. Secretária peut désigner une secrétaire.", ["Onde é a secretaria?"]],
+      [361, "É no primeiro andar.", "C’est au premier étage.", "Primeiro indique un rang. Il accompagne andar au masculin.", ["Fica no primeiro andar."]],
+      [362, "A cantina fica em frente.", "La cantine est en face.", "Ici, em frente situe un bâtiment par rapport à un autre.", ["A cantina é em frente."]],
+      [363, "A sala fica à esquerda.", "La salle est à gauche.", "À esquerda donne une indication de position.", ["A sala é à esquerda."]],
+      [364, "O jardim fica atrás da escola.", "Le jardin est derrière l’école.", "Atrás de devient atrás da devant a escola.", ["O jardim está atrás da escola."]],
+    ],
+  },
+  {
+    id: 73, level: "A1", g: 2,
+    title: "Étudier à deux",
+    note: "Propose une séance de travail. Répartissez la lecture et l’écriture entre vous.",
+    entries: [
+      [365, "Estudamos juntos?", "On étudie ensemble ?", "Juntos désigne ici deux garçons ou un groupe mixte.", ["Vamos estudar juntos?"]],
+      [366, "Eu leio o texto.", "Je lis le texte.", "Leio est la forme de ler avec eu.", ["Leio o texto."]],
+      [367, "Tu escreves as respostas.", "Tu écris les réponses.", "La terminaison de escreves indique tu.", ["Escreves as respostas."]],
+      [368, "Qual é a primeira pergunta?", "Quelle est la première question ?", "Primeira s’accorde au féminin avec pergunta."],
+      [369, "Vamos corrigir o exercício.", "Nous allons corriger l’exercice.", "Vamos suivi de corrigir indique une action prévue.", ["Nós vamos corrigir o exercício."]],
+    ],
+  },
+  {
+    id: 74, level: "A1", g: 2,
+    title: "Avant le contrôle",
+    note: "Demande la date du contrôle. Puis explique à ton camarade ce que tu dois encore faire.",
+    entries: [
+      [370, "A prova é amanhã.", "Le contrôle est demain.", "Prova désigne ici une évaluation scolaire.", ["O teste é amanhã."]],
+      [371, "Tenho de estudar.", "Je dois étudier.", "Ter de suivi d’un verbe indique une obligation.", ["Tenho que estudar."]],
+      [372, "Faltam duas páginas.", "Il reste deux pages.", "Faltam est au pluriel parce que duas páginas est le sujet.", ["Restam duas páginas."]],
+      [373, "Já sei a resposta.", "Je connais déjà la réponse.", "Saber s’emploie ici pour une information que l’on connaît.", ["Já conheço a resposta."]],
+      [374, "Estou pronto para a prova.", "Je suis prêt pour le contrôle.", "Un garçon dit pronto. Une fille dit pronta.", ["Estou pronto para o teste."]],
+    ],
+  },
+  {
+    id: 75, level: "A1", g: 3,
+    title: "Je parle de mon métier",
+    note: "Présente ton métier et ton lieu de travail. Remplace les professions par celles de tes proches.",
+    entries: [
+      [375, "Sou estudante.", "Je suis étudiant.", "Estudante garde la même forme pour une femme et pour un homme.", ["Eu sou estudante."]],
+      [376, "Trabalho numa loja.", "Je travaille dans une boutique.", "Numa réunit em et uma.", ["Eu trabalho numa loja."]],
+      [377, "A Ana é médica.", "Ana est médecin.", "Médica est la forme féminine de médico.", ["Ana é médica."]],
+      [378, "O Paulo é motorista.", "Paulo est chauffeur.", "Motorista peut désigner un homme malgré le a final.", ["Paulo é motorista."]],
+      [379, "Onde trabalhas?", "Où travailles-tu ?", "Trabalhas s’emploie avec tu. Onde demande le lieu.", ["Onde é que trabalhas?"]],
+    ],
+  },
+  {
+    id: 76, level: "A1", g: 3,
+    title: "Bienvenue dans l’équipe",
+    note: "Accueille une nouvelle collègue et présente-lui deux personnes de ton équipe.",
+    entries: [
+      [380, "Bem-vinda à equipa!", "Bienvenue dans l’équipe !", "Bienvenue à une femme se dit bem-vinda. À un homme, on dit bem-vindo."],
+      [381, "Este é o João.", "Voici João.", "Este sert à présenter un homme qui est près de toi.", ["Este é João."]],
+      [382, "Ela é a nossa chefe.", "C’est notre responsable.", "Nossa est féminin parce que la responsable présentée est une femme.", ["Ela é nossa chefe."]],
+      [383, "Somos cinco aqui.", "Nous sommes cinq ici.", "Cinco donne la taille du groupe. Aqui précise le lieu.", ["Aqui somos cinco."]],
+      [384, "Esta é a tua mesa.", "Voici ton bureau.", "Mesa désigne ici le meuble sur lequel tu travailles.", ["Esta é a tua secretária."]],
+    ],
+  },
+  {
+    id: 77, level: "A1", g: 3,
+    title: "Mes horaires de travail",
+    note: "Explique une journée de travail. Utilise ensuite tes propres heures d’arrivée et de départ.",
+    entries: [
+      [385, "Entro às sete.", "Je commence à sept heures.", "Entrar peut indiquer le début du travail.", ["Começo às sete."]],
+      [386, "Saio às três.", "Je termine à trois heures.", "Sair indique ici le moment de quitter le travail.", ["Termino às três."]],
+      [387, "Hoje trabalho em casa.", "Aujourd’hui, je travaille chez moi.", "Em casa signifie « chez soi » sans article.", ["Trabalho em casa hoje."]],
+      [388, "A pausa é ao meio-dia.", "La pause est à midi.", "Pour midi, on dit ao meio-dia et non às meio-dia.", ["O intervalo é ao meio-dia."]],
+      [389, "Não trabalho ao domingo.", "Je ne travaille pas le dimanche.", "Ao domingo indique une habitude qui revient le dimanche.", ["Não trabalho aos domingos."]],
+    ],
+  },
+  {
+    id: 78, level: "A1", g: 3,
+    title: "À l’accueil",
+    note: "Imagine ton arrivée dans une entreprise. Indique qui tu cherches et accepte de patienter.",
+    entries: [
+      [390, "Tenho uma reunião.", "J’ai une réunion.", "Reunião est féminin. On emploie donc uma.", ["Eu tenho uma reunião."]],
+      [391, "Procuro a senhora Maria.", "Je cherche Madame Maria.", "Senhora est un titre de politesse devant le prénom.", ["Estou à procura da senhora Maria."]],
+      [392, "Qual é o seu nome?", "Quel est votre nom ?", "Seu accompagne nome dans cette question polie.", ["Como se chama?"]],
+      [393, "Pode esperar aqui.", "Vous pouvez attendre ici.", "Dans cette affirmation, pode donne la permission d’attendre."],
+      [394, "Sente-se, por favor.", "Asseyez-vous, s’il vous plaît.", "Se est attaché à sente par un trait d’union dans cette consigne.", ["Por favor, sente-se."]],
+    ],
+  },
+  {
+    id: 79, level: "A1", g: 3,
+    title: "Au bureau",
+    note: "Identifie le matériel du bureau et dis ce qu’il manque pour travailler.",
+    entries: [
+      [395, "O computador está ligado.", "L’ordinateur est allumé.", "Ligado décrit ici un appareil en marche."],
+      [396, "O rato não funciona.", "La souris ne fonctionne pas.", "Devant un ordinateur, rato signifie « souris ».", ["O rato não está a funcionar."]],
+      [397, "A impressora está sem papel.", "Il n’y a plus de papier dans l’imprimante.", "Estar sem indique que quelque chose manque.", ["A impressora não tem papel."]],
+      [398, "Preciso de um cabo.", "J’ai besoin d’un câble.", "Cabo est masculin. Um indique un seul câble.", ["Eu preciso de um cabo."]],
+      [399, "O telefone está na mesa.", "Le téléphone est sur le bureau.", "Na mesa situe le téléphone sur le meuble.", ["O telefone está em cima da mesa."]],
+    ],
+  },
+  {
+    id: 80, level: "A1", g: 3,
+    title: "Une demande simple",
+    note: "Demande une petite faveur à un collègue. Écoute sa réponse et indique si tu peux attendre.",
+    entries: [
+      [400, "Podes ajudar-me?", "Tu peux m’aider ?", "Podes correspond à tu. Pode est plus formel dans une demande.", ["Podes dar-me uma ajuda?"]],
+      [401, "Preciso de ajuda.", "J’ai besoin d’aide.", "Ajuda est un nom dans cette phrase. Il suit de.", ["Eu preciso de ajuda."]],
+      [402, "Um minuto, por favor.", "Une minute, s’il vous plaît.", "Minuto est masculin. On dit um minuto."],
+      [403, "Agora não posso.", "Je ne peux pas maintenant.", "Não précède posso, même si agora passe en tête.", ["Não posso agora."]],
+      [404, "Posso esperar.", "Je peux attendre.", "Après posso, on garde la forme esperar.", ["Eu posso esperar."]],
+    ],
+  },
+  {
+    id: 81, level: "A1", g: 3,
+    title: "Envoyer un message",
+    note: "Prépare un court message pour un collègue. Précise le destinataire et vérifie la réception.",
+    entries: [
+      [405, "Qual é o teu e-mail?", "Quelle est ton adresse e-mail ?", "Teu marque le tutoiement. E-mail est masculin en portugais.", ["Qual é o teu endereço de e-mail?"]],
+      [406, "Envio a mensagem agora.", "J’envoie le message maintenant.", "Mensagem est féminin en portugais, contrairement au français.", ["Agora envio a mensagem."]],
+      [407, "O ficheiro é pequeno.", "Le fichier est petit.", "Ficheiro désigne ici un document numérique."],
+      [408, "Recebeste a mensagem?", "Tu as reçu le message ?", "La fin de recebeste indique une action passée avec tu.", ["Tu recebeste a mensagem?"]],
+      [409, "Já respondi.", "J’ai déjà répondu.", "Respondi vient de responder et indique une réponse déjà donnée.", ["Eu já respondi."]],
+    ],
+  },
+  {
+    id: 82, level: "A1", g: 3,
+    title: "Préparer la salle",
+    note: "Prépare une petite réunion. Compte les sièges et vérifie que tout est prêt.",
+    entries: [
+      [410, "A reunião é aqui.", "La réunion a lieu ici.", "Ser sert aussi à indiquer le lieu d’un événement.", ["A reunião tem lugar aqui."]],
+      [411, "Temos quatro cadeiras.", "Nous avons quatre chaises.", "Temos est la forme de ter avec nós.", ["Nós temos quatro cadeiras."]],
+      [412, "Falta uma cadeira.", "Il manque une chaise.", "Falta reste au singulier car il manque une seule chaise."],
+      [413, "A água está ali.", "L’eau est là-bas.", "Água commence par une voyelle mais conserve l’article a."],
+      [414, "Está tudo pronto.", "Tout est prêt.", "Avec tudo, l’adjectif prend ici la forme pronto.", ["Tudo está pronto."]],
+    ],
+  },
+  {
+    id: 83, level: "A1", g: 3,
+    title: "À la fin de la journée",
+    note: "Dis ce que tu as terminé et prends congé de tes collègues. Rejoue la scène à deux.",
+    entries: [
+      [415, "Terminei o trabalho.", "J’ai terminé le travail.", "Terminei indique une action achevée. Le verbe est terminar.", ["Acabei o trabalho."]],
+      [416, "O relatório está pronto.", "Le rapport est prêt.", "Pronto s’accorde avec relatório au masculin."],
+      [417, "Vou para casa.", "Je rentre chez moi.", "Pour dire que l’on rentre chez soi, on emploie para casa sans article.", ["Vou voltar para casa."]],
+      [418, "Até segunda-feira!", "À lundi !", "Até devant un jour sert à prendre congé jusqu’à ce jour.", ["Até segunda!"]],
+      [419, "Bom fim de semana!", "Bon week-end !", "Bom s’accorde avec fim, le premier nom du groupe fim de semana."],
+    ],
+  },
+  // A2
+  {
+    id: 8, level: "A2", g: 1,
+    title: "En candongueiro",
+    note: "À Luanda, un candongueiro est un taxi collectif. Descer signifie ici sortir du véhicule.",
+    entries: [
+      [40,"Este táxi vai ao centro?","Ce taxi va au centre ?","Ao réunit a et o devant centro."],
+      [41,"Quanto é a corrida?","Combien coûte la course ?","Quanto interroge sur le montant de la course.",["Quanto custa a corrida?"]],
+      [42,"Vou descer aqui.","Je vais descendre ici.","Vou suivi de descer exprime une intention."],
+      [43,"Há lugar?","Il reste de la place ?","Há indique ici une existence. Il reste au singulier même dans há lugares.",["Tem lugar?"]],
+      [44,"Pode parar ali?","Pouvez-vous vous arrêter là-bas ?","Ali désigne un lieu éloigné, contrairement à aqui."],
+    ],
+  },
+  {
+    id: 9, level: "A2", g: 0,
+    title: "Organiser sa journée",
+    note: "Às se place devant les heures au pluriel. Pour une heure, on dit à uma.",
+    entries: [
+      [45,"Acordo às seis.","Je me réveille à six heures.","Às précède une heure au pluriel."],
+      [46,"Saio de casa cedo.","Je quitte la maison tôt.","Sair de indique le lieu que l’on quitte."],
+      [47,"Almoço à uma.","Je déjeune à une heure.","À uma est au singulier, contrairement à às duas."],
+      [48,"Volto à tarde.","Je rentre l’après-midi.","À tarde situe l’action dans l’après-midi."],
+      [49,"Deito-me tarde.","Je me couche tard.","Dans deito-me, le pronom renvoie au sujet."],
+    ],
+  },
+  {
+    id: 10, level: "A2", g: 1,
+    title: "Hier à Lobito",
+    note: "Le pretérito perfeito portugais exprime une action achevée. Fui est une forme de ir ou de ser selon le contexte.",
+    entries: [
+      [50,"Ontem fui ao Lobito.","Hier je suis allé à Lobito.","Fui est ici le passé de ir. Ao réunit la préposition a et l’article o."],
+      [51,"Visitei a Restinga.","J’ai visité la Restinga.","Visitei indique une visite terminée."],
+      [52,"Tirei muitas fotografias.","J’ai pris beaucoup de photos.","Muitas s’accorde au féminin pluriel avec fotografias.",["Tirei muitas fotos."]],
+      [53,"Comi peixe grelhado.","J’ai mangé du poisson grillé.","Grelhado s’accorde avec peixe."],
+      [54,"Regressei de comboio.","Je suis rentré en train.","De introduit le moyen de transport sans article.",["Voltei de comboio."]],
+    ],
+  },
+  {
+    id: 11, level: "A2", g: 2,
+    title: "Sur le campus",
+    note: "Ir au présent suivi d’un infinitif exprime un projet proche.",
+    entries: [
+      [55,"Vou estudar amanhã.","Je vais étudier demain.","Vou suivi d’un infinitif annonce un projet."],
+      [56,"Vamos fazer um trabalho.","Nous allons faire un devoir.","Vamos indique que le locuteur s’inclut dans le groupe."],
+      [57,"A aula vai começar.","Le cours va commencer.","Vai est au singulier comme a aula."],
+      [58,"Vou pedir os apontamentos.","Je vais demander les notes de cours.","Pedir prend directement le nom de la chose demandée."],
+      [59,"Vais à biblioteca?","Tu vas à la bibliothèque ?","Vais correspond à tu. À réunit a et l’article a."],
+    ],
+  },
+  {
+    id: 12, level: "A2", g: 3,
+    title: "Au téléphone",
+    note: "Estar a suivi de l’infinitif décrit une action en cours. Telemóvel désigne un téléphone portable.",
+    entries: [
+      [60,"Estou a ligar de Luanda.","J’appelle de Luanda.","Estou a suivi de ligar décrit une action en cours."],
+      [61,"Quem fala?","Qui est à l’appareil ?","Quem appelle ici le verbe au singulier.",["Quem está a falar?"]],
+      [62,"A rede está fraca.","Le signal est faible.","Fraca s’accorde avec rede au féminin."],
+      [63,"Pode falar mais alto?","Pouvez-vous parler plus fort ?","Mais alto modifie la manière de parler."],
+      [64,"Ligo mais tarde.","Je rappellerai plus tard.","Ligo est un présent à valeur future grâce à mais tarde.",["Volto a ligar mais tarde."]],
+    ],
+  },
+  {
+    id: 13, level: "A2", g: 0,
+    title: "Inviter un ami",
+    note: "Queres est la forme de querer avec tu. Comigo signifie « avec moi ».",
+    entries: [
+      [65,"Queres sair comigo?","Tu veux sortir avec moi ?","Queres correspond à tu. Comigo signifie « avec moi »."],
+      [66,"Vamos à praia?","On va à la plage ?","Une question avec vamos peut servir d’invitation."],
+      [67,"Hoje não posso.","Aujourd’hui je ne peux pas.","Não précède le verbe conjugué posso.",["Não posso hoje."]],
+      [68,"Que tal sábado?","Et si on se voyait samedi ?","Que tal introduit une suggestion sans verbe exprimé."],
+      [69,"Fica combinado!","C’est entendu !","Fica combinado est une formule pour confirmer un accord."],
+    ],
+  },
+  {
+    id: 14, level: "A2", g: 0,
+    title: "En boutique",
+    note: "Mais… do que permet de comparer. Esta indique un objet proche de la personne qui parle.",
+    entries: [
+      [70,"Posso experimentar?","Je peux essayer ?","Posso est suivi directement de l’infinitif.",["Posso experimentar isto?"]],
+      [71,"Esta camisa é maior.","Cette chemise est plus grande.","Maior exprime déjà le comparatif de grande."],
+      [72,"Prefiro a azul.","Je préfère la bleue.","A remplace ici le nom féminin camisa devant azul."],
+      [73,"É mais barata do que a outra.","Elle est moins chère que l’autre.","Mais… do que relie les deux éléments comparés."],
+      [74,"Vou levar esta.","Je vais prendre celle-ci.","Esta reprend le nom féminin d’un objet proche."],
+    ],
+  },
+  {
+    id: 15, level: "A2", g: 3,
+    title: "Prendre rendez-vous",
+    note: "Podemos permet de faire une proposition. Adiar signifie reporter à plus tard.",
+    entries: [
+      [75,"Podemos marcar uma reunião?","Pouvons-nous fixer une réunion ?","Podemos suivi d’un infinitif propose une action commune."],
+      [76,"Estou livre na terça-feira.","Je suis libre mardi.","Na réunit em et a devant terça-feira."],
+      [77,"Pode confirmar a hora?","Pouvez-vous confirmer l’heure ?","Pode suivi d’un infinitif adoucit la demande.",["Pode confirmar o horário?"]],
+      [78,"Precisamos de adiar.","Nous devons reporter.","Precisar se construit ici avec de et un infinitif.",["Temos de adiar."]],
+      [79,"Até à próxima semana!","À la semaine prochaine !","Próxima s’accorde avec semana."],
+    ],
+  },
+  {
+    id: 84, level: "A2", g: 0,
+    title: "Ma matinée d’hier",
+    note: "Raconte trois actions dans l’ordre. Puis change l’heure du réveil.",
+    entries: [
+      [420, "Ontem acordei tarde.", "Hier, je me suis réveillé tard.", "Acordei situe le réveil dans le passé.", ["Acordei tarde ontem."]],
+      [421, "Não ouvi o alarme.", "Je n’ai pas entendu le réveil.", "Ouvi est le passé de ouvir avec eu.", ["Não ouvi o despertador."]],
+      [422, "Tomei um banho rápido.", "J’ai pris une douche rapide.", "Rápido décrit banho au masculin.", ["Tomei um duche rápido."]],
+      [423, "Saí sem comer.", "Je suis sorti sans manger.", "Après sem, comer reste à l’infinitif.", ["Saí sem ter comido."]],
+      [424, "Cheguei a horas.", "Je suis arrivé à l’heure.", "A horas veut dire « à temps », sans accent sur a.", ["Eu cheguei a horas."]],
+    ],
+  },
+  {
+    id: 85, level: "A2", g: 0,
+    title: "Partager les tâches",
+    note: "Décidez qui fait quoi à la maison. Propose un échange pour demain.",
+    entries: [
+      [425, "Hoje é a minha vez.", "Aujourd’hui, c’est mon tour.", "Vez est féminin en portugais.", ["Hoje é minha vez."]],
+      [426, "Eu lavo a loiça.", "Je fais la vaisselle.", "Lavar a loiça désigne toute la vaisselle.", ["Lavo a louça.", "Lavo a loiça."]],
+      [427, "Tu varres o quintal.", "Tu balaies la cour.", "Varres vient de varrer avec tu.", ["Varres o quintal."]],
+      [428, "Quem vai fazer o jantar?", "Qui va préparer le dîner ?", "Quem est suivi ici de vai au singulier.", ["Quem vai preparar o jantar?"]],
+      [429, "Amanhã trocamos.", "Demain, on échange.", "Amanhã donne au présent un sens futur.", ["Trocamos amanhã."]],
+    ],
+  },
+  {
+    id: 86, level: "A2", g: 0,
+    title: "Préparer la muamba",
+    note: "Lis les gestes de cuisine à voix haute. Donne les consignes à un ami.",
+    entries: [
+      [430, "Vamos fazer muamba de galinha.", "On va préparer de la muamba de poulet.", "De galinha précise le type de muamba.", ["Vamos preparar muamba de galinha."]],
+      [431, "Corta a cebola.", "Coupe l’oignon.", "Corta est une consigne adressée à tu."],
+      [432, "Lava bem os quiabos.", "Lave bien les gombos.", "Bem précise comment laver les légumes.", ["Lava os quiabos bem."]],
+      [433, "Põe a panela ao lume.", "Mets la casserole sur le feu.", "Põe est une forme de pôr.", ["Coloca a panela ao lume."]],
+      [434, "Ainda falta sal.", "Il manque encore du sel.", "Ainda indique que le manque persiste.", ["Falta sal ainda."]],
+    ],
+  },
+  {
+    id: 87, level: "A2", g: 0,
+    title: "Comparer les prix",
+    note: "Compare deux étals. Les montants servent uniquement à pratiquer.",
+    entries: [
+      [435, "Quanto custa o quilo?", "Combien coûte le kilo ?", "Quilo est la forme courte de quilograma.", ["Quanto é o quilo?"]],
+      [436, "Aqui custa menos.", "Ici, ça coûte moins cher.", "Menos réduit le prix exprimé par custa.", ["Aqui é mais barato."]],
+      [437, "Estas mangas são maiores.", "Ces mangues sont plus grosses.", "Maiores est le pluriel de maior."],
+      [438, "Só tenho mil kwanzas.", "Je n’ai que mille kwanzas.", "Só limite ici la somme disponible.", ["Tenho apenas mil kwanzas."]],
+      [439, "Levo meio quilo.", "Je prends un demi-kilo.", "Meio s’accorde avec quilo au masculin.", ["Vou levar meio quilo."]],
+    ],
+  },
+  {
+    id: 88, level: "A2", g: 0,
+    title: "Retourner un article",
+    note: "Explique pourquoi tu rapportes une chemise et propose une solution.",
+    entries: [
+      [440, "Comprei esta camisa ontem.", "J’ai acheté cette chemise hier.", "Comprei est le passé de comprar.", ["Ontem comprei esta camisa."]],
+      [441, "Fica-me apertada.", "Elle me serre.", "Me désigne la personne qui porte la chemise.", ["Está apertada em mim."]],
+      [442, "Posso trocar a camisa?", "Puis-je échanger la chemise ?", "Trocar signifie ici échanger un article.", ["Posso trocar esta camisa?"]],
+      [443, "Tem um tamanho maior?", "Vous avez une taille au-dessus ?", "Maior compare deux tailles.", ["Tem um número maior?"]],
+      [444, "Guardei o recibo.", "J’ai gardé le reçu.", "Guardei indique que le reçu a été conservé.", ["Eu guardei o recibo."]],
+    ],
+  },
+  {
+    id: 89, level: "A2", g: 0,
+    title: "Une visite en famille",
+    note: "Raconte une visite à un proche en utilisant trois verbes au passé.",
+    entries: [
+      [445, "No domingo visitei a minha tia.", "Dimanche, j’ai rendu visite à ma tante.", "Visitar prend directement la personne visitée.", ["Visitei a minha tia no domingo."]],
+      [446, "Ela mora no Huambo.", "Elle habite à Huambo.", "No accompagne ici le nom Huambo.", ["Ela vive no Huambo."]],
+      [447, "Levámos fruta para ela.", "Nous lui avons apporté des fruits.", "Levámos raconte une action passée. Fruta peut désigner plusieurs fruits.", ["Nós levámos fruta para ela."]],
+      [448, "Os meus primos chegaram depois.", "Mes cousins sont arrivés après.", "Chegaram indique plusieurs personnes au passé.", ["Os meus primos chegaram mais tarde."]],
+      [449, "Ficámos até à noite.", "Nous sommes restés jusqu’au soir.", "Até à marque la fin de la visite.", ["Nós ficámos até à noite."]],
+    ],
+  },
+  {
+    id: 90, level: "A2", g: 0,
+    title: "Chercher une maison",
+    note: "Pose les questions que tu aimerais poser avant de visiter une maison.",
+    entries: [
+      [450, "Procuro uma casa para arrendar.", "Je cherche une maison à louer.", "Para arrendar précise ce que tu souhaites faire.", ["Estou à procura de uma casa para arrendar."]],
+      [451, "Quanto é a renda mensal?", "Quel est le loyer mensuel ?", "Mensal veut dire « par mois ».", ["Qual é a renda mensal?"]],
+      [452, "A água está incluída?", "L’eau est comprise ?", "Incluída prend la marque du féminin avec água.", ["A água está incluída na renda?"]],
+      [453, "Fica longe da estrada?", "C’est loin de la route ?", "Longe de devient longe da devant estrada.", ["É longe da estrada?"]],
+      [454, "Posso visitar a casa amanhã?", "Je peux visiter la maison demain ?", "Amanhã peut aussi ouvrir la question.", ["Amanhã posso visitar a casa?"]],
+    ],
+  },
+  {
+    id: 91, level: "A2", g: 0,
+    title: "Un problème à la maison",
+    note: "Téléphone au propriétaire. Décris la panne et demande une visite.",
+    entries: [
+      [455, "A torneira está a pingar.", "Le robinet goutte.", "Estar a indique une action en cours.", ["A torneira pinga."]],
+      [456, "O chão está molhado.", "Le sol est mouillé.", "Molhado décrit l’état du sol."],
+      [457, "Isto começou ontem.", "Ça a commencé hier.", "Começou se rapporte ici à isto.", ["Começou ontem."]],
+      [458, "Já chamei o canalizador.", "J’ai déjà appelé le plombier.", "Já indique que l’appel a été fait."],
+      [459, "Pode vir esta tarde?", "Pouvez-vous venir cet après-midi ?", "Esta tarde se passe de préposition.", ["Pode vir hoje à tarde?"]],
+    ],
+  },
+  {
+    id: 92, level: "A2", g: 0,
+    title: "Organiser un anniversaire",
+    note: "Prépare une petite fête et répartis les achats avec un ami.",
+    entries: [
+      [460, "Faço anos no sábado.", "Mon anniversaire est samedi.", "Fazer anos signifie fêter son anniversaire.", ["O meu aniversário é no sábado."]],
+      [461, "Vou convidar seis amigos.", "Je vais inviter six amis.", "Vou suivi de convidar exprime un projet.", ["Vou chamar seis amigos."]],
+      [462, "Quem traz o bolo?", "Qui apporte le gâteau ?", "Traz vient de trazer, apporter vers le lieu prévu.", ["Quem vai trazer o bolo?"]],
+      [463, "Eu trato das bebidas.", "Je m’occupe des boissons.", "Tratar de devient tratar das devant bebidas.", ["Trato das bebidas."]],
+      [464, "A festa começa às cinco.", "La fête commence à cinq heures.", "Começa indique le début de la fête.", ["Às cinco começa a festa."]],
+    ],
+  },
+  {
+    id: 93, level: "A2", g: 0,
+    title: "Changer de programme",
+    note: "Décline une invitation sans fermer la porte. Propose une autre date.",
+    entries: [
+      [465, "Desculpa, estou ocupado.", "Désolé, je suis occupé.", "Un homme dit ocupado, une femme dit ocupada.", ["Desculpa, estou ocupado agora."]],
+      [466, "Não posso ir contigo.", "Je ne peux pas venir avec toi.", "Contigo correspond à com et à la personne tutoyée."],
+      [467, "Tenho de ficar em casa.", "Je dois rester chez moi.", "Ficar em casa signifie rester chez soi.", ["Tenho que ficar em casa."]],
+      [468, "Pode ser na sexta-feira?", "Vendredi, ça te va ?", "Pode ser propose ici une possibilité.", ["Pode ser sexta-feira?"]],
+      [469, "Combinamos a hora depois.", "On fixera l’heure plus tard.", "Depois reporte la décision à plus tard.", ["Depois combinamos a hora."]],
+    ],
+  },
+  {
+    id: 94, level: "A2", g: 1,
+    title: "Choisir un trajet",
+    note: "Compare deux moyens de transport pour aller de Luanda à Benguela.",
+    entries: [
+      [470, "Quero ir a Benguela.", "Je veux aller à Benguela.", "Ir a introduit ici une ville.", ["Eu quero ir a Benguela."]],
+      [471, "É melhor ir de avião?", "Vaut-il mieux prendre l’avion ?", "É melhor accepte un infinitif après lui.", ["É melhor viajar de avião?"]],
+      [472, "O autocarro é mais barato.", "Le bus est moins cher.", "Mais barato exprime un prix inférieur.", ["O autocarro custa menos."]],
+      [473, "Quanto tempo demora a viagem?", "Combien de temps dure le voyage ?", "Quanto tempo interroge sur la durée.", ["Quanto tempo dura a viagem?"]],
+      [474, "Prefiro viajar de dia.", "Je préfère voyager de jour.", "De dia s’oppose à de noite.", ["Prefiro viajar durante o dia."]],
+    ],
+  },
+  {
+    id: 95, level: "A2", g: 1,
+    title: "Réserver deux places",
+    note: "Demande deux billets et vérifie s’il reste des sièges voisins.",
+    entries: [
+      [475, "Queria dois bilhetes para amanhã.", "Je voudrais deux billets pour demain.", "Queria adoucit la demande.", ["Gostaria de dois bilhetes para amanhã."]],
+      [476, "Só de ida?", "Un aller simple ?", "Ida désigne le trajet vers la destination.", ["Apenas de ida?"]],
+      [477, "Ida e volta, por favor.", "Aller-retour, s’il vous plaît.", "Volta désigne le trajet du retour."],
+      [478, "Podemos ficar juntos?", "Pouvons-nous rester ensemble ?", "Juntos s’accorde avec le groupe qui voyage."],
+      [479, "A que horas é a partida?", "À quelle heure est le départ ?", "Partida est le nom lié au verbe partir.", ["Qual é a hora de partida?"]],
+    ],
+  },
+  {
+    id: 96, level: "A2", g: 1,
+    title: "À la gare de Lobito",
+    note: "Cherche ton train et confirme le quai avant de monter.",
+    entries: [
+      [480, "Onde compro o bilhete?", "Où puis-je acheter le billet ?", "Compro est au présent avec eu.", ["Onde posso comprar o bilhete?"]],
+      [481, "O comboio já chegou?", "Le train est déjà arrivé ?", "Já interroge ici sur une arrivée attendue.", ["Já chegou o comboio?"]],
+      [482, "Qual é a linha?", "Quelle est la voie ?", "Linha désigne ici une voie ferrée."],
+      [483, "Ainda temos tempo.", "Nous avons encore le temps.", "Ainda exprime le temps qui reste.", ["Temos tempo ainda."]],
+      [484, "Vamos entrar agora.", "Nous allons monter maintenant.", "Entrar s’emploie aussi pour monter dans un train.", ["Agora vamos entrar."]],
+    ],
+  },
+  {
+    id: 97, level: "A2", g: 1,
+    title: "Un retard annoncé",
+    note: "Écoute l’annonce puis explique le retard à la personne qui t’attend.",
+    entries: [
+      [485, "O voo está atrasado.", "Le vol est retardé.", "Atrasado s’accorde avec voo.", ["O voo está com atraso."]],
+      [486, "Temos de esperar meia hora.", "Nous devons attendre une demi-heure.", "Meia est féminin avec hora.", ["Temos que esperar meia hora."]],
+      [487, "Já avisei a minha irmã.", "J’ai déjà prévenu ma sœur.", "Avisar prend ici un complément direct.", ["Já informei a minha irmã."]],
+      [488, "Ela vai buscar-me.", "Elle va venir me chercher.", "Buscar alguém signifie aller chercher quelqu’un.", ["Ela vai-me buscar."]],
+      [489, "Chegamos depois do almoço.", "Nous arrivons après le déjeuner.", "Depois do associe depois de et o.", ["Vamos chegar depois do almoço."]],
+    ],
+  },
+  {
+    id: 98, level: "A2", g: 1,
+    title: "Retrouver son chemin",
+    note: "Demande le chemin du musée. Répète les indications dans l’ordre.",
+    entries: [
+      [490, "Estou perdido.", "Je suis perdu.", "Perdido décrit ici un homme qui cherche son chemin.", ["Eu estou perdido."]],
+      [491, "Como chego ao museu?", "Comment aller au musée ?", "Chegar a donne chegar ao devant museu.", ["Como posso chegar ao museu?"]],
+      [492, "Atravesse a rua.", "Traversez la rue.", "Atravesse est une consigne polie."],
+      [493, "Vire na segunda rua.", "Tournez à la deuxième rue.", "Segunda donne le rang de la rue."],
+      [494, "O museu fica do outro lado.", "Le musée est de l’autre côté.", "Do outro lado situe le musée en face ou au-delà.", ["O museu é do outro lado."]],
+    ],
+  },
+  {
+    id: 99, level: "A2", g: 1,
+    title: "Une course en ville",
+    note: "Précise le point de rencontre et signale un changement de trajet.",
+    entries: [
+      [495, "Estou junto à farmácia.", "Je suis à côté de la pharmacie.", "Junto a devient junto à devant farmácia.", ["Estou ao lado da farmácia."]],
+      [496, "O carro é cinzento.", "La voiture est grise.", "Cinzento s’accorde avec carro au masculin.", ["O carro é de cor cinzenta."]],
+      [497, "Já estou a caminho.", "Je suis déjà en route.", "A caminho indique un déplacement commencé.", ["Já vou a caminho."]],
+      [498, "Há muito trânsito.", "Il y a beaucoup de circulation.", "Muito au singulier accompagne trânsito."],
+      [499, "Pode parar depois da ponte?", "Pouvez-vous vous arrêter après le pont ?", "Ponte est féminin, d’où depois da.", ["Pode parar a seguir à ponte?"]],
+    ],
+  },
+  {
+    id: 100, level: "A2", g: 1,
+    title: "Confirmer une chambre",
+    note: "Confirme une réservation à la réception et demande un renseignement.",
+    entries: [
+      [500, "Fiz uma reserva ontem.", "J’ai fait une réservation hier.", "Fiz est le passé de fazer avec eu.", ["Ontem fiz uma reserva."]],
+      [501, "Está em nome de Manuel.", "C’est au nom de Manuel.", "Em nome de introduit le nom de la réservation.", ["A reserva está em nome de Manuel."]],
+      [502, "Ficamos duas noites.", "Nous restons deux nuits.", "Duas accompagne noites au féminin.", ["Vamos ficar duas noites."]],
+      [503, "O pequeno-almoço está incluído?", "Le petit déjeuner est compris ?", "Incluído s’accorde ici avec pequeno-almoço."],
+      [504, "A que horas fecham a porta?", "À quelle heure fermez-vous la porte ?", "Fecham s’adresse ici au personnel de la pension.", ["A que horas é que fecham a porta?"]],
+    ],
+  },
+  {
+    id: 101, level: "A2", g: 1,
+    title: "Signaler un souci à l’hôtel",
+    note: "Décris le problème et demande une autre chambre.",
+    entries: [
+      [505, "O quarto está muito quente.", "La chambre est très chaude.", "Muito renforce ici un adjectif.", ["Está muito calor no quarto."]],
+      [506, "A janela não abre.", "La fenêtre ne s’ouvre pas.", "En portugais, abre suffit ici sans pronom."],
+      [507, "O ventilador faz barulho.", "Le ventilateur fait du bruit.", "Fazer barulho est une expression courante.", ["O ventilador está a fazer barulho."]],
+      [508, "Há outro quarto disponível?", "Y a-t-il une autre chambre disponible ?", "Outro précède directement quarto.", ["Tem outro quarto livre?"]],
+      [509, "Podemos mudar de quarto?", "Pouvons-nous changer de chambre ?", "Mudar de introduit ce que l’on remplace.", ["Podemos trocar de quarto?"]],
+    ],
+  },
+  {
+    id: 102, level: "A2", g: 1,
+    title: "Visiter un musée",
+    note: "Prépare une visite. Demande les horaires, le prix et la permission de photographier.",
+    entries: [
+      [510, "O museu abre ao domingo?", "Le musée ouvre le dimanche ?", "Ao domingo indique une habitude hebdomadaire.", ["O museu abre aos domingos?"]],
+      [511, "Quanto custa a entrada?", "Combien coûte l’entrée ?", "Entrada peut désigner le prix d’accès.", ["Qual é o preço da entrada?"]],
+      [512, "Há desconto para estudantes?", "Y a-t-il une réduction pour les étudiants ?", "Para indique les bénéficiaires de la réduction.", ["Tem desconto para estudantes?"]],
+      [513, "Posso tirar fotografias?", "Puis-je prendre des photos ?", "Tirar fotografias signifie prendre des photos.", ["Posso tirar fotos?"]],
+      [514, "A visita dura uma hora.", "La visite dure une heure.", "Durar est suivi directement de la durée.", ["A visita demora uma hora."]],
+    ],
+  },
+  {
+    id: 103, level: "A2", g: 1,
+    title: "Acheter un souvenir",
+    note: "Choisis un cadeau dans une boutique et explique à qui il est destiné.",
+    entries: [
+      [515, "Procuro uma lembrança.", "Je cherche un souvenir.", "Lembrança désigne ici un objet que l’on rapporte.", ["Estou à procura de uma lembrança."]],
+      [516, "É para a minha mãe.", "C’est pour ma mère.", "Para marque la personne qui recevra le cadeau.", ["É para minha mãe."]],
+      [517, "Gosto deste pano.", "J’aime ce tissu.", "Gostar de et este donnent gostar deste.", ["Eu gosto deste pano."]],
+      [518, "Tem outra cor?", "Vous avez une autre couleur ?", "Outra est au féminin comme cor.", ["Tem noutra cor?"]],
+      [519, "Pode embrulhar o presente?", "Pouvez-vous emballer le cadeau ?", "Presente désigne ici un cadeau.", ["Pode embrulhar a prenda?"]],
+    ],
+  },
+  {
+    id: 104, level: "A2", g: 1,
+    title: "Une carte postale de Benguela",
+    note: "Raconte ta journée en cinq phrases. Change les activités pour décrire ton dernier voyage.",
+    entries: [
+      [520, "Cheguei a Benguela na terça-feira.", "Je suis arrivé à Benguela mardi.", "Na introduit le jour de l’arrivée.", ["Na terça-feira cheguei a Benguela."]],
+      [521, "Passeei pela cidade.", "Je me suis promené en ville.", "Pela combine por et a.", ["Dei um passeio pela cidade."]],
+      [522, "Fui à praia com amigos.", "Je suis allé à la plage avec des amis.", "Fui à réunit le passé de ir et la destination féminine.", ["Fui com amigos à praia."]],
+      [523, "Comemos peixe fresco.", "Nous avons mangé du poisson frais.", "Le récit au passé précise le sens de comemos.", ["Nós comemos peixe fresco."]],
+      [524, "Amanhã volto a Luanda.", "Demain, je retourne à Luanda.", "Voltar a indique le lieu du retour.", ["Volto a Luanda amanhã."]],
+    ],
+  },
+  {
+    id: 105, level: "A2", g: 2,
+    title: "Choisir son cours",
+    note: "Compare les cours du matin et du soir et explique ta préférence.",
+    entries: [
+      [525, "Que cursos há este ano?", "Quels cours y a-t-il cette année ?", "Que précède ici le nom pluriel cursos.", ["Que cursos existem este ano?"]],
+      [526, "Quero aprender a escrever melhor.", "Je veux apprendre à mieux écrire.", "Aprender se construit avec a devant un verbe."],
+      [527, "Prefiro o curso da manhã.", "Je préfère le cours du matin.", "Da manhã précise le moment du cours.", ["Eu prefiro o curso da manhã."]],
+      [528, "À tarde tenho aulas de inglês.", "L’après-midi, j’ai des cours d’anglais.", "De introduit la matière après aulas.", ["Tenho aulas de inglês à tarde."]],
+      [529, "Quando começam as aulas?", "Quand les cours commencent-ils ?", "Começam est au pluriel avec aulas.", ["Quando é que começam as aulas?"]],
+    ],
+  },
+  {
+    id: 106, level: "A2", g: 2,
+    title: "Au secrétariat de la faculté",
+    note: "Prépare ton inscription. Demande les documents puis vérifie ton dossier.",
+    entries: [
+      [530, "Onde faço a matrícula?", "Où puis-je m’inscrire ?", "Fazer a matrícula signifie s’inscrire officiellement.", ["Onde posso fazer a matrícula?"]],
+      [531, "Que documentos são necessários?", "Quels documents sont nécessaires ?", "Necessários s’accorde avec documentos.", ["Quais são os documentos necessários?"]],
+      [532, "Trouxe duas fotografias.", "J’ai apporté deux photos.", "Trouxe vient de trazer au passé.", ["Trouxe duas fotos."]],
+      [533, "Falta uma cópia do bilhete.", "Il manque une copie de la carte d’identité.", "Bilhete désigne ici le bilhete de identidade.", ["Falta uma cópia do BI."]],
+      [534, "Posso entregar tudo amanhã?", "Je peux tout remettre demain ?", "Tudo remplace ici l’ensemble des documents.", ["Amanhã posso entregar tudo?"]],
+    ],
+  },
+  {
+    id: 107, level: "A2", g: 2,
+    title: "Un changement de salle",
+    note: "Lis un message de ta classe et transmets les informations à un camarade.",
+    entries: [
+      [535, "A nossa sala mudou.", "Notre salle a changé.", "Mudou signale un changement terminé.", ["Mudámos de sala."]],
+      [536, "Hoje estamos no bloco B.", "Aujourd’hui, nous sommes dans le bâtiment B.", "No précède le nom masculin bloco.", ["Estamos no bloco B hoje."]],
+      [537, "A aula é no rés-do-chão.", "Le cours a lieu au rez-de-chaussée.", "Rés-do-chão garde ses deux traits d’union.", ["A aula é no piso térreo."]],
+      [538, "A sala fica ao fundo.", "La salle est au fond.", "Ao fundo indique l’extrémité d’un espace.", ["A sala é ao fundo."]],
+      [539, "Avisa os colegas, por favor.", "Préviens les camarades, s’il te plaît.", "Avisa est une consigne adressée à tu.", ["Por favor, avisa os colegas."]],
+    ],
+  },
+  {
+    id: 108, level: "A2", g: 2,
+    title: "Demander une explication",
+    note: "Interromps poliment le cours. Explique exactement ce qui te pose problème.",
+    entries: [
+      [540, "Desculpe, tenho uma pergunta.", "Excusez-moi, j’ai une question.", "Desculpe convient à une personne que l’on ne tutoie pas."],
+      [541, "Não percebi a última parte.", "Je n’ai pas compris la dernière partie.", "Última précède le nom féminin parte.", ["Não entendi a última parte."]],
+      [542, "Pode dar outro exemplo?", "Pouvez-vous donner un autre exemple ?", "Outro s’emploie ici sans um."],
+      [543, "É para copiar tudo?", "Faut-il tout copier ?", "É para suivi de l’infinitif demande une consigne.", ["É preciso copiar tudo?"]],
+      [544, "Agora está claro.", "Maintenant, c’est clair.", "Claro signifie ici facile à comprendre.", ["Agora ficou claro."]],
+    ],
+  },
+  {
+    id: 109, level: "A2", g: 2,
+    title: "Emprunter un manuel",
+    note: "Demande un livre à la bibliothèque. Vérifie la date de retour.",
+    entries: [
+      [545, "Queria levar este manual.", "Je voudrais emprunter ce manuel.", "Dans une bibliothèque, levar signifie emporter pour lire chez soi.", ["Gostaria de levar este manual."]],
+      [546, "Tenho cartão de estudante.", "J’ai une carte d’étudiant.", "De estudante précise le type de carte.", ["Tenho um cartão de estudante."]],
+      [547, "Por quantos dias?", "Pour combien de jours ?", "Quantos s’accorde avec dias au masculin pluriel."],
+      [548, "Tenho de devolver o livro na sexta-feira.", "Je dois rendre le livre vendredi.", "Devolver signifie rendre ce que l’on a emprunté.", ["Tenho que devolver o livro na sexta-feira."]],
+      [549, "Posso renovar o empréstimo?", "Puis-je prolonger le prêt ?", "Renovar signifie ici obtenir un délai supplémentaire.", ["Posso prolongar o empréstimo?"]],
+    ],
+  },
+  {
+    id: 110, level: "A2", g: 2,
+    title: "Organiser un travail de groupe",
+    note: "Formez un groupe. Répartissez les tâches et choisissez un jour pour finir.",
+    entries: [
+      [550, "O nosso grupo tem quatro pessoas.", "Notre groupe compte quatre personnes.", "Tem est au singulier avec grupo.", ["Somos quatro no grupo."]],
+      [551, "Quem procura as imagens?", "Qui cherche les images ?", "Imagens est le pluriel de imagem.", ["Quem vai procurar as imagens?"]],
+      [552, "Eu escrevo a primeira parte.", "J’écris la première partie.", "Escrevo indique que tu prends cette tâche à ta charge.", ["Escrevo a primeira parte."]],
+      [553, "Tu fazes a capa.", "Tu fais la couverture.", "Fazes correspond à tu au présent.", ["Fazes a capa."]],
+      [554, "Terminamos tudo na quinta-feira.", "Nous finissons tout jeudi.", "Na quinta-feira situe la fin du travail.", ["Na quinta-feira terminamos tudo."]],
+    ],
+  },
+  {
+    id: 111, level: "A2", g: 2,
+    title: "Envoyer un devoir",
+    note: "Envoie ton devoir à une enseignante. Vérifie que le fichier est bien arrivé.",
+    entries: [
+      [555, "Já terminei os exercícios.", "J’ai déjà terminé les exercices.", "Terminei se termine par ei au passé avec eu.", ["Já acabei os exercícios."]],
+      [556, "Onde envio o trabalho?", "Où dois-je envoyer le devoir ?", "Trabalho désigne ici un devoir à remettre.", ["Para onde envio o trabalho?"]],
+      [557, "O ficheiro tem três páginas.", "Le fichier fait trois pages.", "Ter sert ici à indiquer le nombre de pages."],
+      [558, "Enviei o trabalho por e-mail.", "J’ai envoyé le devoir par e-mail.", "Por introduit le moyen d’envoi.", ["Enviei o trabalho por correio electrónico."]],
+      [559, "Recebeu o meu trabalho?", "Avez-vous reçu mon devoir ?", "Recebeu convient pour s’adresser poliment à une personne."],
+    ],
+  },
+  {
+    id: 112, level: "A2", g: 2,
+    title: "Réviser une matière",
+    note: "Raconte tes révisions. Propose ensuite une activité avec un camarade.",
+    entries: [
+      [560, "Estudei durante duas horas.", "J’ai étudié pendant deux heures.", "Durante introduit la durée de l’activité.", ["Estudei duas horas."]],
+      [561, "Li o primeiro capítulo.", "J’ai lu le premier chapitre.", "Li est la forme passée de ler avec eu.", ["Eu li o primeiro capítulo."]],
+      [562, "Ainda não fiz o resumo.", "Je n’ai pas encore fait le résumé.", "Ainda não correspond à « pas encore ».", ["Ainda não preparei o resumo."]],
+      [563, "Esta pergunta é difícil.", "Cette question est difficile.", "Difícil garde la même forme pour les deux genres."],
+      [564, "Vamos rever a matéria?", "On révise le cours ?", "Rever signifie parcourir de nouveau. Matéria désigne le contenu étudié.", ["Vamos revisar a matéria?"]],
+    ],
+  },
+  {
+    id: 113, level: "A2", g: 2,
+    title: "Le jour de la prova",
+    note: "Écoute les consignes avant une épreuve. Repère les actions et le temps disponible.",
+    entries: [
+      [565, "Escrevam o nome completo.", "Écrivez votre nom complet.", "Completo s’accorde avec nome.", ["Escrevam o vosso nome completo."]],
+      [566, "Leiam todas as perguntas.", "Lisez toutes les questions.", "Todas s’accorde avec perguntas et précède as."],
+      [567, "Respondam a três perguntas.", "Répondez à trois questions.", "Responder se construit ici avec a.", ["Respondam a três questões."]],
+      [568, "Quanto tempo temos?", "Combien de temps avons-nous ?", "Quanto accompagne le nom singulier tempo.", ["Quanto tempo é que temos?"]],
+      [569, "Faltam dez minutos.", "Il reste dix minutes.", "Minutos entraîne le pluriel faltam.", ["Restam dez minutos."]],
+    ],
+  },
+  {
+    id: 114, level: "A2", g: 2,
+    title: "Parler de ses résultats",
+    note: "Demande une note et explique ce que tu veux améliorer.",
+    entries: [
+      [570, "Já saíram as notas?", "Les notes sont déjà publiées ?", "Sair peut signifier paraître en parlant des résultats.", ["As notas já saíram?"]],
+      [571, "Tive catorze valores.", "J’ai eu quatorze points.", "Tive est le passé de ter. Valores désigne ici les points.", ["Tive quatorze valores.", "Obtive catorze valores."]],
+      [572, "Passei na prova.", "J’ai réussi l’épreuve.", "Passar na prova indique une réussite.", ["Passei no teste."]],
+      [573, "Errei duas respostas.", "Je me suis trompé dans deux réponses.", "Errei décrit une erreur passée.", ["Dei duas respostas erradas."]],
+      [574, "Quero melhorar a minha escrita.", "Je veux améliorer mon expression écrite.", "Melhorar est le verbe formé sur melhor.", ["Quero escrever melhor."]],
+    ],
+  },
+  {
+    id: 115, level: "A2", g: 2,
+    title: "Se présenter à un club",
+    note: "Présente-toi au club de langues. Précise ton niveau et demande à participer.",
+    entries: [
+      [575, "Estou no segundo ano.", "Je suis en deuxième année.", "Segundo indique le rang de l’année d’études.", ["Frequento o segundo ano."]],
+      [576, "Estudo informática em Luanda.", "J’étudie l’informatique à Luanda.", "Estudar précède directement le nom de la matière.", ["Em Luanda estudo informática."]],
+      [577, "Falo melhor do que escrevo.", "Je parle mieux que je n’écris.", "Melhor do que compare deux actions.", ["Falo melhor que escrevo."]],
+      [578, "Quero praticar com outras pessoas.", "Je veux pratiquer avec d’autres personnes.", "Outras prend le féminin pluriel de pessoas."],
+      [579, "Posso participar na próxima sessão?", "Puis-je participer à la prochaine séance ?", "Participar em devient participar na devant sessão.", ["Posso participar da próxima sessão?"]],
+    ],
+  },
+  {
+    id: 116, level: "A2", g: 3,
+    title: "Lire une annonce",
+    note: "Lis une offre d’emploi et pose des questions sur le poste.",
+    entries: [
+      [580, "Vi o anúncio ontem.", "J’ai vu l’annonce hier.", "Vi vient de ver au passé.", ["Ontem vi o anúncio."]],
+      [581, "A vaga ainda está aberta?", "Le poste est toujours disponible ?", "Ainda indique que la situation pourrait continuer.", ["A vaga ainda está disponível?"]],
+      [582, "O trabalho é em Luanda?", "Le travail est à Luanda ?", "Ser situe ici le lieu du poste proposé.", ["O emprego é em Luanda?"]],
+      [583, "É preciso ter experiência?", "Faut-il avoir de l’expérience ?", "É preciso exprime une nécessité sans sujet personnel.", ["É necessário ter experiência?"]],
+      [584, "Como posso enviar o currículo?", "Comment puis-je envoyer mon CV ?", "Currículo désigne ici le parcours présenté à un employeur.", ["Como posso enviar o meu CV?"]],
+    ],
+  },
+  {
+    id: 117, level: "A2", g: 3,
+    title: "Mon parcours en quelques mots",
+    note: "Raconte ton premier emploi en précisant le lieu, la durée et une tâche.",
+    entries: [
+      [585, "Comecei a trabalhar em maio.", "J’ai commencé à travailler en mai.", "Começar a précède l’activité qui débute.", ["Em maio comecei a trabalhar."]],
+      [586, "Trabalhei numa escola.", "J’ai travaillé dans une école.", "Trabalhei situe cette expérience dans le passé.", ["Eu trabalhei numa escola."]],
+      [587, "Fiquei lá seis meses.", "J’y suis resté six mois.", "Lá reprend le lieu déjà cité.", ["Fiquei lá durante seis meses."]],
+      [588, "Atendia os alunos.", "Je m’occupais des élèves à l’accueil.", "Atendia décrit une tâche habituelle dans le passé.", ["Eu atendia os alunos."]],
+      [589, "Aprendi a usar o computador.", "J’ai appris à utiliser l’ordinateur.", "Aprendi garde la préposition a avant usar.", ["Aprendi a utilizar o computador."]],
+    ],
+  },
+  {
+    id: 118, level: "A2", g: 3,
+    title: "Mon premier jour",
+    note: "Demande des indications à un collègue et vérifie ce que tu dois faire.",
+    entries: [
+      [590, "É o meu primeiro dia.", "C’est mon premier jour.", "Primeiro accompagne dia, qui est masculin."],
+      [591, "Onde deixo a mochila?", "Où est-ce que je pose mon sac à dos ?", "Deixar signifie ici déposer un objet.", ["Onde posso deixar a mochila?"]],
+      [592, "Com quem vou trabalhar?", "Avec qui vais-je travailler ?", "Com se place avant quem dans la question.", ["Com quem é que vou trabalhar?"]],
+      [593, "O que faço primeiro?", "Que dois-je faire en premier ?", "Primeiro organise ici les actions.", ["O que devo fazer primeiro?"]],
+      [594, "Pode mostrar-me a sala?", "Pouvez-vous me montrer la salle ?", "Me indique à qui l’on montre la salle.", ["Pode mostrar a sala para mim?"]],
+    ],
+  },
+  {
+    id: 119, level: "A2", g: 3,
+    title: "Modifier son horaire",
+    note: "Demande à échanger un horaire. Propose une solution concrète.",
+    entries: [
+      [595, "Amanhã entro mais cedo.", "Demain, je commence plus tôt.", "Mais cedo exprime une avance sur l’heure habituelle.", ["Entro mais cedo amanhã."]],
+      [596, "Preciso de sair às duas.", "J’ai besoin de partir à deux heures.", "Precisar de peut être suivi de sair.", ["Eu preciso de sair às duas."]],
+      [597, "Podes trocar de turno comigo?", "Peux-tu échanger ton service avec moi ?", "Comigo signifie avec moi dans cet échange.", ["Podes trocar o turno comigo?"]],
+      [598, "Na sexta posso ficar até mais tarde.", "Vendredi, je peux rester plus tard.", "Até mais tarde prolonge la durée de présence.", ["Posso ficar até mais tarde na sexta-feira."]],
+      [599, "Vou falar com a chefe.", "Je vais parler à la responsable.", "Falar com introduit la personne à qui l’on s’adresse.", ["Vou conversar com a chefe."]],
+    ],
+  },
+  {
+    id: 120, level: "A2", g: 3,
+    title: "Prévenir d’un retard",
+    note: "Téléphone à un collègue. Donne la raison du retard et une heure d’arrivée.",
+    entries: [
+      [600, "Perdi o autocarro.", "J’ai raté le bus.", "Perder peut signifier manquer un transport.", ["Eu perdi o autocarro."]],
+      [601, "Estou à espera de um táxi.", "J’attends un taxi.", "Estar à espera de exprime une attente en cours.", ["Estou a esperar por um táxi."]],
+      [602, "Vou chegar um pouco tarde.", "Je vais arriver un peu tard.", "Um pouco atténue le retard annoncé.", ["Vou chegar um pouco atrasado."]],
+      [603, "Chego daqui a quinze minutos.", "J’arrive dans quinze minutes.", "Daqui a situe l’arrivée dans le futur.", ["Vou chegar daqui a quinze minutos."]],
+      [604, "Peço desculpa pelo atraso.", "Je m’excuse pour le retard.", "Pelo introduit le motif des excuses.", ["Peço desculpas pelo atraso."]],
+    ],
+  },
+  {
+    id: 121, level: "A2", g: 3,
+    title: "Accueillir un client",
+    note: "Accueille une cliente et oriente-la vers le bon guichet.",
+    entries: [
+      [605, "Em que posso ajudar?", "En quoi puis-je vous aider ?", "Em que introduit l’objet de la demande."],
+      [606, "Queria levantar uma encomenda.", "Je voudrais retirer un colis.", "Levantar signifie récupérer un colis dans ce contexte.", ["Gostaria de levantar uma encomenda."]],
+      [607, "Tem o número da encomenda?", "Avez-vous le numéro du colis ?", "Da relie número au nom féminin encomenda."],
+      [608, "Mostre-me a mensagem, por favor.", "Montrez-moi le message, s’il vous plaît.", "Me suit l’impératif affirmatif mostre.", ["Por favor, mostre-me a mensagem."]],
+      [609, "É no balcão da direita.", "C’est au guichet de droite.", "Da direita permet de distinguer deux guichets.", ["Fica no balcão da direita."]],
+    ],
+  },
+  {
+    id: 122, level: "A2", g: 3,
+    title: "Vérifier une livraison",
+    note: "Compare la commande et la livraison, puis indique ce qui manque.",
+    entries: [
+      [610, "Recebemos três caixas.", "Nous avons reçu trois cartons.", "Recebemos se comprend au passé dans ce bilan.", ["Nós recebemos três caixas."]],
+      [611, "Uma caixa está aberta.", "Un carton est ouvert.", "Aberta s’accorde avec caixa, féminin en portugais.", ["Uma das caixas está aberta."]],
+      [612, "Encomendei dez cadernos.", "J’ai commandé dix cahiers.", "Encomendei vient de encomendar.", ["Eu encomendei dez cadernos."]],
+      [613, "Só chegaram oito.", "Il n’en est arrivé que huit.", "Chegaram reprend les cahiers au pluriel.", ["Apenas chegaram oito."]],
+      [614, "Faltam dois cadernos.", "Il manque deux cahiers.", "Dois s’accorde avec le masculin cadernos.", ["Estão a faltar dois cadernos."]],
+    ],
+  },
+  {
+    id: 123, level: "A2", g: 3,
+    title: "Appeler le service informatique",
+    note: "Décris le problème au téléphone. Explique ce que tu as déjà essayé.",
+    entries: [
+      [615, "O computador não liga.", "L’ordinateur ne s’allume pas.", "Ligar signifie ici se mettre en marche.", ["O computador não se liga."]],
+      [616, "O ecrã está preto.", "L’écran est noir.", "Ecrã est masculin malgré sa terminaison nasale."],
+      [617, "Já verifiquei o cabo.", "J’ai déjà vérifié le câble.", "Verificar devient verifiquei pour conserver le son k.", ["Já conferi o cabo."]],
+      [618, "Preciso do computador hoje.", "J’ai besoin de l’ordinateur aujourd’hui.", "Precisar de et o deviennent precisar do.", ["Hoje preciso do computador."]],
+      [619, "Pode enviar um técnico?", "Pouvez-vous envoyer un technicien ?", "Enviar signifie ici faire venir une personne sur place.", ["Pode mandar um técnico?"]],
+    ],
+  },
+  {
+    id: 124, level: "A2", g: 3,
+    title: "Laisser un message téléphonique",
+    note: "Un collègue est absent. Note le nom de la personne et l’heure du rappel.",
+    entries: [
+      [620, "O senhor Paulo está?", "Monsieur Paulo est là ?", "Está sans complément demande ici si Paulo est présent.", ["O senhor Paulo está aí?"]],
+      [621, "Ele saiu há pouco.", "Il est sorti il y a peu de temps.", "Há pouco situe une action dans le passé récent.", ["Saiu há pouco."]],
+      [622, "Quer deixar recado?", "Souhaitez-vous laisser un message ?", "Recado est un message à transmettre à quelqu’un.", ["Quer deixar uma mensagem?"]],
+      [623, "Diga que a Rosa ligou.", "Dites que Rosa a appelé.", "Ligou signifie ici a téléphoné.", ["Diga que a Rosa telefonou."]],
+      [624, "Volto a ligar às onze.", "Je rappellerai à onze heures.", "Voltar a suivi d’un verbe indique la répétition.", ["Ligo novamente às onze."]],
+    ],
+  },
+  {
+    id: 125, level: "A2", g: 3,
+    title: "Faire le point avant de partir",
+    note: "Informe ton collègue des tâches terminées et de celles à reprendre demain.",
+    entries: [
+      [625, "Hoje atendemos dez clientes.", "Aujourd’hui, nous avons reçu dix clients.", "Atender signifie ici s’occuper de clients.", ["Atendemos dez clientes hoje."]],
+      [626, "Já enviei as facturas.", "J’ai déjà envoyé les factures.", "As marque le féminin pluriel de facturas.", ["Já enviei as faturas."]],
+      [627, "Ainda falta uma assinatura.", "Il manque encore une signature.", "Uma assinatura appelle falta au singulier.", ["Falta ainda uma assinatura."]],
+      [628, "Deixei os papéis na mesa.", "J’ai laissé les papiers sur la table.", "Papéis est le pluriel de papel.", ["Deixei os papéis em cima da mesa."]],
+      [629, "Amanhã acabamos o resto.", "Demain, nous finirons le reste.", "Acabamos prend ici un sens futur grâce à amanhã.", ["Amanhã terminamos o resto."]],
+    ],
+  },
+  // B1
+  {
+    id: 16, level: "B1", g: 0,
+    title: "Souvenirs du bairro",
+    note: "L’imparfait décrit une habitude passée. Le mot bairro désigne un quartier.",
+    entries: [
+      [80,"Quando era criança, brincava aqui.","Quand j’étais enfant, je jouais ici.","Era et brincava décrivent une habitude passée."],
+      [81,"O bairro era tranquilo.","Le quartier était calme.","Era est l’imparfait de ser."],
+      [82,"Íamos a pé para a escola.","Nous allions à l’école à pied.","Íamos est l’imparfait de ir avec nós."],
+      [83,"Havia poucas lojas.","Il y avait peu de boutiques.","Havia au sens de « il y avait » reste au singulier."],
+      [84,"Um dia, tudo mudou.","Un jour, tout a changé.","Mudou marque un changement ponctuel dans le récit."],
+    ],
+  },
+  {
+    id: 17, level: "B1", g: 1,
+    title: "Imprévus en route",
+    note: "Já avec le plus-que-parfait indique une action antérieure à une autre action passée.",
+    entries: [
+      [85,"Quando cheguei, o autocarro já tinha partido.","Quand je suis arrivé, le bus était déjà parti.","Tinha partido situe le départ avant l’arrivée."],
+      [86,"Tinha perdido o bilhete.","J’avais perdu le billet.","Tinha et le participe perdido expriment l’antériorité."],
+      [87,"Tive de esperar duas horas.","J’ai dû attendre deux heures.","Ter de suivi d’un infinitif exprime une obligation."],
+      [88,"Por isso, liguei ao hotel.","J’ai donc appelé l’hôtel.","Por isso introduit la conséquence. Ao réunit a et o."],
+      [89,"Acabei por chegar a tempo.","J’ai fini par arriver à temps.","Acabar por suivi d’un infinitif exprime le résultat final."],
+    ],
+  },
+  {
+    id: 18, level: "B1", g: 2,
+    title: "Défendre son avis",
+    note: "Acho que affirmatif appelle généralement l’indicatif. Não acho que prend souvent le subjonctif.",
+    entries: [
+      [90,"Acho que o curso é útil.","Je pense que le cours est utile.","Acho que affirmatif est suivi ici de l’indicatif é."],
+      [91,"Não acho que seja fácil.","Je ne pense pas que ce soit facile.","Não acho que introduit ici le subjonctif seja."],
+      [92,"Na minha opinião, falta tempo.","À mon avis, le temps manque.","Minha s’accorde avec opinião au féminin."],
+      [93,"Concordo em parte.","Je suis en partie d’accord.","Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.",["Concordo parcialmente."]],
+      [94,"Podes dar um exemplo?","Peux-tu donner un exemple ?","Podes est la forme de poder avec tu."],
+    ],
+  },
+  {
+    id: 19, level: "B1", g: 0,
+    title: "Demander conseil",
+    note: "Sugiro que et é melhor que introduisent le subjonctif. Se fosse a ti introduit une hypothèse.",
+    entries: [
+      [95,"O que farias no meu lugar?","Que ferais-tu à ma place ?","Farias est le conditionnel de fazer avec tu."],
+      [96,"Se fosse a ti, esperava.","À ta place, j’attendrais.","Se fosse exprime une hypothèse. Esperava a ici valeur conditionnelle."],
+      [97,"Sugiro que fales com ela.","Je te suggère de lui parler.","Sugiro que appelle le subjonctif fales."],
+      [98,"É melhor que saias cedo.","Tu ferais mieux de partir tôt.","É melhor que appelle le subjonctif saias."],
+      [99,"Vou pensar nisso.","Je vais y réfléchir.","Nisso réunit em et isso après pensar.",["Vou pensar sobre isso."]],
+    ],
+  },
+  {
+    id: 20, level: "B1", g: 3,
+    title: "Entretien professionnel",
+    note: "Há suivi d’une durée avec un présent correspond souvent à « depuis ».",
+    entries: [
+      [100,"Trabalho nesta área há três anos.","Je travaille dans ce domaine depuis trois ans.","Le présent avec há indique une durée qui continue."],
+      [101,"Candidatei-me a esta vaga.","J’ai postulé à ce poste.","Candidatei-me est le passé de candidatar-se. A introduit le poste."],
+      [102,"Sei trabalhar em equipa.","Je sais travailler en équipe.","Saber suivi de l’infinitif exprime une compétence."],
+      [103,"Gostaria de saber mais.","J’aimerais en savoir davantage.","Gostaria de permet de formuler un souhait poli.",["Gostaria de saber mais sobre isso."]],
+      [104,"Quando posso começar?","Quand puis-je commencer ?","Posso est suivi de l’infinitif começar.",["Quando é que posso começar?"]],
+    ],
+  },
+  {
+    id: 21, level: "B1", g: 2,
+    title: "Préparer un exposé",
+    note: "Para suivi de l’infinitif exprime un but. Para que introduit un verbe au subjonctif.",
+    entries: [
+      [105,"Antes de mais, agradeço a presença de todos.","Tout d’abord, je remercie tout le monde d’être présent.","Agradeço prend directement le nom de ce pour quoi on remercie."],
+      [106,"Escolhemos este tema para mostrar o problema.","Nous avons choisi ce sujet pour montrer le problème.","Para suivi de mostrar introduit le but."],
+      [107,"Vou resumir para que todos percebam.","Je vais résumer pour que tout le monde comprenne.","Para que introduit le subjonctif percebam."],
+      [108,"Passemos ao segundo ponto.","Passons au deuxième point.","Passemos invite tout le groupe à avancer."],
+      [109,"Há alguma pergunta?","Y a-t-il une question ?","Há demande si quelque chose existe.",["Há perguntas?","Alguma pergunta?"]],
+    ],
+  },
+  {
+    id: 22, level: "B1", g: 1,
+    title: "Projets de week-end",
+    note: "Pour un événement futur après quando ou se, le portugais emploie souvent le futur du subjonctif.",
+    entries: [
+      [110,"Quando chegar, aviso.","Quand j’arriverai, je préviendrai.","Quando suivi du futur du subjonctif situe une action à venir."],
+      [111,"Se tiver tempo, vou ao Mussulo.","Si j’ai le temps, j’irai à Mussulo.","Tiver est le futur du subjonctif de ter après se."],
+      [112,"Assim que puder, telefono.","Dès que je pourrai, je téléphonerai.","Puder est le futur du subjonctif de poder."],
+      [113,"Se chover, ficamos em casa.","S’il pleut, nous restons à la maison.","Se chover exprime une condition future possible.",["Se chover, vamos ficar em casa."]],
+      [114,"Quem quiser pode vir.","Qui veut peut venir.","Quiser est le futur du subjonctif de querer."],
+    ],
+  },
+  {
+    id: 23, level: "B1", g: 3,
+    title: "Résoudre un malentendu",
+    note: "Le discours indirect au passé peut faire passer le présent à l’imparfait.",
+    entries: [
+      [115,"Disse que estava ocupado.","Il a dit qu’il était occupé.","Estava transpose un état au passé après disse."],
+      [116,"Pensei que a entrega era hoje.","Je pensais que la livraison était aujourd’hui.","Era rapporte ce que la personne croyait."],
+      [117,"Não foi isso que eu quis dizer.","Ce n’est pas ce que je voulais dire.","Quis est le passé de querer. Quis dizer signifie « voulais dire »."],
+      [118,"Peço desculpa pela confusão.","Je m’excuse pour la confusion.","Pela réunit por et a pour indiquer la raison des excuses.",["Peço desculpas pela confusão."]],
+      [119,"Vamos esclarecer a situação.","Clarifions la situation.","Vamos suivi d’un infinitif propose une action collective."],
+    ],
+  },
+  {
+    id: 126, level: "B1", g: 0,
+    title: "Mes débuts à Luanda",
+    note: "Raconte ton arrivée dans un quartier inconnu. Distingue le décor des événements.",
+    entries: [
+      [630, "Quando cheguei, já era noite.", "Quand je suis arrivé, il faisait déjà nuit.", "Cheguei marque l’arrivée, era décrit le décor.", ["Já era noite quando cheguei."]],
+      [631, "Não conhecia ninguém no bairro.", "Je ne connaissais personne dans le quartier.", "Não et ninguém se complètent autour du verbe.", ["No bairro não conhecia ninguém."]],
+      [632, "Uma vizinha mostrou-me o caminho.", "Une voisine m’a montré le chemin.", "Me suit le verbe affirmatif mostrou.", ["Uma vizinha indicou-me o caminho."]],
+      [633, "No início, sentia falta da família.", "Au début, ma famille me manquait.", "En portugais, celui qui ressent le manque est sujet.", ["No princípio, sentia saudades da família."]],
+      [634, "Aos poucos, fiz amigos.", "Petit à petit, je me suis fait des amis.", "Aos poucos décrit un changement progressif.", ["Pouco a pouco, fiz amigos."]],
+    ],
+  },
+  {
+    id: 127, level: "B1", g: 0,
+    title: "Une rencontre inattendue",
+    note: "Raconte une action interrompue par une rencontre au marché.",
+    entries: [
+      [635, "Estava a escolher fruta quando ouvi o meu nome.", "Je choisissais des fruits quand j’ai entendu mon nom.", "Estava a escolher décrit le choix en cours au moment de l’appel."],
+      [636, "Virei-me e vi um antigo colega.", "Je me suis retourné et j’ai vu un ancien camarade.", "Antigo avant colega signifie « d’autrefois »."],
+      [637, "Já não o via há anos.", "Je ne l’avais pas vu depuis des années.", "Há mesure ici le temps écoulé depuis la dernière rencontre.", ["Há anos que não o via."]],
+      [638, "Ele quase não me reconheceu.", "Il ne m’a presque pas reconnu.", "La négation place me devant reconheceu."],
+      [639, "Acabámos por almoçar juntos.", "Nous avons fini par déjeuner ensemble.", "Acabar por introduit le résultat inattendu.", ["No fim, almoçámos juntos."]],
+    ],
+  },
+  {
+    id: 128, level: "B1", g: 0,
+    title: "Vivre en colocation",
+    note: "Propose un accord sur le ménage en tenant compte des horaires de chacun.",
+    entries: [
+      [640, "Temos horários muito diferentes.", "Nous avons des horaires très différents.", "Muito reste invariable devant diferentes.", ["Os nossos horários são muito diferentes."]],
+      [641, "Não me importo de cozinhar.", "Ça ne me dérange pas de cuisiner.", "Importar-se de se construit avec un infinitif."],
+      [642, "Preferia que lavasses a loiça.", "Je préférerais que tu fasses la vaisselle.", "Preferia que appelle ici le subjonctif imparfait.", ["Preferia que lavasses a louça."]],
+      [643, "Podemos limpar a casa à vez.", "Nous pouvons nettoyer la maison à tour de rôle.", "À vez indique une alternance.", ["Podemos limpar a casa alternadamente."]],
+      [644, "E se fizéssemos uma lista?", "Et si on faisait une liste ?", "E se avec fizéssemos présente une suggestion.", ["Que tal fazermos uma lista?"]],
+    ],
+  },
+  {
+    id: 129, level: "B1", g: 0,
+    title: "Un voisin bruyant",
+    note: "Explique la gêne et négocie une heure de fin pour la musique.",
+    entries: [
+      [645, "Desculpe incomodar a esta hora.", "Excusez-moi de vous déranger à cette heure-ci.", "Desculpe suivi de l’infinitif introduit des excuses.", ["Desculpe estar a incomodar a esta hora."]],
+      [646, "O som ouve-se no meu quarto.", "On entend la musique dans ma chambre.", "Ouve-se évite de nommer celui qui entend."],
+      [647, "Amanhã tenho de acordar cedo.", "Demain, je dois me réveiller tôt.", "Ter de exprime une obligation personnelle.", ["Tenho de acordar cedo amanhã."]],
+      [648, "Podia baixar um pouco o volume?", "Pourriez-vous baisser un peu le volume ?", "L’imparfait podia adoucit la demande.", ["Poderia baixar um pouco o volume?"]],
+      [649, "Às dez desligamos a música.", "À dix heures, nous coupons la musique.", "Le présent indique ici un engagement pour plus tard.", ["Desligamos a música às dez."]],
+    ],
+  },
+  {
+    id: 130, level: "B1", g: 0,
+    title: "Une dépense imprévue",
+    note: "Explique comment une réparation a modifié ton budget du mois.",
+    entries: [
+      [650, "O frigorífico avariou no sábado.", "Le réfrigérateur est tombé en panne samedi.", "Avariou indique le moment précis de la panne.", ["No sábado, o frigorífico avariou."]],
+      [651, "A reparação custou mais do que esperava.", "La réparation a coûté plus que prévu.", "Mais do que introduit une comparaison avec une attente.", ["O conserto custou mais do que esperava."]],
+      [652, "Já tinha gasto quase tudo.", "J’avais déjà presque tout dépensé.", "Tinha gasto situe la dépense avant la panne."],
+      [653, "Por isso, adiei a compra.", "J’ai donc repoussé l’achat.", "Por isso relie la décision à sa cause.", ["Adiei a compra por isso."]],
+      [654, "No próximo mês vou poupar mais.", "Le mois prochain, je vais économiser davantage.", "Próximo précède le nom de la période à venir.", ["Vou poupar mais no próximo mês."]],
+    ],
+  },
+  {
+    id: 131, level: "B1", g: 0,
+    title: "Faire une réclamation",
+    note: "Présente les faits au vendeur puis demande une solution précise.",
+    entries: [
+      [655, "Comprei este aparelho há uma semana.", "J’ai acheté cet appareil il y a une semaine.", "Há situe un événement passé par rapport à maintenant.", ["Há uma semana comprei este aparelho."]],
+      [656, "Só funcionou durante dois dias.", "Il n’a fonctionné que deux jours.", "Só limite la durée du fonctionnement.", ["Funcionou apenas dois dias."]],
+      [657, "Trouxe a caixa e o recibo.", "J’ai apporté la boîte et le reçu.", "Trouxe est une forme irrégulière de trazer."],
+      [658, "Gostava de saber se posso trocá-lo.", "J’aimerais savoir si je peux l’échanger.", "Trocar perd son r devant lo et prend un accent.", ["Gostaria de saber se posso trocá-lo."]],
+      [659, "Quanto tempo leva a troca?", "Combien de temps prend l’échange ?", "Levar peut mesurer la durée d’une procédure.", ["Quanto tempo demora a troca?"]],
+    ],
+  },
+  {
+    id: 132, level: "B1", g: 0,
+    title: "Retrouver une recette familiale",
+    note: "Décris une habitude de ta grand-mère, puis raconte ton premier essai.",
+    entries: [
+      [660, "A minha avó fazia calulu aos domingos.", "Ma grand-mère préparait du calulu le dimanche.", "Fazia et aos domingos indiquent une habitude passée.", ["Aos domingos a minha avó fazia calulu."]],
+      [661, "Nunca media os ingredientes.", "Elle ne mesurait jamais les ingrédients.", "Nunca devant le verbe suffit pour nier."],
+      [662, "Aprendi a receita a vê-la cozinhar.", "J’ai appris la recette en la regardant cuisiner.", "A suivi de l’infinitif exprime ici la manière.", ["Aprendi a receita ao vê-la cozinhar."]],
+      [663, "Da primeira vez, pus sal a mais.", "La première fois, j’ai mis trop de sel.", "A mais après sal exprime un excès.", ["Da primeira vez, pus demasiado sal."]],
+      [664, "Desta vez ficou muito melhor.", "Cette fois-ci, c’était bien meilleur.", "Ficou décrit le résultat obtenu après la cuisson."],
+    ],
+  },
+  {
+    id: 133, level: "B1", g: 0,
+    title: "Participer à la vie du bairro",
+    note: "Présente un problème de quartier et invite les voisins à agir.",
+    entries: [
+      [665, "A nossa rua precisa de iluminação.", "Notre rue a besoin d’éclairage.", "Precisar de introduit le besoin."],
+      [666, "À noite vê-se muito pouco.", "La nuit, on voit très mal.", "Vê-se donne ici un sujet général, comme « on » en français."],
+      [667, "Já falámos com os moradores.", "Nous avons déjà parlé aux habitants.", "Com introduit les interlocuteurs de falar.", ["Já conversámos com os moradores."]],
+      [668, "Quem puder ajudar pode vir cedo.", "Ceux qui peuvent aider peuvent venir tôt.", "Quem puder désigne toute personne disponible."],
+      [669, "Vamos juntar-nos no largo.", "Nous allons nous réunir sur la place.", "Nos renvoie ici au groupe qui se réunit.", ["Vamos reunir-nos no largo."]],
+    ],
+  },
+  {
+    id: 134, level: "B1", g: 0,
+    title: "Expliquer ses goûts musicaux",
+    note: "Recommande un morceau de semba et explique ce qu’il te rappelle.",
+    entries: [
+      [670, "Cresci a ouvir semba.", "J’ai grandi en écoutant du semba.", "Crescer a indique une activité qui accompagne l’enfance.", ["Cresci a escutar semba."]],
+      [671, "Esta canção lembra-me a minha infância.", "Cette chanson me rappelle mon enfance.", "La chanson est le sujet de lembra.", ["Esta música faz-me lembrar a minha infância."]],
+      [672, "O que mais me agrada é o ritmo.", "Ce qui me plaît le plus, c’est le rythme.", "O que introduit ce que tu souhaites mettre en valeur."],
+      [673, "A letra conta uma história simples.", "Les paroles racontent une histoire simple.", "Letra est singulier pour l’ensemble des paroles."],
+      [674, "Se quiseres, envio-te a música.", "Si tu veux, je t’envoie le morceau.", "Se quiseres présente une possibilité future.", ["Envio-te a música se quiseres."]],
+    ],
+  },
+  {
+    id: 135, level: "B1", g: 0,
+    title: "Un choix de logement",
+    note: "Compare deux logements en donnant un avantage et un inconvénient pour chacun.",
+    entries: [
+      [675, "A primeira casa fica mais perto do trabalho.", "La première maison est plus proche du travail.", "Mais perto de compare des distances.", ["A primeira casa é mais perto do trabalho."]],
+      [676, "A outra tem um quintal maior.", "L’autre a une cour plus grande.", "A outra reprend le nom féminin casa."],
+      [677, "Apesar do preço, gostei da segunda.", "Malgré le prix, j’ai aimé la deuxième.", "Apesar de suivi de o donne apesar do.", ["Gostei da segunda apesar do preço."]],
+      [678, "O problema é que fica longe.", "Le problème, c’est qu’elle est loin.", "Que introduit la difficulté annoncée."],
+      [679, "Ainda não tomei uma decisão.", "Je n’ai pas encore pris de décision.", "Tomar uma decisão correspond à prendre une décision.", ["Ainda não decidi."]],
+    ],
+  },
+  {
+    id: 136, level: "B1", g: 0,
+    title: "Retrouver un objet emprunté",
+    note: "Reconstitue le parcours d’un livre. Rapporte les paroles d’un proche.",
+    entries: [
+      [680, "Emprestei o livro à minha prima.", "J’ai prêté le livre à ma cousine.", "Emprestar algo a alguém distingue l’objet du destinataire."],
+      [681, "Ela disse que já o tinha devolvido.", "Elle a dit qu’elle l’avait déjà rendu.", "O remplace livro et précède tinha après que."],
+      [682, "Procurei-o por toda a casa.", "Je l’ai cherché dans toute la maison.", "Le pronom o suit procurei dans cette affirmation.", ["Procurei o livro por toda a casa."]],
+      [683, "Afinal, estava dentro da mochila.", "En fait, il était dans le sac à dos.", "Afinal annonce ici une découverte inattendue.", ["Afinal estava na mochila."]],
+      [684, "Pedi-lhe desculpa pela confusão.", "Je lui ai demandé pardon pour la confusion.", "Lhe remplace à minha prima.", ["Pedi-lhe desculpas pela confusão."]],
+    ],
+  },
+  {
+    id: 137, level: "B1", g: 0,
+    title: "Refuser sans blesser",
+    note: "Remercie ton ami, explique pourquoi tu ne peux pas venir et propose une autre sortie.",
+    entries: [
+      [685, "Obrigado por te lembrares de mim.", "Merci d’avoir pensé à moi.", "Lembrares est un infinitif personnel dont le sujet est tu.", ["Obrigada por te lembrares de mim."]],
+      [686, "Gostava muito de ir convosco.", "J’aimerais beaucoup venir avec vous.", "Convosco renvoie ici à plusieurs amis.", ["Gostaria muito de ir convosco."]],
+      [687, "Já tinha combinado outra coisa.", "J’avais déjà prévu autre chose.", "Tinha combinado renvoie à un arrangement antérieur.", ["Já tinha feito outros planos."]],
+      [688, "Não quero que fiques triste.", "Je ne veux pas que tu sois triste.", "Quero que introduit le subjonctif fiques."],
+      [689, "Que tal sairmos no domingo?", "Et si on sortait dimanche ?", "Sairmos inclut la personne qui fait la proposition.", ["E se saíssemos no domingo?"]],
+    ],
+  },
+  {
+    id: 138, level: "B1", g: 0,
+    title: "Raconter une victoire collective",
+    note: "Raconte un match du quartier. Marque le tournant du récit puis la conclusion.",
+    entries: [
+      [690, "Ao intervalo estávamos a perder.", "À la mi-temps, nous étions en train de perdre.", "Estávamos a présente le score comme une situation en cours.", ["Estávamos a perder ao intervalo."]],
+      [691, "Faltavam apenas cinco minutos.", "Il ne restait que cinq minutes.", "Faltavam s’accorde au pluriel avec minutos.", ["Só faltavam cinco minutos."]],
+      [692, "Foi então que marcámos um golo.", "C’est alors que nous avons marqué un but.", "Foi então que attire l’attention sur le tournant."],
+      [693, "Logo a seguir, marcámos outro.", "Juste après, nous en avons marqué un autre.", "Outro remplace un second golo.", ["Marcámos outro logo a seguir."]],
+      [694, "Foi a nossa primeira vitória.", "C’était notre première victoire.", "Foi résume ici un événement terminé."],
+    ],
+  },
+  {
+    id: 139, level: "B1", g: 1,
+    title: "Préparer un trajet à plusieurs",
+    note: "Choisissez entre deux itinéraires pour aller à Benguela et justifiez votre choix.",
+    entries: [
+      [695, "Estávamos a pensar ir a Benguela.", "Nous pensions aller à Benguela.", "Estar a pensar exprime ici un projet encore ouvert.", ["Pensávamos ir a Benguela."]],
+      [696, "Por onde preferes passar?", "Par où préfères-tu passer ?", "Por onde demande l’itinéraire plutôt que la destination."],
+      [697, "Este caminho parece mais curto.", "Ce chemin semble plus court.", "Parecer exprime une impression que tu peux encore vérifier.", ["Este caminho parece ser mais curto."]],
+      [698, "O outro tem menos trânsito.", "L’autre est moins fréquenté.", "Menos devant trânsito indique une quantité inférieure.", ["Há menos trânsito no outro."]],
+      [699, "Decidimos sair antes do amanhecer.", "Nous avons décidé de partir avant le lever du jour.", "Decidir est directement suivi de sair.", ["Resolvemos sair antes do amanhecer."]],
+    ],
+  },
+  {
+    id: 140, level: "B1", g: 1,
+    title: "Demander une correspondance",
+    note: "À la gare, vérifie le temps entre deux départs et prévois une solution de secours.",
+    entries: [
+      [700, "Tenho de mudar de comboio?", "Dois-je changer de train ?", "Mudar de précède le moyen de transport.", ["Tenho que mudar de comboio?"]],
+      [701, "Quanto tempo tenho entre os dois comboios?", "Combien de temps ai-je entre les deux trains ?", "Entre situe l’intervalle qui sépare les deux départs."],
+      [702, "Dá tempo para almoçar?", "A-t-on le temps de déjeuner ?", "Dar tempo para demande si le temps suffit.", ["Há tempo para almoçar?"]],
+      [703, "E se perder a ligação?", "Et si je rate la correspondance ?", "Ligação désigne ici un autre départ à prendre."],
+      [704, "Nesse caso, apanho o próximo.", "Dans ce cas, je prends le suivant.", "O próximo reprend le nom comboio."],
+    ],
+  },
+  {
+    id: 141, level: "B1", g: 1,
+    title: "Expliquer un détour",
+    note: "Un passager te demande pourquoi tu as changé d’itinéraire. Reconstitue la décision.",
+    entries: [
+      [705, "A estrada estava fechada para obras.", "La route était fermée pour travaux.", "Estava décrit une situation au moment du passage."],
+      [706, "Tivemos de voltar para trás.", "Nous avons dû faire demi-tour.", "Tivemos de exprime une obligation passée.", ["Tivemos de dar meia-volta."]],
+      [707, "Um morador indicou-nos um atalho.", "Un habitant nous a indiqué un raccourci.", "Nos désigne les personnes qui reçoivent l’indication."],
+      [708, "Seguimos as indicações que ele nos deu.", "Nous avons suivi les indications qu’il nous a données.", "Que introduit une précision sur indicações."],
+      [709, "Ao todo, perdemos meia hora.", "Au total, nous avons perdu une demi-heure.", "Ao todo annonce un bilan chiffré.", ["Perdemos meia hora no total."]],
+    ],
+  },
+  {
+    id: 142, level: "B1", g: 1,
+    title: "Réserver pour un groupe",
+    note: "Explique tes besoins à une pension et demande une confirmation écrite.",
+    entries: [
+      [710, "Vamos chegar em dias diferentes.", "Nous allons arriver des jours différents.", "Em précède ici une indication de jours au pluriel.", ["Chegaremos em dias diferentes."]],
+      [711, "Precisamos de dois quartos duplos.", "Nous avons besoin de deux chambres doubles.", "Duplos s’accorde au pluriel avec quartos."],
+      [712, "Um dos quartos é para os meus pais.", "Une des chambres est pour mes parents.", "Um dos sélectionne un élément parmi plusieurs."],
+      [713, "Seria possível pagar à chegada?", "Serait-il possible de payer à l’arrivée ?", "Seria rend la demande plus polie.", ["Podíamos pagar à chegada?"]],
+      [714, "Pode confirmar a reserva por escrito?", "Pouvez-vous confirmer la réservation par écrit ?", "Por escrito indique la forme de la confirmation."],
+    ],
+  },
+  {
+    id: 143, level: "B1", g: 1,
+    title: "Un séjour écourté",
+    note: "Demande à modifier une réservation à cause d’un changement de programme.",
+    entries: [
+      [715, "Tenho de regressar um dia mais cedo.", "Je dois rentrer un jour plus tôt.", "Um dia mesure ici la différence entre deux dates.", ["Tenho de voltar um dia mais cedo."]],
+      [716, "A minha reunião foi antecipada.", "Ma réunion a été avancée.", "Foi antecipada est une forme passive au féminin."],
+      [717, "Já paguei as três noites.", "J’ai déjà payé les trois nuits.", "As indique les trois nuits de la réservation."],
+      [718, "É possível alterar a data de saída?", "Est-il possible de modifier la date de départ ?", "De saída précise de quelle date il s’agit.", ["É possível mudar a data de saída?"]],
+      [719, "Que diferença tenho de pagar?", "Quelle différence dois-je payer ?", "Que devant diferença interroge sur le montant restant.", ["Qual é a diferença que tenho de pagar?"]],
+    ],
+  },
+  {
+    id: 144, level: "B1", g: 1,
+    title: "Retrouver une valise",
+    note: "Décris une valise disparue sans montrer de photo. Donne deux détails distinctifs.",
+    entries: [
+      [720, "A minha mala ainda não apareceu.", "Ma valise n’est toujours pas arrivée.", "Ainda não indique que tu attends toujours la valise.", ["A minha mala ainda não chegou."]],
+      [721, "É parecida com aquela ali.", "Elle ressemble à celle qui est là-bas.", "Parecida com introduit la chose qui lui ressemble.", ["Parece-se com aquela ali."]],
+      [722, "Tem uma fita presa à pega.", "Un ruban est attaché à sa poignée.", "Presa s’accorde avec fita, et non avec pega."],
+      [723, "Dentro havia roupa e alguns livros.", "À l’intérieur, il y avait des vêtements et quelques livres.", "Havia reste singulier devant une liste."],
+      [724, "Avisem-me quando a encontrarem.", "Prévenez-moi quand vous la retrouverez.", "Encontrarem est le futur du subjonctif au pluriel.", ["Quando a encontrarem, avisem-me."]],
+    ],
+  },
+  {
+    id: 145, level: "B1", g: 1,
+    title: "Une promenade à Lobito",
+    note: "Décris une promenade sur la Restinga et explique ce qui t’a surpris.",
+    entries: [
+      [725, "Começámos o passeio na Restinga.", "Nous avons commencé la promenade à la Restinga.", "Na situe le point de départ du récit."],
+      [726, "Enquanto caminhávamos, o sol desapareceu.", "Pendant que nous marchions, le soleil a disparu.", "Enquanto introduit l’action qui était en cours."],
+      [727, "Não esperava encontrar tanta gente.", "Je ne m’attendais pas à trouver autant de monde.", "Tanta s’accorde avec gente, nom féminin singulier.", ["Não esperava ver tanta gente."]],
+      [728, "Parámos para tirar algumas fotografias.", "Nous nous sommes arrêtés pour prendre quelques photos.", "Para suivi d’un infinitif explique le but de l’arrêt.", ["Parámos para tirar algumas fotos."]],
+      [729, "Voltaria lá de boa vontade.", "J’y retournerais volontiers.", "Voltaria exprime une possibilité envisagée avec plaisir.", ["Voltaria lá com prazer."]],
+    ],
+  },
+  {
+    id: 146, level: "B1", g: 1,
+    title: "Demander une recommandation locale",
+    note: "Précise tes goûts et ton budget avant de choisir un restaurant.",
+    entries: [
+      [730, "Conhece algum sítio onde se coma bem?", "Connaissez-vous un endroit où l’on mange bien ?", "Coma au subjonctif évoque un lieu encore inconnu.", ["Conhece algum lugar onde se coma bem?"]],
+      [731, "Prefiro um lugar pouco barulhento.", "Je préfère un endroit peu bruyant.", "Pouco atténue ici l’adjectif barulhento.", ["Prefiro um sítio pouco barulhento."]],
+      [732, "Gostava de provar um prato da região.", "J’aimerais goûter un plat de la région.", "Provar signifie ici goûter un aliment.", ["Gostaria de experimentar um prato da região."]],
+      [733, "Quanto se gasta por pessoa?", "Combien dépense-t-on par personne ?", "Se donne un sens général au verbe gastar."],
+      [734, "Convém reservar com antecedência?", "Vaut-il mieux réserver à l’avance ?", "Convém demande si la précaution est recommandée.", ["É melhor reservar com antecedência?"]],
+    ],
+  },
+  {
+    id: 147, level: "B1", g: 1,
+    title: "Une visite guidée",
+    note: "Demande au guide de ralentir et vérifie ce que tu as compris de son récit.",
+    entries: [
+      [735, "Não consegui acompanhar a explicação.", "Je n’ai pas réussi à suivre l’explication.", "Conseguir suivi d’un infinitif exprime la capacité."],
+      [736, "Pode repetir o nome do edifício?", "Pouvez-vous répéter le nom du bâtiment ?", "Do edifício précise quel nom tu demandes.", ["Pode repetir o nome do prédio?"]],
+      [737, "Em que ano foi construído?", "En quelle année a-t-il été construit ?", "Construído reprend le masculin de edifício."],
+      [738, "Pelo que percebi, era uma escola.", "D’après ce que j’ai compris, c’était une école.", "Pelo que percebi signale une interprétation personnelle.", ["Pelo que entendi, era uma escola."]],
+      [739, "É isso mesmo ou enganei-me?", "C’est bien ça ou je me suis trompé ?", "Enganar-se signifie commettre une erreur."],
+    ],
+  },
+  {
+    id: 148, level: "B1", g: 1,
+    title: "Quand la météo change",
+    note: "Réorganise une sortie à la plage. Prévois deux possibilités selon le temps.",
+    entries: [
+      [740, "O céu ficou escuro de repente.", "Le ciel s’est assombri tout à coup.", "Ficar suivi d’un adjectif marque un changement.", ["De repente o céu ficou escuro."]],
+      [741, "Parece que vai chover.", "On dirait qu’il va pleuvoir.", "Parece que introduit une prévision prudente."],
+      [742, "É melhor adiarmos o passeio.", "Il vaut mieux reporter notre promenade.", "Adiarmos indique que la décision concerne notre groupe.", ["É melhor adiar o nosso passeio."]],
+      [743, "Se abrir o tempo, saímos à tarde.", "Si le temps se dégage, nous sortons cet après-midi.", "Abrir o tempo se dit quand le ciel s’éclaircit.", ["Se o tempo abrir, saímos à tarde."]],
+      [744, "Senão, visitamos o museu.", "Sinon, nous visitons le musée.", "Senão en un mot introduit l’autre possibilité.", ["Caso contrário, visitamos o museu."]],
+    ],
+  },
+  {
+    id: 149, level: "B1", g: 1,
+    title: "Recevoir un ami à Luanda",
+    note: "Rédige les instructions pour rejoindre un ami qui arrive pour la première fois.",
+    entries: [
+      [745, "Assim que chegares, manda-me uma mensagem.", "Dès que tu arrives, envoie-moi un message.", "Chegares renvoie à l’arrivée future de ton ami.", ["Manda-me uma mensagem assim que chegares."]],
+      [746, "Vou esperar por ti junto à saída.", "Je vais t’attendre près de la sortie.", "Après por, le pronom tu devient ti.", ["Vou esperar por ti perto da saída."]],
+      [747, "Levo uma camisa às riscas.", "Je porte une chemise à rayures.", "Às riscas décrit le motif du vêtement.", ["Vou de camisa às riscas."]],
+      [748, "Se não me vires, liga-me.", "Si tu ne me vois pas, appelle-moi.", "Vires vient ici de ver et indique une éventualité.", ["Liga-me se não me vires."]],
+      [749, "Depois seguimos juntos para casa.", "Ensuite, nous rentrons ensemble à la maison.", "Seguir para marque la poursuite du trajet.", ["Depois vamos juntos para casa."]],
+    ],
+  },
+  {
+    id: 150, level: "B1", g: 1,
+    title: "Donner son avis sur un séjour",
+    note: "Rédige un commentaire équilibré avec deux points forts et une réserve.",
+    entries: [
+      [750, "O quarto era tal como nas fotografias.", "La chambre était comme sur les photos.", "Tal como insiste sur la ressemblance.", ["O quarto era tal como nas fotos."]],
+      [751, "Fomos muito bem recebidos.", "Nous avons été très bien accueillis.", "Recebidos s’accorde avec le groupe accueilli."],
+      [752, "O que me incomodou foi o barulho.", "Ce qui m’a gêné, c’est le bruit.", "O que… foi met la cause de la gêne en relief.", ["Foi o barulho que me incomodou."]],
+      [753, "Mesmo assim, dormi bem.", "Malgré cela, j’ai bien dormi.", "Mesmo assim introduit un résultat contraire à l’attente.", ["Ainda assim, dormi bem."]],
+      [754, "Recomendaria esta pensão a amigos.", "Je recommanderais cette pension à des amis.", "Recomendar algo a alguém distingue le lieu des destinataires."],
+    ],
+  },
+  {
+    id: 151, level: "B1", g: 1,
+    title: "Comparer deux voyages",
+    note: "Compare ton premier séjour à ton dernier voyage. Dis ce que tu ferais autrement.",
+    entries: [
+      [755, "Da primeira vez viajei sozinho.", "La première fois, j’ai voyagé seul.", "Sozinho indique que le voyageur est un homme.", ["Viajei sozinho da primeira vez."]],
+      [756, "Desta vez fomos em grupo.", "Cette fois-ci, nous sommes partis en groupe.", "Desta vez oppose le voyage récent au précédent.", ["Desta vez viajámos em grupo."]],
+      [757, "Gastámos menos do que tínhamos previsto.", "Nous avons dépensé moins que prévu.", "Tínhamos previsto situe l’estimation avant le voyage.", ["Gastámos menos do que prevíamos."]],
+      [758, "Em compensação, tivemos menos liberdade.", "En revanche, nous avons eu moins de liberté.", "Em compensação introduit un autre aspect du bilan.", ["Por outro lado, tivemos menos liberdade."]],
+      [759, "Da próxima vez ficaria mais tempo.", "La prochaine fois, je resterais plus longtemps.", "Ficaria exprime une préférence conditionnelle.", ["Ficaria mais tempo da próxima vez."]],
+    ],
+  },
+  {
+    id: 152, level: "B1", g: 2,
+    title: "Choisir une filière",
+    note: "Présente deux domaines qui t’intéressent et explique ton choix final.",
+    entries: [
+      [760, "Sempre quis perceber como funcionam os computadores.", "J’ai toujours voulu comprendre comment fonctionnent les ordinateurs.", "Quis est le passé de querer avec eu.", ["Sempre quis entender como funcionam os computadores."]],
+      [761, "Também me interessava pela matemática.", "Je m’intéressais aussi aux mathématiques.", "Interessar-se por devient interessar-se pela devant matemática."],
+      [762, "Hesitei entre dois cursos.", "J’ai hésité entre deux filières.", "Entre relie les deux possibilités envisagées."],
+      [763, "Falei com quem já estudava lá.", "J’ai parlé à des personnes qui y étudiaient déjà.", "Quem peut désigner des personnes sans préciser leur nombre.", ["Falei com pessoas que já lá estudavam."]],
+      [764, "Acabei por escolher informática.", "J’ai finalement choisi l’informatique.", "Acabei por présente la décision au terme d’une réflexion.", ["Por fim, escolhi informática."]],
+    ],
+  },
+  {
+    id: 153, level: "B1", g: 2,
+    title: "Expliquer une absence",
+    note: "Raconte ce qui t’a empêché de venir en cours et demande les notes manquantes.",
+    entries: [
+      [765, "Ontem não consegui ir à aula.", "Hier, je n’ai pas pu aller en cours.", "Conseguir insiste sur un obstacle rencontré.", ["Não consegui ir à aula ontem."]],
+      [766, "O autocarro em que eu vinha avariou.", "Le bus dans lequel je venais est tombé en panne.", "Em que reprend le bus utilisé pour le trajet.", ["O autocarro em que vinha avariou."]],
+      [767, "Quando cheguei, a aula já tinha acabado.", "Quand je suis arrivé, le cours était déjà fini.", "Le plus-que-parfait marque la fin antérieure à l’arrivée.", ["Quando cheguei, a aula já tinha terminado."]],
+      [768, "Que parte da matéria perdi?", "Quelle partie du cours ai-je manquée ?", "Matéria désigne le contenu enseigné."],
+      [769, "Podes emprestar-me os teus apontamentos?", "Peux-tu me prêter tes notes ?", "Emprestar-me indique que je reçois les notes temporairement.", ["Podes emprestar-me as tuas notas?"]],
+    ],
+  },
+  {
+    id: 154, level: "B1", g: 2,
+    title: "Construire un planning de révision",
+    note: "Donne tes priorités et répartis les matières sur plusieurs jours.",
+    entries: [
+      [770, "Faltam duas semanas para a prova.", "Il reste deux semaines avant l’épreuve.", "Para situe l’événement à venir après le délai.", ["Faltam duas semanas para o teste."]],
+      [771, "Começo pelo tema mais difícil.", "Je commence par le sujet le plus difficile.", "Pelo introduit le point de départ du travail.", ["Vou começar pelo tema mais difícil."]],
+      [772, "Costumo estudar melhor de manhã.", "En général, j’étudie mieux le matin.", "Costumar suivi de l’infinitif marque une habitude.", ["Normalmente estudo melhor de manhã."]],
+      [773, "Vou reservar a sexta-feira para rever tudo.", "Je vais garder le vendredi pour tout revoir.", "Reservar un jour para indique l’usage prévu."],
+      [774, "Se sobrar tempo, faço mais exercícios.", "S’il reste du temps, je fais plus d’exercices.", "Sobrar désigne ce qui reste disponible.", ["Faço mais exercícios se sobrar tempo."]],
+    ],
+  },
+  {
+    id: 155, level: "B1", g: 2,
+    title: "Résumer une lecture",
+    note: "Présente un texte en distinguant le sujet, les exemples et la conclusion.",
+    entries: [
+      [775, "O texto trata do acesso à escola.", "Le texte traite de l’accès à l’école.", "Tratar de présente ici le thème du texte.", ["O texto fala do acesso à escola."]],
+      [776, "A autora começa por descrever uma aldeia.", "L’autrice commence par décrire un village.", "Começar por introduit la première étape du propos."],
+      [777, "Em seguida, apresenta dois exemplos.", "Ensuite, elle présente deux exemples.", "Le sujet reste autora même sans le pronom ela.", ["Depois apresenta dois exemplos."]],
+      [778, "Ambos mostram a mesma dificuldade.", "Les deux montrent la même difficulté.", "Ambos remplace dois exemplos sans les répéter.", ["Os dois mostram a mesma dificuldade."]],
+      [779, "No fim, propõe uma solução simples.", "À la fin, elle propose une solution simple.", "Propõe est la troisième personne de propor.", ["No final, propõe uma solução simples."]],
+    ],
+  },
+  {
+    id: 156, level: "B1", g: 2,
+    title: "Citer une source en classe",
+    note: "Indique où tu as trouvé une information et distingue-la de ton opinion.",
+    entries: [
+      [780, "Encontrei estes dados num relatório.", "J’ai trouvé ces données dans un rapport.", "Estes s’accorde avec dados au masculin pluriel.", ["Foi num relatório que encontrei estes dados."]],
+      [781, "Segundo os autores, a procura aumentou.", "Selon les auteurs, la demande a augmenté.", "Segundo introduit la source du propos.", ["De acordo com os autores, a procura aumentou."]],
+      [782, "O relatório não explica porquê.", "Le rapport n’explique pas pourquoi.", "Porquê porte un accent en fin de phrase dans cet usage."],
+      [783, "Esta parte é uma opinião minha.", "Cette partie exprime mon avis personnel.", "Minha après opinião souligne qui donne son avis.", ["Esta parte é a minha opinião."]],
+      [784, "Posso indicar a página exacta.", "Je peux indiquer la page exacte.", "Exacta s’accorde avec página au féminin.", ["Posso indicar a página exata."]],
+    ],
+  },
+  {
+    id: 157, level: "B1", g: 2,
+    title: "Défendre une idée en classe",
+    note: "Prends position sur les travaux de groupe et donne un exemple personnel.",
+    entries: [
+      [785, "Sou a favor dos trabalhos de grupo.", "Je suis pour les travaux de groupe.", "A favor de devient a favor dos devant le pluriel masculin.", ["Sou favorável aos trabalhos de grupo."]],
+      [786, "Aprendemos a ouvir opiniões diferentes.", "Nous apprenons à écouter des avis différents.", "Aprender a précède une compétence à acquérir."],
+      [787, "Por exemplo, ontem mudei de opinião.", "Par exemple, hier, j’ai changé d’avis.", "Mudar de opinião se construit sans article.", ["Ontem, por exemplo, mudei de opinião."]],
+      [788, "Um colega mostrou-me outra maneira de resolver o problema.", "Un camarade m’a montré une autre façon de résoudre le problème.", "Maneira de introduit la méthode employée.", ["Um colega mostrou-me outra forma de resolver o problema."]],
+      [789, "Sozinho, teria demorado mais.", "Seul, j’aurais mis plus de temps.", "Teria demorado exprime une conséquence qui ne s’est pas réalisée.", ["Teria demorado mais sozinho."]],
+    ],
+  },
+  {
+    id: 158, level: "B1", g: 2,
+    title: "Contester une idée avec tact",
+    note: "Réagis à un argument sans interrompre ton interlocuteur. Demande ensuite une précision.",
+    entries: [
+      [790, "Percebo o teu ponto de vista.", "Je comprends ton point de vue.", "Ponto de vista forme un seul groupe de sens.", ["Entendo o teu ponto de vista."]],
+      [791, "Há uma coisa que não percebo.", "Il y a une chose que je ne comprends pas.", "Que reprend coisa et complète percebo.", ["Há uma coisa que não entendo."]],
+      [792, "Isso funciona em turmas grandes?", "Est-ce que cela fonctionne dans les grandes classes ?", "Turma désigne le groupe d’élèves et non la salle.", ["Isso resulta em turmas grandes?"]],
+      [793, "No meu caso foi diferente.", "Dans mon cas, c’était différent.", "No meu caso limite le constat à une expérience personnelle."],
+      [794, "Talvez estejamos a falar de coisas diferentes.", "Peut-être parlons-nous de choses différentes.", "Talvez en tête de phrase appelle ici le subjonctif estejamos."],
+    ],
+  },
+  {
+    id: 159, level: "B1", g: 2,
+    title: "Répartir une enquête",
+    note: "Préparez une petite enquête sur les transports des étudiants.",
+    entries: [
+      [795, "Queremos saber como os alunos chegam à faculdade.", "Nous voulons savoir comment les étudiants viennent à la faculté.", "Como introduit une question indirecte.", ["Queremos saber como os estudantes chegam à faculdade."]],
+      [796, "Cada um entrevista três colegas.", "Chacun interroge trois camarades.", "Cada um appelle un verbe au singulier."],
+      [797, "Fazemos as mesmas perguntas a todos.", "Nous posons les mêmes questions à tous.", "Mesmas s’accorde avec perguntas.", ["Fazemos a todos as mesmas perguntas."]],
+      [798, "Não é preciso escrever os nomes.", "Il n’est pas nécessaire d’écrire les noms.", "Não é preciso indique l’absence d’obligation.", ["Não é necessário escrever os nomes."]],
+      [799, "Depois comparamos as respostas.", "Ensuite, nous comparons les réponses.", "Comparamos au présent décrit ici une étape prévue.", ["A seguir comparamos as respostas."]],
+    ],
+  },
+  {
+    id: 160, level: "B1", g: 2,
+    title: "Lire un tableau de résultats",
+    note: "À partir d’un exemple fictif, explique une tendance et les limites de tes données.",
+    entries: [
+      [800, "A maioria vem de táxi.", "La majorité vient en taxi.", "Maioria est ici le sujet singulier.", ["A maior parte vem de táxi."]],
+      [801, "Só três alunos vêm a pé.", "Seuls trois étudiants viennent à pied.", "Vêm au pluriel porte un accent, contrairement à vem.", ["Apenas três estudantes vêm a pé."]],
+      [802, "Metade da turma sai antes das seis.", "La moitié de la classe part avant six heures.", "Metade da turma désigne une fraction du groupe."],
+      [803, "O número aumentou em relação ao ano passado.", "Le nombre a augmenté par rapport à l’année dernière.", "Em relação a introduit la référence choisie.", ["O número subiu em relação ao ano passado."]],
+      [804, "Ainda nos faltam alguns dados.", "Il nous manque encore quelques données.", "Alguns dados commande le pluriel faltam."],
+    ],
+  },
+  {
+    id: 161, level: "B1", g: 2,
+    title: "Négocier un délai scolaire",
+    note: "Explique ton avancement et propose une nouvelle date réaliste.",
+    entries: [
+      [805, "Professor, posso falar consigo?", "Monsieur, puis-je vous parler ?", "Consigo correspond ici à une adresse polie à une personne."],
+      [806, "Já fizemos a maior parte do trabalho.", "Nous avons déjà fait la majeure partie du travail.", "A maior parte de signifie la plus grande partie de.", ["Já concluímos a maior parte do trabalho."]],
+      [807, "Ainda estamos à espera de duas respostas.", "Nous attendons encore deux réponses.", "Estar à espera de décrit une attente qui continue.", ["Ainda estamos a aguardar duas respostas."]],
+      [808, "Podíamos entregar o trabalho na segunda-feira?", "Pourrions-nous rendre le travail lundi ?", "Podíamos atténue une demande collective.", ["Poderíamos entregar o trabalho na segunda-feira?"]],
+      [809, "Assim teríamos tempo para rever o texto.", "Ainsi, nous aurions le temps de relire le texte.", "Teríamos dépend ici de l’accord du professeur.", ["Assim teríamos tempo para reler o texto."]],
+    ],
+  },
+  {
+    id: 162, level: "B1", g: 2,
+    title: "Après une présentation",
+    note: "Réponds à une question du public et reconnais une limite de ton travail.",
+    entries: [
+      [810, "Obrigado pela pergunta.", "Merci pour la question.", "Pela contracte por et a pour introduire le motif du merci.", ["Obrigada pela pergunta."]],
+      [811, "Se bem entendi, quer saber o motivo.", "Si j’ai bien compris, vous voulez connaître la raison.", "Se bem entendi permet de vérifier l’interprétation.", ["Se percebi bem, quer saber o motivo."]],
+      [812, "Não estudámos esse aspecto.", "Nous n’avons pas étudié cet aspect.", "Esse reprend le point évoqué par la personne.", ["Não estudámos esse aspeto."]],
+      [813, "Posso explicar o que observámos.", "Je peux expliquer ce que nous avons observé.", "O que est le complément de observámos."],
+      [814, "Voltaremos a essa questão no fim.", "Nous reviendrons sur cette question à la fin.", "Voltaremos est le futur de voltar avec nós.", ["Vamos voltar a essa questão no fim."]],
+    ],
+  },
+  {
+    id: 163, level: "B1", g: 2,
+    title: "Apprendre à distance",
+    note: "Raconte une difficulté technique et propose une autre manière de suivre le cours.",
+    entries: [
+      [815, "A ligação caiu a meio da aula.", "La connexion a été coupée en plein cours.", "Cair peut décrire une connexion qui s’interrompt.", ["A ligação foi abaixo a meio da aula."]],
+      [816, "Tentei voltar a entrar várias vezes.", "J’ai essayé de me reconnecter plusieurs fois.", "Voltar a entrar exprime ici une nouvelle tentative d’accès.", ["Tentei entrar de novo várias vezes."]],
+      [817, "Conseguia ouvir, mas não via a imagem.", "J’entendais, mais je ne voyais pas l’image.", "Deux imparfaits décrivent des conditions simultanées."],
+      [818, "A aula ficou gravada?", "Le cours a-t-il été enregistré ?", "Ficou gravada demande si un enregistrement reste disponible.", ["A aula foi gravada?"]],
+      [819, "Vou descarregar os materiais mais tarde.", "Je téléchargerai les supports plus tard.", "Descarregar désigne ici un transfert vers ton appareil.", ["Mais tarde vou descarregar os materiais."]],
+    ],
+  },
+  {
+    id: 164, level: "B1", g: 2,
+    title: "Faire le bilan du semestre",
+    note: "Compare tes difficultés initiales et tes acquis, puis fixe un nouvel objectif.",
+    entries: [
+      [820, "No princípio custava-me falar em público.", "Au début, j’avais du mal à parler en public.", "Custar-me exprime ici la difficulté plutôt qu’un prix.", ["No início tinha dificuldade em falar em público."]],
+      [821, "Passei a praticar com um colega.", "Je me suis mis à pratiquer avec un camarade.", "Passar a indique le début d’une nouvelle habitude.", ["Comecei a praticar com um colega."]],
+      [822, "Agora sinto-me mais à vontade.", "Maintenant, je me sens plus à l’aise.", "À vontade exprime l’aisance, sans idée de volonté ici.", ["Sinto-me mais à vontade agora."]],
+      [823, "Ainda cometo erros quando falo depressa.", "Je fais encore des erreurs quand je parle vite.", "Quando avec le présent exprime une situation habituelle."],
+      [824, "Para o próximo semestre quero ler mais.", "Pour le semestre prochain, je veux lire davantage.", "Para précise la période visée par cet objectif.", ["Quero ler mais no próximo semestre."]],
+    ],
+  },
+  {
+    id: 165, level: "B1", g: 3,
+    title: "Présenter son expérience",
+    note: "Relie une expérience passée aux tâches du poste que tu souhaites occuper.",
+    entries: [
+      [825, "Comecei por atender clientes.", "J’ai commencé par accueillir des clients.", "Começar por indique la première tâche d’un parcours."],
+      [826, "Mais tarde passei para o apoio técnico.", "Plus tard, je suis passé au support technique.", "Passar para indique un changement de service.", ["Depois passei para o suporte técnico."]],
+      [827, "Era eu que organizava os pedidos.", "C’est moi qui organisais les demandes.", "Era eu que met en valeur la personne responsable."],
+      [828, "Aprendi a explicar problemas sem usar termos técnicos.", "J’ai appris à expliquer des problèmes sans utiliser de termes techniques.", "Sem usar exprime la manière dont on évite une difficulté."],
+      [829, "Essa experiência ajudou-me a ganhar confiança.", "Cette expérience m’a aidé à prendre confiance.", "Ajudar alguém a introduit ce que la personne réussit à faire.", ["Essa experiência deu-me mais confiança."]],
+    ],
+  },
+  {
+    id: 166, level: "B1", g: 3,
+    title: "Répondre à une offre de stage",
+    note: "Rédige un court message de candidature. Précise la date à laquelle tu es disponible.",
+    entries: [
+      [830, "Escrevo a propósito do estágio anunciado.", "Je vous écris au sujet du stage annoncé.", "A propósito de introduit l’objet du message.", ["Escrevo sobre o estágio anunciado."]],
+      [831, "Estou a terminar o curso de informática.", "Je termine actuellement ma formation en informatique.", "Estou a terminar indique que la formation touche à sa fin."],
+      [832, "Gostaria de pôr em prática o que aprendi.", "J’aimerais mettre en pratique ce que j’ai appris.", "Pôr em prática signifie appliquer des connaissances.", ["Gostava de aplicar o que aprendi."]],
+      [833, "Tenho disponibilidade a partir de março.", "Je suis disponible à partir de mars.", "A partir de indique le début de la disponibilité.", ["Estou disponível a partir de março."]],
+      [834, "Junto envio o meu currículo.", "Je joins mon CV à ce message.", "Junto envio est une formule de correspondance.", ["Envio o meu currículo em anexo."]],
+    ],
+  },
+  {
+    id: 167, level: "B1", g: 3,
+    title: "Clarifier une consigne",
+    note: "Avant de commencer, vérifie les priorités, le destinataire et le délai.",
+    entries: [
+      [835, "Se percebi bem, começamos pelas encomendas.", "Si j’ai bien compris, nous commençons par les commandes.", "Pelas associe por et as après começar.", ["Se entendi bem, começamos pelas encomendas."]],
+      [836, "Qual delas tem prioridade?", "Laquelle est prioritaire ?", "Delas renvoie aux commandes déjà mentionnées.", ["Qual delas é prioritária?"]],
+      [837, "A quem devo enviar a lista?", "À qui dois-je envoyer la liste ?", "A quem interroge sur le destinataire.", ["A quem tenho de enviar a lista?"]],
+      [838, "É para entregar até amanhã?", "Faut-il remettre cela d’ici demain ?", "Até fixe une limite dans le temps."],
+      [839, "Deixe-me confirmar se anotei tudo.", "Laissez-moi vérifier si j’ai tout noté.", "Se introduit le contenu à vérifier.", ["Deixe-me verificar se anotei tudo."]],
+    ],
+  },
+  {
+    id: 168, level: "B1", g: 3,
+    title: "Expliquer une panne à un client",
+    note: "Distingue ce que tu as vérifié de ce que tu supposes encore.",
+    entries: [
+      [840, "O computador liga, mas o ecrã continua preto.", "L’ordinateur s’allume, mais l’écran reste noir.", "Continuar suivi d’un adjectif décrit un état qui persiste."],
+      [841, "Já testei outro cabo.", "J’ai déjà testé un autre câble.", "Outro remplace ici un câble essayé auparavant.", ["Já experimentei outro cabo."]],
+      [842, "Ainda não sei qual é a causa.", "Je ne connais pas encore la cause.", "Qual é introduit une interrogation indirecte.", ["Ainda não conheço a causa."]],
+      [843, "Preciso de mais tempo para verificar.", "J’ai besoin de plus de temps pour vérifier.", "Mais tempo indique une durée supplémentaire."],
+      [844, "Assim que souber, aviso-o.", "Dès que je le saurai, je vous préviendrai.", "Souber est le futur du subjonctif de saber.", ["Aviso-o assim que souber."]],
+    ],
+  },
+  {
+    id: 169, level: "B1", g: 3,
+    title: "Proposer deux solutions",
+    note: "Présente les avantages de deux options et laisse le client choisir.",
+    entries: [
+      [845, "Temos duas formas de resolver o problema.", "Nous avons deux façons de résoudre le problème.", "Forma de introduit une méthode.", ["Temos duas maneiras de resolver o problema."]],
+      [846, "A primeira opção fica mais barata.", "La première option revient moins cher.", "Ficar indique ici le coût final.", ["A primeira opção custa menos."]],
+      [847, "A segunda demora menos tempo.", "La deuxième prend moins de temps.", "A segunda reprend opção sans répéter le nom.", ["A segunda leva menos tempo."]],
+      [848, "Tudo depende do que prefere.", "Tout dépend de ce que vous préférez.", "Depender de et o que donnent depender do que."],
+      [849, "Qual das duas lhe convém mais?", "Laquelle des deux vous convient le mieux ?", "Lhe désigne la personne à qui les options sont proposées.", ["Qual das duas é melhor para si?"]],
+    ],
+  },
+  {
+    id: 170, level: "B1", g: 3,
+    title: "Prévenir un client d’un retard",
+    note: "Explique la cause du retard, donne une échéance et propose un suivi.",
+    entries: [
+      [850, "A peça que pedimos ainda não chegou.", "La pièce que nous avons commandée n’est pas encore arrivée.", "Que pedimos précise de quelle pièce il s’agit."],
+      [851, "Por esse motivo, não conseguimos terminar hoje.", "Pour cette raison, nous ne pouvons pas terminer aujourd’hui.", "Por esse motivo rappelle la cause déjà exposée.", ["Por isso, não conseguimos terminar hoje."]],
+      [852, "Contamos receber a peça amanhã.", "Nous comptons recevoir la pièce demain.", "Contar suivi d’un infinitif exprime une attente.", ["Esperamos receber a peça amanhã."]],
+      [853, "Posso ligar-lhe ao fim da tarde?", "Puis-je vous appeler en fin d’après-midi ?", "Ligar a alguém permet de remplacer la personne par lhe.", ["Posso telefonar-lhe ao fim da tarde?"]],
+      [854, "Lamento o transtorno.", "Je regrette le désagrément.", "Lamentar prend directement le nom de la gêne occasionnée.", ["Lamento o incómodo."]],
+    ],
+  },
+  {
+    id: 171, level: "B1", g: 3,
+    title: "Gérer une erreur de commande",
+    note: "Écoute la réclamation, reformule le problème et propose une correction.",
+    entries: [
+      [855, "Recebi um modelo diferente do que pedi.", "J’ai reçu un modèle différent de celui que j’ai commandé.", "Diferente de introduit l’objet de comparaison."],
+      [856, "Pode dizer-me o número do pedido?", "Pouvez-vous me donner le numéro de la commande ?", "Dizer-me permet de demander une information à l’oral.", ["Pode indicar-me o número da encomenda?"]],
+      [857, "Houve um engano na entrega.", "Il y a eu une erreur de livraison.", "Houve est la forme passée impersonnelle de haver.", ["Houve um erro na entrega."]],
+      [858, "Vamos recolher o artigo errado.", "Nous allons récupérer le mauvais article.", "Recolher signifie ici venir reprendre la marchandise."],
+      [859, "A troca não terá custos.", "L’échange sera gratuit.", "Terá est le futur de ter et custos signifie frais.", ["A troca será gratuita."]],
+    ],
+  },
+  {
+    id: 172, level: "B1", g: 3,
+    title: "Fixer les priorités de l’équipe",
+    note: "Propose un ordre de travail et explique ce qui peut attendre.",
+    entries: [
+      [860, "Temos mais pedidos do que ontem.", "Nous avons plus de demandes qu’hier.", "Mais… do que compare deux quantités.", ["Temos mais pedidos que ontem."]],
+      [861, "Sugiro que comecemos pelos mais urgentes.", "Je propose que nous commencions par les plus urgentes.", "Sugiro que appelle le subjonctif comecemos.", ["Proponho que comecemos pelos mais urgentes."]],
+      [862, "Os restantes podem esperar até amanhã.", "Les autres peuvent attendre jusqu’à demain.", "Os restantes reprend les pedidos restants.", ["Os outros podem esperar até amanhã."]],
+      [863, "Quem fica responsável pelas chamadas?", "Qui sera responsable des appels ?", "Responsável por se contracte en responsável pelas.", ["Quem vai ficar responsável pelas chamadas?"]],
+      [864, "Eu trato do que falta.", "Je m’occupe de ce qui reste.", "Do que relie tratar de à tâche encore à faire.", ["Eu trato do resto."]],
+    ],
+  },
+  {
+    id: 173, level: "B1", g: 3,
+    title: "Faire une passation",
+    note: "Donne au collègue du soir les informations nécessaires pour reprendre ton travail.",
+    entries: [
+      [865, "Já actualizei a lista de clientes.", "J’ai déjà mis à jour la liste des clients.", "Actualizar signifie rendre les informations actuelles.", ["Já atualizei a lista de clientes."]],
+      [866, "Ficaram dois pedidos por resolver.", "Deux demandes restent à traiter.", "Por resolver indique qu’une tâche reste inachevée.", ["Dois pedidos ficaram por resolver."]],
+      [867, "O cliente pediu que lhe ligássemos.", "Le client a demandé que nous l’appelions.", "Pediu que au passé appelle ici ligássemos.", ["O cliente pediu que lhe telefonássemos."]],
+      [868, "Deixei o contacto junto ao telefone.", "J’ai laissé les coordonnées près du téléphone.", "Junto a situe le contact à proximité d’un objet.", ["Deixei o contacto perto do telefone."]],
+      [869, "Se houver dúvidas, estou disponível.", "Si vous avez des questions, je suis disponible.", "Houver est le futur du subjonctif de haver.", ["Estou disponível se houver dúvidas."]],
+    ],
+  },
+  {
+    id: 174, level: "B1", g: 3,
+    title: "Donner son avis en réunion",
+    note: "Présente l’avantage d’une idée puis pose une condition pratique.",
+    entries: [
+      [870, "A proposta parece-me útil.", "La proposition me semble utile.", "Me désigne la personne qui évalue la proposition.", ["Acho a proposta útil."]],
+      [871, "Pouparíamos tempo no atendimento.", "Nous gagnerions du temps à l’accueil.", "Pouparíamos décrit un avantage éventuel.", ["Ganharíamos tempo no atendimento."]],
+      [872, "No entanto, falta definir o horário.", "Cependant, il reste à fixer les horaires.", "No entanto marque une réserve.", ["Contudo, falta definir o horário."]],
+      [873, "Que tal experimentarmos durante uma semana?", "Et si nous faisions un essai pendant une semaine ?", "Experimentarmos précise qui fera l’essai.", ["E se fizéssemos um teste durante uma semana?"]],
+      [874, "Depois avaliamos o resultado.", "Ensuite, nous évaluons le résultat.", "Depois ordonne les étapes de la proposition.", ["A seguir avaliamos o resultado."]],
+    ],
+  },
+  {
+    id: 175, level: "B1", g: 3,
+    title: "Rendre compte d’une intervention",
+    note: "Explique ce que le client avait signalé, ce que tu as fait et le résultat obtenu.",
+    entries: [
+      [875, "O cliente disse que a impressora não funcionava.", "Le client a dit que l’imprimante ne fonctionnait pas.", "Funcionava rapporte un état décrit dans le passé."],
+      [876, "Quando cheguei, já tinham trocado o papel.", "À mon arrivée, ils avaient déjà changé le papier.", "Tinham trocado situe cette action avant l’arrivée."],
+      [877, "Verifiquei as ligações e fiz um teste.", "J’ai vérifié les branchements et fait un essai.", "E relie deux actions terminées du même sujet.", ["Verifiquei as ligações e fiz um ensaio."]],
+      [878, "A impressora voltou a funcionar.", "L’imprimante s’est remise à fonctionner.", "Voltar a suivi de funcionar marque la reprise après une panne.", ["A impressora começou a funcionar de novo."]],
+      [879, "O cliente confirmou que estava tudo bem.", "Le client a confirmé que tout allait bien.", "Estava rapporte le constat fait au moment du test."],
+    ],
+  },
+  {
+    id: 176, level: "B1", g: 3,
+    title: "Expliquer une nouvelle procédure",
+    note: "Guide un collègue qui doit enregistrer une demande pour la première fois.",
+    entries: [
+      [880, "Antes de começar, confirme o nome do cliente.", "Avant de commencer, vérifiez le nom du client.", "Antes de introduit l’action à venir à l’infinitif.", ["Confirme o nome do cliente antes de começar."]],
+      [881, "Registe a data em que recebeu o pedido.", "Notez la date à laquelle vous avez reçu la demande.", "Em que rattache une action à une date.", ["Anote a data em que recebeu o pedido."]],
+      [882, "Se faltar algum dado, deixe uma nota.", "S’il manque une information, laissez une note.", "Algum indique ici un élément non précisé."],
+      [883, "Não se esqueça de guardar as alterações.", "N’oubliez pas d’enregistrer les modifications.", "La négation place se devant esqueça."],
+      [884, "No fim, envie uma cópia à equipa.", "À la fin, envoyez une copie à l’équipe.", "À equipa désigne le groupe destinataire.", ["Por fim, envie uma cópia à equipa."]],
+    ],
+  },
+  {
+    id: 177, level: "B1", g: 3,
+    title: "Faire le bilan d’un stage",
+    note: "Prépare un court témoignage sur ce que tu as appris et ce que tu souhaites approfondir.",
+    entries: [
+      [885, "Quando comecei, precisava de ajuda para tudo.", "Au début, j’avais besoin d’aide pour tout.", "Comecei situe le début et precisava décrit la situation.", ["No início precisava de ajuda para tudo."]],
+      [886, "Aos poucos, aprendi a trabalhar sozinho.", "Peu à peu, j’ai appris à travailler seul.", "Aprender a introduit l’autonomie acquise.", ["Pouco a pouco, aprendi a trabalhar sozinho."]],
+      [887, "O mais difícil foi atender vários clientes ao mesmo tempo.", "Le plus difficile a été de servir plusieurs clients en même temps.", "O mais difícil transforme une qualité en sujet de la phrase."],
+      [888, "Foi aí que aprendi a organizar o meu tempo.", "C’est là que j’ai appris à organiser mon temps.", "Foi aí que désigne ici un moment décisif."],
+      [889, "No futuro gostaria de formar novos colegas.", "À l’avenir, j’aimerais former de nouveaux collègues.", "Gostaria de exprime un souhait pour la suite.", ["Gostava de formar novos colegas no futuro."]],
+    ],
+  },
+  // B2
+  {
+    id: 24, level: "B2", g: 0,
+    title: "Nuancer un désaccord",
+    note: "Embora appelle le subjonctif. Apesar de peut être suivi d’un infinitif personnel.",
+    entries: [
+      [120,"Embora concorde contigo, tenho dúvidas.","Bien que je sois d’accord avec toi, j’ai des doutes.","Embora appelle le subjonctif concorde."],
+      [121,"Apesar de termos pouco tempo, vale a pena tentar.","Même si nous avons peu de temps, cela vaut la peine d’essayer.","Termos est un infinitif personnel dont le sujet est nós."],
+      [122,"Não me parece que seja suficiente.","Cela ne me semble pas suffisant.","La négation favorise ici le subjonctif seja."],
+      [123,"Até certo ponto, tens razão.","Dans une certaine mesure, tu as raison.","Tens est la forme de ter avec tu dans ter razão."],
+      [124,"Ainda assim, prefiro esperar.","Malgré tout, je préfère attendre.","Ainda assim relie une objection à une décision maintenue, comme « malgré cela ».",["Mesmo assim, prefiro esperar."]],
+    ],
+  },
+  {
+    id: 25, level: "B2", g: 3,
+    title: "Négocier un délai",
+    note: "Desde que signifie ici « à condition que » et exige le subjonctif.",
+    entries: [
+      [125,"Aceitamos, desde que revejam o prazo.","Nous acceptons à condition que vous revoyiez le délai.","Desde que pose une condition et appelle le subjonctif revejam."],
+      [126,"Caso haja atrasos, avisaremos.","En cas de retard, nous préviendrons.","Caso appelle le subjonctif haja, au singulier malgré atrasos."],
+      [127,"Seria possível antecipar a entrega?","Serait-il possible d’avancer la livraison ?","Seria est le conditionnel de politesse de ser."],
+      [128,"Não podemos prescindir desta cláusula.","Nous ne pouvons pas nous passer de cette clause.","Prescindir se construit avec de. Desta réunit de et esta."],
+      [129,"Ficou acordado que pagariam em prestações.","Il a été convenu qu’ils paieraient en plusieurs fois.","Pagariam est un futur vu depuis un moment passé."],
+    ],
+  },
+  {
+    id: 26, level: "B2", g: 2,
+    title: "Analyser des résultats",
+    note: "Os dados est une expression au pluriel. Les tournures impersonnelles permettent de distinguer une hypothèse d’un constat.",
+    entries: [
+      [130,"Os dados sugerem uma melhoria.","Les données suggèrent une amélioration.","Sugerem s’accorde avec os dados au pluriel."],
+      [131,"É provável que haja outras causas.","Il est probable qu’il y ait d’autres causes.","É provável que appelle le subjonctif haja."],
+      [132,"Convém salientar que a amostra é pequena.","Il convient de souligner que l’échantillon est petit.","Convém suivi d’un infinitif formule une recommandation.",["É importante salientar que a amostra é pequena."]],
+      [133,"Não se pode excluir essa hipótese.","On ne peut pas exclure cette hypothèse.","Se donne une valeur passive à excluir."],
+      [134,"Torna-se necessário repetir o estudo.","Il devient nécessaire de répéter l’étude.","Necessário se rapporte ici à l’action de répéter."],
+    ],
+  },
+  {
+    id: 27, level: "B2", g: 1,
+    title: "Regrets de voyage",
+    note: "Se tivesse suivi du participe passé exprime une condition passée non réalisée. Teria introduit sa conséquence.",
+    entries: [
+      [135,"Se tivesse sabido, teria reservado antes.","Si j’avais su, j’aurais réservé plus tôt.","Se tivesse sabido exprime une condition passée non réalisée."],
+      [136,"Devia ter confirmado o horário.","J’aurais dû confirmer l’horaire.","Devia ter suivi du participe exprime un regret."],
+      [137,"Quem me dera ter ficado mais tempo!","Si seulement j’étais resté plus longtemps !","Quem me dera exprime un souhait difficile à réaliser."],
+      [138,"Por pouco não perdi o voo.","J’ai failli rater le vol.","Por pouco não marque un événement évité de justesse."],
+      [139,"Acabou por correr melhor do que esperava.","Cela s’est finalement mieux passé que prévu.","Do que introduit la comparaison avec le résultat attendu."],
+    ],
+  },
+  {
+    id: 28, level: "B2", g: 0,
+    title: "Lire la presse",
+    note: "Le conditionnel peut rapporter une information non confirmée. Segundo indique la source.",
+    entries: [
+      [140,"Segundo o jornal, a obra foi suspensa.","Selon le journal, les travaux ont été suspendus.","Segundo introduit la source. Foi suspensa est une forme passive."],
+      [141,"A medida teria sido aprovada ontem.","La mesure aurait été approuvée hier.","Teria sido présente ici une information à confirmer."],
+      [142,"Ainda não se sabe ao certo.","On ne sait pas encore avec certitude.","Ainda não signifie « pas encore »."],
+      [143,"Tudo indica que haverá mudanças.","Tout indique qu’il y aura des changements.","Haverá est le futur impersonnel de haver."],
+      [144,"Resta saber quem vai pagar.","Reste à savoir qui va payer.","Quem introduit une question indirecte après saber."],
+    ],
+  },
+  {
+    id: 29, level: "B2", g: 3,
+    title: "Courriel formel",
+    note: "Les formules de politesse écrites privilégient souvent la troisième personne. Em anexo signifie « en pièce jointe ».",
+    entries: [
+      [145,"Venho por este meio solicitar uma reunião.","Je vous écris pour solliciter une réunion.","Venho suivi de solicitar est une formule de demande écrite."],
+      [146,"Na sequência da nossa conversa, envio a proposta.","Suite à notre conversation, je vous envoie la proposition.","Da réunit de et a devant nossa conversa."],
+      [147,"Segue em anexo o relatório.","Vous trouverez le rapport en pièce jointe.","Segue s’accorde avec o relatório placé après le verbe."],
+      [148,"Agradeço desde já a atenção dispensada.","Je vous remercie par avance de votre attention.","Dispensada s’accorde au féminin avec atenção.",["Agradeço antecipadamente a atenção dispensada."]],
+      [149,"Fico a aguardar a sua resposta.","Je reste dans l’attente de votre réponse.","Ficar a suivi d’un infinitif indique une action qui se prolonge."],
+    ],
+  },
+  {
+    id: 30, level: "B2", g: 2,
+    title: "Structures de l’argumentation",
+    note: "Por um lado est souvent associé à por outro lado. Logo introduit une déduction.",
+    entries: [
+      [150,"Por um lado, o custo diminuiu.","D’un côté, le coût a diminué.","Por um lado introduit le premier aspect d’un raisonnement."],
+      [151,"Por outro lado, a procura aumentou.","De l’autre, la demande a augmenté.","Por outro lado introduit un second point de vue."],
+      [152,"Daí que seja preciso agir.","D’où la nécessité d’agir.","Daí que introduit une conséquence au subjonctif."],
+      [153,"Isso não implica que todos concordem.","Cela n’implique pas que tout le monde soit d’accord.","Não implica que appelle le subjonctif concordem."],
+      [154,"Em suma, é preciso rever o plano.","En somme, il faut revoir le plan.","É preciso suivi d’un infinitif exprime une nécessité.",["Em resumo, é preciso rever o plano."]],
+    ],
+  },
+  {
+    id: 31, level: "B2", g: 0,
+    title: "Parler comme à Luanda",
+    note: "Bué et fixe sont familiers. En Angola, um kota peut désigner une personne plus âgée. Le registre dépend de la relation.",
+    entries: [
+      [155,"Havia bué de gente.","Il y avait énormément de monde.","Bué de indique une grande quantité dans un registre familier."],
+      [156,"A festa foi fixe.","La fête était sympa.","Foi est ici le passé de ser. Fixe est familier."],
+      [157,"O kota deu-me um conselho.","L’aîné m’a donné un conseil.","Me désigne la personne qui reçoit le conseil."],
+      [158,"Aquela música é uma boa onda.","Cette musique dégage une bonne énergie.","Aquela désigne un élément féminin éloigné."],
+      [159,"Num contexto formal, diria de outra maneira.","Dans un contexte formel, je le dirais autrement.","Diria est le conditionnel de dizer."],
+    ],
+  },
+  {
+    id: 178, level: "B2", g: 0,
+    title: "Résoudre un conflit de voisinage",
+    note: "Propose un compromis en distinguant les faits, les demandes et les conséquences.",
+    entries: [
+      [890,"Não pretendo criar mau ambiente.","Je ne cherche pas à créer une mauvaise ambiance.","Pretender suivi de l’infinitif exprime une intention.",["Não quero criar mau ambiente."]],
+      [891,"Importa que respeitemos o descanso dos vizinhos.","Il importe que nous respections le repos des voisins.","Importa que introduit respeitemos au subjonctif.",["É importante que respeitemos o descanso dos vizinhos."]],
+      [892,"O barulho tem-se tornado insuportável.","Le bruit est devenu de plus en plus insupportable.","Tem-se tornado marque une évolution récente.",["O ruído tem-se tornado insuportável."]],
+      [893,"Podíamos estabelecer um horário comum.","Nous pourrions fixer un horaire commun.","Podíamos atténue la proposition.",["Poderíamos estabelecer um horário comum."]],
+      [894,"Espero que cheguemos a um entendimento.","J’espère que nous parviendrons à un accord.","Cheguemos conserve le son g devant e grâce à gu.",["Espero que cheguemos a um acordo."]],
+    ],
+  },
+  {
+    id: 179, level: "B2", g: 0,
+    title: "Contester une facture",
+    note: "Explique pourquoi tu contestes un montant et réclame une réponse écrite.",
+    entries: [
+      [895,"O montante cobrado não corresponde ao consumo.","Le montant facturé ne correspond pas à la consommation.","Cobrado qualifie montante."],
+      [896,"Solicito que rectifiquem a factura.","Je demande que vous rectifiiez la facture.","Solicito que appelle le subjonctif."],
+      [897,"Já apresentei uma reclamação por escrito.","J’ai déjà déposé une réclamation par écrit.","Por escrito signifie sous forme écrite."],
+      [898,"Não me foi dada qualquer explicação.","On ne m’a fourni aucune explication.","Dada s’accorde avec explicação."],
+      [899,"Enquanto não esclarecerem a situação, aguardarei.","Tant que vous n’aurez pas clarifié la situation, j’attendrai.","Esclarecerem est un subjonctif futur."],
+    ],
+  },
+  {
+    id: 180, level: "B2", g: 0,
+    title: "Échanger sur la famille",
+    note: "Rapporte des attentes familiales sans les présenter comme des obligations universelles.",
+    entries: [
+      [900,"Os meus pais preferiam que eu estudasse perto de casa.","Mes parents préféraient que j’étudie près de chez moi.","Estudasse est l’imparfait du subjonctif après preferiam que."],
+      [901,"Não quero que decidam por mim.","Je ne veux pas qu’ils décident à ma place.","Por mim signifie ici à ma place."],
+      [902,"Por mais difícil que seja, falaremos disso.","Aussi difficile que ce soit, nous en parlerons.","Por mais que introduit une concession."],
+      [903,"Reconheço o esforço que fizeram.","Je reconnais l’effort qu’ils ont fourni.","Fizeram est le passé de fazer."],
+      [904,"Cabe-nos encontrar uma solução equilibrada.","Il nous appartient de trouver une solution équilibrée.","Caber a indique à qui revient une responsabilité."],
+    ],
+  },
+  {
+    id: 181, level: "B2", g: 0,
+    title: "Donner un avis sur un film",
+    note: "Compare deux œuvres et justifie tes préférences avec des exemples.",
+    entries: [
+      [905,"O enredo é mais complexo do que parece.","L’intrigue est plus complexe qu’elle n’en a l’air.","Do que parece complète la comparaison."],
+      [906,"A interpretação deixou muito a desejar.","Le jeu des acteurs laissait beaucoup à désirer.","Deixar a desejar indique une qualité insuffisante."],
+      [907,"Gostei sobretudo da banda sonora.","J’ai surtout aimé la bande originale.","Gostar se construit avec de."],
+      [908,"O desfecho surpreendeu-me pela sua subtileza.","Le dénouement m’a surpris par sa subtilité.","Pela réunit por et a."],
+      [909,"Recomendaria o filme a quem aprecia histórias realistas.","Je recommanderais le film à ceux qui apprécient les histoires réalistes.","Quem désigne une personne non spécifiée."],
+    ],
+  },
+  {
+    id: 182, level: "B2", g: 0,
+    title: "Discuter des prix au marché",
+    note: "Expose l’effet des variations de prix et compare plusieurs achats.",
+    entries: [
+      [910,"O preço da fuba subiu consideravelmente.","Le prix de la farine de maïs a considérablement augmenté.","Fuba peut désigner une farine, ici de maïs."],
+      [911,"Compensa comprar em maior quantidade?","Est-il avantageux d’acheter en plus grande quantité ?","Compensar exprime ici un avantage."],
+      [912,"O vendedor alegou que os custos tinham aumentado.","Le vendeur a affirmé que les coûts avaient augmenté.","Tinham aumentado marque l’antériorité."],
+      [913,"Por muito que poupe, as despesas pesam.","J’ai beau économiser, les dépenses pèsent lourd.","Por muito que appelle poupe au subjonctif."],
+      [914,"Antes de me comprometer, compararei as ofertas.","Avant de m’engager, je comparerai les offres.","Comprometer-se signifie ici s’engager."],
+    ],
+  },
+  {
+    id: 183, level: "B2", g: 0,
+    title: "Parler de l'environnement",
+    note: "Explique un problème local et propose des mesures réalisables.",
+    entries: [
+      [915,"A acumulação de lixo prejudica a drenagem.","L’accumulation de déchets nuit au drainage.","Prejudicar se construit directement avec son objet."],
+      [916,"É urgente que se melhore a recolha.","Il est urgent d’améliorer la collecte.","Se melhore est une tournure passive au subjonctif."],
+      [917,"Se cada um contribuir, haverá menos resíduos.","Si chacun contribue, il y aura moins de déchets.","Contribuir est ici au futur du subjonctif."],
+      [918,"Não basta sensibilizar a população.","Il ne suffit pas de sensibiliser la population.","Bastar suivi de l’infinitif exprime la suffisance."],
+      [919,"A medida só será eficaz se for mantida.","La mesure ne sera efficace que si elle est maintenue.","For est le futur du subjonctif de ser."],
+    ],
+  },
+  {
+    id: 184, level: "B2", g: 0,
+    title: "Évaluer une rumeur",
+    note: "Distingue ce que tu as constaté de ce que tu as seulement entendu.",
+    entries: [
+      [920,"Ouvi dizer que a estrada estaria encerrada.","J’ai entendu dire que la route serait fermée.","Estaria signale une information rapportée non confirmée."],
+      [921,"Que provas sustentam essa afirmação?","Quelles preuves étayent cette affirmation ?","Sustentar signifie ici appuyer par des preuves."],
+      [922,"Não devemos tomar rumores por factos.","Nous ne devons pas prendre des rumeurs pour des faits.","Tomar X por Y signifie considérer X comme Y."],
+      [923,"Até que haja confirmação, não partilharei a notícia.","Tant qu’il n’y aura pas de confirmation, je ne partagerai pas la nouvelle.","Até que introduit une limite au subjonctif."],
+      [924,"A fonte revelou-se pouco credível.","La source s’est révélée peu crédible.","Revelar-se signifie se révéler."],
+    ],
+  },
+  {
+    id: 185, level: "B2", g: 0,
+    title: "Débattre des habitudes numériques",
+    note: "Compare avantages et inconvénients des réseaux sociaux.",
+    entries: [
+      [925,"As redes facilitam o contacto, mas dispersam a atenção.","Les réseaux facilitent le contact mais dispersent l’attention.","Mas oppose deux aspects."],
+      [926,"Quanto mais notificações recebo, menos me concentro.","Plus je reçois de notifications, moins je me concentre.","Quanto mais… menos relie deux variations."],
+      [927,"Não creio que a tecnologia seja o único problema.","Je ne crois pas que la technologie soit le seul problème.","Não creio que appelle seja."],
+      [928,"Há que estabelecer limites razoáveis.","Il faut fixer des limites raisonnables.","Há que suivi de l’infinitif exprime une nécessité."],
+      [929,"Desliguei o telemóvel a fim de descansar.","J’ai éteint le téléphone afin de me reposer.","A fim de introduit un but."],
+    ],
+  },
+  {
+    id: 186, level: "B2", g: 0,
+    title: "Organiser une initiative de quartier",
+    note: "Présente un projet collectif, ses ressources et ses contraintes.",
+    entries: [
+      [930,"Propomos que a reunião se realize no sábado.","Nous proposons que la réunion ait lieu samedi.","Realizar-se signifie avoir lieu."],
+      [931,"É fundamental que todos se pronunciem.","Il est essentiel que chacun s’exprime.","Pronunciem est le subjonctif de pronunciar."],
+      [932,"Contamos com quem puder colaborar.","Nous comptons sur ceux qui pourront contribuer.","Puder est le futur du subjonctif de poder."],
+      [933,"Na falta de meios, adaptaremos o projecto.","Faute de moyens, nous adapterons le projet.","Na falta de introduit une contrainte."],
+      [934,"Divulgaremos os resultados assim que estiverem disponíveis.","Nous communiquerons les résultats dès qu’ils seront disponibles.","Assim que introduit ici estiverem au subjonctif futur."],
+    ],
+  },
+  {
+    id: 187, level: "B2", g: 0,
+    title: "Exprimer des émotions nuancées",
+    note: "Explique ton état d’esprit sans accuser ton interlocuteur.",
+    entries: [
+      [935,"Fiquei desiludido com a forma como reagiste.","J’ai été déçu par la façon dont tu as réagi.","Ficar marque ici le changement d’état."],
+      [936,"Receio que tenhas interpretado mal as minhas palavras.","Je crains que tu aies mal interprété mes paroles.","Tenhas interpretado est le subjonctif passé."],
+      [937,"Não era minha intenção magoar-te.","Je n’avais pas l’intention de te blesser.","Magoar peut désigner une blessure morale."],
+      [938,"Por vezes custa-me admitir que errei.","Parfois j’ai du mal à admettre que je me suis trompé.","Custar a alguém indique une difficulté."],
+      [939,"Sinto alívio por termos esclarecido tudo.","Je suis soulagé que nous ayons tout clarifié.","Termos esclarecido est l’infinitif personnel composé."],
+    ],
+  },
+  {
+    id: 188, level: "B2", g: 0,
+    title: "Comparer des traditions",
+    note: "Présente des pratiques culturelles sans les généraliser.",
+    entries: [
+      [940,"As tradições variam consoante a região.","Les traditions varient selon la région.","Consoante signifie selon."],
+      [941,"Seria redutor afirmar que todos fazem o mesmo.","Il serait réducteur d’affirmer que tous font la même chose.","Seria atténue un jugement."],
+      [942,"Há costumes que se transmitem oralmente.","Certaines coutumes se transmettent oralement.","Se transmitem attribue une valeur passive."],
+      [943,"É uma prática cuja origem desconheço.","C’est une pratique dont j’ignore l’origine.","Cuja s’accorde avec origem."],
+      [944,"Independentemente das diferenças, há valores partilhados.","Indépendamment des différences, il existe des valeurs partagées.","Independentemente de introduit une réserve."],
+    ],
+  },
+  {
+    id: 189, level: "B2", g: 0,
+    title: "Décrire un changement urbain",
+    note: "Compare un quartier autrefois et aujourd’hui en séparant avantages et difficultés.",
+    entries: [
+      [945,"Onde antes havia terrenos vazios, surgiram edifícios.","Là où il y avait autrefois des terrains vides, des immeubles sont apparus.","Surgiram est le passé de surgir."],
+      [946,"A expansão trouxe consigo novos desafios.","L’expansion a entraîné de nouveaux défis.","Trazer consigo signifie entraîner."],
+      [947,"A circulação tornou-se mais difícil nas horas de ponta.","La circulation est devenue plus difficile aux heures de pointe.","Tornar-se marque une transformation."],
+      [948,"Não obstante os progressos, faltam espaços verdes.","Malgré les progrès, il manque des espaces verts.","Não obstante introduit une concession."],
+      [949,"Seria desejável que houvesse mais passeios.","Il serait souhaitable qu’il y ait davantage de trottoirs.","Houvesse est le subjonctif imparfait impersonnel."],
+    ],
+  },
+  {
+    id: 190, level: "B2", g: 0,
+    title: "Répondre à une critique",
+    note: "Reformule une critique, reconnais un point valable et défends ton choix.",
+    entries: [
+      [950,"Compreendo a tua preocupação, porém discordo da conclusão.","Je comprends ta préoccupation, toutefois je conteste la conclusion.","Porém est un connecteur adversatif."],
+      [951,"Admito que poderia ter agido melhor.","J’admets que j’aurais pu mieux agir.","Poderia ter agido exprime une possibilité passée."],
+      [952,"A questão merece ser analisada com calma.","La question mérite d’être analysée calmement.","Merecer suivi de ser exprime ici une nécessité d’examen."],
+      [953,"Não confundamos intenção com resultado.","Ne confondons pas intention et résultat.","Confundamos est une exhortation à la première personne du pluriel."],
+      [954,"Tomarei a crítica como uma oportunidade de melhorar.","Je prendrai la critique comme une occasion de m’améliorer.","Como introduit ici une interprétation."],
+    ],
+  },
+  {
+    id: 191, level: "B2", g: 0,
+    title: "Faire une réclamation de logement",
+    note: "Décris précisément un défaut et propose un délai raisonnable.",
+    entries: [
+      [955,"A infiltração agravou-se desde as últimas chuvas.","L’infiltration s’est aggravée depuis les dernières pluies.","Agravar-se indique une détérioration."],
+      [956,"Temo que a humidade danifique os móveis.","Je crains que l’humidité n’endommage les meubles.","Danifique est au subjonctif après temo que."],
+      [957,"Solicito a reparação com a maior brevidade possível.","Je demande la réparation dans les meilleurs délais.","Brevidade désigne la rapidité souhaitée."],
+      [958,"Caso não seja possível, peço uma solução provisória.","Si ce n’est pas possible, je demande une solution provisoire.","Caso appelle seja."],
+      [959,"Ficarei grato se me mantiverem informado.","Je vous serai reconnaissant de me tenir informé.","Mantiverem est le futur du subjonctif de manter."],
+    ],
+  },
+  {
+    id: 192, level: "B2", g: 0,
+    title: "Discuter de consommation responsable",
+    note: "Compare la durée de vie, le coût et les effets d’un achat.",
+    entries: [
+      [960,"Prefiro reparar o aparelho a substituí-lo.","Je préfère réparer l’appareil plutôt que le remplacer.","Preferir X a Y présente deux choix."],
+      [961,"O barato pode sair caro a longo prazo.","Ce qui est bon marché peut coûter cher à long terme.","Sair caro est une expression idiomatique."],
+      [962,"Convém averiguar a origem dos materiais.","Il convient de vérifier l’origine des matériaux.","Averiguar signifie chercher à établir un fait."],
+      [963,"Mesmo que custe mais, optarei pelo produto durável.","Même s’il coûte plus cher, je choisirai le produit durable.","Mesmo que exige le subjonctif."],
+      [964,"Não se trata de deixar de consumir, mas de escolher melhor.","Il ne s’agit pas de ne plus consommer, mais de mieux choisir.","Tratar-se de introduit le véritable enjeu.",["Não se trata de parar de consumir, mas de escolher melhor."]],
+    ],
+  },
+  {
+    id: 193, level: "B2", g: 0,
+    title: "Raconter une surprise",
+    note: "Construis un récit où les attentes ne correspondent pas aux événements.",
+    entries: [
+      [965,"Mal tinha chegado quando começou a chover.","Je venais à peine d’arriver quand il a commencé à pleuvoir.","Mal introduit une succession immédiate."],
+      [966,"Para meu espanto, ninguém se queixou.","À mon grand étonnement, personne ne s’est plaint.","Queixar-se signifie se plaindre."],
+      [967,"O que parecia um contratempo tornou-se uma vantagem.","Ce qui semblait être un contretemps s’est transformé en avantage.","O que reprend un fait sans nom précis."],
+      [968,"Se não fosse a chuva, não nos teríamos conhecido.","Sans la pluie, nous ne nous serions pas rencontrés.","Se não fosse introduit une hypothèse contraire aux faits."],
+      [969,"Guardo desse dia uma lembrança inesquecível.","Je garde de cette journée un souvenir inoubliable.","Desse réunit de et esse."],
+    ],
+  },
+  {
+    id: 194, level: "B2", g: 0,
+    title: "Définir ses priorités",
+    note: "Expose les motifs d’un choix personnel et ses conséquences.",
+    entries: [
+      [970,"Cheguei à conclusão de que preciso de reorganizar o meu tempo.","J’en suis arrivé à la conclusion que je dois réorganiser mon temps.","Conclusão de que introduit le contenu."],
+      [971,"Não vale a pena assumir mais compromissos.","Cela ne vaut pas la peine de prendre davantage d’engagements.","Valer a pena exprime l’utilité."],
+      [972,"Por mais tentador que pareça, vou recusar.","Aussi tentant que cela puisse paraître, je vais refuser.","Pareça est le subjonctif de parecer."],
+      [973,"O essencial é que não perca de vista o meu objectivo.","L’essentiel est que je ne perde pas de vue mon objectif.","Perder de vista signifie oublier un objectif."],
+      [974,"Reservarei algum tempo para aquilo que realmente importa.","Je réserverai du temps à ce qui compte vraiment.","Aquilo que désigne une chose non nommée."],
+    ],
+  },
+  {
+    id: 195, level: "B2", g: 1,
+    title: "Réagir à une annulation",
+    note: "Réclame une alternative au transport annulé en justifiant tes besoins.",
+    entries: [
+      [975,"Fomos informados de que a ligação fora cancelada.","On nous a informés que la correspondance avait été annulée.","Fora est le plus-que-parfait simple de ser."],
+      [976,"Gostaria de saber se há outra partida prevista.","J’aimerais savoir si un autre départ est prévu.","Prevista s’accorde avec partida.",["Queria saber se há outra partida prevista."]],
+      [977,"É imprescindível que cheguemos antes do anoitecer.","Il est indispensable que nous arrivions avant la nuit.","Anoitecer désigne la tombée de la nuit."],
+      [978,"Caso não haja lugares, solicito o reembolso.","S’il n’y a pas de places, je demande le remboursement.","Haja est le subjonctif impersonnel."],
+      [979,"Que alternativas nos podem propor?","Quelles alternatives pouvez-vous nous proposer ?","Nos désigne les destinataires."],
+    ],
+  },
+  {
+    id: 196, level: "B2", g: 1,
+    title: "Clarifier une réservation",
+    note: "Vérifie les conditions d’un hébergement avant de confirmer.",
+    entries: [
+      [980,"A reserva inclui pequeno-almoço, salvo indicação em contrário.","La réservation comprend le petit-déjeuner, sauf indication contraire.","Salvo introduit une exception."],
+      [981,"Pretendo confirmar se a tarifa é reembolsável.","Je souhaite confirmer si le tarif est remboursable.","Reembolsável signifie que le paiement peut être rendu."],
+      [982,"Seria conveniente que nos disponibilizassem dois quartos contíguos.","Il serait souhaitable que vous mettiez deux chambres attenantes à notre disposition.","Disponibilizassem est au subjonctif imparfait."],
+      [983,"Desde que haja água quente, o resto é secundário.","Pourvu qu’il y ait de l’eau chaude, le reste est secondaire.","Desde que formule une condition."],
+      [984,"Peço que me enviem a confirmação por escrito.","Je vous demande de m’envoyer la confirmation par écrit.","Enviem est le subjonctif de enviar."],
+    ],
+  },
+  {
+    id: 197, level: "B2", g: 1,
+    title: "Décrire un trajet compliqué",
+    note: "Explique un itinéraire et les précautions qu’il impose.",
+    entries: [
+      [985,"A estrada que liga as duas localidades encontra-se em obras.","La route reliant les deux localités est en travaux.","Encontrar-se em décrit un état."],
+      [986,"Teremos de contornar a zona alagada.","Nous devrons contourner la zone inondée.","Ter de indique une obligation."],
+      [987,"Quanto mais avançávamos, pior ficava o piso.","Plus nous avancions, plus la chaussée se dégradait.","Piso désigne ici la surface roulante."],
+      [988,"Assim que atravessarem a ponte, virem à direita.","Dès que vous aurez traversé le pont, tournez à droite.","Atravessarem est au subjonctif futur."],
+      [989,"Se o acesso estiver interdito, regressaremos.","Si l’accès est interdit, nous reviendrons.","Estiver est le futur du subjonctif de estar."],
+    ],
+  },
+  {
+    id: 198, level: "B2", g: 1,
+    title: "Comparer des destinations",
+    note: "Justifie un choix de séjour en pesant plusieurs critères.",
+    entries: [
+      [990,"O Namibe atrai-me pela paisagem desértica.","Le Namibe m’attire par son paysage désertique.","Pela réunit por et a devant paisagem."],
+      [991,"Benguela parece-me igualmente apelativa.","Benguela me paraît tout aussi attrayante.","Igualmente établit une équivalence."],
+      [992,"A escolha dependerá das condições de acesso.","Le choix dépendra des conditions d’accès.","Depender exige de."],
+      [993,"Em vez de percorrermos tudo, ficaremos em dois locais.","Au lieu de tout parcourir, nous resterons dans deux lieux.","Percorrermos est l’infinitif personnel."],
+      [994,"Qualquer que seja a opção, confirmaremos os horários.","Quelle que soit l’option, nous confirmerons les horaires.","Qualquer que seja exprime une concession."],
+    ],
+  },
+  {
+    id: 199, level: "B2", g: 1,
+    title: "Signaler un bagage perdu",
+    note: "Présente les faits et formule une demande de suivi.",
+    entries: [
+      [995,"A mala não apareceu no tapete de bagagens.","La valise n’est pas apparue sur le tapis à bagages.","Tapete de bagagens désigne le convoyeur."],
+      [996,"Trata-se de uma mala cuja etiqueta está rasgada.","Il s’agit d’une valise dont l’étiquette est déchirée.","Cuja relie l’étiquette à la valise."],
+      [997,"Forneci os dados necessários à localização.","J’ai fourni les données nécessaires à sa localisation.","À associe la préposition a à l’article."],
+      [998,"Peço que me comuniquem qualquer novidade.","Je demande que vous me communiquiez toute nouvelle information.","Qualquer indique ici toute information éventuelle.",["Peço que me informem de qualquer novidade."]],
+      [999,"Ainda que a mala apareça, registarei a ocorrência.","Même si la valise réapparaît, je signalerai l’incident.","Ainda que appelle apareça."],
+    ],
+  },
+  {
+    id: 200, level: "B2", g: 1,
+    title: "Interpréter une visite de musée",
+    note: "Demande des éclaircissements et reformule une explication culturelle.",
+    entries: [
+      [1000,"Qual é o contexto em que esta peça foi produzida?","Dans quel contexte cette pièce a-t-elle été produite ?","Em que renvoie au contexte."],
+      [1001,"Queria perceber a relação entre as duas épocas.","Je voudrais comprendre le rapport entre les deux époques.","Queria atténue la demande."],
+      [1002,"A exposição aborda temas que desconhecia.","L’exposition aborde des thèmes que je ne connaissais pas.","Desconhecer signifie ignorer."],
+      [1003,"O guia explicou-nos de que modo se utilizava o objecto.","Le guide nous a expliqué comment on utilisait l’objet.","De que modo introduit une question indirecte."],
+      [1004,"A visita levou-me a reconsiderar algumas ideias.","La visite m’a amené à reconsidérer certaines idées.","Levar a exprime une conséquence."],
+    ],
+  },
+  {
+    id: 201, level: "B2", g: 1,
+    title: "Adapter un programme de visite",
+    note: "Réorganise une journée en fonction d’un imprévu.",
+    entries: [
+      [1005,"Em virtude da chuva, alterámos o programa.","En raison de la pluie, nous avons modifié le programme.","Em virtude de introduit une cause."],
+      [1006,"Em princípio, poderemos visitar o museu amanhã.","En principe, nous pourrons visiter le musée demain.","Em princípio indique une prévision prudente.",["Em princípio, podemos visitar o museu amanhã."]],
+      [1007,"Entretanto, aproveitemos para conhecer o bairro.","En attendant, profitons-en pour découvrir le quartier.","Aproveitemos est une invitation collective."],
+      [1008,"Se o tempo melhorar, retomaremos o percurso.","Si le temps s’améliore, nous reprendrons l’itinéraire.","Melhorar est ici un subjonctif futur."],
+      [1009,"O importante é não desperdiçarmos o dia.","L’important est de ne pas gaspiller notre journée.","Desperdiçarmos est un infinitif personnel."],
+    ],
+  },
+  {
+    id: 202, level: "B2", g: 1,
+    title: "Demander des conditions d'accès",
+    note: "Explique des besoins de mobilité et vérifie les équipements.",
+    entries: [
+      [1010,"Existe um acesso que não implique subir escadas?","Existe-t-il un accès qui n’oblige pas à monter des escaliers ?","Implique est au subjonctif dans une relative non spécifique."],
+      [1011,"A entrada principal dispõe de uma rampa?","L’entrée principale dispose-t-elle d’une rampe ?","Dispor de signifie avoir à disposition."],
+      [1012,"Precisamos de saber se o elevador está operacional.","Nous devons savoir si l’ascenseur fonctionne.","Operacional indique un équipement utilisable."],
+      [1013,"Agradeço que nos indiquem o percurso mais acessível.","Je vous remercie de nous indiquer l’itinéraire le plus accessible.","Indiquem est le subjonctif de indicar."],
+      [1014,"Sem essa informação, será difícil planear a visita.","Sans cette information, il sera difficile de planifier la visite.","Planear est la forme usuelle dans ce registre."],
+    ],
+  },
+  {
+    id: 203, level: "B2", g: 1,
+    title: "Comprendre une consigne de sécurité",
+    note: "Reformule des instructions générales et demande une précision.",
+    entries: [
+      [1015,"É proibido ultrapassar a vedação.","Il est interdit de franchir la clôture.","Ultrapassar signifie aller au-delà."],
+      [1016,"Em caso de emergência, sigam as indicações do pessoal.","En cas d’urgence, suivez les indications du personnel.","Sigam est un impératif de troisième personne plurielle."],
+      [1017,"Convém permanecer junto do grupo.","Il vaut mieux rester près du groupe.","Junto de marque la proximité.",["É conveniente permanecer junto do grupo."]],
+      [1018,"Se houver dúvidas, consultem o responsável.","En cas de doute, consultez le responsable.","Houver est le futur du subjonctif."],
+      [1019,"A saída deverá manter-se desimpedida.","La sortie devra rester dégagée.","Desimpedida signifie libre de tout obstacle."],
+    ],
+  },
+  {
+    id: 204, level: "B2", g: 1,
+    title: "Négocier un changement de billet",
+    note: "Demande une modification en précisant le coût et les conditions.",
+    entries: [
+      [1020,"Pretendo adiar a partida sem perder o valor pago.","Je souhaite reporter le départ sans perdre le montant payé.","Adiar signifie reporter."],
+      [1021,"Em que circunstâncias se aplica a taxa de alteração?","Dans quelles circonstances les frais de modification s’appliquent-ils ?","Se aplica marque une règle."],
+      [1022,"Estaria disposto a pagar uma diferença razoável.","Je serais prêt à payer une différence raisonnable.","Disposto a exprime une disposition."],
+      [1023,"Desde que o bilhete permaneça válido, aceito a mudança.","Pourvu que le billet reste valable, j’accepte le changement.","Permaneça est le subjonctif."],
+      [1024,"Poderia discriminar os encargos adicionais?","Pourriez-vous détailler les frais supplémentaires ?","Discriminar signifie ici détailler."],
+    ],
+  },
+  {
+    id: 205, level: "B2", g: 1,
+    title: "Rendre compte d'un séjour",
+    note: "Fais un bilan argumenté des points forts et des difficultés.",
+    entries: [
+      [1025,"O alojamento correspondeu, em geral, às expectativas.","L’hébergement a globalement répondu aux attentes.","Corresponder a exige ici às."],
+      [1026,"O atendimento deixou uma impressão positiva.","L’accueil a laissé une impression positive.","Atendimento désigne le service au client."],
+      [1027,"O único inconveniente foi a distância em relação ao centro.","Le seul inconvénient était la distance par rapport au centre.","Em relação a situe une comparaison."],
+      [1028,"Teria sido preferível reservar com antecedência.","Il aurait été préférable de réserver à l’avance.","Teria sido exprime un jugement rétrospectif."],
+      [1029,"Apesar dos contratempos, voltaria sem hesitar.","Malgré les contretemps, j’y retournerais sans hésiter.","Voltaria est le conditionnel de voltar."],
+    ],
+  },
+  {
+    id: 206, level: "B2", g: 1,
+    title: "Demander un renseignement administratif",
+    note: "Clarifie les pièces et les étapes sans supposer les règles applicables.",
+    entries: [
+      [1030,"Que documentos são exigidos para este procedimento?","Quels documents sont exigés pour cette démarche ?","Exigidos s’accorde avec documentos."],
+      [1031,"Não sei se o comprovativo deve ser autenticado.","Je ne sais pas si le justificatif doit être authentifié.","Comprovativo désigne une pièce justificative."],
+      [1032,"Seria possível obter esclarecimentos junto do balcão?","Serait-il possible d’obtenir des précisions au guichet ?","Junto de signifie ici auprès de."],
+      [1033,"Até que data se pode entregar o pedido?","Jusqu’à quelle date peut-on déposer la demande ?","Até que data marque une échéance."],
+      [1034,"Confirmarei os requisitos antes de apresentar a documentação.","Je confirmerai les exigences avant de déposer les documents.","Requisitos désigne les conditions requises."],
+    ],
+  },
+  {
+    id: 207, level: "B2", g: 1,
+    title: "Expliquer une panne en déplacement",
+    note: "Décris les symptômes d’une panne et organise la suite du trajet.",
+    entries: [
+      [1035,"O veículo deixou de funcionar inesperadamente.","Le véhicule a cessé de fonctionner inopinément.","Deixar de marque l’arrêt d’une action."],
+      [1036,"Não conseguimos determinar a origem da avaria.","Nous n’avons pas réussi à déterminer l’origine de la panne.","Avaria désigne un dysfonctionnement."],
+      [1037,"É preferível que aguardemos assistência.","Il vaut mieux que nous attendions une assistance.","Aguardemos est au subjonctif."],
+      [1038,"Enquanto o problema não for resolvido, ficaremos aqui.","Tant que le problème ne sera pas résolu, nous resterons ici.","For resolvido est une forme passive au futur du subjonctif."],
+      [1039,"Avisarei os restantes passageiros do atraso.","J’informerai les autres passagers du retard.","Avisar alguém de algo exprime une notification."],
+    ],
+  },
+  {
+    id: 208, level: "B2", g: 1,
+    title: "Discuter du tourisme local",
+    note: "Compare les bénéfices et les contraintes des visites dans une région.",
+    entries: [
+      [1040,"O turismo pode contribuir para o rendimento das comunidades.","Le tourisme peut contribuer aux revenus des communautés.","Contribuir para exprime un apport."],
+      [1041,"Importa que os visitantes respeitem os costumes locais.","Il importe que les visiteurs respectent les coutumes locales.","Respeitem est le subjonctif."],
+      [1042,"A afluência excessiva poderá afectar o ambiente.","Une fréquentation excessive pourrait nuire à l’environnement.","Afluência désigne l’arrivée d’un grand nombre."],
+      [1043,"Há que conciliar a conservação com o desenvolvimento.","Il faut concilier la conservation avec le développement.","Conciliar X com Y combine deux objectifs."],
+      [1044,"Os benefícios deveriam ser distribuídos de forma equitativa.","Les bénéfices devraient être répartis équitablement.","Equitativa indique une répartition juste."],
+    ],
+  },
+  {
+    id: 209, level: "B2", g: 1,
+    title: "Comprendre des indications détaillées",
+    note: "Reformule un parcours d’après plusieurs repères spatiaux.",
+    entries: [
+      [1045,"O acesso faz-se pela rua paralela à marginal.","L’accès se fait par la rue parallèle à la promenade maritime.","Marginal désigne ici une voie longeant le littoral."],
+      [1046,"Logo após o cruzamento, verão uma placa.","Juste après le carrefour, vous verrez un panneau.","Logo após signifie immédiatement après."],
+      [1047,"Não sigam pelo desvio, a menos que seja necessário.","Ne prenez pas la déviation à moins que ce soit nécessaire.","A menos que appelle seja."],
+      [1048,"A entrada situa-se do lado oposto ao posto de combustível.","L’entrée se trouve du côté opposé à la station-service.","Oposto a exige ici ao."],
+      [1049,"Se por acaso se enganarem, voltem ao cruzamento.","Si jamais vous vous trompez, revenez au carrefour.","Enganarem est au futur du subjonctif."],
+    ],
+  },
+  {
+    id: 210, level: "B2", g: 1,
+    title: "Préciser une demande de repas",
+    note: "Explique des contraintes alimentaires et vérifie une composition.",
+    entries: [
+      [1050,"Poderia confirmar de que é feito este molho?","Pourriez-vous confirmer de quoi cette sauce est faite ?","De que interroge la composition."],
+      [1051,"Peço que não acrescentem aquele ingrediente.","Je vous demande de ne pas ajouter cet ingrédient.","Acrescentem est au subjonctif."],
+      [1052,"É indispensável saber se houve contacto com outros alimentos.","Il est indispensable de savoir s’il y a eu contact avec d’autres aliments.","Houve est un passé impersonnel de haver."],
+      [1053,"Se não puderem garantir isso, escolherei outro prato.","Si vous ne pouvez pas le garantir, je choisirai un autre plat.","Puderem est le futur du subjonctif."],
+      [1054,"Agradeço a atenção dada ao meu pedido.","Je vous remercie de l’attention portée à ma demande.","Dada qualifie atenção."],
+    ],
+  },
+  {
+    id: 211, level: "B2", g: 1,
+    title: "Coordonner un voyage de groupe",
+    note: "Répartis les responsabilités et explique les conditions de participation.",
+    entries: [
+      [1055,"Cada participante ficará encarregado de uma tarefa.","Chaque participant sera chargé d’une tâche.","Encarregado de indique une responsabilité."],
+      [1056,"Convém que estabeleçamos um ponto de encontro.","Il convient que nous fixions un point de rendez-vous.","Estabeleçamos est le subjonctif."],
+      [1057,"Quem não puder comparecer deverá avisar.","Quiconque ne pourra pas venir devra prévenir.","Comparecer signifie se présenter."],
+      [1058,"Para evitar desencontros, partilharemos o itinerário.","Pour éviter de nous manquer, nous partagerons l’itinéraire.","Desencontro désigne une rencontre manquée."],
+      [1059,"Uma vez reunidos, decidiremos o percurso.","Une fois réunis, nous déciderons du trajet.","Uma vez introduit une étape accomplie."],
+    ],
+  },
+  {
+    id: 212, level: "B2", g: 1,
+    title: "Raconter une rencontre interculturelle",
+    note: "Relate un malentendu et explique ce que tu en as appris.",
+    entries: [
+      [1060,"Interpretei o gesto de maneira diferente da pretendida.","J’ai interprété le geste autrement que prévu.","Pretendida qualifie maneira."],
+      [1061,"Só mais tarde percebi que se tratava de uma saudação.","Ce n’est que plus tard que j’ai compris qu’il s’agissait d’une salutation.","Só mais tarde met l’accent sur le moment."],
+      [1062,"A pessoa explicou-me o significado sem me constranger.","La personne m’a expliqué le sens sans me mettre mal à l’aise.","Constranger peut signifier embarrasser."],
+      [1063,"Em vez de presumir, aprendi a perguntar.","Au lieu de présumer, j’ai appris à poser des questions.","Presumir signifie supposer."],
+      [1064,"Essa experiência fez-me compreender melhor o contexto.","Cette expérience m’a fait mieux comprendre le contexte.","Fez-me suivi d’un infinitif marque un effet."],
+    ],
+  },
+  {
+    id: 213, level: "B2", g: 1,
+    title: "Planifier un retour imprévu",
+    note: "Compare des possibilités et explique une décision urgente.",
+    entries: [
+      [1065,"Terei de regressar mais cedo do que tinha previsto.","Je devrai rentrer plus tôt que je ne l’avais prévu.","Tinha previsto marque une prévision antérieure."],
+      [1066,"Se conseguir antecipar a viagem, aviso-vos.","Si j’arrive à avancer le voyage, je vous préviens.","Conseguir est au futur du subjonctif."],
+      [1067,"Ainda não apurei quanto me custará a alteração.","Je n’ai pas encore établi combien la modification me coûtera.","Apurar signifie ici déterminer."],
+      [1068,"Por razões alheias à minha vontade, alterarei os planos.","Pour des raisons indépendantes de ma volonté, je modifierai mes plans.","Alheias a signifie étrangères à."],
+      [1069,"Assim que tiver a confirmação, entrarei em contacto.","Dès que j’aurai la confirmation, je prendrai contact.","Tiver est le futur du subjonctif."],
+    ],
+  },
+  {
+    id: 214, level: "B2", g: 2,
+    title: "Définir une question de recherche",
+    note: "Distingue le sujet, la question et l’hypothèse d’un travail.",
+    entries: [
+      [1070,"O tema é demasiado abrangente para um único estudo.","Le sujet est trop vaste pour une seule étude.","Abrangente qualifie une large portée."],
+      [1071,"Pretendo delimitar a questão de investigação.","Je souhaite délimiter la question de recherche.","Delimitar signifie fixer des limites."],
+      [1072,"Partimos do pressuposto de que há uma relação.","Nous partons du principe qu’il existe une relation.","Pressuposto indique une prémisse."],
+      [1073,"É preciso que a hipótese possa ser testada.","Il faut que l’hypothèse puisse être testée.","Possa est au subjonctif.",["É necessário que a hipótese possa ser testada."]],
+      [1074,"A pergunta orientar-nos-á na recolha de dados.","La question nous guidera dans la collecte des données.","Orientar-nos-á est un futur avec pronom intercalé."],
+    ],
+  },
+  {
+    id: 215, level: "B2", g: 2,
+    title: "Évaluer une source",
+    note: "Distingue fiabilité, pertinence et actualité d’une source.",
+    entries: [
+      [1075,"A credibilidade da fonte depende da transparência do método.","La crédibilité de la source dépend de la transparence de la méthode.","Credibilidade désigne la confiance justifiée."],
+      [1076,"Há que verificar a data em que o artigo foi publicado.","Il faut vérifier la date à laquelle l’article a été publié.","Em que reprend une date.",["É preciso verificar a data em que o artigo foi publicado."]],
+      [1077,"A ausência de referências suscita dúvidas.","L’absence de références soulève des doutes.","Suscitar signifie provoquer."],
+      [1078,"Não devemos confundir popularidade com rigor científico.","Nous ne devons pas confondre popularité et rigueur scientifique.","Confundir X com Y oppose deux notions."],
+      [1079,"Convém confrontar a informação com outras fontes.","Il convient de confronter l’information à d’autres sources.","Confrontar com exprime une vérification comparative."],
+    ],
+  },
+  {
+    id: 216, level: "B2", g: 2,
+    title: "Construire un plan de dissertation",
+    note: "Organise une introduction, des arguments et une conclusion.",
+    entries: [
+      [1080,"A introdução deverá contextualizar o problema.","L’introduction devra contextualiser le problème.","Deverá indique ici une exigence."],
+      [1081,"Cada parágrafo desenvolverá uma ideia central.","Chaque paragraphe développera une idée centrale.","Cada commande ici le singulier."],
+      [1082,"Os exemplos servirão para fundamentar os argumentos.","Les exemples serviront à étayer les arguments.","Fundamentar signifie apporter des fondements."],
+      [1083,"Evitemos repetir na conclusão o que já foi dito.","Évitons de répéter en conclusion ce qui a déjà été dit.","Evitemos est une exhortation."],
+      [1084,"Importa retomar a questão inicial à luz da análise.","Il importe de reprendre la question initiale à la lumière de l’analyse.","À luz de introduit une perspective d’interprétation."],
+    ],
+  },
+  {
+    id: 217, level: "B2", g: 2,
+    title: "Présenter un exposé",
+    note: "Annonce la structure, explique un concept et relie les parties.",
+    entries: [
+      [1085,"Começarei por apresentar o enquadramento teórico.","Je commencerai par présenter le cadre théorique.","Começar por introduit la première étape."],
+      [1086,"Passarei de seguida à análise dos resultados.","Je passerai ensuite à l’analyse des résultats.","De seguida marque une succession."],
+      [1087,"O gráfico permite visualizar a evolução do fenómeno.","Le graphique permet de visualiser l’évolution du phénomène.","Permitir suivi de l’infinitif exprime une possibilité."],
+      [1088,"Gostaria de chamar a vossa atenção para este contraste.","J’aimerais attirer votre attention sur ce contraste.","Vossa renvoie aux personnes auxquelles on s’adresse."],
+      [1089,"Antes de concluir, retomarei os pontos essenciais.","Avant de conclure, je reprendrai les points essentiels.","Antes de précède ici un infinitif."],
+    ],
+  },
+  {
+    id: 218, level: "B2", g: 2,
+    title: "Répondre à un jury",
+    note: "Défends une méthode et reconnais honnêtement ses limites.",
+    entries: [
+      [1090,"Agradeço a pertinência da pergunta.","Je vous remercie de la pertinence de la question.","Pertinência désigne le caractère approprié."],
+      [1091,"Optámos por este método devido às limitações de tempo.","Nous avons choisi cette méthode en raison des contraintes de temps.","Devido a exprime la cause."],
+      [1092,"Reconheço que a escolha tem algumas limitações.","Je reconnais que ce choix présente certaines limites.","Reconhecer permet d’admettre une objection."],
+      [1093,"Não dispomos de evidências suficientes para concluir isso.","Nous ne disposons pas de preuves suffisantes pour conclure cela.","Dispor de signifie avoir."],
+      [1094,"Uma investigação posterior poderia aprofundar esse aspecto.","Une étude ultérieure pourrait approfondir cet aspect.","Posterior situe l’étude dans l’avenir."],
+    ],
+  },
+  {
+    id: 219, level: "B2", g: 2,
+    title: "Décrire une expérience",
+    note: "Exprime le protocole, les conditions et les observations.",
+    entries: [
+      [1095,"Mantivemos constantes as restantes variáveis.","Nous avons maintenu les autres variables constantes.","Constantes qualifie variáveis."],
+      [1096,"O procedimento foi repetido em condições idênticas.","La procédure a été répétée dans des conditions identiques.","Repetido s’accorde avec procedimento."],
+      [1097,"Sempre que ocorria uma alteração, registávamo-la.","Chaque fois qu’un changement survenait, nous le consignions.","Registávamo-la reprend alteração au féminin."],
+      [1098,"Verificou-se uma diferença entre os dois grupos.","Une différence a été constatée entre les deux groupes.","Verificou-se est une tournure passive."],
+      [1099,"Não é possível atribuir o efeito a uma única causa.","Il n’est pas possible d’attribuer l’effet à une seule cause.","Atribuir X a Y exprime une relation causale."],
+    ],
+  },
+  {
+    id: 220, level: "B2", g: 2,
+    title: "Paraphraser sans déformer",
+    note: "Reformule une idée en conservant sa source et son sens.",
+    entries: [
+      [1100,"Segundo a autora, o conceito evoluiu ao longo do tempo.","Selon l’autrice, le concept a évolué au fil du temps.","Segundo indique l’attribution d’une idée."],
+      [1101,"Por outras palavras, a definição não é estática.","En d’autres termes, la définition n’est pas statique.","Por outras palavras annonce une reformulation.",["Dito de outra forma, a definição não é estática."]],
+      [1102,"Não obstante a reformulação, é necessário citar a fonte.","Malgré la reformulation, il faut citer la source.","Não obstante introduit ici une concession : la reformulation ne dispense pas de citer."],
+      [1103,"A paráfrase não deve alterar o sentido original.","La paraphrase ne doit pas modifier le sens original.","Sentido désigne ici la signification."],
+      [1104,"Importa distinguir as ideias próprias das ideias alheias.","Il importe de distinguer ses propres idées de celles des autres.","Alheias signifie appartenant à autrui."],
+    ],
+  },
+  {
+    id: 221, level: "B2", g: 2,
+    title: "Interpréter une enquête",
+    note: "Décris les résultats sans leur attribuer une portée excessive.",
+    entries: [
+      [1105,"A maioria dos inquiridos manifestou concordância.","La majorité des personnes interrogées a exprimé son accord.","Inquiridos désigne les répondants."],
+      [1106,"Uma parte considerável não respondeu à última questão.","Une part considérable n’a pas répondu à la dernière question.","Responder a exige ici à."],
+      [1107,"Os resultados não são necessariamente representativos.","Les résultats ne sont pas nécessairement représentatifs.","Necessariamente nuance la portée."],
+      [1108,"É plausível que tenha havido um enviesamento.","Il est plausible qu’il y ait eu un biais.","Tenha havido est le subjonctif passé impersonnel."],
+      [1109,"Devemos interpretar as percentagens com prudência.","Nous devons interpréter les pourcentages avec prudence.","Com prudência précise la manière.",["Devemos interpretar as percentagens com cautela."]],
+    ],
+  },
+  {
+    id: 222, level: "B2", g: 2,
+    title: "Comparer deux théories",
+    note: "Présente les convergences et les divergences avec précision.",
+    entries: [
+      [1110,"Ambas as teorias procuram explicar o mesmo fenómeno.","Les deux théories cherchent à expliquer le même phénomène.","Ambas as signifie toutes les deux."],
+      [1111,"Divergem, contudo, quanto ao papel do contexto.","Elles divergent toutefois quant au rôle du contexte.","Quanto a introduit l’aspect comparé."],
+      [1112,"A primeira abordagem privilegia factores individuais.","La première approche privilégie les facteurs individuels.","Privilegiar signifie accorder la priorité."],
+      [1113,"A segunda assenta numa perspectiva mais abrangente.","La seconde repose sur une perspective plus large.","Assentar em signifie reposer sur."],
+      [1114,"Não são explicações mutuamente exclusivas.","Ce ne sont pas des explications mutuellement exclusives.","Mutuamente signifie réciproquement.",["Não se trata de explicações mutuamente exclusivas."]],
+    ],
+  },
+  {
+    id: 223, level: "B2", g: 2,
+    title: "Solliciter un encadrement",
+    note: "Demande un retour précis sur ton travail écrit.",
+    entries: [
+      [1115,"Gostaria que apreciasse a estrutura do capítulo.","J’aimerais que vous examiniez la structure du chapitre.","Apreciasse est l’imparfait du subjonctif."],
+      [1116,"Tenho dúvidas relativamente à delimitação do tema.","J’ai des doutes quant à la délimitation du sujet.","Relativamente a introduit l’objet du doute."],
+      [1117,"Ser-lhe-ia possível indicar bibliografia complementar?","Vous serait-il possible d’indiquer une bibliographie complémentaire ?","Lhe est intercalé dans le conditionnel formel."],
+      [1118,"A sua orientação ajudar-me-á a reformular a questão.","Vos conseils m’aideront à reformuler la question.","Ajudar-me-á est un futur avec pronom."],
+      [1119,"Incorporarei as sugestões na próxima versão.","J’intégrerai les suggestions dans la prochaine version.","Incorporar signifie intégrer."],
+    ],
+  },
+  {
+    id: 224, level: "B2", g: 2,
+    title: "Réviser un texte argumentatif",
+    note: "Repère les ambiguïtés, les répétitions et les liens logiques.",
+    entries: [
+      [1120,"A afirmação carece de fundamentação.","Cette affirmation manque de justification.","Carecer de signifie manquer de."],
+      [1121,"O conector não exprime a relação pretendida.","Le connecteur n’exprime pas la relation souhaitée.","Pretendida qualifie relação."],
+      [1122,"Seria útil explicitar a premissa omitida.","Il serait utile d’expliciter la prémisse omise.","Explicitar signifie rendre explicite.",["Seria útil tornar explícita a premissa omitida."]],
+      [1123,"Este trecho poderia ser reformulado de modo mais conciso.","Ce passage pourrait être reformulé plus succinctement.","De modo introduit la manière."],
+      [1124,"A revisão deverá preservar a coerência global.","La révision devra préserver la cohérence d’ensemble.","Global signifie ici d’ensemble."],
+    ],
+  },
+  {
+    id: 225, level: "B2", g: 2,
+    title: "Débattre d'une proposition",
+    note: "Prends position, examine une objection et réponds avec des arguments.",
+    entries: [
+      [1125,"A proposta tem mérito na medida em que reduz os custos.","La proposition a du mérite dans la mesure où elle réduit les coûts.","Na medida em que introduit une justification limitée."],
+      [1126,"Todavia, ignora as consequências a longo prazo.","Toutefois, elle ignore les conséquences à long terme.","Todavia marque une opposition."],
+      [1127,"Não decorre daí que a alternativa seja superior.","Il n’en découle pas que l’autre solution soit supérieure.","Decorrer de exprime une conséquence."],
+      [1128,"Se ponderarmos todos os factores, a decisão será mais sólida.","Si nous soupesons tous les facteurs, la décision sera plus solide.","Ponderarmos est le futur du subjonctif."],
+      [1129,"Defendo que se avaliem ambas as opções.","Je préconise que les deux options soient évaluées.","Avaliem s’accorde avec opções."],
+    ],
+  },
+  {
+    id: 226, level: "B2", g: 2,
+    title: "Gérer un projet académique",
+    note: "Répartis les étapes et anticipe les obstacles.",
+    entries: [
+      [1130,"O cronograma prevê uma fase de revisão bibliográfica.","Le calendrier prévoit une phase de revue bibliographique.","Cronograma désigne un planning."],
+      [1131,"A recolha só começará quando o instrumento estiver pronto.","La collecte ne commencera que lorsque l’outil sera prêt.","Estiver est au futur du subjonctif."],
+      [1132,"Caso surjam dificuldades, ajustaremos a metodologia.","Si des difficultés surviennent, nous adapterons la méthodologie.","Surjam est au subjonctif après caso."],
+      [1133,"É conveniente que documentemos cada decisão.","Il convient que nous documentions chaque décision.","Documentemos est un subjonctif."],
+      [1134,"A entrega ficará condicionada à conclusão das análises.","La remise dépendra de l’achèvement des analyses.","Condicionado a exprime une dépendance."],
+    ],
+  },
+  {
+    id: 227, level: "B2", g: 2,
+    title: "Lire un article scientifique",
+    note: "Identifie le but, le résultat et une réserve de l’auteur.",
+    entries: [
+      [1135,"O resumo apresenta os objectivos do trabalho.","Le résumé présente les objectifs du travail.","Resumo désigne ici le résumé scientifique."],
+      [1136,"Os autores procederam a uma análise comparativa.","Les auteurs ont procédé à une analyse comparative.","Proceder a signifie effectuer."],
+      [1137,"A discussão procura explicar a discrepância observada.","La discussion cherche à expliquer l’écart observé.","Discrepância désigne une différence notable."],
+      [1138,"Os resultados corroboram parcialmente a hipótese.","Les résultats corroborent partiellement l’hypothèse.","Corroborar signifie renforcer par des éléments concordants."],
+      [1139,"As conclusões deverão ser lidas tendo em conta as restrições.","Les conclusions devront être lues en tenant compte des restrictions.","Tendo em conta signifie en considérant."],
+    ],
+  },
+  {
+    id: 228, level: "B2", g: 2,
+    title: "Expliquer une notion abstraite",
+    note: "Définis, illustre et distingue une notion de concepts proches.",
+    entries: [
+      [1140,"Entende-se por autonomia a capacidade de decidir.","On entend par autonomie la capacité de décider.","Entender-se por introduit une définition."],
+      [1141,"A noção não se confunde com independência absoluta.","La notion ne se confond pas avec une indépendance absolue.","Confundir-se com signifie être assimilé à."],
+      [1142,"A título de exemplo, consideremos uma situação concreta.","À titre d’exemple, considérons une situation concrète.","A título de annonce une illustration."],
+      [1143,"O conceito pressupõe a existência de alternativas.","Le concept suppose l’existence d’alternatives.","Pressupor signifie supposer au préalable."],
+      [1144,"Da definição decorrem várias implicações.","Plusieurs implications découlent de la définition.","Decorrem s’accorde avec implicações."],
+    ],
+  },
+  {
+    id: 229, level: "B2", g: 2,
+    title: "Prendre des notes de cours",
+    note: "Sélectionne les informations essentielles et relie-les entre elles.",
+    entries: [
+      [1145,"Anoto sobretudo as ideias que estruturam a explicação.","Je note surtout les idées qui structurent l’explication.","Sobretudo indique une priorité."],
+      [1146,"Não é necessário transcrever cada palavra do docente.","Il n’est pas nécessaire de transcrire chaque mot de l’enseignant.","Docente désigne le personnel enseignant."],
+      [1147,"Assinalei os conceitos cuja definição não ficou clara.","J’ai signalé les concepts dont la définition n’était pas claire.","Cuja s’accorde avec definição."],
+      [1148,"Ao rever os apontamentos, detectei uma lacuna.","En relisant mes notes, j’ai repéré une lacune.","Ao suivi de l’infinitif indique le moment."],
+      [1149,"Pretendo esclarecer a dúvida na próxima aula.","Je compte éclaircir ce doute au prochain cours.","Pretender exprime ici un projet."],
+    ],
+  },
+  {
+    id: 230, level: "B2", g: 2,
+    title: "Rédiger une synthèse",
+    note: "Rapproche plusieurs sources sans masquer leurs différences.",
+    entries: [
+      [1150,"Os textos convergem na identificação do problema.","Les textes convergent dans l’identification du problème.","Convergir indique un accord partiel."],
+      [1151,"Contudo, propõem soluções de natureza distinta.","Toutefois, ils proposent des solutions de nature différente.","De natureza distinta précise une différence de type."],
+      [1152,"Uma das fontes salienta a dimensão económica.","L’une des sources souligne la dimension économique.","Salienta sélectionne ici un aspect particulièrement important."],
+      [1153,"A síntese deve preservar as nuances de cada perspectiva.","La synthèse doit préserver les nuances de chaque perspective.","Preservar signifie maintenir intact."],
+      [1154,"Em conjunto, os argumentos permitem uma visão mais ampla.","Ensemble, les arguments permettent une vision plus large.","Em conjunto réunit plusieurs éléments."],
+    ],
+  },
+  {
+    id: 231, level: "B2", g: 2,
+    title: "Présenter les limites d'un projet",
+    note: "Explique ce qui reste à vérifier et propose des pistes réalistes.",
+    entries: [
+      [1155,"O âmbito do trabalho não permite generalizações.","La portée du travail ne permet pas de généraliser.","Âmbito désigne le périmètre."],
+      [1156,"Não foi possível incluir todas as variáveis relevantes.","Il n’a pas été possible d’inclure toutes les variables pertinentes.","Foi possível exprime une possibilité passée."],
+      [1157,"Faltou-nos tempo para validar a segunda hipótese.","Nous avons manqué de temps pour valider la seconde hypothèse.","Faltou-nos indique ce qui nous a manqué."],
+      [1158,"Seria pertinente alargar a amostra numa fase posterior.","Il serait pertinent d’élargir l’échantillon ultérieurement.","Alargar signifie élargir."],
+      [1159,"As conclusões têm, por conseguinte, carácter provisório.","Les conclusions ont par conséquent un caractère provisoire.","Por conseguinte introduit une conséquence."],
+    ],
+  },
+  {
+    id: 232, level: "B2", g: 3,
+    title: "Présenter une candidature",
+    note: "Présente ton expérience et justifie l’adéquation au poste.",
+    entries: [
+      [1160,"A minha experiência enquadra-se no perfil pretendido.","Mon expérience correspond au profil recherché.","Enquadrar-se em signifie correspondre à un cadre."],
+      [1161,"Desempenhei funções que exigiam autonomia.","J’ai exercé des fonctions qui exigeaient de l’autonomie.","Desempenhar funções signifie exercer des fonctions."],
+      [1162,"Estou disponível para aprofundar as minhas competências.","Je suis disponible pour approfondir mes compétences.","Disponível para exprime la disponibilité.",["Estou disponível para desenvolver as minhas competências."]],
+      [1163,"Considero que poderei contribuir para os objectivos da equipa.","Je pense pouvoir contribuer aux objectifs de l’équipe.","Poderei indique une possibilité future."],
+      [1164,"Agradeceria a oportunidade de expor a minha motivação.","Je serais reconnaissant de pouvoir exposer ma motivation.","Agradeceria est un conditionnel de politesse."],
+    ],
+  },
+  {
+    id: 233, level: "B2", g: 3,
+    title: "Répondre en entretien",
+    note: "Illustre tes qualités par des situations professionnelles passées.",
+    entries: [
+      [1165,"Perante um imprevisto, procuro manter a serenidade.","Face à un imprévu, je cherche à garder mon calme.","Perante signifie face à."],
+      [1166,"Tive de conciliar tarefas com prazos distintos.","J’ai dû concilier des tâches aux échéances différentes.","Conciliar com indique des exigences à harmoniser."],
+      [1167,"O desafio permitiu-me desenvolver novas capacidades.","Le défi m’a permis de développer de nouvelles capacités.","Permitiu-me désigne le bénéficiaire."],
+      [1168,"Reconheço que ainda tenho aspectos a melhorar.","Je reconnais que j’ai encore des points à améliorer.","A melhorar qualifie des éléments à perfectionner."],
+      [1169,"Se fosse seleccionado, daria prioridade à aprendizagem.","Si j’étais sélectionné, je donnerais la priorité à l’apprentissage.","Fosse introduit une hypothèse."],
+    ],
+  },
+  {
+    id: 234, level: "B2", g: 3,
+    title: "Animer une réunion",
+    note: "Présente l’ordre du jour et veille à la participation.",
+    entries: [
+      [1170,"Proponho que comecemos pelos assuntos prioritários.","Je propose que nous commencions par les sujets prioritaires.","Comecemos est au subjonctif.",["Sugiro que comecemos pelos assuntos prioritários."]],
+      [1171,"Antes de avançarmos, alguém pretende acrescentar algo?","Avant de poursuivre, quelqu’un souhaite-t-il ajouter quelque chose ?","Avançarmos est l’infinitif personnel."],
+      [1172,"Peço que cada intervenção se limite a dois minutos.","Je demande que chaque intervention se limite à deux minutes.","Limite-se devient se limite après que."],
+      [1173,"Retomemos a questão que ficou pendente.","Reprenons la question restée en suspens.","Retomemos est une exhortation."],
+      [1174,"Ficou definido quem assumirá cada responsabilidade.","Il a été établi qui assumera chaque responsabilité.","Quem introduit une interrogation indirecte."],
+    ],
+  },
+  {
+    id: 235, level: "B2", g: 3,
+    title: "Rédiger un compte rendu",
+    note: "Rapporte les décisions, les réserves et les actions convenues.",
+    entries: [
+      [1175,"Foram apreciadas as propostas apresentadas pela equipa.","Les propositions présentées par l’équipe ont été examinées.","Foram apreciadas est une forme passive au pluriel."],
+      [1176,"O responsável salientou a necessidade de reduzir desperdícios.","Le responsable a souligné la nécessité de réduire le gaspillage.","Salientar signifie mettre en relief."],
+      [1177,"Tendo em conta as reservas, adiou-se a deliberação.","Compte tenu des réserves, la délibération a été reportée.","Adiou-se est une tournure passive."],
+      [1178,"Caberá à comissão elaborar uma nova proposta.","Il appartiendra à la commission d’élaborer une nouvelle proposition.","Caber a indique une attribution."],
+      [1179,"As actas serão remetidas aos participantes.","Les procès-verbaux seront transmis aux participants.","Remetidas s’accorde avec actas."],
+    ],
+  },
+  {
+    id: 236, level: "B2", g: 3,
+    title: "Présenter une proposition commerciale",
+    note: "Explique la valeur d’une offre et ses limites.",
+    entries: [
+      [1180,"A solução visa responder às necessidades identificadas.","La solution vise à répondre aux besoins identifiés.","Visar indique l’objectif."],
+      [1181,"O investimento inicial poderá ser recuperado gradualmente.","L’investissement initial pourrait être récupéré progressivement.","Poderá indique une possibilité future."],
+      [1182,"As condições poderão ser ajustadas mediante acordo.","Les conditions pourront être adaptées moyennant un accord.","Mediante signifie sous réserve de."],
+      [1183,"Importa esclarecer o que está excluído da proposta.","Il importe de préciser ce qui est exclu de la proposition.","Excluído de marque une limite."],
+      [1184,"Estamos abertos a discutir modalidades de pagamento.","Nous sommes disposés à discuter des modalités de paiement.","Modalidades désigne différentes formes."],
+    ],
+  },
+  {
+    id: 237, level: "B2", g: 3,
+    title: "Expliquer un dépassement de budget",
+    note: "Identifie les causes et présente des ajustements.",
+    entries: [
+      [1185,"As despesas ultrapassaram o montante inicialmente previsto.","Les dépenses ont dépassé le montant initialement prévu.","Ultrapassar signifie dépasser."],
+      [1186,"O desvio deveu-se ao aumento dos custos de transporte.","L’écart était dû à la hausse des coûts de transport.","Dever-se a indique la cause."],
+      [1187,"Caso cortemos esta rubrica, afectaremos a qualidade.","Si nous réduisons ce poste, nous affecterons la qualité.","Rubrica désigne une catégorie budgétaire."],
+      [1188,"É necessário reavaliar as estimativas sem comprometer o serviço.","Il faut réévaluer les estimations sans compromettre le service.","Sem suivi de l’infinitif exprime une exclusion."],
+      [1189,"Apresentaremos uma previsão revista até sexta-feira.","Nous présenterons une prévision révisée d’ici vendredi.","Revista qualifie previsão."],
+    ],
+  },
+  {
+    id: 238, level: "B2", g: 3,
+    title: "Résoudre un désaccord en équipe",
+    note: "Exprime un désaccord professionnel et définis un compromis.",
+    entries: [
+      [1190,"A discordância prende-se com a distribuição das tarefas.","Le désaccord porte sur la répartition des tâches.","Prender-se com signifie être lié à."],
+      [1191,"Não ponho em causa o empenho dos colegas.","Je ne remets pas en cause l’engagement des collègues.","Pôr em causa signifie contester.",["Não questiono o empenho dos colegas."]],
+      [1192,"É preferível que definamos critérios transparentes.","Il vaut mieux que nous définissions des critères transparents.","Definamos est au subjonctif."],
+      [1193,"Podemos repartir o trabalho de acordo com a disponibilidade.","Nous pouvons répartir le travail selon les disponibilités.","De acordo com introduit un critère."],
+      [1194,"Assim evitaremos que o problema se repita.","Nous éviterons ainsi que le problème se reproduise.","Repita est le subjonctif de repetir."],
+    ],
+  },
+  {
+    id: 239, level: "B2", g: 3,
+    title: "Demander un retour professionnel",
+    note: "Sollicite un retour concret et réponds de manière constructive.",
+    entries: [
+      [1195,"Gostaria de receber uma avaliação mais pormenorizada.","J’aimerais recevoir une évaluation plus détaillée.","Pormenorizada signifie détaillée."],
+      [1196,"Em que aspectos considera que devo progredir?","Sur quels points estimez-vous que je dois progresser ?","Em que aspectos cible des dimensions."],
+      [1197,"A observação ajuda-me a identificar lacunas.","L’observation m’aide à repérer des lacunes.","Lacuna désigne ici un manque."],
+      [1198,"Terei em consideração os pontos levantados.","Je tiendrai compte des points soulevés.","Ter em consideração signifie tenir compte."],
+      [1199,"Proponho que verifiquemos os progressos daqui a um mês.","Je propose que nous vérifiions les progrès dans un mois.","Daqui a indique un délai futur."],
+    ],
+  },
+  {
+    id: 240, level: "B2", g: 3,
+    title: "Décrire un incident technique",
+    note: "Distingue symptômes, cause présumée et résolution.",
+    entries: [
+      [1200,"Detectámos uma interrupção temporária do serviço.","Nous avons détecté une interruption temporaire du service.","Interrupção marque un arrêt."],
+      [1201,"A causa ainda está por determinar.","La cause reste encore à déterminer.","Estar por suivi de l’infinitif indique une action non accomplie."],
+      [1202,"Procedemos à reposição da última cópia válida.","Nous avons procédé à la restauration de la dernière copie valide.","Reposição désigne ici la restauration."],
+      [1203,"Embora o sistema esteja operacional, manteremos a vigilância.","Bien que le système fonctionne, nous maintiendrons la surveillance.","Embora appelle esteja."],
+      [1204,"Elaboraremos um relatório logo que concluamos a análise.","Nous rédigerons un rapport dès que nous aurons terminé l’analyse.","Concluamos est au subjonctif."],
+    ],
+  },
+  {
+    id: 241, level: "B2", g: 3,
+    title: "Prioriser des demandes",
+    note: "Explique l’urgence et l’impact des tâches avant de les répartir.",
+    entries: [
+      [1205,"Nem todas as solicitações têm o mesmo grau de urgência.","Toutes les demandes n’ont pas le même degré d’urgence.","Nem todas nie une généralisation."],
+      [1206,"Daremos prioridade às que afectem mais utilizadores.","Nous donnerons la priorité à celles qui affectent le plus d’utilisateurs.","Afectem est au subjonctif dans une relative non spécifique."],
+      [1207,"As restantes serão tratadas por ordem de chegada.","Les autres seront traitées par ordre d’arrivée.","Por ordem de indique le classement."],
+      [1208,"Se surgir uma ocorrência crítica, reorganizaremos a fila.","Si un incident critique survient, nous réorganiserons la file.","Surgir est ici au futur du subjonctif."],
+      [1209,"Informaremos cada pessoa acerca do prazo estimado.","Nous informerons chaque personne du délai estimé.","Acerca de signifie au sujet de."],
+    ],
+  },
+  {
+    id: 242, level: "B2", g: 3,
+    title: "Former un nouveau collègue",
+    note: "Présente un processus et vérifie que les consignes ont été comprises.",
+    entries: [
+      [1210,"É importante que te familiarizes com os procedimentos.","Il est important que tu te familiarises avec les procédures.","Familiarizes est au subjonctif avec tu."],
+      [1211,"Sempre que tiveres dúvidas, consulta o manual.","Chaque fois que tu auras un doute, consulte le manuel.","Tiveres est au futur du subjonctif."],
+      [1212,"A fim de evitar omissões, utiliza a lista de verificação.","Afin d’éviter des omissions, utilise la liste de contrôle.","A fim de exprime le but."],
+      [1213,"À medida que ganhares experiência, assumirás outras tarefas.","À mesure que tu gagneras en expérience, tu prendras d’autres tâches en charge.","À medida que marque une évolution parallèle."],
+      [1214,"Gostaria que me descrevesses o processo pelas tuas palavras.","J’aimerais que tu me décrives le processus avec tes propres mots.","Descrevesses est au subjonctif imparfait."],
+    ],
+  },
+  {
+    id: 243, level: "B2", g: 3,
+    title: "Expliquer une règle interne",
+    note: "Présente une procédure sans inventer d’exceptions.",
+    entries: [
+      [1215,"A norma aplica-se a todos os colaboradores.","La règle s’applique à tous les collaborateurs.","Aplicar-se a indique le champ d’application."],
+      [1216,"Qualquer excepção carece de autorização prévia.","Toute exception exige une autorisation préalable.","Carecer de indique ici une nécessité."],
+      [1217,"O registo deverá ser efectuado antes da saída.","L’enregistrement devra être effectué avant le départ.","Efectuado est le participe de efectuar."],
+      [1218,"Quem detectar uma irregularidade deve comunicá-la.","Quiconque détecte une irrégularité doit la signaler.","Comunicá-la reprend irregularidade."],
+      [1219,"Em caso de dúvida, será consultado o regulamento.","En cas de doute, le règlement sera consulté.","Será consultado est le futur passif."],
+    ],
+  },
+  {
+    id: 244, level: "B2", g: 3,
+    title: "Répondre à une plainte client",
+    note: "Reconnais la difficulté et propose une suite concrète.",
+    entries: [
+      [1220,"Lamentamos os transtornos causados pela demora.","Nous regrettons les désagréments causés par le retard.","Transtornos désigne des désagréments.",["Lamentamos os inconvenientes causados pelo atraso."]],
+      [1221,"A situação encontra-se a ser analisada.","La situation est en cours d’analyse.","Encontrar-se a ser indique un processus passif en cours."],
+      [1222,"Compreendemos que tenha ficado insatisfeito.","Nous comprenons que vous ayez été insatisfait.","Tenha ficado est le subjonctif passé."],
+      [1223,"Comprometemo-nos a prestar esclarecimentos.","Nous nous engageons à fournir des explications.","Comprometer-se a introduit un engagement.",["Comprometemo-nos a dar esclarecimentos."]],
+      [1224,"Assim que apurarmos os factos, responderemos formalmente.","Dès que nous aurons établi les faits, nous répondrons officiellement.","Apurarmos est au futur du subjonctif."],
+    ],
+  },
+  {
+    id: 245, level: "B2", g: 3,
+    title: "Transmettre un dossier",
+    note: "Explique l’état d’avancement, les risques et les prochaines actions.",
+    entries: [
+      [1225,"O processo encontra-se numa fase avançada.","Le dossier se trouve à un stade avancé.","Encontrar-se décrit ici un état."],
+      [1226,"Faltam apenas dois pareceres para o encerramento.","Il ne manque que deux avis pour la clôture.","Pareceres désigne des avis formulés."],
+      [1227,"Deixei assinalados os pontos que requerem atenção.","J’ai signalé les points qui nécessitent une attention particulière.","Requerer signifie nécessiter."],
+      [1228,"Caso o fornecedor não responda, contacte o substituto.","Si le fournisseur ne répond pas, contactez le remplaçant.","Responda est au subjonctif après caso."],
+      [1229,"Todos os elementos foram arquivados na pasta partilhada.","Tous les éléments ont été archivés dans le dossier partagé.","Arquivados s’accorde avec elementos."],
+    ],
+  },
+  {
+    id: 246, level: "B2", g: 3,
+    title: "Comparer des fournisseurs",
+    note: "Justifie une recommandation selon le prix, le délai et la qualité.",
+    entries: [
+      [1230,"A proposta mais económica não é necessariamente a mais vantajosa.","L’offre la moins chère n’est pas nécessairement la plus avantageuse.","Necessariamente limite la déduction."],
+      [1231,"Devemos ponderar o prazo de entrega e a assistência.","Nous devons soupeser le délai de livraison et l’assistance.","Ponderar implique une évaluation."],
+      [1232,"O fornecedor garante a substituição em determinadas condições.","Le fournisseur garantit le remplacement sous certaines conditions.","Determinado indique ici des conditions précises."],
+      [1233,"Uma vez verificadas as referências, decidiremos.","Une fois les références vérifiées, nous déciderons.","Verificadas s’accorde avec referências."],
+      [1234,"Recomendo que solicitemos uma segunda cotação.","Je recommande que nous demandions un second devis.","Cotação désigne ici une offre chiffrée."],
+    ],
+  },
+  {
+    id: 247, level: "B2", g: 3,
+    title: "Présenter un bilan mensuel",
+    note: "Compare les objectifs aux résultats et propose une amélioration.",
+    entries: [
+      [1235,"O desempenho ficou aquém das metas estabelecidas.","Les résultats sont restés en deçà des objectifs fixés.","Ficar aquém de signifie rester en deçà."],
+      [1236,"Em contrapartida, a satisfação dos clientes aumentou.","En revanche, la satisfaction des clients a augmenté.","Em contrapartida introduit une compensation.",["Em compensação, a satisfação dos clientes aumentou."]],
+      [1237,"Os indicadores deverão ser analisados em conjunto.","Les indicateurs devront être analysés ensemble.","Em conjunto évite une lecture isolée."],
+      [1238,"Há margem para melhorar a distribuição dos recursos.","Il existe une marge d’amélioration dans la répartition des ressources.","Margem para exprime une possibilité."],
+      [1239,"Definiremos novas prioridades com base nos resultados.","Nous définirons de nouvelles priorités à partir des résultats.","Com base em indique le fondement."],
+    ],
+  },
+  {
+    id: 248, level: "B2", g: 3,
+    title: "Planifier une transition numérique",
+    note: "Présente les étapes d’un changement d’outil et recueille les objections.",
+    entries: [
+      [1240,"A adopção da ferramenta requer formação prévia.","L’adoption de l’outil nécessite une formation préalable.","Prévia indique ce qui intervient avant."],
+      [1241,"A transição será gradual para minimizar interrupções.","La transition sera progressive afin de minimiser les interruptions.","Para suivi de l’infinitif exprime un but."],
+      [1242,"É aconselhável que haja uma fase experimental.","Il est conseillé qu’il y ait une période d’essai.","Haja est au subjonctif impersonnel."],
+      [1243,"As sugestões recolhidas permitirão ajustar o processo.","Les suggestions recueillies permettront d’adapter le processus.","Recolhidas qualifie sugestões."],
+      [1244,"Só depois de validarmos o funcionamento se alargará a utilização.","L’utilisation ne sera étendue qu’après validation du fonctionnement.","Validarmos est l’infinitif personnel."],
+    ],
+  },
+  {
+    id: 249, level: "B2", g: 3,
+    title: "Négocier une répartition des responsabilités",
+    note: "Clarifie les attentes et formule un accord conditionnel.",
+    entries: [
+      [1245,"Estou disposto a assumir a coordenação, contanto que haja apoio.","Je suis prêt à assurer la coordination pourvu qu’il y ait du soutien.","Contanto que introduit une condition."],
+      [1246,"Não seria razoável concentrar todas as decisões numa pessoa.","Il ne serait pas raisonnable de concentrer toutes les décisions sur une seule personne.","Seria nuance une appréciation."],
+      [1247,"A responsabilidade deverá corresponder à autoridade atribuída.","La responsabilité devra correspondre à l’autorité attribuée.","Atribuída s’accorde avec autoridade."],
+      [1248,"Acordemos previamente os mecanismos de acompanhamento.","Convenons à l’avance des mécanismes de suivi.","Acordemos est une exhortation collective."],
+      [1249,"Se os compromissos forem cumpridos, a colaboração será sustentável.","Si les engagements sont respectés, la collaboration sera durable.","Forem cumpridos est une passive au futur du subjonctif."],
+    ],
+  },
+]
+
+function buildCurriculum(rows) {
+  const lessons = [], corpus = [], tips = [], alternatives = {}
+  const byLevel = new Map(levels.map(level => [level, []]))
+  const text = value => typeof value === 'string' && value.trim().length > 0
+  const check = (ok, where) => {
+    if (!ok) throw new Error('Invalid curriculum: ' + where)
+  }
+  check(Array.isArray(rows) && rows.length, 'empty course')
+  for (const { id, title, level, g, note, entries } of rows) {
+    const label = 'lesson ' + id
+    check(Number.isInteger(id) && id >= 0 && id < rows.length && !lessons[id], label)
+    check(byLevel.has(level) && Number.isInteger(g) && goals[g], label + ' level/goal')
+    check(text(title) && text(note), label + ' title/note')
+    check(Array.isArray(entries) && entries.length === 5, label + ' size')
+    const items = entries.map(([key, pt, fr, tip, variants = []]) => {
+      const field = label + ' entry ' + key
+      check(Number.isInteger(key) && Math.floor(key / 5) === id && !corpus[key], field)
+      check([pt, fr, tip].every(text), field + ' translation/feedback')
+      check(Array.isArray(variants) && variants.every(text), field + ' variants')
+      tips[key] = tip
+      if (variants.length) alternatives[key] = variants
+      return corpus[key] = { key, id, pt, fr }
+    })
+    for (const lang of ['pt', 'fr']) {
+      const choices = items.map(x => x[lang].trim().toLowerCase())
+      check(new Set(choices).size === items.length, label + ' duplicate ' + lang)
+    }
+    const lesson = { id, title, g, note, level, items }
+    lessons[id] = lesson
+    byLevel.get(level).push(lesson)
+  }
+  return { lessons, corpus, tips, alternatives, byLevel }
 }
+const { lessons, corpus, tips, alternatives, byLevel } = buildCurriculum(courseData)
+
 function accepts(x, input) {
   const value = norm(input)
   return [x.pt, ...(alternatives[x.key] || [])].some(s => norm(s) === value)
 }
-// Une ligne par leçon, dans le même ordre que les expressions.
-const tips = `Olá s’emploie à toute heure.|Dia est masculin, d’où bom.|Tarde est féminin, d’où boa.|Boa noite sert aussi à prendre congé.|Até marque ici le prochain rendez-vous.
-Avec tu, chamar prend la terminaison -as. Le pronom te se place avant le verbe après como.|Dans chamo-me, le pronom suit le verbe affirmatif.|Sou de indique l’origine.|Muito renforce le nom prazer.|Onde demande le lieu. Avec tu, morar devient moras.
-Quanto interroge sur le prix au singulier.|São s’accorde ici avec le montant au pluriel.|Manga est féminin. Deux se traduit donc par duas et non dois.|Tem peut s’adresser poliment à une personne.|Muito renforce caro et reste invariable.
-Ficar situe un lieu fixe.|Vire est un impératif de politesse de virar.|Siga vient de seguir et donne une direction.|Daqui réunit de et aqui.|À réunit la préposition a et l’article a.
-Queria est un imparfait de politesse, comme « je voudrais ».|Gostar se construit avec de.|Ter fome correspond à « avoir faim ». Tenho est la forme de ter avec eu.|Por favor peut suivre la demande.|Está exprime ici une appréciation du plat.
-La négation não précède le verbe percebo, comme dans não entendo.|Pode précède un infinitif sans préposition.|Tenho vient de ter. Dúvida est féminin.|Se donne ici un sens général, comme « on ».|Abra est un impératif de politesse de abrir.
-Ser introduit la profession sans article ici.|La terminaison -o de trabalho indique eu.|No réunit em et o.|Chegou indique une arrivée achevée.|Começa s’accorde avec reunião au singulier.
-Esta et minha s’accordent avec mãe.|Meu s’accorde avec irmão, pas avec la personne qui parle.|Irmãs est féminin pluriel. Le nombre dois devient duas.|La terminaison -emos de vivemos indique nós.|Cozinha est ici un verbe et non le nom « cuisine ».
-Ao réunit a et o devant centro.|Quanto interroge sur le montant de la course.|Vou suivi de descer exprime une intention.|Há indique ici une existence. Il reste au singulier même dans há lugares.|Ali désigne un lieu éloigné, contrairement à aqui.
-Às précède une heure au pluriel.|Sair de indique le lieu que l’on quitte.|À uma est au singulier, contrairement à às duas.|À tarde situe l’action dans l’après-midi.|Dans deito-me, le pronom renvoie au sujet.
-Fui est ici le passé de ir. Ao réunit la préposition a et l’article o.|Visitei indique une visite terminée.|Muitas s’accorde au féminin pluriel avec fotografias.|Grelhado s’accorde avec peixe.|De introduit le moyen de transport sans article.
-Vou suivi d’un infinitif annonce un projet.|Vamos indique que le locuteur s’inclut dans le groupe.|Vai est au singulier comme a aula.|Pedir prend directement le nom de la chose demandée.|Vais correspond à tu. À réunit a et l’article a.
-Estou a suivi de ligar décrit une action en cours.|Quem appelle ici le verbe au singulier.|Fraca s’accorde avec rede au féminin.|Mais alto modifie la manière de parler.|Ligo est un présent à valeur future grâce à mais tarde.
-Queres correspond à tu. Comigo signifie « avec moi ».|Une question avec vamos peut servir d’invitation.|Não précède le verbe conjugué posso.|Que tal introduit une suggestion sans verbe exprimé.|Fica combinado est une formule pour confirmer un accord.
-Posso est suivi directement de l’infinitif.|Maior exprime déjà le comparatif de grande.|A remplace ici le nom féminin camisa devant azul.|Mais… do que relie les deux éléments comparés.|Esta reprend le nom féminin d’un objet proche.
-Podemos suivi d’un infinitif propose une action commune.|Na réunit em et a devant terça-feira.|Pode suivi d’un infinitif adoucit la demande.|Precisar se construit ici avec de et un infinitif.|Próxima s’accorde avec semana.
-Era et brincava décrivent une habitude passée.|Era est l’imparfait de ser.|Íamos est l’imparfait de ir avec nós.|Havia au sens de « il y avait » reste au singulier.|Mudou marque un changement ponctuel dans le récit.
-Tinha partido situe le départ avant l’arrivée.|Tinha et le participe perdido expriment l’antériorité.|Ter de suivi d’un infinitif exprime une obligation.|Por isso introduit la conséquence. Ao réunit a et o.|Acabar por suivi d’un infinitif exprime le résultat final.
-Acho que affirmatif est suivi ici de l’indicatif é.|Não acho que introduit ici le subjonctif seja.|Minha s’accorde avec opinião au féminin.|Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.|Podes est la forme de poder avec tu.
-Farias est le conditionnel de fazer avec tu.|Se fosse exprime une hypothèse. Esperava a ici valeur conditionnelle.|Sugiro que appelle le subjonctif fales.|É melhor que appelle le subjonctif saias.|Nisso réunit em et isso après pensar.
-Le présent avec há indique une durée qui continue.|Candidatei-me est le passé de candidatar-se. A introduit le poste.|Saber suivi de l’infinitif exprime une compétence.|Gostaria de permet de formuler un souhait poli.|Posso est suivi de l’infinitif começar.
-Agradeço prend directement le nom de ce pour quoi on remercie.|Para suivi de mostrar introduit le but.|Para que introduit le subjonctif percebam.|Passemos invite tout le groupe à avancer.|Há demande si quelque chose existe.
-Quando suivi du futur du subjonctif situe une action à venir.|Tiver est le futur du subjonctif de ter après se.|Puder est le futur du subjonctif de poder.|Se chover exprime une condition future possible.|Quiser est le futur du subjonctif de querer.
-Estava transpose un état au passé après disse.|Era rapporte ce que la personne croyait.|Quis est le passé de querer. Quis dizer signifie « voulais dire ».|Pela réunit por et a pour indiquer la raison des excuses.|Vamos suivi d’un infinitif propose une action collective.
-Embora appelle le subjonctif concorde.|Termos est un infinitif personnel dont le sujet est nós.|La négation favorise ici le subjonctif seja.|Tens est la forme de ter avec tu dans ter razão.|Ainda assim relie une objection à une décision maintenue, comme « malgré cela ».
-Desde que pose une condition et appelle le subjonctif revejam.|Caso appelle le subjonctif haja, au singulier malgré atrasos.|Seria est le conditionnel de politesse de ser.|Prescindir se construit avec de. Desta réunit de et esta.|Pagariam est un futur vu depuis un moment passé.
-Sugerem s’accorde avec os dados au pluriel.|É provável que appelle le subjonctif haja.|Convém suivi d’un infinitif formule une recommandation.|Se donne une valeur passive à excluir.|Necessário se rapporte ici à l’action de répéter.
-Se tivesse sabido exprime une condition passée non réalisée.|Devia ter suivi du participe exprime un regret.|Quem me dera exprime un souhait difficile à réaliser.|Por pouco não marque un événement évité de justesse.|Do que introduit la comparaison avec le résultat attendu.
-Segundo introduit la source. Foi suspensa est une forme passive.|Teria sido présente ici une information à confirmer.|Ainda não signifie « pas encore ».|Haverá est le futur impersonnel de haver.|Quem introduit une question indirecte après saber.
-Venho suivi de solicitar est une formule de demande écrite.|Da réunit de et a devant nossa conversa.|Segue s’accorde avec o relatório placé après le verbe.|Dispensada s’accorde au féminin avec atenção.|Ficar a suivi d’un infinitif indique une action qui se prolonge.
-Por um lado introduit le premier aspect d’un raisonnement.|Por outro lado introduit un second point de vue.|Daí que introduit une conséquence au subjonctif.|Não implica que appelle le subjonctif concordem.|É preciso suivi d’un infinitif exprime une nécessité.
-Bué de indique une grande quantité dans un registre familier.|Foi est ici le passé de ser. Fixe est familier.|Me désigne la personne qui reçoit le conseil.|Aquela désigne un élément féminin éloigné.|Diria est le conditionnel de dizer.
-Sim confirme une réponse. Pour la nier, emploie não.|Não suffit comme réponse négative. Devant un verbe, on dit par exemple não quero.|Por favor peut précéder ou suivre une demande.|Desculpa s’adresse ici à une personne que l’on tutoie.|Adeus sert à prendre congé.
-Olá est une salutation sans indication d’heure.|La forme traditionnelle dépend de la personne qui remercie, ici un homme.|La forme traditionnelle dépend de la personne qui remercie, ici une femme.|De nada répond à un remerciement.|Tudo bem est une question courante sans verbe exprimé.
-Um devient uma devant un nom féminin.|Dois devient duas devant un nom féminin.|Três garde la même forme au masculin et au féminin.|Quatro ne varie pas selon le genre.|Cinco ne varie pas selon le genre.
-Água est féminin, d’où l’article a.|Pão est masculin, d’où l’article o.|A précède ici le nom féminin casa.|Táxi est masculin, d’où l’article o.|Rua est féminin, d’où l’article a.
-Quero est la forme de querer avec eu.|Água sans article désigne ici une quantité indéterminée.|Não précède quero pour nier le souhait.|Mais renforce l’adverbe devagar.|Dans ajudar-me, me désigne la personne qui demande de l’aide.
-Dia est masculin malgré le -a final. On dit donc bom dia.|Estás est la forme de estar avec tu. Elle sert ici à demander comment va quelqu’un.|Estou est la forme de estar avec eu. Bem décrit ici un état.|E signifie « et ». Avec un accent, é est une forme du verbe ser.|Até introduit ici un moment futur. Até logo signifie « à tout à l’heure ».`.split(/\n|\|/)
