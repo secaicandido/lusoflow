@@ -915,7 +915,20 @@ function profile() {
 p.ready ? go('home') : intro()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // The browser checks the worker on navigation. Each release versions its shell.
-  navigator.serviceWorker.register('./sw.js').catch(() => {})
+  const updateNotice = $('#new-release')
+  function announceUpdate() {
+    updateNotice.hidden = false
+    updateNotice.textContent = 'Mise à jour prête. Termine ton activité puis recharge la page pour en profiter.'
+  }
+  // Never force a reload while a learner is writing or recording.
+  if (navigator.serviceWorker.controller)
+    navigator.serviceWorker.addEventListener('controllerchange', announceUpdate, {once:true})
+  navigator.serviceWorker.register('./sw.js').catch(() => {
+    if (!navigator.serviceWorker.controller) {
+      updateNotice.hidden = false
+      updateNotice.textContent = 'Mode hors ligne indisponible. Réessaie en ligne pour installer les ressources.'
+    }
+  })
 }
 // Point d’extension facultatif pour un tuteur externe, désactivé par défaut.
 window.LusoFlow = {

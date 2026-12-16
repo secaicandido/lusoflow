@@ -2,6 +2,7 @@
 import os, threading, json, tempfile, re
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from shell_assets import CACHE
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -19,7 +20,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     ev=page.evaluate
     ev("""()=>{applyProfile({...fresh(),name:'Camille',ready:true,logs:[],sound:false});}""")
     page.wait_for_function("()=>navigator.serviceWorker.controller!==null")
-    assert ev("async()=>Boolean(await (await caches.open('lusoflow-13')).match('assessment.js'))")
+    assert ev("async()=>Boolean(await (await caches.open('" + CACHE + "')).match('assessment.js'))")
     assert page.get_by_text('Évaluation de fin de niveau',exact=True).is_visible()
     page.get_by_role('button',name='Évaluations',exact=True).click()
     assert page.get_by_role('heading',name='Mes évaluations').is_visible()

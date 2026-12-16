@@ -2,6 +2,7 @@
 import os, threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from shell_assets import CACHE, REVISION
 from playwright.sync_api import sync_playwright
 
 legacy=True
@@ -9,7 +10,7 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
         if legacy and self.path=='/sw.js':
-            body=Path('sw.js').read_text().replace('lusoflow-13','lusoflow-12').replace('< 13','< 12').encode()
+            body=Path('sw.js').read_text().replace(CACHE,'lusoflow-12').replace(f'< {REVISION}','< 12').encode()
             self.send_response(200)
             self.send_header('Content-Type','text/javascript')
             self.send_header('Cache-Control','no-store')
@@ -51,7 +52,7 @@ with sync_playwright() as pw:
     assert ev("caches.has('lusoflow-12')")
     legacy=False
     ev("async()=>{await (await navigator.serviceWorker.ready).update()}")
-    page.wait_for_function("async()=>await caches.has('lusoflow-13') && !(await caches.has('lusoflow-12'))")
+    page.wait_for_function(f"async()=>await caches.has('{CACHE}') && !(await caches.has('lusoflow-12'))")
     assert ev("async()=>await caches.has('lusoflow-other') && await caches.has('lusoflow-99')")
     page.context.set_offline(True)
     for path in ['', 'index.html','?offline=1','#main-content']:
