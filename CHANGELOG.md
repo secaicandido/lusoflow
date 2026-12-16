@@ -1,5 +1,10 @@
 # LusoFlow — notas de versão
 
+## 3.2.0 — etapa 4.2
+
+- Plano de estudo facultativo com recomendações justificadas por objectivo, nível, tempo disponível, retomas, revisões e avaliações recentes.
+- Preferência de activação guardada no perfil. Cache v16, sem alterações à atribuição de XP ou aos intervalos de revisão. [Relatório](AUDIT-PHASE-4-2.md).
+
 ## 3.1.0 — etapa 4.1
 
 - Quatro desafios rotativos, balanço de sete dias e três emblemas recalculados a partir das sessões concluídas. Sem novo registo de XP.

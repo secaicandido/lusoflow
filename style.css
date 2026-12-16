@@ -863,3 +863,15 @@ main h1:focus-visible, main h2:focus-visible, dialog h2:focus-visible {
 @media (prefers-reduced-motion:no-preference) {
   .daily-score {animation:pop .35s ease-out}
 }
+
+.learning {margin:16px 0; border-color:#abd3ce; background:linear-gradient(120deg,#e4f6f1,#fff)}
+.learning h2 {margin-top:0; color:#12594e}
+.learning .plan-budget {color:#12594e;font-weight:700}
+.learning ol {padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr))}
+.learning li {min-width:0}
+.learning li button {text-align:left;justify-content:flex-start;width:100%;border-color:#56847a}
+.learning summary {cursor:pointer;padding:10px 0;font-weight:700}
+.learning p.sub {color:#414957; margin:8px 0}
+.learning #plan-toggle {background:white;border:1px solid #56847a}
+.challenge progress {display:block; margin:14px 0}
+.learning .opt {overflow-wrap:anywhere}

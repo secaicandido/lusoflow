@@ -422,8 +422,7 @@ function streak() {
 function due() {
   return reviewSchedule(p.logs).queue.map(x => corpus[x.k])
 }
-function reviewCard(showAction = true) {
-  const r = reviewSchedule(p.logs)
+function reviewCard(showAction = true, r=reviewSchedule(p.logs)) {
   return '<section class="card"><h2>Mes révisions</h2><div class="row wrap">'+
     '<div class="metric"><b>'+r.queue.length+'</b>À revoir</div>'+
     '<div class="metric"><b>'+r.scheduled+'</b>Programmées</div>'+
@@ -435,9 +434,9 @@ function reviewCard(showAction = true) {
       : '<p class="sub">'+(r.queue.length?'Reviens au parcours pour réviser.':'Aucune révision en attente. Les prochaines sont programmées automatiquement.')+'</p>')+
     '</section>'
 }
-function orderedLessons(level) {
+function orderedLessons(level, goal=p.goal) {
   const list = byLevel.get(level)
-  return level === levels[0] ? list : [...list].sort((a,b)=>(b.g===p.goal)-(a.g===p.goal))
+  return level === levels[0] ? list : [...list].sort((a,b)=>(b.g===goal)-(a.g===goal))
 }
 function go(where) {
   literacyLeave()
@@ -455,6 +454,7 @@ function go(where) {
   if (where === 'dialogue') { dialogueHome(); return focusPage() }
   if (where === 'pronunciation') { pronunciationHome(); return focusPage() }
   if (where === 'assessment') { assessmentHome(); return focusPage() }
+  const schedule = reviewSchedule(p.logs)
   let done = new Set(
       p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
     ),
@@ -464,8 +464,9 @@ function go(where) {
   main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
  ${resumeCards()}
  <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
+ ${planCard(schedule)}
  ${challengeCard(groupHistory(p.logs),true)}
- ${reviewCard()}
+ ${reviewCard(true,schedule)}
  ${assessmentCard()}
  ${pronunciationCard()}
  ${dialogueCard()}
