@@ -36,3 +36,28 @@ O teste de consolidação compara os totais agrupados com o algoritmo anterior e
 - A acessibilidade foi verificada por testes de teclado, nomes de controlos, foco e larguras de 320 a 1440 px. Falta uma avaliação manual com leitores de ecrã e utilizadores com deficiência. Não se declara conformidade WCAG.
 - O funcionamento offline depende da instalação inicial completa. A actualização de um separador já aberto pode exigir reabertura. É necessário aumentar a versão da cache quando os recursos distribuídos mudarem.
 - A qualidade das vozes, a instalação PWA e a ergonomia em Safari, Firefox e dispositivos físicos continuam por validar. A sincronização foi testada com respostas simuladas.
+
+## Verificação complementar de acessibilidade
+
+O teste adicional usa Chromium com o perfil táctil emulado Pixel 5. O axe-core verifica as regras automáticas das etiquetas wcag2a, wcag2aa, wcag21a e wcag21aa nas páginas de percurso, léxico, progresso, avaliação, pronúncia, diálogos, gramática e leitura. O Guidepup percorre o início de cada documento renderizado, reconstruído em jsdom, e verifica os anúncios da ligação de salto, navegação, conteúdo principal e título. A paginação do léxico passa a focar o primeiro título e a pesquisa anuncia a quantidade de lições e a página.
+
+Para repetir na raiz do projecto com Node 24 e o Playwright configurado conforme o README, executa os comandos seguintes. As dependências são exclusivas dos testes.
+
+```sh
+audit_dir=$(mktemp -d)
+npm install --prefix "$audit_dir" @guidepup/virtual-screen-reader@0.33.0 jsdom@26.1.0 axe-core@4.14.1
+NODE_PATH="$audit_dir/node_modules" python3 tests/accessibility.py
+```
+
+### Protocolo em aparelhos físicos ainda por executar
+
+Usar um perfil de teste em Android com Chrome e TalkBack e em iPhone com Safari e VoiceOver. Registar modelo, versões do sistema, navegador e leitor, resultado esperado e anúncio observado em cada passo.
+
+1. Percorrer a navegação por gestos e activar a ligação de salto. Confirmar que o leitor passa ao conteúdo principal.
+2. Pesquisar «água» no léxico e limpar a pesquisa. Avançar uma página e confirmar o anúncio do primeiro título e a ausência de perda de foco.
+3. Num quiz e numa avaliação, adicionar e retirar uma palavra. Confirmar a ordem anunciada, a possibilidade de corrigir e o acesso à validação.
+4. Ampliar o texto, rodar o aparelho e verificar se todos os controlos continuam utilizáveis. Reabrir sem rede após a instalação e confirmar o progresso.
+
+A leitura virtual não reproduz a voz, os gestos nem o comportamento das tecnologias assistivas nativas. Estes ensaios físicos permanecem em aberto.
+
+O ensaio complementar passou nas oito páginas, sem violações detectadas pelas regras automáticas seleccionadas. O teste táctil de mudança de página do léxico também passou.

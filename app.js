@@ -463,7 +463,7 @@ function book() {
   main.innerHTML =
     '<div class="panel"><h1>Mon lexique</h1><p>' +
     corpus.length +
-    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><div id="results"></div></div>'
+    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
   search('')
 }
 const norm = (s) =>
@@ -488,9 +488,9 @@ function search(s) {
   matches = lexicon.map(({ lesson, rows }) => ({
     lesson, rows: rows.filter(row => row.query.includes(query))
   })).filter(group => group.rows.length)
-  showPage(0)
+  showPage(0, false)
 }
-function showPage(page) {
+function showPage(page, moveFocus = true) {
   const size = 10
   const pages = Math.ceil(matches.length / size)
   const controls = pages > 1
@@ -525,7 +525,13 @@ function showPage(page) {
               '</div>'
       })
       .join('')
+  const status = $('#search-status')
+  status.textContent = pages ? matches.length+' leçon(s) · Page '+(page+1)+' / '+pages : 'Aucune expression trouvée.'
   $('#results').innerHTML = controls + (cards || '<p>Aucune expression trouvée.</p>')
+  if (moveFocus) {
+    const heading = $('#results h2')
+    if (heading) { heading.tabIndex = -1; heading.focus() }
+  }
 }
 function metrics(t) {
   return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words === 1 ? ' réussie' : 's réussies'}</div>`
