@@ -2,7 +2,7 @@ const icon=(name,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fil
 next:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',sound:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6 M19 5q6 7 0 14',mute:'M3 9h4l5-4v14l-5-4H3z M16 10l5 5m0-5-5 5',check:'M4 12l5 5L20 6',user:'M8 7a4 4 0 1 0 8 0 4 4 0 1 0-8 0M4 21a8 7 0 0 1 16 0',lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3',close:'M6 6l12 12M18 6 6 18',stats:'M5 20v-7m7 7V4m7 16V9',home:'M3 11l9-8 9 8v9h-6v-6H9v6H3z',book:'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14'
 }[name]}"/></svg>`
 const mirror=x=>x+'<g transform="translate(400) scale(-1 1)">'+x+'</g>'
-const animal=`<svg viewBox="0 0 400 470" class="animal" aria-label="Kiala, l’hippotrague noir d’Angola">
+const animal=`<svg viewBox="0 0 400 470" class="animal" role="img" aria-label="Kiala, l’hippotrague noir d’Angola">
 <ellipse cx="200" cy="446" rx="115" ry="14" fill="#99371b" opacity=".25"/>
 <path d="M150 375Q92 387 91 340q-32-20-8-45 28 9 17 42 4 32 50 22" fill="#252333"/>
 ${mirror('<path d="M146 382l7 51q-14 19 10 18h19q11 0 6-18l6-51" fill="#29263b"/><path d="M152 426h37v10h-37" fill="#fff1d3"/>')}
@@ -19,7 +19,7 @@ ${mirror(`<path d="M134 161Q123 63 37 14Q141 26 171 150" fill="#272539"/><path d
 ${mirror(`<path d="M187 248Q152 234 151 166Q89 191 113 252Q125 277 166 283" fill="#fff2da"/><ellipse cx="150" cy="213" rx="25" ry="31" fill="white"/><ellipse cx="154" cy="215" rx="18" ry="25" fill="#171627"/><circle cx="160" cy="205" r="7" fill="white"/><circle cx="147" cy="224" r="3" fill="white"/><ellipse cx="130" cy="248" rx="14" ry="7" fill="#ffa87d"/><path d="M133 173q12-14 28-10" fill="none" stroke="#171628" stroke-width="8" stroke-linecap="round"/>`)}
 <ellipse cx="200" cy="268" rx="58" ry="42" fill="#fff3dc"/><path d="M177 253Q200 247 223 253Q218 267 200 267Q182 266 177 253M176 274Q200 283 224 274Q200 317 176 274" fill="#211e30"/><path d="M188 289q12-8 24 0-13 10-24 0" fill="#fa7067"/></g></svg>`
 const tree=`<path d="M99 213l-3-72-48-60 43 39-13-58 24 65 41-75-27 74 55-47-61 68 6 66M0 82q2-26 39-27Q27 31 65 31Q76 4 131 17q36-2 39 23 53 3 45 42z"/>`
-const scene=`<aside><svg class="land" viewBox="0 0 500 620" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe1a4"/><stop offset="1" stop-color="#ffae5b"/></linearGradient></defs><rect width="500" height="620" fill="url(#sky)"/><circle cx="246" cy="306" r="177" fill="#fff2b6"/>
+const scene=`<aside><svg class="land" aria-hidden="true" viewBox="0 0 500 620" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#ffe1a4"/><stop offset="1" stop-color="#ffae5b"/></linearGradient></defs><rect width="500" height="620" fill="url(#sky)"/><circle cx="246" cy="306" r="177" fill="#fff2b6"/>
 <path fill="#fff3cd" d="M-10 153q13-19 44-18 31-60 77-4 34 0 43 22M364 217q8-18 39-19 27-53 65-7 33-3 45 26"/>
 <path d="M361 91q12-2 18 10 3-13 15-15m1 38q10-3 15 6 3-9 12-12M80 223q8-2 14 6 1-9 11-10" fill="none" stroke="#b86332" stroke-width="4" stroke-linecap="round"/>
 <path fill="#fba257" d="M0 311L131 382 360 356 500 284V620H0"/><path fill="#f58242" d="M0 422Q200 299 500 405V620H0"/>
@@ -29,7 +29,7 @@ ${[0,1].map(i=>`<g transform="translate(${i*500}) scale(${i?-1:1} 1)"><path fill
 const avatars=['Kiala','Lion','Éléphant','Renard','Panda']
 function face(i){
 let color=['#40384a','#ffbd41','#8095df','#ff712e','#faf8f6'][i],ear=['#282338','#99452a','#7386cd','#d75424','#2e2b43'][i]
-return `<svg viewBox="0 0 80 80" style="background:${['#ffda86','#ffcf9f','#d8d6ff','#ade8da','#ffcddc'][i]};border-radius:50%" width="60">
+return `<svg aria-hidden="true" viewBox="0 0 80 80" style="background:${['#ffda86','#ffcf9f','#d8d6ff','#ade8da','#ffcddc'][i]};border-radius:50%" width="60">
 ${i==1?'<circle cx="40" cy="45" r="33" fill="#b54a22"/>':''}
 ${[0,3].includes(i)?mirror80('<path d="M26 46Q10 42 7 19L34 31" fill="'+ear+'"/>'):mirror80('<circle cx="20" cy="32" r="'+(i==2?16:10)+'" fill="'+ear+'"/>')}
 ${i==0?mirror80('<path d="M26 32Q24 18 15 8Q31 12 35 30" fill="#282338"/>'):''}
