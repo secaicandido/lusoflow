@@ -2656,7 +2656,7 @@ const courseData = [
     entries: [
       [1100,"Segundo a autora, o conceito evoluiu ao longo do tempo.","Selon l’autrice, le concept a évolué au fil du temps.","Segundo indique l’attribution d’une idée."],
       [1101,"Por outras palavras, a definição não é estática.","En d’autres termes, la définition n’est pas statique.","Por outras palavras annonce une reformulation.",["Dito de outra forma, a definição não é estática."]],
-      [1102,"Não obstante a reformulação, é necessário citar a fonte.","Malgré la reformulation, il faut citer la source.","Não obstante la reformulation ne dispense pas de citer : c’est une concession."],
+      [1102,"Não obstante a reformulação, é necessário citar a fonte.","Malgré la reformulation, il faut citer la source.","Não obstante introduit ici une concession : la reformulation ne dispense pas de citer."],
       [1103,"A paráfrase não deve alterar o sentido original.","La paraphrase ne doit pas modifier le sens original.","Sentido désigne ici la signification."],
       [1104,"Importa distinguir as ideias próprias das ideias alheias.","Il importe de distinguer ses propres idées de celles des autres.","Alheias signifie appartenant à autrui."],
     ],
