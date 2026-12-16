@@ -101,7 +101,7 @@ with sync_playwright() as pw:
     assert ev("micCalls===0&&localStorage.getItem(profileKey)===snapshot&&JSON.stringify(p)===baseline&&JSON.stringify([...reviewSchedule(p.logs).states])===schedule")
     print('PASS incorrect/skip feedback, replay, cancellation on navigation and hidden tab, five widths, no mic, exact profile and SRS')
     page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-    assert ev("async()=>Boolean(await(await caches.open('lusoflow-11')).match('dialogues.js'))")
+    assert ev("async()=>Boolean(await(await caches.open('lusoflow-12')).match('dialogues.js'))")
     saved=ev('snapshot')
     ctx.set_offline(True);page.reload()
     page.get_by_role('button',name='Explorer les dialogues').click()

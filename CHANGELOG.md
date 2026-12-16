@@ -1,5 +1,12 @@
 # LusoFlow — notas de versão
 
+## 2.6.0 — proposta (fase 3.7)
+
+- Ligação para saltar a navegação, foco preservado na construção de frases e nomes acessíveis para as acções de adicionar e retirar palavras.
+- Histórico diário agrupado numa passagem e paginado em 30 dias. Índice do léxico criado ao pesquisar pela primeira vez.
+- Actualização da cache entregue ao ciclo de vida do service worker, sem recarga diária de todos os recursos. Cache v12.
+- Auditoria integrada de teclado, larguras, funcionamento offline e preservação de dados. [Relatório](AUDIT-PHASE-3-7.md). Proposta sem publicação na main.
+
 ## 2.5.0 — proposta (fase 3.6)
 
 - 20 documentos originais fictícios, quatro por nível Pré-A1–B2, equilibrados pelos quatro objectivos e graduados em extensão. 80 actividades novas: 40 perguntas de compreensão, 20 completamentos e 20 produções orientadas.

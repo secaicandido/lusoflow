@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.5.0 (proposition de la phase 3.6).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 2.6.0 (proposition de la phase 3.7).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -107,6 +107,12 @@ Les documents liés aux leçons avec des expressions à revoir sont recommandés
 
 [Rapport de tests de la phase 3.6](AUDIT-PHASE-3-6.md).
 
+### Accessibilité et performances (phase 3.7)
+
+Utilise le lien d’évitement au clavier pour rejoindre le contenu. Les boutons de construction de phrases annoncent leur action et conservent le focus après chaque modification. L’historique quotidien est paginé par 30 jours. Le lexique est indexé à sa première recherche. Les préférences de mouvement réduit du système sont respectées.
+
+Ces améliorations ont été vérifiées dans Chromium. Une validation complète avec lecteurs d’écran et appareils physiques reste à réaliser. [Rapport de la phase 3.7](AUDIT-PHASE-3-7.md).
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
@@ -125,11 +131,12 @@ cd lusoflow
 python3 -m http.server 8000
 ```
 
-Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a raiz da branch `main` no GitHub Pages. O teste de lançamento verifica também a instalação num subdirectório, como `/lusoflow/`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano, no máximo uma vez por 24 horas por perfil de navegador. Uma nova versão de cache é instalada ao alterar o service worker. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
+Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a raiz da branch `main` no GitHub Pages. O teste de lançamento verifica também a instalação num subdirectório, como `/lusoflow/`. O navegador verifica actualizações do service worker durante a navegação. Uma nova versão instala o conjunto completo de recursos antes de activar a cache. Mantém o separador online durante a primeira instalação e reabre a aplicação para usar a versão actualizada. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
+| `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
 | `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
@@ -238,6 +245,7 @@ python3 tests/pronunciation.py
 python3 tests/dialogues.py
 python3 tests/grammar.py
 python3 tests/literacy.py
+python3 tests/consolidation.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -267,7 +275,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 11 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 12 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

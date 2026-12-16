@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr">
   <meta charset="utf-8" />
-  <meta name="application-version" content="2.5.0" />
+  <meta name="application-version" content="2.6.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'" />
   <meta name="referrer" content="no-referrer" />
   <meta name="description" content="Apprends le portugais d’Angola gratuitement, en français, à ton rythme." /><meta
@@ -14,9 +14,10 @@
     href="manifest.webmanifest"
   /><link rel="stylesheet" href="style.css" />
   <body>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
     <header></header>
     <p role="alert" id="storage" hidden></p>
-    <main></main>
+    <main id="main-content" tabindex="-1"></main>
     <dialog aria-label="LusoFlow · dialogue"></dialog>
     <script src="art.js"></script>
     <script src="cours.js"></script>
