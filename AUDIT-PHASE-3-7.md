@@ -61,3 +61,25 @@ Usar um perfil de teste em Android com Chrome e TalkBack e em iPhone com Safari 
 A leitura virtual não reproduz a voz, os gestos nem o comportamento das tecnologias assistivas nativas. Estes ensaios físicos permanecem em aberto.
 
 O ensaio complementar passou nas oito páginas, sem violações detectadas pelas regras automáticas seleccionadas. O teste táctil de mudança de página do léxico também passou.
+
+## Avaliação WCAG 2.2 AA em curso
+
+Referência normativa [WCAG 2.2 do W3C](https://www.w3.org/TR/WCAG22/#conformance-reqs). O objectivo abrange os critérios A e AA nas páginas completas e em todos os passos de cada processo. Esta matriz de trabalho identifica o que exige revisão. Nenhum grupo recebe aprovação integral pela mera ausência de alertas.
+
+O comando complementar acima inclui agora a etiqueta wcag22aa. Foram verificados 17 estados com axe-core (cinco passos de inscrição, oito páginas, perfil, lição, primeira pergunta e respectivo feedback). A passagem inicial detectou baixo contraste durante a entrada do painel. Retirámos a transição de opacidade e mantivemos o movimento breve. A repetição terminou sem violações automáticas nas regras seleccionadas. Os testes com leitor virtual continuam limitados às oito páginas.
+
+| Critérios | Evidência e trabalho restante |
+| --- | --- |
+| 1.1.1, 1.2.1–1.2.5 | Verificar a equivalência das transcrições em cada modo de áudio e documentar a aplicabilidade dos critérios de multimédia sincronizada. |
+| 1.3.1–1.3.5 | Nomes e títulos testados por amostragem. Rever ordem de leitura, orientação, tabelas e identificação dos campos pessoais. |
+| 1.4.1–1.4.5, 1.4.10–1.4.13 | Reforçados os limites dos campos. Oito páginas sem transbordo horizontal a 320 px com espaçamento aumentado. Inspeccionar cortes internos, zoom, contraste de estados interactivos e controlo do áudio. |
+| 2.1.1, 2.1.2, 2.1.4 | Teclado nos avatares e ordenação, Escape no perfil. Percorrer também gravação, recuperação de dados e todos os diálogos. |
+| 2.2.1, 2.2.2, 2.3.1 | Animações decorativas limitadas a um ciclo. Rever o limite de gravação, temporizações e flashes. |
+| 2.4.1–2.4.7, 2.4.11 | Ligação de salto, foco e títulos testados parcialmente. Verificar foco visível e desobstruído com zoom e teclado virtual em cada etapa. |
+| 2.5.1–2.5.4, 2.5.7, 2.5.8 | Toque emulado no léxico e teste automático de alvos. Rever cancelamento de gestos, dimensões, alternativas e comandos por voz. |
+| 3.1.1, 3.1.2 | Francês no documento e português angolano no léxico e transcrição do quiz. Rever alternância de idioma em todo o conteúdo. |
+| 3.2.1–3.2.4, 3.2.6 | Rever previsibilidade da navegação, mudanças de contexto e consistência da ajuda. |
+| 3.3.1–3.3.4, 3.3.7, 3.3.8 | Acrescentadas etiquetas visíveis. Exercitar erros, confirmação de eliminação, entradas repetidas e autenticação quando activada. |
+| 4.1.2, 4.1.3 | Selecções expostas com aria-pressed, nome do diálogo pelo título e anúncios de estado. Verificar anúncios dinâmicos com tecnologias assistivas nativas. |
+
+Para encerrar cada critério, registar versão, fluxo, ambiente, evidência, resultado e justificação de eventuais exclusões. Corrigir e repetir falhas antes de emitir qualquer declaração de conformidade.

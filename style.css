@@ -135,11 +135,11 @@ aside {
 .wave,
 .head {
   transform-origin: 240px 309px;
-  animation: wave 2.7s infinite;
+  animation: wave 2.7s 1;
 }
 .head {
   transform-origin: 200px 300px;
-  animation: nod 4s infinite;
+  animation: nod 4s 1;
 }
 .bubble {
   position: absolute;
@@ -151,7 +151,7 @@ aside {
   padding: 6px 26px;
   font-size: 38px;
   box-shadow: 0 5px #d98c4526;
-  animation: float 3s infinite;
+  animation: float 3s 1;
   letter-spacing: -1px;
   -webkit-text-stroke: 1px;
 }
@@ -190,7 +190,6 @@ aside {
 }
 @keyframes appear {
   from {
-    opacity: 0;
     transform: translateY(7px);
   }
 }
@@ -835,3 +834,10 @@ progress { background: #ecebea; accent-color: var(--accent); }
 }
 
 .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0; }
+
+/* Boundaries on light surfaces and a visible focus after page changes. */
+input:not([type=hidden]), select, textarea, .lab-panel select, #literacy-draft { border-color:#776658; }
+main h1:focus-visible, main h2:focus-visible, dialog h2:focus-visible {
+  outline:3px solid #2858b6;
+  outline-offset:2px;
+}

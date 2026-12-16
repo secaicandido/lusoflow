@@ -70,6 +70,7 @@ function toggleSound() {
   sound = !sound
   if (p.ready) save()
   topbar()
+  header.querySelector('[aria-label="Effets sonores"]')?.focus()
   chime(true)
 }
 function chooseLevel(level) {
@@ -165,6 +166,7 @@ function modal(content) {
     button('Fermer ' + icon('close', 16), 'dialog.close()', 'ghost') +
     '</div>' +
     content
+  dialog.setAttribute('aria-label', dialog.querySelector('h1,h2')?.textContent || 'LusoFlow · dialogue')
   if (!dialog.open) dialog.showModal()
   focusPage(dialog)
 }
@@ -236,6 +238,7 @@ const avatarList = () =>
 function pick(i) {
   p.avatar = i
   $('.choices').outerHTML = avatarList()
+  $('.choices .chosen')?.focus()
   chime(true)
   if (p.ready) save()
   topbar()
@@ -298,7 +301,7 @@ function intro() {
                (typeof v == 'string' ? "'" + v + "'" : v) +
                ')',
              'opt spread ' + (p[key] === v ? 'selected' : ''),
-           ),
+           ).replace('<button', '<button aria-pressed="'+(p[key] === v)+'"'),
          )
          .join('') +
        '</div>'
@@ -463,7 +466,7 @@ function book() {
   main.innerHTML =
     '<div class="panel"><h1>Mon lexique</h1><p>' +
     corpus.length +
-    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
+    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><label for="lexicon-search">Rechercher</label><input id="lexicon-search" aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
   search('')
 }
 const norm = (s) =>
@@ -505,7 +508,7 @@ function showPage(page, moveFocus = true) {
         const rows = results.map(row => row.item)
           .map(
             (x) =>
-              '<div class="row spread"><div><b>' +
+              '<div class="row spread"><div><b lang="pt-AO">' +
               x.pt +
               '</b><p>' +
               x.fr +
@@ -720,7 +723,7 @@ function ask() {
       ? audioButton('say(quiz.x.pt)') +
         button(
           'Afficher la phrase',
-          'this.textContent=quiz.x.pt',
+          "this.lang='pt-AO';this.textContent=quiz.x.pt",
           'ghost',
         ).replace('<button', '<button id="heard" aria-live="polite"')
       : type === 0
@@ -744,8 +747,8 @@ function ask() {
   }
   if (type === 4)
     body =
-      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
-      button('Un indice', "this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label><input id="reply" lang="pt-AO" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
   if (type === 2 && sound) say(x.pt)

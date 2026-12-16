@@ -288,3 +288,5 @@ A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e
 ## Como contribuir
 
 Para sugerir uma correcção, abre uma [issue](https://github.com/secaicandido/lusoflow/issues) com o nome da lição, a frase original, a alternativa proposta e uma situação em que a usarias. São especialmente úteis exemplos de diferentes regiões de Angola. Evita publicar dados pessoais ou cópias do teu perfil.
+
+A [matriz WCAG 2.2 AA](AUDIT-PHASE-3-7.md#avaliação-wcag-22-aa-em-curso) identifica os controlos realizados e os critérios ainda em revisão.
