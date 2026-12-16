@@ -24,9 +24,9 @@ with tempfile.TemporaryDirectory() as temp:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('response',lambda r:failed.append((r.url,r.status)) if r.status>=400 else None)
         assert page.goto(url).status==200
-        assert page.locator('meta[name=application-version]').get_attribute('content')=='2.0.0'
+        assert page.locator('meta[name=application-version]').get_attribute('content')=='2.0.1'
         page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-        assert page.evaluate("""async()=>{const reg=await navigator.serviceWorker.ready;return reg.scope.endsWith('/lusoflow/')&&(await(await caches.open('lusoflow-5')).keys()).length===12}""")
+        assert page.evaluate("""async()=>{const reg=await navigator.serviceWorker.ready;return reg.scope.endsWith('/lusoflow/')&&(await(await caches.open('lusoflow-6')).keys()).length===12}""")
         page.evaluate("applyProfile({...fresh(),name:'Camille',ready:true,level:'Pré-A1',sound:false})")
         page.locator('.hero .primary').click()
         page.get_by_text('Passer au quiz').click()
@@ -44,6 +44,6 @@ with tempfile.TemporaryDirectory() as temp:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
         assert not failed,failed
-        print('PASS version 2.0.0 at /lusoflow/, first-party resources, scoped PWA cache, quiz, XP, assessment and offline resume')
+        print('PASS version 2.0.1 at /lusoflow/, first-party resources, scoped PWA cache, quiz, XP, assessment and offline resume')
         browser.close()
     server.shutdown()

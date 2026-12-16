@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.0.0 · 16 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 2.0.1 (proposition de la phase 3.1).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -32,6 +32,14 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 | B2 | 80 | Argumenter, contester une facture, interpréter des résultats, négocier et rédiger un compte rendu |
 
 Les **250 leçons et 1 250 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
+
+### Défis libres et variantes (phase 3.1)
+
+Après la découverte de chaque leçon, un défi facultatif propose de produire un court énoncé à l’oral ou à l’écrit, adapté au niveau et à l’objectif. Utilise les mots de la leçon dans une situation personnelle et vérifie si ton message, le vocabulaire et le registre sont appropriés. Ces activités ne rapportent pas de XP et ne sont pas évaluées automatiquement.
+
+La banque contient 593 variantes de réponse. La correction reste fondée sur des réponses enregistrées : une formulation valable mais non prévue peut nécessiter une révision humaine. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
+
+Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
 
 ### Progrès et confidentialité
 
@@ -61,7 +69,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras aceita a frase original e as variantes registadas que podem ser construídas com as mesmas palavras fornecidas. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
 
 ## Como acrescentar lições
 
@@ -153,6 +161,7 @@ python3 tests/audit.py
 python3 tests/assessment.py
 python3 tests/quality.py
 python3 tests/release.py
+python3 tests/editorial.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -165,7 +174,7 @@ O teste do B1 reproduz a actualização de um perfil com 118 lições concluída
 
 ### Capacidade e compatibilidade
 
-A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. Uma alteração intencional a uma tradução exige revisão dessa referência. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
+A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. As alterações editoriais intencionais são documentadas em `tests/editorial_changes.json`; os testes reconstituem o currículo anterior e validam as mesmas impressões digitais de referência, sem renumerar chaves. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
 
 A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 250 lições e 1.250 entradas reais, sem injectar lições sintéticas, valida 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico.
 
@@ -182,7 +191,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 5 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 6 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

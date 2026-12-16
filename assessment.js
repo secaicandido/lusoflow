@@ -160,7 +160,7 @@ function assessmentChoice(k,n) {
 function assessmentSubmit(n) {
   if(!currentAssessment(n)) return
   const v=assessmentView,x=corpus[p.assessmentDraft.plan[n].k]
-  if(v.mode===3 && v.order.length===v.words.length) assessmentAnswer(norm(v.order.map(i=>v.words[i]).join(' '))===norm(x.pt),n)
+  if(v.mode===3 && v.order.length===v.words.length) assessmentAnswer(accepts(x,v.order.map(i=>v.words[i]).join(' ')),n)
   if(v.mode===4 && norm($('#evaluation-reply').value)) assessmentAnswer(accepts(x,$('#evaluation-reply').value),n)
 }
 function assessmentAnswer(ok,n) {

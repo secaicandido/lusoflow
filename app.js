@@ -566,6 +566,17 @@ function checkpoint(q) {
   }
   save()
 }
+// Optional productive practice: instructions in French, no automatic score.
+const practiceTasks = [
+  ['Dis une salutation et une demande très courte.', 'Demande une direction ou un trajet avec quelques mots.', 'Dis ton prénom et nomme un objet de classe.', 'Salue un collègue et formule une demande très courte.'],
+  ['Imagine un échange au marché ou à la maison : dis deux phrases.', 'Demande une information et remercie ton interlocuteur.', 'Pose une question sur le cours et donne une réponse simple.', 'Présente-toi à un collègue et demande une information.'],
+  ['Décris une situation vécue en trois phrases et précise quand elle a eu lieu.', 'Explique un changement de trajet et propose une autre solution.', 'Explique une difficulté de cours et propose une action.', 'Décris un imprévu de travail et propose une solution simple.'],
+  ['Raconte une situation, explique sa cause et exprime ton avis.', 'Raconte un imprévu de voyage et justifie ta décision.', 'Résume une idée de cours et donne un exemple personnel.', 'Explique un problème professionnel, sa cause et une solution.'],
+  ['Présente ton avis, défends-le avec deux arguments et nuance une objection.', 'Explique un désaccord de voyage, négocie une solution et justifie-la.', 'Présente un raisonnement, illustre-le et indique une limite.', 'Formule une proposition professionnelle, réponds à une objection et conclus.'],
+]
+function practiceTask(l) {
+  return practiceTasks[levels.indexOf(l.level)][l.g]
+}
 function start(id) {
   stopRecording()
   window.speechSynthesis?.cancel()
@@ -613,7 +624,7 @@ function start(id) {
       '<button',
       '<button id="mic"',
     ) +
-    '<audio hidden controls id="listen" style="max-width:100%"></audio></div>' +
+    '<audio hidden controls id="listen" style="max-width:100%"></audio><div class="hint"><h3>Défi libre (facultatif)</h3><p>'+esc(practiceTask(l))+' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p><p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div></div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
   focusPage()
@@ -671,7 +682,7 @@ function ask() {
       '<div id="tokens"></div>' +
       next(
         'Vérifier',
-        "answer(norm(quiz.order.map(i=>quiz.words[i]).join(' '))===norm(quiz.x.pt))",
+        "answer(accepts(quiz.x,quiz.order.map(i=>quiz.words[i]).join(' ')))",
       )
   }
   if (type === 4)

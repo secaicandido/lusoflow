@@ -286,7 +286,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS offline resume, single XP credit, review, restart, corrupt draft, alternatives')
     # A successful refresh replaces stale data.
     ev("""async()=>{
-      const c=await caches.open('lusoflow-5')
+      const c=await caches.open('lusoflow-6')
       await c.put('icon.svg',new Response('stale'))
       navigator.serviceWorker.controller.postMessage('refresh')
     }""")
@@ -294,9 +294,16 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS background cache refresh')
     # Published key -> expression mapping, independent of teaching order.
     import hashlib
-    mapping=ev("JSON.stringify(corpus.slice(0,190).map(x=>[x.key,x.id,lessons[x.id].level,x.pt,x.fr]))")
+    # Reconstruct published strings using only explicitly recorded editorial corrections.
+    changes=json.loads(Path('tests/editorial_changes.json').read_text())
+    current=ev("corpus.map(x=>[x.key,x.id,lessons[x.id].level,x.pt,x.fr])")
+    for key, change in changes.items():
+        row=current[int(key)]
+        assert row[3:]==change['after'][1:3],key
+        row[3:]=change['before'][1:3]
+    mapping=json.dumps(current[:190],ensure_ascii=False,separators=(',',':'))
     assert hashlib.sha256(mapping.encode()).hexdigest()=='637333f272c71f9c5e741a7ab2248aef8df49ebd3bca93224ada53019c424a27'
-    prior=ev("JSON.stringify(corpus.slice(0,890).map(x=>[x.key,x.id,lessons[x.id].level,x.pt,x.fr]))")
+    prior=json.dumps(current[:890],ensure_ascii=False,separators=(',',':'))
     assert hashlib.sha256(prior.encode()).hexdigest()=='e1375fe762cd9d76a7285a73f6d0cfd096df125d727536f7c27d02a3a08053d3'
     assert ev("""()=>{
       const reordered = buildCurriculum([...courseData].reverse())

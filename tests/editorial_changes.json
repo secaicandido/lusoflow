@@ -1,0 +1,882 @@
+{
+  "162": {
+    "before": [
+      162,
+      "Por favor.",
+      "S’il vous plaît.",
+      "Por favor peut précéder ou suivre une demande."
+    ],
+    "after": [
+      162,
+      "Por favor.",
+      "S’il vous plaît.",
+      "Por favor peut précéder ou suivre une demande.",
+      [
+        "Se faz favor."
+      ]
+    ]
+  },
+  "168": {
+    "before": [
+      168,
+      "De nada.",
+      "De rien.",
+      "De nada répond à un remerciement."
+    ],
+    "after": [
+      168,
+      "De nada.",
+      "De rien.",
+      "De nada répond à un remerciement.",
+      [
+        "Não tem de quê."
+      ]
+    ]
+  },
+  "169": {
+    "before": [
+      169,
+      "Tudo bem?",
+      "Ça va ?",
+      "Tudo bem est une question courante sans verbe exprimé."
+    ],
+    "after": [
+      169,
+      "Tudo bem?",
+      "Ça va ?",
+      "Tudo bem est une question courante sans verbe exprimé.",
+      [
+        "Está tudo bem?"
+      ]
+    ]
+  },
+  "183": {
+    "before": [
+      183,
+      "Mais devagar!",
+      "Plus lentement !",
+      "Mais renforce l’adverbe devagar."
+    ],
+    "after": [
+      183,
+      "Mais devagar!",
+      "Plus lentement !",
+      "Mais renforce l’adverbe devagar.",
+      [
+        "Mais lentamente!"
+      ]
+    ]
+  },
+  "184": {
+    "before": [
+      184,
+      "Pode ajudar-me?",
+      "Pouvez-vous m’aider ?",
+      "Dans ajudar-me, me désigne la personne qui demande de l’aide."
+    ],
+    "after": [
+      184,
+      "Pode ajudar-me?",
+      "Pouvez-vous m’aider ?",
+      "Dans ajudar-me, me désigne la personne qui demande de l’aide.",
+      [
+        "Pode-me ajudar?"
+      ]
+    ]
+  },
+  "195": {
+    "before": [
+      195,
+      "Eu sou a Bia.",
+      "Je suis Bia.",
+      "Eu signifie « je ». En portugais, on peut placer un article devant un prénom."
+    ],
+    "after": [
+      195,
+      "Eu sou a Bia.",
+      "Je suis Bia.",
+      "Eu signifie « je ». En portugais, on peut placer un article devant un prénom.",
+      [
+        "Sou a Bia.",
+        "Chamo-me Bia."
+      ]
+    ]
+  },
+  "198": {
+    "before": [
+      198,
+      "Falo um pouco de português.",
+      "Je parle un peu portugais.",
+      "Um pouco de indique une petite quantité. Garde de devant português."
+    ],
+    "after": [
+      198,
+      "Falo um pouco de português.",
+      "Je parle un peu portugais.",
+      "Um pouco de indique une petite quantité. Garde de devant português.",
+      [
+        "Eu falo um pouco de português."
+      ]
+    ]
+  },
+  "239": {
+    "before": [
+      239,
+      "Fico aqui.",
+      "Je descends ici.",
+      "Dans un taxi collectif, fico aqui signale que tu souhaites descendre à cet endroit."
+    ],
+    "after": [
+      239,
+      "Fico aqui.",
+      "Je descends ici.",
+      "Dans un taxi collectif, fico aqui signale que tu souhaites descendre à cet endroit.",
+      [
+        "Vou descer aqui."
+      ]
+    ]
+  },
+  "250": {
+    "before": [
+      250,
+      "Não sei.",
+      "Je ne sais pas.",
+      "Sei vient de saber. Place não avant le verbe pour dire que tu ne sais pas."
+    ],
+    "after": [
+      250,
+      "Não sei.",
+      "Je ne sais pas.",
+      "Sei vient de saber. Place não avant le verbe pour dire que tu ne sais pas.",
+      [
+        "Eu não sei."
+      ]
+    ]
+  },
+  "253": {
+    "before": [
+      253,
+      "Pode escrever?",
+      "Pouvez-vous écrire ?",
+      "Après pode, garde le verbe à l’infinitif, ici escrever."
+    ],
+    "after": [
+      253,
+      "Pode escrever?",
+      "Pouvez-vous écrire ?",
+      "Après pode, garde le verbe à l’infinitif, ici escrever.",
+      [
+        "Pode escrever, por favor?"
+      ]
+    ]
+  },
+  "255": {
+    "before": [
+      255,
+      "Boa tarde, professora!",
+      "Bonjour, Madame la professeure !",
+      "Boa tarde se dit l’après-midi. Professora désigne une enseignante."
+    ],
+    "after": [
+      255,
+      "Boa tarde, professora!",
+      "Bonjour, Madame ! (l’après-midi)",
+      "Boa tarde se dit l’après-midi. Professora désigne l’enseignante à qui l’on s’adresse."
+    ]
+  },
+  "259": {
+    "before": [
+      259,
+      "Muito obrigado, professora!",
+      "Merci beaucoup, Madame la professeure !",
+      "Rui dit obrigado parce que c’est lui qui remercie. Muito renforce le remerciement."
+    ],
+    "after": [
+      259,
+      "Muito obrigado, professora!",
+      "Merci beaucoup, Madame la professeure !",
+      "Obrigado ou obrigada s’accorde traditionnellement avec la personne qui remercie. Muito renforce le remerciement.",
+      [
+        "Muito obrigada, professora!"
+      ]
+    ]
+  },
+  "8": {
+    "before": [
+      8,
+      "Muito prazer!",
+      "Enchanté !",
+      "Muito renforce le nom prazer."
+    ],
+    "after": [
+      8,
+      "Muito prazer!",
+      "Enchanté !",
+      "Muito renforce le nom prazer.",
+      [
+        "Prazer!"
+      ]
+    ]
+  },
+  "10": {
+    "before": [
+      10,
+      "Quanto custa?",
+      "Combien ça coûte ?",
+      "Quanto interroge sur le prix au singulier.",
+      [
+        "Quanto é que custa?"
+      ]
+    ],
+    "after": [
+      10,
+      "Quanto custa?",
+      "Combien ça coûte ?",
+      "Quanto interroge sur le prix au singulier.",
+      [
+        "Quanto é que custa?",
+        "Qual é o preço?"
+      ]
+    ]
+  },
+  "20": {
+    "before": [
+      20,
+      "Queria água.",
+      "Je voudrais de l’eau.",
+      "Queria est un imparfait de politesse, comme « je voudrais ».",
+      [
+        "Gostaria de água.",
+        "Eu queria água."
+      ]
+    ],
+    "after": [
+      20,
+      "Queria água.",
+      "Je voudrais de l’eau.",
+      "Queria est un imparfait de politesse, comme « je voudrais ».",
+      [
+        "Gostaria de água.",
+        "Eu queria água.",
+        "Gostava de água."
+      ]
+    ]
+  },
+  "25": {
+    "before": [
+      25,
+      "Não percebo.",
+      "Je ne comprends pas.",
+      "La négation não précède le verbe percebo, comme dans não entendo.",
+      [
+        "Não entendo.",
+        "Eu não percebo."
+      ]
+    ],
+    "after": [
+      25,
+      "Não percebo.",
+      "Je ne comprends pas.",
+      "La négation não précède le verbe percebo, comme dans não entendo.",
+      [
+        "Não entendo.",
+        "Eu não percebo.",
+        "Eu não entendo."
+      ]
+    ]
+  },
+  "27": {
+    "before": [
+      27,
+      "Tenho uma dúvida.",
+      "J’ai une question.",
+      "Tenho vient de ter. Dúvida est féminin."
+    ],
+    "after": [
+      27,
+      "Tenho uma dúvida.",
+      "J’ai une question.",
+      "Tenho vient de ter. Dúvida est féminin.",
+      [
+        "Tenho uma pergunta."
+      ]
+    ]
+  },
+  "274": {
+    "before": [
+      274,
+      "Os óculos estão aqui.",
+      "Les lunettes sont ici.",
+      "Óculos est au pluriel. On choisit estão au lieu de está."
+    ],
+    "after": [
+      274,
+      "Os óculos estão aqui.",
+      "Les lunettes sont ici.",
+      "Óculos est au pluriel. On choisit estão au lieu de está.",
+      [
+        "Aqui estão os óculos."
+      ]
+    ]
+  },
+  "309": {
+    "before": [
+      309,
+      "Já te vejo!",
+      "Maintenant, je te vois !",
+      "Já indique que la situation vient de changer. Te désigne ton ami."
+    ],
+    "after": [
+      309,
+      "Já te vejo!",
+      "Maintenant, je te vois !",
+      "Já indique que la situation vient de changer. Te désigne ton ami.",
+      [
+        "Já te estou a ver!"
+      ]
+    ]
+  },
+  "334": {
+    "before": [
+      334,
+      "Preciso de um formulário.",
+      "J’ai besoin d’un formulaire.",
+      "Precisar de exprime un besoin. Garde la préposition de.",
+      [
+        "Eu preciso de um formulário."
+      ]
+    ],
+    "after": [
+      334,
+      "Preciso de um formulário.",
+      "J’ai besoin d’un formulaire.",
+      "Precisar de exprime un besoin. Garde la préposition de.",
+      [
+        "Eu preciso de um formulário.",
+        "Necessito de um formulário."
+      ]
+    ]
+  },
+  "380": {
+    "before": [
+      380,
+      "Bem-vinda à equipa!",
+      "Bienvenue dans l’équipe !",
+      "Bienvenue à une femme se dit bem-vinda. À un homme, on dit bem-vindo."
+    ],
+    "after": [
+      380,
+      "Bem-vinda à equipa!",
+      "Bienvenue dans l’équipe !",
+      "On dit bem-vinda à une femme et bem-vindo à un homme ; equipa signifie « équipe ».",
+      [
+        "Bem-vindo à equipa!"
+      ]
+    ]
+  },
+  "400": {
+    "before": [
+      400,
+      "Podes ajudar-me?",
+      "Tu peux m’aider ?",
+      "Podes correspond à tu. Pode est plus formel dans une demande.",
+      [
+        "Podes dar-me uma ajuda?"
+      ]
+    ],
+    "after": [
+      400,
+      "Podes ajudar-me?",
+      "Tu peux m’aider ?",
+      "Podes correspond à tu. Pode est plus formel dans une demande.",
+      [
+        "Podes dar-me uma ajuda?",
+        "Podes-me ajudar?"
+      ]
+    ]
+  },
+  "61": {
+    "before": [
+      61,
+      "Quem fala?",
+      "Qui est à l’appareil ?",
+      "Quem appelle ici le verbe au singulier.",
+      [
+        "Quem está a falar?"
+      ]
+    ],
+    "after": [
+      61,
+      "Quem fala?",
+      "Qui est à l’appareil ?",
+      "Quem appelle ici le verbe au singulier.",
+      [
+        "Quem está a falar?",
+        "Quem está ao telefone?"
+      ]
+    ]
+  },
+  "67": {
+    "before": [
+      67,
+      "Hoje não posso.",
+      "Aujourd’hui je ne peux pas.",
+      "Não précède le verbe conjugué posso.",
+      [
+        "Não posso hoje."
+      ]
+    ],
+    "after": [
+      67,
+      "Hoje não posso.",
+      "Aujourd’hui je ne peux pas.",
+      "Não précède le verbe conjugué posso.",
+      [
+        "Não posso hoje.",
+        "Hoje eu não posso."
+      ]
+    ]
+  },
+  "465": {
+    "before": [
+      465,
+      "Desculpa, estou ocupado.",
+      "Désolé, je suis occupé.",
+      "Un homme dit ocupado, une femme dit ocupada.",
+      [
+        "Desculpa, estou ocupado agora."
+      ]
+    ],
+    "after": [
+      465,
+      "Desculpa, estou ocupado.",
+      "Désolé, je suis occupé.",
+      "Un homme dit ocupado, une femme dit ocupada."
+    ]
+  },
+  "533": {
+    "before": [
+      533,
+      "Falta uma cópia do bilhete.",
+      "Il manque une copie de la carte d’identité.",
+      "Bilhete désigne ici le bilhete de identidade.",
+      [
+        "Falta uma cópia do BI."
+      ]
+    ],
+    "after": [
+      533,
+      "Falta uma cópia do bilhete.",
+      "Il manque une copie de la carte d’identité.",
+      "Bilhete désigne ici le bilhete de identidade.",
+      [
+        "Falta uma cópia do BI.",
+        "Falta uma cópia do bilhete de identidade."
+      ]
+    ]
+  },
+  "605": {
+    "before": [
+      605,
+      "Em que posso ajudar?",
+      "En quoi puis-je vous aider ?",
+      "Em que introduit l’objet de la demande."
+    ],
+    "after": [
+      605,
+      "Em que posso ajudar?",
+      "En quoi puis-je vous aider ?",
+      "Em que introduit l’objet de la demande.",
+      [
+        "Como posso ajudar?"
+      ]
+    ]
+  },
+  "622": {
+    "before": [
+      622,
+      "Quer deixar recado?",
+      "Souhaitez-vous laisser un message ?",
+      "Recado est un message à transmettre à quelqu’un.",
+      [
+        "Quer deixar uma mensagem?"
+      ]
+    ],
+    "after": [
+      622,
+      "Quer deixar recado?",
+      "Souhaitez-vous laisser un message ?",
+      "Recado est un message à transmettre à quelqu’un.",
+      [
+        "Quer deixar uma mensagem?",
+        "Quer deixar um recado?"
+      ]
+    ]
+  },
+  "93": {
+    "before": [
+      93,
+      "Concordo em parte.",
+      "Je suis en partie d’accord.",
+      "Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.",
+      [
+        "Concordo parcialmente."
+      ]
+    ],
+    "after": [
+      93,
+      "Concordo em parte.",
+      "Je suis en partie d’accord.",
+      "Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.",
+      [
+        "Concordo parcialmente.",
+        "Em parte, concordo."
+      ]
+    ]
+  },
+  "109": {
+    "before": [
+      109,
+      "Há alguma pergunta?",
+      "Y a-t-il une question ?",
+      "Há demande si quelque chose existe.",
+      [
+        "Há perguntas?",
+        "Alguma pergunta?"
+      ]
+    ],
+    "after": [
+      109,
+      "Há alguma pergunta?",
+      "Y a-t-il une question ?",
+      "Há demande si quelque chose existe.",
+      [
+        "Há perguntas?",
+        "Alguma pergunta?",
+        "Há alguma questão?"
+      ]
+    ]
+  },
+  "685": {
+    "before": [
+      685,
+      "Obrigado por te lembrares de mim.",
+      "Merci d’avoir pensé à moi.",
+      "Lembrares est un infinitif personnel dont le sujet est tu.",
+      [
+        "Obrigada por te lembrares de mim."
+      ]
+    ],
+    "after": [
+      685,
+      "Obrigado por te lembrares de mim.",
+      "Merci d’avoir pensé à moi.",
+      "Lembrares est un infinitif personnel dont le sujet est tu.",
+      [
+        "Obrigada por te lembrares de mim.",
+        "Obrigado por te recordares de mim.",
+        "Obrigada por te recordares de mim."
+      ]
+    ]
+  },
+  "698": {
+    "before": [
+      698,
+      "O outro tem menos trânsito.",
+      "L’autre est moins fréquenté.",
+      "Menos devant trânsito indique une quantité inférieure.",
+      [
+        "Há menos trânsito no outro."
+      ]
+    ],
+    "after": [
+      698,
+      "O outro tem menos trânsito.",
+      "Il y a moins de circulation sur l’autre.",
+      "Trânsito désigne ici la circulation routière. Menos indique une quantité inférieure.",
+      [
+        "Há menos trânsito no outro.",
+        "O outro tem menos trânsito rodoviário."
+      ]
+    ]
+  },
+  "710": {
+    "before": [
+      710,
+      "Vamos chegar em dias diferentes.",
+      "Nous allons arriver des jours différents.",
+      "Em précède ici une indication de jours au pluriel.",
+      [
+        "Chegaremos em dias diferentes."
+      ]
+    ],
+    "after": [
+      710,
+      "Vamos chegar em dias diferentes.",
+      "Nous allons arriver à des dates différentes.",
+      "Em précède ici une indication de jours au pluriel.",
+      [
+        "Chegaremos em dias diferentes.",
+        "Vamos chegar em datas diferentes."
+      ]
+    ]
+  },
+  "745": {
+    "before": [
+      745,
+      "Assim que chegares, manda-me uma mensagem.",
+      "Dès que tu arrives, envoie-moi un message.",
+      "Chegares renvoie à l’arrivée future de ton ami.",
+      [
+        "Manda-me uma mensagem assim que chegares."
+      ]
+    ],
+    "after": [
+      745,
+      "Assim que chegares, manda-me uma mensagem.",
+      "Dès que tu arriveras, envoie-moi un message.",
+      "Chegares renvoie à l’arrivée future de ton ami.",
+      [
+        "Manda-me uma mensagem assim que chegares.",
+        "Envia-me uma mensagem assim que chegares."
+      ]
+    ]
+  },
+  "810": {
+    "before": [
+      810,
+      "Obrigado pela pergunta.",
+      "Merci pour la question.",
+      "Pela contracte por et a pour introduire le motif du merci.",
+      [
+        "Obrigada pela pergunta."
+      ]
+    ],
+    "after": [
+      810,
+      "Obrigado pela pergunta.",
+      "Merci pour la question.",
+      "Pela contracte por et a pour introduire le motif du merci.",
+      [
+        "Obrigada pela pergunta.",
+        "Agradeço a pergunta."
+      ]
+    ]
+  },
+  "869": {
+    "before": [
+      869,
+      "Se houver dúvidas, estou disponível.",
+      "Si vous avez des questions, je suis disponible.",
+      "Houver est le futur du subjonctif de haver.",
+      [
+        "Estou disponível se houver dúvidas."
+      ]
+    ],
+    "after": [
+      869,
+      "Se houver dúvidas, estou disponível.",
+      "Si vous avez des questions, je suis disponible.",
+      "Houver est le futur du subjonctif de haver.",
+      [
+        "Estou disponível se houver dúvidas.",
+        "Se tiver dúvidas, estou disponível."
+      ]
+    ]
+  },
+  "131": {
+    "before": [
+      131,
+      "É provável que haja outras causas.",
+      "Il est probable qu’il y ait d’autres causes.",
+      "É provável que appelle le subjonctif haja."
+    ],
+    "after": [
+      131,
+      "É provável que haja outras causas.",
+      "Il est probable qu’il existe d’autres causes.",
+      "É provável que est suivi ici du subjonctif haja. En français, il est probable que se construit normalement avec l’indicatif."
+    ]
+  },
+  "133": {
+    "before": [
+      133,
+      "Não se pode excluir essa hipótese.",
+      "On ne peut pas exclure cette hypothèse.",
+      "Se donne une valeur passive à excluir."
+    ],
+    "after": [
+      133,
+      "Não se pode excluir essa hipótese.",
+      "On ne peut pas exclure cette hypothèse.",
+      "Se sert ici à présenter l’action sans nommer son auteur ; essa hipótese est ce que l’on ne peut pas exclure."
+    ]
+  },
+  "157": {
+    "before": [
+      157,
+      "O kota deu-me um conselho.",
+      "L’aîné m’a donné un conseil.",
+      "Me désigne la personne qui reçoit le conseil."
+    ],
+    "after": [
+      157,
+      "O kota deu-me um conselho.",
+      "L’aîné m’a donné un conseil.",
+      "Kota désigne ici une personne plus âgée dans un registre familier. Dans un contexte formel, préfère uma pessoa mais velha."
+    ]
+  },
+  "906": {
+    "before": [
+      906,
+      "A interpretação deixou muito a desejar.",
+      "Le jeu des acteurs laissait beaucoup à désirer.",
+      "Deixar a desejar indique une qualité insuffisante."
+    ],
+    "after": [
+      906,
+      "A interpretação deixou muito a desejar.",
+      "Le jeu des acteurs a laissé beaucoup à désirer.",
+      "Deixar a desejar indique une qualité insuffisante."
+    ]
+  },
+  "939": {
+    "before": [
+      939,
+      "Sinto alívio por termos esclarecido tudo.",
+      "Je suis soulagé que nous ayons tout clarifié.",
+      "Termos esclarecido est l’infinitif personnel composé."
+    ],
+    "after": [
+      939,
+      "Sinto alívio por termos esclarecido tudo.",
+      "Je suis soulagé que nous ayons tout clarifié.",
+      "Termos esclarecido est l’infinitif personnel composé.",
+      [
+        "Estou aliviado por termos esclarecido tudo."
+      ]
+    ]
+  },
+  "950": {
+    "before": [
+      950,
+      "Compreendo a tua preocupação, porém discordo da conclusão.",
+      "Je comprends ta préoccupation, toutefois je conteste la conclusion.",
+      "Porém est un connecteur adversatif."
+    ],
+    "after": [
+      950,
+      "Compreendo a tua preocupação, porém discordo da conclusão.",
+      "Je comprends ta préoccupation, toutefois je ne suis pas d’accord avec la conclusion.",
+      "Porém est un connecteur adversatif."
+    ]
+  },
+  "1060": {
+    "before": [
+      1060,
+      "Interpretei o gesto de maneira diferente da pretendida.",
+      "J’ai interprété le geste autrement que prévu.",
+      "Pretendida qualifie maneira."
+    ],
+    "after": [
+      1060,
+      "Interpretei o gesto de maneira diferente da pretendida.",
+      "J’ai interprété le geste autrement que ne le voulait son auteur.",
+      "Pretendida qualifie maneira."
+    ]
+  },
+  "1090": {
+    "before": [
+      1090,
+      "Agradeço a pertinência da pergunta.",
+      "Je vous remercie de la pertinence de la question.",
+      "Pertinência désigne le caractère approprié."
+    ],
+    "after": [
+      1090,
+      "Agradeço a pertinência da pergunta.",
+      "Je vous remercie pour cette question pertinente.",
+      "Agradecer peut prendre directement ce dont on remercie. Pertinência désigne le caractère approprié.",
+      [
+        "Agradeço a pergunta pertinente."
+      ]
+    ]
+  },
+  "1149": {
+    "before": [
+      1149,
+      "Pretendo esclarecer a dúvida na próxima aula.",
+      "Je compte éclaircir ce doute au prochain cours.",
+      "Pretender exprime ici un projet."
+    ],
+    "after": [
+      1149,
+      "Pretendo esclarecer a dúvida na próxima aula.",
+      "Je compte clarifier ce point au prochain cours.",
+      "Pretender exprime ici un projet.",
+      [
+        "Pretendo esclarecer essa dúvida na próxima aula."
+      ]
+    ]
+  },
+  "1181": {
+    "before": [
+      1181,
+      "O investimento inicial poderá ser recuperado gradualmente.",
+      "L’investissement initial pourrait être récupéré progressivement.",
+      "Poderá indique une possibilité future."
+    ],
+    "after": [
+      1181,
+      "O investimento inicial poderá ser recuperado gradualmente.",
+      "L’investissement initial pourra être récupéré progressivement.",
+      "Poderá indique une possibilité future."
+    ]
+  },
+  "1214": {
+    "before": [
+      1214,
+      "Gostaria que me descrevesses o processo pelas tuas palavras.",
+      "J’aimerais que tu me décrives le processus avec tes propres mots.",
+      "Descrevesses est au subjonctif imparfait."
+    ],
+    "after": [
+      1214,
+      "Gostaria que me descrevesses o processo por palavras tuas.",
+      "J’aimerais que tu me décrives le processus avec tes propres mots.",
+      "Descrevesses est à l’imparfait du subjonctif. Por palavras tuas signifie « avec tes propres mots ».",
+      [
+        "Gostaria que me descrevesses o processo com as tuas próprias palavras.",
+        "Gostaria que me descrevesses o processo pelas tuas palavras."
+      ]
+    ]
+  },
+  "1222": {
+    "before": [
+      1222,
+      "Compreendemos que tenha ficado insatisfeito.",
+      "Nous comprenons que vous ayez été insatisfait.",
+      "Tenha ficado est le subjonctif passé."
+    ],
+    "after": [
+      1222,
+      "Compreendemos que tenha ficado insatisfeito.",
+      "Nous comprenons que vous ayez été mécontent.",
+      "Tenha ficado est le subjonctif passé."
+    ]
+  },
+  "1249": {
+    "before": [
+      1249,
+      "Se os compromissos forem cumpridos, a colaboração será sustentável.",
+      "Si les engagements sont respectés, la collaboration sera durable.",
+      "Forem cumpridos est une passive au futur du subjonctif."
+    ],
+    "after": [
+      1249,
+      "Se os compromissos forem cumpridos, a colaboração será sustentável.",
+      "Si les engagements sont respectés, la collaboration sera durable.",
+      "Forem cumpridos est une forme passive au futur du subjonctif."
+    ]
+  }
+}

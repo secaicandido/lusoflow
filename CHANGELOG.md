@@ -1,5 +1,13 @@
 # LusoFlow — notas de versão
 
+## 2.0.1 — proposta (fase 3.1)
+
+- Revisão editorial de 49 entradas, incluindo 13 correcções de pares bilingues e explicações/variantes; 593 variantes registadas (40 adicionais em termos líquidos).
+- Desafios facultativos de produção oral ou escrita, com 20 combinações de nível e objectivo, sem XP ou avaliação automatizada.
+- Ordenação de palavras aceita variantes registadas construíveis com os mesmos elementos, no quiz e nas avaliações.
+- Identificadores e progresso preservados; cache offline v6 e manifesto de alterações editoriais auditável.
+- [Relatório de revisão e testes](AUDIT-PHASE-3-1.md). Ainda não publicado na main.
+
 ## 2.0.0 — 2026-12-16
 
 Segunda fase do projecto. A aplicação destina-se a francófonos que querem aprender português de Angola: gratuita, em JavaScript nativo, sem serviços de IA obrigatórios.
