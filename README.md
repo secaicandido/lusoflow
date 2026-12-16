@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Branche de développement — phase 2.7.** Le programme élargi décrit ci-dessous n’est pas encore publié sur GitHub Pages.
+> **Branche de développement — phase 2.8.** Le programme élargi décrit ci-dessous n’est pas encore publié sur GitHub Pages.
 
 ## Premiers pas
 
@@ -51,7 +51,7 @@ cd lusoflow
 python3 -m http.server 8000
 ```
 
-Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
+Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano, no máximo uma vez por 24 horas por perfil de navegador. Uma nova versão de cache é instalada ao alterar o service worker. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
@@ -61,7 +61,7 @@ Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da 
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes pt-AO, pt-PT e pt-BR, por essa ordem. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
 
 ## Como acrescentar lições
 
@@ -151,6 +151,7 @@ python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/audit.py
 python3 tests/assessment.py
+python3 tests/quality.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -171,9 +172,22 @@ O [teste de avaliações](tests/assessment.py) exercita os cinco níveis atravé
 
 O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma o acesso às estatísticas após concluir o último nível.
 
+## Privacidade, acessibilidade e preparação para publicação
+
+- O modo normal não cria contas nem envia o perfil a serviços externos. Nome/pseudónimo, preferências, progresso, sessões interrompidas e avaliações são guardados no armazenamento local do navegador.
+- **Profil → Compte et sauvegarde** exporta/importa o ficheiro JSON. A importação valida a estrutura e remove campos extra; o ficheiro não deve exceder 10 MB. Não partilhes a tua cópia com desconhecidos.
+- **Profil → Effacer mes données locales** elimina o perfil após confirmação, sem afectar outros dados do domínio, ficheiros exportados ou eventuais contas online. A eliminação local não é recuperação de conta nem eliminação de dados remotos.
+- O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas ao sair ou ocultar a página. Não existe avaliação automática da pronúncia.
+- Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
+- A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
+- O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
+- A cache de versão 5 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+
+Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
+
 ## Contas opcionais
 
-A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. Nunca publiques uma chave secreta ou `service_role`.
+A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. A política de conteúdo permite `https://*.supabase.co`; uma instalação com domínio personalizado necessita de configurar explicitamente esse domínio em `connect-src` no `index.html`. Nunca publiques uma chave secreta ou `service_role`.
 
 A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos de sessões e avaliações são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
 
