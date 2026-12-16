@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.2.0 (proposition de la phase 3.3).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 2.3.0 (proposition de la phase 3.4).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -64,6 +64,20 @@ Aucun abonnement, serveur audio, reconnaissance vocale, service d’IA ou score 
 
 [Rapport technique et tests de la phase 3.3](AUDIT-PHASE-3-3.md).
 
+### Écoute et conversations (phase 3.4)
+
+Depuis **Parcours → Écoute et conversations**, choisis l’un des cinq niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 20 dialogues avec 60 activités supplémentaires, distinctes des 1 250 expressions du parcours.
+
+- **Compréhension** : écoute trois répliques successives et choisis la réponse à une question en français.
+- **Dictée** : écoute une phrase différente et écris-la. La correction compare le texte attendu en ignorant les différences d’accents, de casse et de ponctuation ; elle ne corrige pas la grammaire libre.
+- **Jeu de rôle** : écoute l’interlocuteur et choisis une réponse adaptée parmi trois propositions en portugais. Découvre la suite du dialogue, puis propose ta propre formulation à voix haute.
+
+Tu peux ralentir, répéter ou arrêter l’écoute et afficher le texte bilingue. Le bilan de la situation indique les activités réussies, passées, assistées par le texte ou sans écoute complète. Une voix déclarée locale pt-AO est privilégiée ; les voix de remplacement pt-PT et pt-BR sont identifiées. Sans voix compatible, utilise le texte. Ce sont des conversations guidées, non des échanges libres évalués ou des enregistrements humains.
+
+Les situations liées aux leçons dont des expressions sont à revoir aujourd’hui passent en priorité ; l’objectif choisi départage les situations. Le bilan propose la leçon liée, le laboratoire de prononciation et, si disponible, la révision du jour. Le module ne modifie ni le calendrier, ni les XP, ni l’historique. Aucun micro ni service externe n’est requis ; le bilan temporaire n’est pas sauvegardé.
+
+[Rapport de tests de la phase 3.4](AUDIT-PHASE-3-4.md).
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
@@ -90,6 +104,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
 | `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
+| `dialogues.js` | 20 contextos bilingues, escuta, ditado, conversa guiada e recomendações de revisão |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
@@ -189,6 +204,7 @@ python3 tests/release.py
 python3 tests/editorial.py
 python3 tests/srs.py
 python3 tests/pronunciation.py
+python3 tests/dialogues.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -218,7 +234,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 8 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 9 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

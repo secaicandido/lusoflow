@@ -241,6 +241,7 @@ function pick(i) {
   topbar()
 }
 function intro() {
+  dialogueStop()
   stopRecording()
   window.speechSynthesis?.cancel()
   topbar()
@@ -394,6 +395,7 @@ function reviewCard(showAction = true) {
     '</section>'
 }
 function go(where) {
+  dialogueStop()
   stopRecording()
   labStopSpeech()
   quiz = null
@@ -402,6 +404,7 @@ function go(where) {
   scrollTo(0, 0)
   if (where === 'stats') { stats(); return focusPage() }
   if (where === 'book') { book(); return focusPage() }
+  if (where === 'dialogue') { dialogueHome(); return focusPage() }
   if (where === 'pronunciation') { pronunciationHome(); return focusPage() }
   if (where === 'assessment') { assessmentHome(); return focusPage() }
   let done = new Set(
@@ -418,6 +421,7 @@ function go(where) {
  ${reviewCard()}
  ${assessmentCard()}
  ${pronunciationCard()}
+ ${dialogueCard()}
  <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
  <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
   focusPage()
@@ -536,6 +540,7 @@ function stats(last) {
  ${reviewCard(false)}
  ${assessmentCard()}
  ${pronunciationCard()}
+ ${dialogueCard()}
  <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
 function shuffle(items) {
@@ -584,6 +589,7 @@ function practiceTask(l) {
   return practiceTasks[levels.indexOf(l.level)][l.g]
 }
 function start(id) {
+  dialogueStop()
   stopRecording()
   window.speechSynthesis?.cancel()
   route = 'home'
@@ -764,9 +770,9 @@ function answer(ok, b) {
   $('#feedback').scrollIntoView({ block: 'nearest' })
   $('#feedback .primary').focus({preventScroll:true})
 }
-window.addEventListener('pagehide', () => { stopRecording(); window.speechSynthesis?.cancel() })
+window.addEventListener('pagehide', () => { dialogueStop(); stopRecording(); window.speechSynthesis?.cancel() })
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { stopRecording(); labStopSpeech() }
+  if (document.hidden) { dialogueStop(); stopRecording(); labStopSpeech() }
   if (!quiz) return
   if (document.hidden) {
     quiz.ms = elapsed(quiz)
@@ -804,6 +810,7 @@ function finish() {
   scrollTo(0, 0)
 }
 function profile() {
+  dialogueStop()
   stopRecording()
   labStopSpeech()
   modal(

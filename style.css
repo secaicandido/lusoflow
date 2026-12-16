@@ -792,3 +792,10 @@ progress { background: #ecebea; accent-color: var(--accent); }
 .lab-panel [hidden] { display: none; }
 .lab-panel button:disabled { opacity: .55; cursor: not-allowed; }
 .lab-exercise h2 { font-size: clamp(23px, 5vw, 36px); color: #9e3014; }
+
+/* Contextual dialogue practice. */
+.dialogue-panel .dialogue-line { display:grid; gap:3px; background:#fff7ec; border-left:3px solid var(--accent); border-radius:8px; padding:10px; margin:8px 0; }
+.dialogue-panel .dialogue-line p { margin:0; }
+#dialogue-choices, #dialogue-form { display:grid; gap:8px; min-width:0; }
+#dialogue-dictation { width:100%; min-width:0; }
+.dialogue-panel .grid button { overflow-wrap:anywhere; }
