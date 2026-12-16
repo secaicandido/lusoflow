@@ -22,7 +22,7 @@ function validAssessment(a, complete) {
       typeof a.uid !== 'string' || !/^[a-zA-Z0-9-]{1,80}$/.test(a.uid) ||
       !Array.isArray(a.plan) || a.plan.length !== assessmentSize ||
       !Array.isArray(a.answers) || (complete ? a.answers.length !== assessmentSize : a.answers.length >= assessmentSize) ||
-      !Number.isSafeInteger(a.created) || a.created < 0) return false
+      !Number.isSafeInteger(a.created) || a.created < 0 || a.created > 8640000000000000) return false
   const keys = new Set(), pairs = new Set()
   for (const q of a.plan) {
     if (!q || !Number.isInteger(q.k) || !corpus[q.k] || !Number.isInteger(q.mode) || !assessmentModes[q.mode] ||
@@ -33,7 +33,7 @@ function validAssessment(a, complete) {
     pairs.add(pair); keys.add(q.k)
   }
   if (!complete && a.revealed !== undefined && (a.revealed !== true || a.plan[a.answers.length].mode !== 2)) return false
-  if (complete && (!Number.isSafeInteger(a.finished) || a.finished < a.created)) return false
+  if (complete && (!Number.isSafeInteger(a.finished) || a.finished < a.created || a.finished > 8640000000000000)) return false
   return a.answers.every((x,i) => x && typeof x.ok === 'boolean' && typeof x.assisted === 'boolean' &&
     (!x.assisted || a.plan[i].mode === 2))
 }
@@ -98,12 +98,12 @@ function assessmentQuestion() {
   route='assessment'; quiz=null; topbar()
   const v=assessmentView={uid:d.uid,n,mode:q.mode,assisted:d.revealed===true,order:[],words:[]}
   const prompts=['Que signifie cette expression ?', 'Choisis l’expression correspondante en portugais.', 'Écoute puis choisis le sens.', 'Remets les mots dans l’ordre.', 'Traduis en portugais.']
-  let prompt=q.mode===0?esc(x.pt):esc(x.fr), body=''
-  if (q.mode===2) prompt=audioButton('assessmentAudio()')+button('Afficher la transcription','assessmentReveal()','ghost')+'<p id="evaluation-transcript" hidden></p>'
+  let prompt=q.mode===0?'<span lang="pt-AO">'+esc(x.pt)+'</span>':esc(x.fr), body=''
+  if (q.mode===2) prompt=audioButton('assessmentAudio()')+button('Afficher la transcription','assessmentReveal()','ghost')+'<p id="evaluation-transcript" lang="pt-AO" aria-live="polite" hidden></p>'
   if ([0,1,2].includes(q.mode)) {
     const prop=q.mode===1?'pt':'fr'
     const options=shuffle([x,...shuffle(lessons[x.id].items.filter(y=>y.key!==x.key)).slice(0,3)])
-    body=options.map(a=>button(esc(a[prop]),'assessmentChoice('+a.key+','+n+')','opt')).join('')
+    body=options.map(a=>button(prop==='pt'?'<span lang="pt-AO">'+esc(a[prop])+'</span>':esc(a[prop]),'assessmentChoice('+a.key+','+n+')','opt')).join('')
   } else if (q.mode===3) {
     v.words=shuffle(x.pt.split(' '))
     if(v.words.join(' ')===x.pt) v.words.push(v.words.shift())
@@ -113,6 +113,7 @@ function assessmentQuestion() {
   if(q.mode===3) assessmentTokens()
   if(q.mode===2 && v.assisted) assessmentReveal()
   else if(q.mode===2 && sound) assessmentAudio()
+  focusPage()
   scrollTo(0,0)
 }
 function currentAssessment(n) {
@@ -125,8 +126,7 @@ function assessmentAudio() {
   if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return assessmentReveal()
   const x=corpus[p.assessmentDraft.plan[v.n].k], utter=new SpeechSynthesisUtterance(x.pt)
   try {
-    const voices=speechSynthesis.getVoices()
-    utter.voice=['pt-AO','pt-PT','pt-BR'].map(l=>voices.find(a=>a.lang===l)).find(Boolean)||null
+    utter.voice=localPortugueseVoice()
     if (!utter.voice) return assessmentReveal()
     utter.lang=utter.voice.lang; utter.rate=.86
     utter.onerror=e=>{if(!['canceled','interrupted'].includes(e.error) && assessmentView===v && currentAssessment(v.n)) assessmentReveal()}
@@ -187,5 +187,6 @@ function assessmentResult(uid) {
     '<section class="card"><h2>Par situation</h2>'+s.topics.map(bar).join('')+'</section>'+
     '<section class="card"><h2>Révision conseillée</h2>'+(wrong.length?wrong.map(q=>{const x=corpus[q.k],l=lessons[x.id];return '<div class="eval-correction"><b lang="pt">'+esc(x.pt)+'</b><p>'+esc(x.fr)+'</p><p class="hint">'+esc(tips[x.key]||l.note)+'</p>'+button('Revoir · '+esc(l.title),'start('+l.id+')','opt')+'</div>'}).join(''):'<p>Aucune erreur sur cet échantillon. Continue à pratiquer dans des situations nouvelles.</p>')+'</section>'+
     '<p class="sub">Ce bilan ne certifie pas un niveau. La production orale et écrite libre nécessite un retour humain.</p>'+button('Repasser cette évaluation','assessmentStart('+levels.indexOf(a.level)+')','primary')+'</div>'
+  focusPage()
   scrollTo(0,0)
 }
