@@ -1,5 +1,12 @@
 # LusoFlow — notas de versão
 
+## 2.4.0 — proposta (fase 3.5)
+
+- Laboratório de gramática contrastiva português/francês com 25 tópicos (cinco por nível Pré-A1–B2), 9 tabelas de conjugação e 75 actividades novas: escolha, completamento e construção frásica.
+- Correcção de formas com acentuação significativa; ordenação de palavras com identificadores distintos para repetições, anulação e reinício.
+- Recomendações por lições com expressões vencidas, balanço temporário e ligação a revisão; perfil, XP, histórico e calendário preservados.
+- Cache v10, documentação e testes. [Relatório](AUDIT-PHASE-3-5.md). Proposta não publicada na main.
+
 ## 2.3.0 — proposta (fase 3.4)
 
 - 20 situações originais do quotidiano angolano, quatro por nível do Pré-A1 ao B2, com 60 novas actividades: compreensão auditiva, ditado e conversação guiada.
