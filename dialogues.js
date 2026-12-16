@@ -117,6 +117,9 @@ function dialogueTranscript() {
   $('#dialogue-transcript').innerHTML=dialogueBilingual(dialogueLines(s))
   $('#dialogue-transcript').hidden=false
   $('#dialogue-reveal').disabled=true
+  const revealed=$('#dialogue-transcript')
+  revealed.tabIndex=-1
+  revealed.focus()
   if(s.assisted) $('#dialogue-assist').textContent='Activité assistée par le texte.'
 }
 function dialogueBilingual(lines) {

@@ -117,6 +117,9 @@ function grammarHelp() {
   $('#grammar-hint').innerHTML=grammarRule(s.x)
   $('#grammar-hint').hidden=false
   $('#grammar-help').disabled=true
+  const revealed=$('#grammar-hint')
+  revealed.tabIndex=-1
+  revealed.focus()
 }
 function grammarDrawTokens(focusId) {
   const s=grammarSession
