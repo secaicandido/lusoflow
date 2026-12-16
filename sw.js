@@ -1,8 +1,9 @@
-const cacheName = 'lusoflow-6'
+const cacheName = 'lusoflow-7'
 const assets = [
   './',
   'index.html',
   'app.js',
+  'srs.js',
   'cours.js',
   'assessment.js',
   'art.js',

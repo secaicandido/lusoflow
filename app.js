@@ -376,18 +376,20 @@ function streak() {
   return n
 }
 function due() {
-  let m = {}
-  for (let l of p.logs)
-    for (let { k, ok } of l.answers) {
-      let count = ok ? (m[k]?.count || 0) + 1 : 0,
-        date = new Date(l.date + 'T12:00:00')
-      date.setDate(date.getDate() + [0, 1, 3, 7, 14, 30][Math.min(5, count)])
-      m[k] = { count, date: day(date), k }
-    }
-  return Object.values(m)
-    .filter((v) => v.date <= day())
-    .sort((a, b) => a.count - b.count || a.date.localeCompare(b.date))
-    .map((x) => corpus[x.k])
+  return reviewSchedule(p.logs).queue.map(x => corpus[x.k])
+}
+function reviewCard(showAction = true) {
+  const r = reviewSchedule(p.logs)
+  return '<section class="card"><h2>Mes révisions</h2><div class="row wrap">'+
+    '<div class="metric"><b>'+r.queue.length+'</b>À revoir</div>'+
+    '<div class="metric"><b>'+r.scheduled+'</b>Programmées</div>'+
+    '<div class="metric"><b>'+r.stable+'</b>Intervalles ≥ 14 j</div></div>'+
+    '<p class="sub">'+r.difficult+' expressions à consolider'+
+    (r.next?' · Prochaine échéance : '+r.next.split('-').reverse().join('/'):'')+'</p>'+
+    (r.queue.length && showAction
+      ? button('Révision du jour · '+r.queue.length+' expression'+(r.queue.length===1?'':'s')+' '+icon('next'),'start(-1)','opt spread')
+      : '<p class="sub">'+(r.queue.length?'Reviens au parcours pour réviser.':'Aucune révision en attente. Les prochaines sont programmées automatiquement.')+'</p>')+
+    '</section>'
 }
 function go(where) {
   stopRecording()
@@ -407,12 +409,11 @@ function go(where) {
       ? byLevel.get(stage)
       : [...byLevel.get(stage)].sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
     l = list.find((x) => !done.has(x.id)),
-    t = total(p.logs.filter((x) => x.date === day())),
-    rev = due().length
+    t = total(p.logs.filter((x) => x.date === day()))
   main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
  ${resumeCards()}
  <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
- ${rev ? button('Révision du jour · ' + rev + ' expressions ' + icon('next'), 'start(-1)', 'opt spread') : ''}
+ ${reviewCard()}
  ${assessmentCard()}
  <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
  <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
@@ -529,6 +530,7 @@ function stats(last) {
    .filter((b) => b[1])
    .map((b) => '<div class="good">🏅 ' + b[0] + '</div>')
    .join('')}</div>
+ ${reviewCard(false)}
  ${assessmentCard()}
  <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
@@ -640,7 +642,7 @@ function ask() {
   if (!x) return finish()
   q.x = x
   q.lock = false
-  let type = q.id < 0 ? Math.floor(Math.random() * 4) : [0, 1, 2, 3, 4][i]
+  let type = q.id < 0 ? reviewMode(x,i,reviewSchedule(p.logs).states.get(x.key)) : [0, 1, 2, 3, 4][i]
   if (lessons[x.id].level === levels[0]) type = [0, 1, 2, 0, 1][i]
   if (type === 3 && !x.pt.includes(' ')) type = 1
   let prop = type === 1 ? 'pt' : 'fr'
@@ -743,6 +745,7 @@ function answer(ok, b) {
     audioButton('say(quiz.x.pt)') +
     '</div>' +
     esc(q.x.fr) +
+    (q.id < 0 ? '<p class="sub">'+reviewLabel(reviewSchedule(q.log ? p.logs : [...p.logs,{date:day(),answers:q.answers}]).states.get(q.x.key))+(q.log?'':' · à la fin de la séance')+'</p>' : '') +
     (ok ? '' : '<p class="hint"><strong>À retenir · </strong>' + (tips[q.x.key] || lessons[q.x.id].note) + '</p>') +
     '</div>' +
     next(

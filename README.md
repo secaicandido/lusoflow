@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.0.1 (proposition de la phase 3.1).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 2.1.0 (proposition de la phase 3.2).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -41,10 +41,21 @@ La banque contient 593 variantes de réponse. La correction reste fondée sur de
 
 Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
 
+### Révisions adaptatives (phase 3.2)
+
+Dans **Mes révisions**, tu vois les expressions à revoir, celles programmées pour plus tard, celles dont l’intervalle atteint au moins 14 jours et les expressions à consolider. Les éléments à consolider peuvent aussi figurer dans les autres catégories. La prochaine échéance affichée concerne les révisions programmées à venir.
+
+- Une erreur remet l’expression à revoir aujourd’hui et réduit sa progression. Une réussite après une erreur relance à un jour. Les erreurs sur des jours distincts augmentent la difficulté, puis les réussites espacées permettent de la réduire.
+- Les séries de révision alternent progressivement reconnaissance, écoute, ordre des mots et traduction écrite. Au Pré-A1, elles restent accessibles avec des choix et de l’écoute.
+- En présence de nombreuses erreurs, les expressions déjà tentées aujourd’hui passent derrière celles encore non revues, puis la file tourne par ordre des tentatives.
+- Aucun nouveau compte, moteur d’IA, abonnement ou champ de profil n’est requis. L’historique des séances terminé sert à reconstruire le calendrier. Les révisions inachevées ne changent pas l’échéance avant la fin de la séance.
+
+Ce calendrier est une aide pratique, non une mesure scientifique de mémorisation ou de maîtrise linguistique. [Rapport technique et tests](AUDIT-PHASE-3-2.md).
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
-- Les erreurs sont à revoir immédiatement. Les bonnes réponses reviennent après 1, 3, 7, 14 puis 30 jours. Chaque révision propose jusqu’à cinq expressions.
+- Les erreurs reviennent dès aujourd’hui. Le calendrier adaptatif tient compte des difficultés et des pratiques espacées ; les intervalles de référence vont de 1 à 90 jours. Une réussite anticipée ou répétée le même jour ne repousse pas l’échéance. Chaque série propose jusqu’à cinq expressions, en donnant la priorité aux éléments échus non encore revus aujourd’hui.
 - **Progrès** affiche le temps, la précision, les XP et l’historique des jours de pratique. Le temps inclut la découverte des phrases, avec l’onglet visible.
 - Le profil reste dans ce navigateur. Avant de changer d’appareil ou d’effacer tes données, choisis **Avatar → Compte et sauvegarde → Exporter mon profil**. Sur le nouvel appareil, sélectionne **Importer**. Garde ce fichier privé.
 - Les leçons fonctionnent hors ligne après le premier chargement complet. Les voix dépendent de l’appareil. Le micro est facultatif. Tu peux réécouter ta voix localement, sans note automatique de prononciation.
@@ -65,6 +76,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | --- | --- |
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
@@ -162,6 +174,7 @@ python3 tests/assessment.py
 python3 tests/quality.py
 python3 tests/release.py
 python3 tests/editorial.py
+python3 tests/srs.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -191,7 +204,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 6 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 7 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
