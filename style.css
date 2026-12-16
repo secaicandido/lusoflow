@@ -799,3 +799,13 @@ progress { background: #ecebea; accent-color: var(--accent); }
 #dialogue-choices, #dialogue-form { display:grid; gap:8px; min-width:0; }
 #dialogue-dictation { width:100%; min-width:0; }
 .dialogue-panel .grid button { overflow-wrap:anywhere; }
+
+/* Contrastive grammar studio. */
+.grammar-panel .grid button { overflow-wrap:anywhere; }
+.grammar-table table { width:100%; border-collapse:collapse; text-align:left; }
+.grammar-table th,.grammar-table td { padding:8px; border-bottom:1px solid #e5dcd3; overflow-wrap:anywhere; }
+.grammar-table thead { background:#fff0df; }
+#grammar-choices,#grammar-form { display:grid; gap:8px; min-width:0; }
+#grammar-input { width:100%; min-width:0; }
+.grammar-built { min-height:48px; border:2px dashed #a89b8e; padding:12px; border-radius:10px; overflow-wrap:anywhere; }
+#grammar-tokens button { white-space:normal; max-width:100%; }

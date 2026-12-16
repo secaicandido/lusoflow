@@ -404,6 +404,7 @@ function go(where) {
   scrollTo(0, 0)
   if (where === 'stats') { stats(); return focusPage() }
   if (where === 'book') { book(); return focusPage() }
+  if (where === 'grammar') { grammarHome(); return focusPage() }
   if (where === 'dialogue') { dialogueHome(); return focusPage() }
   if (where === 'pronunciation') { pronunciationHome(); return focusPage() }
   if (where === 'assessment') { assessmentHome(); return focusPage() }
@@ -422,6 +423,7 @@ function go(where) {
  ${assessmentCard()}
  ${pronunciationCard()}
  ${dialogueCard()}
+ ${grammarCard()}
  <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
  <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
   focusPage()
@@ -541,6 +543,7 @@ function stats(last) {
  ${assessmentCard()}
  ${pronunciationCard()}
  ${dialogueCard()}
+ ${grammarCard()}
  <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
 }
 function shuffle(items) {
