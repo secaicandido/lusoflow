@@ -783,3 +783,12 @@ progress { background: #ecebea; accent-color: var(--accent); }
   nav .ghost { min-width: 39px; }
   .brand img { margin-right: 4px; }
 }
+
+/* Pronunciation laboratory: all controls fit on a narrow phone. */
+.lab-panel .card { overflow-wrap: anywhere; }
+.lab-filters, .lab-exercise { display: grid; gap: 10px; }
+.lab-panel select { width: 100%; min-width: 0; max-width: 100%; padding: 10px; font: inherit; border: 1px solid #a89b8e; border-radius: 10px; background: white; color: #34261d; }
+.lab-panel progress, .lab-panel audio { width: 100%; max-width: 100%; }
+.lab-panel [hidden] { display: none; }
+.lab-panel button:disabled { opacity: .55; cursor: not-allowed; }
+.lab-exercise h2 { font-size: clamp(23px, 5vw, 36px); color: #9e3014; }

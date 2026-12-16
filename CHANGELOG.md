@@ -1,5 +1,13 @@
 # LusoFlow — notas de versão
 
+## 2.2.0 — proposta (fase 3.3)
+
+- Laboratório de pronúncia em francês, com as 1.250 expressões existentes do Pré-A1 ao B2, selecção de nível/lição, tradução, dois ritmos e auto-avaliação.
+- Prioridade às vozes locais pt-AO, pt-PT e pt-BR; as alternativas são identificadas como outros sotaques. Transcrição sempre disponível.
+- Captura facultativa até 12 segundos, reprodução e eliminação local, encerramento das faixas e invalidação de permissões pendentes ao sair ou ocultar a página.
+- Sem reconhecimento remoto, IA, classificação automática, alterações de perfil, XP ou revisão.
+- Cache v8 e nova bateria de testes. [Relatório](AUDIT-PHASE-3-3.md). Proposta não publicada na main.
+
 ## 2.1.0 — proposta (fase 3.2)
 
 - Repetição espaçada adaptativa por expressão, com intervalos de referência de 1, 3, 7, 14, 30, 60 e 90 dias, ajustados à dificuldade.
