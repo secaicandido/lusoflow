@@ -18,8 +18,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     page.goto(url)
     ev=page.evaluate
     ev("""()=>{applyProfile({...fresh(),name:'Camille',ready:true,logs:[],sound:false});}""")
-    page.wait_for_function("navigator.serviceWorker.controller!==null")
-    assert ev("async()=>Boolean(await (await caches.open('lusoflow-4')).match('assessment.js'))")
+    page.wait_for_function("()=>navigator.serviceWorker.controller!==null")
+    assert ev("async()=>Boolean(await (await caches.open('lusoflow-5')).match('assessment.js'))")
     assert page.get_by_text('Évaluation de fin de niveau',exact=True).is_visible()
     page.get_by_role('button',name='Évaluations',exact=True).click()
     assert page.get_by_role('heading',name='Mes évaluations').is_visible()
@@ -60,12 +60,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     # Ensure use of transcript before reload is retained on this exact question.
     while ev('assessmentView.mode!==2'): ev(solve,True)
     page.get_by_text('Afficher la transcription',exact=True).click()
-    saved=ev("JSON.stringify(p.assessmentDraft)")
+    saved=ev("p.assessmentDraft")
     page.context.set_offline(True)
     page.reload()
     page.get_by_role('button',name='Reprendre ou consulter').click()
     page.get_by_role('button',name='Reprendre l’évaluation').click()
-    assert ev("JSON.stringify(p.assessmentDraft)")==saved
+    assert ev("p.assessmentDraft")==saved
     assert page.locator('#evaluation-transcript').is_visible()
     assert ev('assessmentView.assisted')
     while ev('!!p.assessmentDraft'): ev(solve,True)
@@ -151,7 +151,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     other.on('pageerror',lambda e:errors.append(str(e)))
     other.goto(url);other.get_by_role('button',name='Importer',exact=True).click()
     other.locator('input[type=file]').set_input_files(path)
-    other.wait_for_function('p.ready && p.assessments.length===7')
+    other.wait_for_function('()=>p.ready && p.assessments.length===7')
     assert other.evaluate('p.logs.length===0')
     print('PASS actual export/import into isolated browser')
     # Mock actual optional sync endpoint and round-trip assessment histories.
@@ -170,6 +170,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         else:store[:]=[req.post_data_json];data={}
         route.fulfill(json=data,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,GET,OPTIONS'})
     mock.route('https://mock.invalid/**',fixture)
+    mock.route(url,lambda r:r.fulfill(body=Path('index.html').read_text().replace('https://*.supabase.co','https://mock.invalid'),content_type='text/html'))
     mock.goto(url)
     mock.evaluate('v=>applyProfile(v)',other.evaluate('p'))
     mock.on('dialog',lambda d:d.accept())
