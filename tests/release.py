@@ -11,7 +11,7 @@ class Handler(SimpleHTTPRequestHandler):
 with tempfile.TemporaryDirectory() as temp:
     root=Path(temp)/'lusoflow'
     root.mkdir()
-    for name in ['index.html','app.js','srs.js','pronunciation.js','art.js','cours.js','assessment.js','sync.js','style.css','sw.js','manifest.webmanifest','icon.svg','400Regular.ttf','700Bold.ttf','.nojekyll']:
+    for name in ['index.html','app.js','srs.js','pronunciation.js','dialogues.js','art.js','cours.js','assessment.js','sync.js','style.css','sw.js','manifest.webmanifest','icon.svg','400Regular.ttf','700Bold.ttf','.nojekyll']:
         shutil.copyfile(name,root/name)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=temp))
     threading.Thread(target=server.serve_forever,daemon=True).start()
@@ -24,9 +24,9 @@ with tempfile.TemporaryDirectory() as temp:
         page.on('pageerror',lambda e:errors.append(str(e)))
         page.on('response',lambda r:failed.append((r.url,r.status)) if r.status>=400 else None)
         assert page.goto(url).status==200
-        assert page.locator('meta[name=application-version]').get_attribute('content')=='2.2.0'
+        assert page.locator('meta[name=application-version]').get_attribute('content')=='2.3.0'
         page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-        assert page.evaluate("""async()=>{const reg=await navigator.serviceWorker.ready;return reg.scope.endsWith('/lusoflow/')&&(await(await caches.open('lusoflow-8')).keys()).length===14}""")
+        assert page.evaluate("""async()=>{const reg=await navigator.serviceWorker.ready;return reg.scope.endsWith('/lusoflow/')&&(await(await caches.open('lusoflow-9')).keys()).length===15}""")
         page.evaluate("applyProfile({...fresh(),name:'Camille',ready:true,level:'Pré-A1',sound:false})")
         page.locator('.hero .primary').click()
         page.get_by_text('Passer au quiz').click()
@@ -44,6 +44,6 @@ with tempfile.TemporaryDirectory() as temp:
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors,errors
         assert not failed,failed
-        print('PASS version 2.2.0 at /lusoflow/, first-party resources, scoped PWA cache, quiz, XP, assessment and offline resume')
+        print('PASS version 2.3.0 at /lusoflow/, first-party resources, scoped PWA cache, quiz, XP, assessment and offline resume')
         browser.close()
     server.shutdown()

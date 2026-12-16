@@ -1,5 +1,13 @@
 # LusoFlow — notas de versão
 
+## 2.3.0 — proposta (fase 3.4)
+
+- 20 situações originais do quotidiano angolano, quatro por nível do Pré-A1 ao B2, com 60 novas actividades: compreensão auditiva, ditado e conversação guiada.
+- Síntese local sequencial com prioridade pt-AO, dois ritmos, paragem, transcrição bilingue e indicação de assistência ou escuta incompleta no balanço.
+- Recomendações das situações pelo calendário de revisão e objectivo; ligação à lição, pronúncia e revisão existente. Nenhum novo campo de perfil, XP ou alteração automática de prazos.
+- Sem serviços pagos, captura do microfone, IA, reconhecimento ou classificação de conversação livre.
+- Cache v9 e testes de regressão. [Relatório](AUDIT-PHASE-3-4.md). Proposta não publicada na main.
+
 ## 2.2.0 — proposta (fase 3.3)
 
 - Laboratório de pronúncia em francês, com as 1.250 expressões existentes do Pré-A1 ao B2, selecção de nível/lição, tradução, dois ritmos e auto-avaliação.
