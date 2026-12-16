@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Branche de développement — phase 2.8.** Le programme élargi décrit ci-dessous n’est pas encore publié sur GitHub Pages.
+> **Version 2.0.0 · 16 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 ## Premiers pas
 
@@ -51,7 +51,7 @@ cd lusoflow
 python3 -m http.server 8000
 ```
 
-Abre [localhost:8000](http://localhost:8000/). O GitHub Pages publica a raiz da branch `main`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano, no máximo uma vez por 24 horas por perfil de navegador. Uma nova versão de cache é instalada ao alterar o service worker. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
+Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a raiz da branch `main` no GitHub Pages. O teste de lançamento verifica também a instalação num subdirectório, como `/lusoflow/`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano, no máximo uma vez por 24 horas por perfil de navegador. Uma nova versão de cache é instalada ao alterar o service worker. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
@@ -152,6 +152,7 @@ python3 -m playwright install chromium
 python3 tests/audit.py
 python3 tests/assessment.py
 python3 tests/quality.py
+python3 tests/release.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
