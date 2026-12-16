@@ -53,7 +53,7 @@ with sync_playwright() as pw:
         quiz.answers=quiz.items.slice(0,3).map(y=>({k:y.key,ok:true}));ask()}""")
     def order(selector,words):
         for word in words.split():
-            page.locator(selector).get_by_role('button',name=word,exact=True).click()
+            page.locator(selector).get_by_role('button',name='Ajouter '+word,exact=True).click()
     order('#tokens > .row:last-child','não posso. Hoje')
     # Actual tokens preserve the source punctuation/case; the alternative is normalised.
     page.locator('#answers .primary').click()

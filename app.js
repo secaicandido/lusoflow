@@ -70,6 +70,7 @@ function toggleSound() {
   sound = !sound
   if (p.ready) save()
   topbar()
+  header.querySelector('[aria-label="Effets sonores"]')?.focus()
   chime(true)
 }
 function chooseLevel(level) {
@@ -165,6 +166,7 @@ function modal(content) {
     button('Fermer ' + icon('close', 16), 'dialog.close()', 'ghost') +
     '</div>' +
     content
+  dialog.setAttribute('aria-label', dialog.querySelector('h1,h2')?.textContent || 'LusoFlow · dialogue')
   if (!dialog.open) dialog.showModal()
   focusPage(dialog)
 }
@@ -182,10 +184,10 @@ function topbar() {
                 ['Parcours', 'Lexique', 'Progrès'][i] +
                 '</span>',
               "go('" + n + "')",
-              'ghost ' + (n === route ? 'active' : ''),
+              'ghost ' + (n === route || (n === 'home' && ['literacy','grammar','dialogue','pronunciation','assessment'].includes(route)) ? 'active' : ''),
             ).replace(
               '<button',
-              '<button aria-current="' + (n === route ? 'page' : 'false') + '" aria-label="' +
+              '<button aria-current="' + (n === route ? 'page' : n === 'home' && ['literacy','grammar','dialogue','pronunciation','assessment'].includes(route) ? 'location' : 'false') + '" aria-label="' +
                 ['Parcours', 'Lexique', 'Progrès'][i] +
                 '"',
             ),
@@ -236,6 +238,7 @@ const avatarList = () =>
 function pick(i) {
   p.avatar = i
   $('.choices').outerHTML = avatarList()
+  $('.choices .chosen')?.focus()
   chime(true)
   if (p.ready) save()
   topbar()
@@ -298,7 +301,7 @@ function intro() {
                (typeof v == 'string' ? "'" + v + "'" : v) +
                ')',
              'opt spread ' + (p[key] === v ? 'selected' : ''),
-           ),
+           ).replace('<button', '<button aria-pressed="'+(p[key] === v)+'"'),
          )
          .join('') +
        '</div>'
@@ -341,18 +344,45 @@ function day(date = new Date()) {
     String(date.getDate()).padStart(2, '0'),
   ].join('-')
 }
-function total(a) {
-  const n = a.flatMap((l) => l.answers),
-    ok = n.filter((x) => x.ok).length,
-    sec = a.reduce((s, l) => s + l.sec, 0)
-  return {
-    sec,
-    xp: ok * 10,
-    n: n.length,
-    ok,
-    rate: n.length ? Math.round((ok / n.length) * 100) + ' %' : '—',
-    words: new Set(n.filter((x) => x.ok).map((x) => x.k)).size,
+function total(logs) {
+  let n = 0, ok = 0, sec = 0
+  const words = new Set()
+  for (const log of logs) {
+    sec += log.sec
+    for (const answer of log.answers) {
+      n++
+      if (answer.ok) { ok++; words.add(answer.k) }
+    }
   }
+  return {sec, xp:ok*10, n, ok, rate:n ? Math.round(ok/n*100)+' %' : '—', words:words.size}
+}
+// Group once so daily history does not rescan the entire log for every date.
+function groupHistory(logs) {
+  const groups = new Map()
+  for (const log of logs) {
+    if (!groups.has(log.date)) groups.set(log.date, [])
+    groups.get(log.date).push(log)
+  }
+  return groups
+}
+const historyPageSize = 30
+function historyPage(dates, groups, page = 0) {
+  const pages = Math.ceil(dates.length/historyPageSize)
+  page = Math.max(0, Math.min(page, pages-1))
+  const controls = pages > 1 ? '<div class="row wrap spread">'+
+    (page ? button('Précédent','showHistoryPage('+(page-1)+')','ghost') : '')+
+    '<span role="status">Page '+(page+1)+' / '+pages+'</span>'+
+    (page+1<pages ? button('Suivant','showHistoryPage('+(page+1)+')','ghost') : '')+'</div>' : ''
+  return controls+(dates.slice(page*historyPageSize,(page+1)*historyPageSize).map(d=>
+    '<div class="card"><h3>'+d.split('-').reverse().join('/')+'</h3>'+metrics(total(groups.get(d)))+'</div>'
+  ).join('') || '<p>Ta première séance apparaîtra ici.</p>')
+}
+function showHistoryPage(page) {
+  const target = $('#daily-history')
+  if (!target) return
+  const groups = groupHistory(p.logs), dates = [...groups.keys()].sort().reverse()
+  target.innerHTML = historyPage(dates, groups, page)
+  $('#history-title').focus()
 }
 const duration = (s) => Math.floor(s / 60) + ' min ' + (s % 60) + ' s'
 function longest() {
@@ -436,7 +466,7 @@ function book() {
   main.innerHTML =
     '<div class="panel"><h1>Mon lexique</h1><p>' +
     corpus.length +
-    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><input aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><div id="results"></div></div>'
+    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><label for="lexicon-search">Rechercher</label><input id="lexicon-search" aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
   search('')
 }
 const norm = (s) =>
@@ -447,21 +477,23 @@ const norm = (s) =>
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
 // Index once. The lexicon only renders ten matching lessons at a time.
-const lexicon = levels.flatMap(level => byLevel.get(level)).map(lesson => ({
+let lexicon = null
+function buildLexicon() { return levels.flatMap(level => byLevel.get(level)).map(lesson => ({
   lesson,
   rows: lesson.items.map(item => ({
     item, query: norm(item.pt + ' ' + item.fr)
   }))
-}))
+})) }
 let matches = []
 function search(s) {
+  lexicon ||= buildLexicon()
   const query = norm(s)
   matches = lexicon.map(({ lesson, rows }) => ({
     lesson, rows: rows.filter(row => row.query.includes(query))
   })).filter(group => group.rows.length)
-  showPage(0)
+  showPage(0, false)
 }
-function showPage(page) {
+function showPage(page, moveFocus = true) {
   const size = 10
   const pages = Math.ceil(matches.length / size)
   const controls = pages > 1
@@ -476,7 +508,7 @@ function showPage(page) {
         const rows = results.map(row => row.item)
           .map(
             (x) =>
-              '<div class="row spread"><div><b>' +
+              '<div class="row spread"><div><b lang="pt-AO">' +
               x.pt +
               '</b><p>' +
               x.fr +
@@ -496,14 +528,21 @@ function showPage(page) {
               '</div>'
       })
       .join('')
+  const status = $('#search-status')
+  status.textContent = pages ? matches.length+' leçon(s) · Page '+(page+1)+' / '+pages : 'Aucune expression trouvée.'
   $('#results').innerHTML = controls + (cards || '<p>Aucune expression trouvée.</p>')
+  if (moveFocus) {
+    const heading = $('#results h2')
+    if (heading) { heading.tabIndex = -1; heading.focus() }
+  }
 }
 function metrics(t) {
   return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words === 1 ? ' réussie' : 's réussies'}</div>`
 }
 function stats(last) {
-  let dates = [...new Set(p.logs.map((l) => l.date))].sort().reverse(),
-    today = total(p.logs.filter((l) => l.date === day())),
+  const groups = groupHistory(p.logs)
+  let dates = [...groups.keys()].sort().reverse(),
+    today = total(groups.get(day()) || []),
     all = total(p.logs)
   main.innerHTML = `<div class="panel">${
     last
@@ -549,7 +588,7 @@ function stats(last) {
  ${dialogueCard()}
  ${grammarCard()}
  ${literacyCard()}
- <h2>Historique quotidien</h2>${dates.map((d) => '<div class="card"><h3>' + d.split('-').reverse().join('/') + '</h3>' + metrics(total(p.logs.filter((l) => l.date === d))) + '</div>').join('') || '<p>Ta première séance apparaîtra ici.</p>'}</div>`
+ <h2 id="history-title" tabindex="-1">Historique quotidien</h2><div id="daily-history">${historyPage(dates,groups)}</div></div>`
 }
 function shuffle(items) {
   let a = items.slice()
@@ -684,7 +723,7 @@ function ask() {
       ? audioButton('say(quiz.x.pt)') +
         button(
           'Afficher la phrase',
-          'this.textContent=quiz.x.pt',
+          "this.lang='pt-AO';this.textContent=quiz.x.pt",
           'ghost',
         ).replace('<button', '<button id="heard" aria-live="polite"')
       : type === 0
@@ -700,7 +739,7 @@ function ask() {
     if (q.words.join(' ') === x.pt) q.words.push(q.words.shift())
     q.order = []
     body =
-      '<div id="tokens"></div>' +
+      '<p class="sr-only">Choisis les mots dans l’ordre. Sélectionne un mot ajouté pour le retirer.</p><div id="tokens" role="group" aria-label="Construction de la phrase"></div><p id="token-status" class="sr-only" role="status"></p>' +
       next(
         'Vérifier',
         "answer(accepts(quiz.x,quiz.order.map(i=>quiz.words[i]).join(' ')))",
@@ -708,15 +747,15 @@ function ask() {
   }
   if (type === 4)
     body =
-      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><input id="reply" lang="pt" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
-      button('Un indice', "this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label><input id="reply" lang="pt-AO" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
   if (type === 2 && sound) say(x.pt)
   focusPage()
   scrollTo(0, 0)
 }
-function tokens() {
+function tokens(focusIndex, removed = false) {
   let q = quiz
   $('#answers .primary').disabled = q.order.length !== q.words.length
   $('#tokens').innerHTML =
@@ -725,9 +764,9 @@ function tokens() {
       .map((i, j) =>
         button(
           '<span lang="pt-AO">'+esc(q.words[i])+'</span>',
-          'quiz.order.splice(' + j + ',1);tokens()',
+          'quiz.order.splice(' + j + ',1);tokens(' + i + ',true)',
           'selected',
-        ),
+        ).replace('<button', '<button aria-label="Retirer '+esc(q.words[i])+'"'),
       )
       .join('') +
     '</div><div class="row wrap">' +
@@ -735,10 +774,20 @@ function tokens() {
       .map((w, i) =>
         q.order.includes(i)
           ? ''
-          : button('<span lang="pt-AO">'+esc(w)+'</span>', 'quiz.order.push(' + i + ');tokens()'),
+          : button('<span lang="pt-AO">'+esc(w)+'</span>', 'quiz.order.push(' + i + ');tokens(' + i + ')' ).replace('<button', '<button aria-label="Ajouter '+esc(w)+'"'),
       )
       .join('') +
     '</div>'
+  if (focusIndex !== undefined) {
+    const status = $('#token-status')
+    if (status) status.textContent = q.order.map(i => q.words[i]).join(' ') || 'Phrase vide'
+    const buttons = [...$('#tokens').querySelectorAll('button')]
+    const preferred = removed ? 'quiz.order.push('+focusIndex+');tokens('+focusIndex+')' : null
+    const target = buttons.find(b => b.getAttribute('onclick')===preferred)
+      || buttons.find(b => b.getAttribute('onclick')?.startsWith('quiz.order.push('))
+      || (q.order.length === q.words.length ? $('#answers .primary') : buttons[0])
+    target?.focus()
+  }
 }
 function answer(ok, b) {
   let q = quiz
@@ -855,16 +904,7 @@ function profile() {
 }
 p.ready ? go('home') : intro()
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
-  // A new worker updates the versioned shell; avoid downloading it on every reload.
-  window.addEventListener('load', () => {
-    if (!navigator.onLine || !navigator.serviceWorker.controller) return
-    try {
-      const last=Number(localStorage.getItem('luso-refresh'))||0
-      if (Date.now()-last < 86400000) return
-      localStorage.setItem('luso-refresh',String(Date.now()))
-      navigator.serviceWorker.controller.postMessage('refresh')
-    } catch {}
-  })
+  // The browser checks the worker on navigation. Each release versions its shell.
   navigator.serviceWorker.register('./sw.js').catch(() => {})
 }
 // Point d’extension facultatif pour un tuteur externe, désactivé par défaut.

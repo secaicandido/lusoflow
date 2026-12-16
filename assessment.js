@@ -107,7 +107,7 @@ function assessmentQuestion() {
   } else if (q.mode===3) {
     v.words=shuffle(x.pt.split(' '))
     if(v.words.join(' ')===x.pt) v.words.push(v.words.shift())
-    body='<div id="evaluation-tokens"></div>'+button('Valider','assessmentSubmit('+n+')','primary')
+    body='<p class="sr-only">Choisis les mots dans l’ordre. Sélectionne un mot ajouté pour le retirer.</p><div id="evaluation-tokens" role="group" aria-label="Construction de la phrase"></div><p id="evaluation-token-status" class="sr-only" role="status"></p>'+button('Valider','assessmentSubmit('+n+')','primary')
   } else body='<form onsubmit="event.preventDefault();assessmentSubmit('+n+')"><label for="evaluation-reply">Ta réponse</label><input id="evaluation-reply" lang="pt" autocomplete="off" required><p class="sub">Accents et ponctuation facultatifs. Les variantes enregistrées sont acceptées.</p><button class="primary">Valider</button></form>'
   main.innerHTML='<div class="panel assessment-panel"><div class="row wrap spread">'+button('Quitter et garder','go(\'assessment\')','ghost')+'<b>'+d.level+' · '+(n+1)+'/20</b></div><progress aria-label="Progression de l’évaluation" max="20" value="'+n+'"></progress><section class="card"><small>'+assessmentModes[q.mode]+'</small><h2>'+prompts[q.mode]+'</h2><div class="row wrap big">'+prompt+'</div><div class="stack" id="evaluation-answers">'+body+'</div><p class="sub">Les corrections seront affichées à la fin.</p>'+button('Passer cette question','assessmentAnswer(false,'+n+')','ghost')+'</section></div>'
   if(q.mode===3) assessmentTokens()
@@ -141,17 +141,27 @@ function assessmentReveal() {
   const el=$('#evaluation-transcript')
   el.hidden=false; el.textContent=corpus[p.assessmentDraft.plan[v.n].k].pt
 }
-function assessmentTokens() {
+function assessmentTokens(focusIndex, removed=false) {
   const v=assessmentView
-  $('#evaluation-tokens').innerHTML='<div class="words row wrap">'+v.order.map((i,j)=>button(esc(v.words[i]),'assessmentToken('+j+',true)','selected')).join('')+'</div><div class="row wrap">'+v.words.map((w,i)=>v.order.includes(i)?'':button(esc(w),'assessmentToken('+i+',false)')).join('')+'</div>'
+  $('#evaluation-tokens').innerHTML='<div class="words row wrap">'+v.order.map((i,j)=>button('<span lang="pt-AO">'+esc(v.words[i])+'</span>','assessmentToken('+j+',true)','selected').replace('<button','<button aria-label="Retirer '+esc(v.words[i])+'"')).join('')+'</div><div class="row wrap">'+v.words.map((w,i)=>v.order.includes(i)?'':button('<span lang="pt-AO">'+esc(w)+'</span>','assessmentToken('+i+',false)').replace('<button','<button aria-label="Ajouter '+esc(w)+'"')).join('')+'</div>'
   $('#evaluation-answers .primary').disabled=v.order.length!==v.words.length
+  if(focusIndex!==undefined) {
+    $('#evaluation-token-status').textContent=v.order.map(i=>v.words[i]).join(' ')||'Phrase vide'
+    const buttons=[...$('#evaluation-tokens').querySelectorAll('button')]
+    const preferred=removed?'assessmentToken('+focusIndex+',false)':null
+    const target=buttons.find(b=>b.getAttribute('onclick')===preferred)
+      || buttons.find(b=>b.getAttribute('onclick')?.endsWith(',false)'))
+      || $('#evaluation-answers .primary')
+    target?.focus()
+  }
 }
 function assessmentToken(i,remove) {
   const v=assessmentView
   if(!v || !currentAssessment(v.n) || v.mode!==3) return
+  const index=remove?v.order[i]:i
   if(remove) v.order.splice(i,1)
   else if(!v.order.includes(i) && i>=0 && i<v.words.length) v.order.push(i)
-  assessmentTokens()
+  assessmentTokens(index,remove)
 }
 function assessmentChoice(k,n) {
   if(!currentAssessment(n) || ![0,1,2].includes(assessmentView.mode)) return
