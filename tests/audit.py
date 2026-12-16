@@ -143,6 +143,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
       return [p.logs.length,total(p.logs).xp,total(p.logs).words,due().length,valid(p)]
     }"""
     count=ev("lessons.length")
+    assert count==250
+    assert ev("corpus.length")==1250
     result=ev(run_course)
     assert result==[count,count*50,count*5,0,True],result
     print('PASS all',count*5,'prompts via DOM, validation, XP, totals')
@@ -293,6 +295,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     import hashlib
     mapping=ev("JSON.stringify(corpus.slice(0,190).map(x=>[x.key,x.id,lessons[x.id].level,x.pt,x.fr]))")
     assert hashlib.sha256(mapping.encode()).hexdigest()=='637333f272c71f9c5e741a7ab2248aef8df49ebd3bca93224ada53019c424a27'
+    prior=ev("JSON.stringify(corpus.slice(0,890).map(x=>[x.key,x.id,lessons[x.id].level,x.pt,x.fr]))")
+    assert hashlib.sha256(prior.encode()).hexdigest()=='e1375fe762cd9d76a7285a73f6d0cfd096df125d727536f7c27d02a3a08053d3'
     assert ev("""()=>{
       const reordered = buildCurriculum([...courseData].reverse())
       if(!corpus.every(x => reordered.corpus[x.key].pt === x.pt)) return false
@@ -494,7 +498,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
           save()
           return p.logs.length
         }""",level)
-        assert old_count=={'A2':68,'B1':118}[level]
+        assert old_count=={'A2':68,'B1':118,'B2':178}[level]
         old_xp=old_count*50
         page.reload()
         assert ev("id=>$('.hero h2').textContent===lessons[id].title",first)
@@ -530,39 +534,29 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         }""",[first,stop])
         xp+=prompts*10
         assert ev("[due().length,total(p.logs).xp,valid(p)]")==[0,xp,True]
-        click('text=Passer au niveau '+next_level)
-        page.reload()
-        assert ev("[stage,total(p.logs).xp]")==[next_level,xp]
+        if next_level:
+            click('text=Passer au niveau '+next_level)
+            page.reload()
+            assert ev("[stage,total(p.logs).xp]")==[next_level,xp]
+        else:
+            assert ev("$('.hero small').textContent.includes('Niveau terminé')"),page.inner_text('.hero')
+            click('text=Voir mes progrès')
+            assert ev("route==='stats' && stage==='B2'")
+            page.reload()
+            assert ev("[stage,total(p.logs).xp]")==['B2',xp]
         page.context.set_offline(False)
         print('PASS',level,'offline from',old_xp,'to',old_xp+50,'XP,',prompts,
-              'tips and reviews, lexicon, goals and transition to',next_level)
+              'tips and reviews, lexicon, goals and transition to',next_level or 'final statistics')
 
     upgrade('A2','B1',84,126,[13,13,12,12],[('encomenda','colis'),('plombier','canalizador')])
     upgrade('B1','B2',126,178,[15,15,15,15],[('atalho','raccourci'),('réfrigérateur','frigorífico')])
 
-    # Test-only capacity fixture. No synthetic lessons ship in the app.
+    upgrade('B2',None,178,250,[20,20,20,20],[('subtileza','subtilité'),('procès-verbaux','actas')])
+
+    # Full real curriculum, without test-only injected lessons.
     large=browser.new_page(service_workers='block',viewport={'width':320,'height':760})
     large.on('pageerror',lambda e:errors.append(str(e)))
     large.set_default_timeout(5000)
-    fixture_js="""
-    const targets = [20,40,50,60,80]
-    levels.forEach((level,index)=>{
-      const existing=courseData.filter(row=>row.level===level).length
-      for(let n=existing;n<targets[index];n++){
-        const id=courseData.length
-        courseData.push({id,level,g:n%4,title:'Test '+id,note:'Test',
-          entries:Array.from({length:5},(_,i)=>{
-            const k=id*5+i
-            return [k,'Expressão '+k,'Traduction '+k,'Note '+k]
-          })})
-      }
-    })
-    """
-    marker='const { lessons, corpus, tips, alternatives, byLevel }'
-    source=Path('cours.js').read_text()
-    assert source.count(marker)==1
-    large.route('**/cours.js',lambda route:route.fulfill(
-        body=source.replace(marker,fixture_js+marker),content_type='application/javascript'))
     large.goto(url)
     le=large.evaluate
     le("""()=>{
@@ -588,24 +582,28 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     large.get_by_text('Précédent',exact=True).click()
     assert 'Page 1 / 25' in large.inner_text('#results')
     assert le("""()=>{
-      const titles=new Set()
+      const titles=new Set(), keys=new Set()
       for(let i=0;i<25;i++){
         showPage(i)
         const cards=document.querySelectorAll('#results .card h2')
         if(cards.length!==10)return false
         cards.forEach(card=>titles.add(card.textContent))
+        const audio=[...document.querySelectorAll('#results button[aria-label=Écouter]')]
+        if(audio.length!==50)return false
+        for(const b of audio)keys.add(Number(b.getAttribute('onclick').split('[')[1].split(']')[0]))
       }
-      return titles.size===250
+      return titles.size===250 && keys.size===1250 && corpus.every(x=>keys.has(x.key))
     }""")
-    large.fill('input','expressao 1249')
-    assert 'Traduction 1249' in large.inner_text('#results')
-    large.fill('input','Traduction 1249')
-    assert 'Expressão 1249' in large.inner_text('#results')
+    last=le('corpus[1249]')
+    large.fill('input',last['pt'])
+    assert last['fr'] in large.inner_text('#results')
+    large.fill('input',last['fr'])
+    assert last['pt'] in large.inner_text('#results')
     assert le(run_course)==[250,12500,1250,0,True]
     large.reload()
     assert le("p.logs.length===250 && total(p.logs).xp===12500 && valid(p)")
     large.close()
-    print('PASS simulated 250 lessons, 1250 prompts, lexicon, legacy draft, persistence')
+    print('PASS real 250 lessons, 1250 prompts, lexicon, legacy draft, persistence')
     assert not errors,errors
     browser.close()
 server.shutdown()
