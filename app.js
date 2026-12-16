@@ -23,14 +23,16 @@ let recordingEpoch = 0, activeRecording = null
 let storageConflict = false
 let warning = '',
   editing = null
+let unreadableProfile = false
 function loadProfile() {
   try {
     const raw = localStorage.getItem(profileKey)
-    if (!raw) return fresh()
+    if (raw === null) return fresh()
     const data = JSON.parse(raw)
     if (valid(data)) return sanitizeProfile(data)
     throw Error()
   } catch {
+    unreadableProfile = true
     warning =
       'Profil illisible ou stockage indisponible. Importe une sauvegarde ou crée un nouveau profil.'
     return fresh()
@@ -50,7 +52,15 @@ function save() {
     return
   }
   try {
+    if (unreadableProfile && localStorage.getItem(profileKey) !== null &&
+        !confirm('Un profil illisible existe sur cet appareil. Le remplacer définitivement par ta progression actuelle ?')) {
+      warning = 'Ancien profil conservé. Exporte ta progression actuelle avant de quitter.'
+      $('#storage').hidden = false
+      $('#storage').textContent = warning
+      return
+    }
     localStorage.setItem(profileKey, JSON.stringify(p))
+    unreadableProfile = false
     warning = ''
   } catch {
     warning =

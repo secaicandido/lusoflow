@@ -1,5 +1,10 @@
 # LusoFlow — notas de versão
 
+## 2.7.0 — proposta da etapa 3.9
+
+- Protecção de perfis ilegíveis, cancelamento de importações obsoletas e verificações adicionais na sincronização opcional.
+- Restrição dos elementos script, cache v13 com uma única cópia do HTML e testes de recuperação. [Relatório](AUDIT-PHASE-3-9.md).
+
 ## Etapa 3.8 — em revisão
 
 - Foco no conteúdo revelado nos laboratórios de gramática, escuta e leitura.

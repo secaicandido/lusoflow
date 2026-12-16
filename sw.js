@@ -1,6 +1,5 @@
-const cacheName = 'lusoflow-12'
+const cacheName = 'lusoflow-13'
 const assets = [
-  './',
   'index.html',
   'app.js',
   'srs.js',
@@ -39,7 +38,7 @@ self.onactivate = (e) =>
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith('lusoflow-') && k !== cacheName)
+            .filter((k) => /^lusoflow-\d+$/.test(k) && Number(k.slice(9)) < 13)
             .map((k) => caches.delete(k)),
         ),
       )
@@ -53,7 +52,11 @@ self.onfetch = (e) => {
     return
   e.respondWith(
     caches.open(cacheName).then(async (cache) => {
-      const hit = await cache.match(e.request, { ignoreSearch: true })
+      const url = new URL(e.request.url)
+      url.search = ''
+      url.hash = ''
+      const key = url.href === self.registration.scope ? new URL('index.html', self.registration.scope).href : e.request
+      const hit = await cache.match(key, { ignoreSearch: true })
       return hit || fetch(e.request)
     }),
   )
