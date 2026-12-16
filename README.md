@@ -14,6 +14,8 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
+> **Branche de développement — phase 2.6.** Le programme élargi décrit ci-dessous n’est pas encore publié sur GitHub Pages.
+
 ## Premiers pas
 
 1. [Ouvre LusoFlow](https://secaicandido.github.io/lusoflow/), indique un prénom ou un pseudo et choisis un avatar. Kiala, l’hippotrague noir d’Angola, t’accompagne.
@@ -27,9 +29,9 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 | A1 | 40 | Décrire son logement, acheter un billet, suivre un cours, accueillir un collègue |
 | A2 | 50 | Raconter une visite, signaler un retard, organiser un travail de groupe, vérifier une livraison |
 | B1 | 60 | Raconter un imprévu, résumer une lecture, défendre une idée, expliquer une panne |
-| B2 | 8 | Nuancer un désaccord, négocier un délai, rédiger un courriel |
+| B2 | 80 | Argumenter, contester une facture, interpréter des résultats, négocier et rédiger un compte rendu |
 
-Les **178 leçons et 890 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
+Les **250 leçons et 1 250 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
 
 ### Progrès et confidentialité
 
@@ -109,6 +111,19 @@ O percurso inclui 60 lições, com 15 por objectivo. As oito anteriores conserva
 
 As instruções em francês propõem uma tarefa oral ou escrita a partir das cinco expressões. A aplicação corrige os exercícios de cada lição. A produção livre fica a cargo do aluno e não recebe classificação automática.
 
+### B2
+
+O nível reúne 80 lições e 400 entradas, com 20 lições para cada objectivo. As oito lições anteriores conservam os IDs 24 a 31. As 72 novas usam os IDs 178 a 249 e as chaves 890 a 1249; incluem 360 explicações contextualizadas em francês e 22 variantes adicionais de tradução escrita.
+
+| Objectivo | Lições | Tarefas |
+| --- | ---: | --- |
+| Vie quotidienne | 20 | Resolver conflitos, contestar facturas, discutir tradições e avaliar informação |
+| Voyage | 20 | Negociar reservas, comunicar imprevistos e comparar itinerários |
+| Études | 20 | Avaliar fontes, argumentar, interpretar resultados e defender um trabalho |
+| Travail | 20 | Conduzir reuniões, explicar incidentes, negociar responsabilidades e apresentar propostas |
+
+A prática inclui concessão, condição, discurso indirecto, conjuntivo, conectores argumentativos, registos e vocabulário contextualizado. As actividades sugerem produção oral e escrita, mas a aplicação não avalia automaticamente a produção livre nem certifica o nível B2. A validação de conteúdos com falantes e docentes de português de Angola e de francês permanece recomendada.
+
 ## Testes
 
 O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
@@ -119,7 +134,7 @@ python3 -m playwright install chromium
 python3 tests/audit.py
 ```
 
-A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 890 entradas dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
 Os testes do A1 simulam a conclusão do Pré-A1, a recuperação de um perfil com as oito lições A1 originais, a retoma na quinta pergunta e a passagem para A2 sem ligação à internet. Também verificam a ordem das lições nos quatro objectivos e o feedback dos 160 erros provocados nas novas entradas.
 
@@ -131,7 +146,9 @@ O teste do B1 reproduz a actualização de um perfil com 118 lições concluída
 
 A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. Uma alteração intencional a uma tradução exige revisão dessa referência. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
 
-Num navegador isolado, o teste completa o currículo com dados sintéticos até 20, 40, 50, 60 e 80 lições por nível. Percorre as 1.250 entradas, valida o total de 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico. Os exemplos de teste só existem durante a execução de `tests/audit.py`. A aplicação contém 178 lições reais.
+A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 250 lições e 1.250 entradas reais, sem injectar lições sintéticas, valida 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico.
+
+O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma o acesso às estatísticas após concluir o último nível.
 
 ## Contas opcionais
 
