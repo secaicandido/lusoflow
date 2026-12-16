@@ -92,7 +92,7 @@ function cleanDrafts(data) {
     drafts[key] = d
   }
   data.drafts = drafts
-  return data
+  return cleanAssessments(data)
 }
 function applyProfile(data) {
   cleanDrafts(data)
@@ -153,7 +153,7 @@ async function connect(e) {
     }
     const local = p.ready ? p : fresh()
     if (
-      local.logs.length &&
+      (local.logs.length || local.assessments?.length || local.assessmentDraft) &&
       !confirm('Envoyer tes séances locales vers ce compte ?')
     ) {
       notice.textContent = 'Synchronisation annulée.'
@@ -167,7 +167,7 @@ async function connect(e) {
         ]),
       ).values(),
     ].sort((a, b) => a.date.localeCompare(b.date))
-    const data = { ...(remote || local), logs }
+    const data = mergeAssessments(remote, local, { ...(remote || local), logs })
     if (!valid(data)) throw Error()
     res = await fetch(url, {
       method: 'POST',
