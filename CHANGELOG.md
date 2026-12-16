@@ -1,5 +1,10 @@
 # LusoFlow — notas de versão
 
+## 3.1.0 — etapa 4.1
+
+- Quatro desafios rotativos, balanço de sete dias e três emblemas recalculados a partir das sessões concluídas. Sem novo registo de XP.
+- Cache v15, aviso de actualização também após a primeira instalação e [testes dos desafios](AUDIT-PHASE-4-1.md).
+
 ## 3.0.0 — etapa 4.0
 
 - Consolidação do percurso e dos laboratórios, cache v14 e aviso de actualização nos separadores já controlados, sem interromper uma actividade.

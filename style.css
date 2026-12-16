@@ -841,3 +841,25 @@ main h1:focus-visible, main h2:focus-visible, dialog h2:focus-visible {
   outline:3px solid #2858b6;
   outline-offset:2px;
 }
+
+.challenge {
+  margin: 16px 0;
+  background: linear-gradient(122deg,#fff4dc,#fffdf9 72%);
+  border-color: #edcd95;
+}
+.challenge small {color:#803800}
+.challenge h2 {margin: 10px 0 0}
+.challenge progress {accent-color:#14644f}
+.daily-score {color:#794100; background:#ffe3a6; padding:6px 12px; border-radius:20px}
+.challenge summary {cursor:pointer; font-weight:700; padding:10px 2px}
+.week-strip,.weekly-badges {list-style:none; padding:0; margin:10px 0}
+.week-strip {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px}
+.week-strip li {text-align:center; border-radius:10px; background:#f0ece6; font-size:.82rem; padding:7px 0; overflow-wrap:anywhere}
+.week-strip b {display:block;font-size:1.1rem}
+.week-strip .played {background:#fce3b6;color:#623400}
+.week-strip .won,.weekly-badges .earned {background:#d7f3e9;color:#124e42}
+.weekly-badges {display:flex;flex-wrap:wrap;gap:6px}
+.weekly-badges li {padding:6px 10px;border:1px solid #c7b49b; border-radius:13px;font-size:.9rem}
+@media (prefers-reduced-motion:no-preference) {
+  .daily-score {animation:pop .35s ease-out}
+}

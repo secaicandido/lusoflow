@@ -435,6 +435,10 @@ function reviewCard(showAction = true) {
       : '<p class="sub">'+(r.queue.length?'Reviens au parcours pour réviser.':'Aucune révision en attente. Les prochaines sont programmées automatiquement.')+'</p>')+
     '</section>'
 }
+function orderedLessons(level) {
+  const list = byLevel.get(level)
+  return level === levels[0] ? list : [...list].sort((a,b)=>(b.g===p.goal)-(a.g===p.goal))
+}
 function go(where) {
   literacyLeave()
   dialogueStop()
@@ -454,14 +458,13 @@ function go(where) {
   let done = new Set(
       p.logs.filter((l) => l.id >= 0 && total([l]).ok >= 4).map((l) => l.id),
     ),
-    list = stage === levels[0]
-      ? byLevel.get(stage)
-      : [...byLevel.get(stage)].sort((a, b) => (b.g === p.goal) - (a.g === p.goal)),
+    list = orderedLessons(stage),
     l = list.find((x) => !done.has(x.id)),
     t = total(p.logs.filter((x) => x.date === day()))
   main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
  ${resumeCards()}
  <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
+ ${challengeCard(groupHistory(p.logs),true)}
  ${reviewCard()}
  ${assessmentCard()}
  ${pronunciationCard()}
@@ -592,6 +595,7 @@ function stats(last) {
    .filter((b) => b[1])
    .map((b) => '<div class="good">🏅 ' + b[0] + '</div>')
    .join('')}</div>
+ ${challengeCard(groups)}
  ${reviewCard(false)}
  ${assessmentCard()}
  ${pronunciationCard()}
@@ -921,8 +925,11 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     updateNotice.textContent = 'Mise à jour prête. Termine ton activité puis recharge la page pour en profiter.'
   }
   // Never force a reload while a learner is writing or recording.
-  if (navigator.serviceWorker.controller)
-    navigator.serviceWorker.addEventListener('controllerchange', announceUpdate, {once:true})
+  let activeWorker = navigator.serviceWorker.controller
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (activeWorker) announceUpdate()
+    activeWorker = navigator.serviceWorker.controller
+  })
   navigator.serviceWorker.register('./sw.js').catch(() => {
     if (!navigator.serviceWorker.controller) {
       updateNotice.hidden = false
