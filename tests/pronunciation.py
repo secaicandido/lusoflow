@@ -1,6 +1,7 @@
 """Exercise the actual local lab with synthetic voices and a virtual mic."""
 import os, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from shell_assets import CACHE
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -89,7 +90,7 @@ with sync_playwright() as pw:
     assert ev("activeRecording===null&&localStorage.getItem(profileKey)===snapshot&&JSON.stringify(p)===baseline&&JSON.stringify([...reviewSchedule(p.logs).states])===schedule")
     print('PASS cleanup on phrase change, hidden tab, denied permission retry, late permission after exit; exact progress and SRS unchanged')
     page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-    assert ev("async()=>Boolean(await(await caches.open('lusoflow-13')).match('pronunciation.js'))")
+    assert ev("async()=>Boolean(await(await caches.open('" + CACHE + "')).match('pronunciation.js'))")
     saved=ev('snapshot')
     ctx.set_offline(True);page.reload()
     page.get_by_role('button',name='Pratiquer à l’oral').click()

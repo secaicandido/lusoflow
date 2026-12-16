@@ -2,6 +2,7 @@
 import os, threading, json, tempfile
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
+from shell_assets import CACHE
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -286,7 +287,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS offline resume, single XP credit, review, restart, corrupt draft, alternatives')
     # A successful refresh replaces stale data.
     ev("""async()=>{
-      const c=await caches.open('lusoflow-13')
+      const c=await caches.open('"""+CACHE+"""')
       await c.put('icon.svg',new Response('stale'))
       navigator.serviceWorker.controller.postMessage('refresh')
     }""")

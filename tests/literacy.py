@@ -1,6 +1,7 @@
 """Actual reading/writing studio: 20 original texts, 80 activities and local-only drafts."""
 import os, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from shell_assets import CACHE
 from playwright.sync_api import sync_playwright
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -108,7 +109,7 @@ with sync_playwright() as pw:
     assert ev("micCalls===0&&localStorage.getItem(profileKey)===snapshot&&JSON.stringify(p)===baseline&&JSON.stringify([...reviewSchedule(p.logs).states])===schedule")
     print('PASS wrong answers, skipped writing, replay, draft deletion on completion/exit, five widths, no mic, exact profile and SRS')
     page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-    assert ev("async()=>Boolean(await(await caches.open('lusoflow-13')).match('literacy.js'))")
+    assert ev("async()=>Boolean(await(await caches.open('" + CACHE + "')).match('literacy.js'))")
     saved=ev('snapshot')
     ctx.set_offline(True);page.reload()
     page.get_by_role('button',name='Explorer les textes').click()

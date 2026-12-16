@@ -1,5 +1,10 @@
 # LusoFlow — notas de versão
 
+## 3.0.0 — etapa 4.0
+
+- Consolidação do percurso e dos laboratórios, cache v14 e aviso de actualização nos separadores já controlados, sem interromper uma actividade.
+- Teste de migração com o código anterior, retoma offline e importação da cópia de segurança. [Relatório](AUDIT-PHASE-4-0.md).
+
 ## 2.7.0 — proposta da etapa 3.9
 
 - Protecção de perfis ilegíveis, cancelamento de importações obsoletas e verificações adicionais na sincronização opcional.

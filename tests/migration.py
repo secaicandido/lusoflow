@@ -1,0 +1,85 @@
+"""Upgrade an actual earlier checkout on the same origin. Set LUSO_PREVIOUS."""
+import os, shutil, tempfile, threading
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+from shell_assets import ASSETS, CACHE, check_shell
+
+class Handler(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def end_headers(self):
+        self.send_header('Cache-Control','no-store')
+        super().end_headers()
+
+old=Path(os.environ['LUSO_PREVIOUS']).resolve()
+assert old != Path.cwd() and (old/'sw.js').is_file()
+with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
+    root=Path(tmp)/'lusoflow'
+    root.mkdir()
+    def deploy(folder):
+        for f in folder.iterdir():
+            if f.suffix in ('.js','.html','.css','.webmanifest','.ttf','.svg'):
+                shutil.copyfile(f,root/f.name)
+    deploy(old)
+    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_port}/lusoflow/'
+    browser=pw.chromium.launch(executable_path=os.getenv('CHROME'))
+    ctx=browser.new_context()
+    page=ctx.new_page()
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url)
+    ev=page.evaluate
+    page.wait_for_function('()=>!!navigator.serviceWorker.controller')
+    version=page.locator('meta[name=application-version]').get_attribute('content')
+    ev("""()=>{
+      applyProfile({...fresh(),name:'Mado',ready:true,sound:false})
+      start(0);ask()
+      for(let i=0;i<5;i++){answer(i!==1);ask()}
+      start(1);ask();answer(true)
+      go('assessment');assessmentStart(4);assessmentAnswer(false,0)
+    }""")
+    before=ev("localStorage.getItem(profileKey)")
+    with page.expect_download() as download:
+        ev('backup()')
+    backup=Path(tmp)/'backup.json'
+    download.value.save_as(backup)
+    deploy(Path.cwd())
+    ev("""async()=>{
+        const sw=navigator.serviceWorker
+        const previous=sw.controller
+        window.updated=false
+        sw.addEventListener('controllerchange',()=>{window.updated=sw.controller!==previous})
+        await (await sw.ready).update()
+    }""")
+    page.wait_for_function("()=>window.updated && navigator.serviceWorker.controller.state==='activated'")
+    assert ev("async cache=>(await caches.keys()).includes(cache)",CACHE)
+    if page.locator('#new-release').count():
+        page.locator('#new-release').wait_for(state='visible')
+    assert ev("localStorage.getItem(profileKey)")==before
+    ctx.set_offline(True)
+    page.close()
+    page=ctx.new_page()
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(url)
+    check_shell(page)
+    ev=page.evaluate
+    assert ev("localStorage.getItem(profileKey)")==before
+    assert ev("p.name==='Mado' && total(p.logs).xp===40 && p.assessmentDraft.answers.length===1 && p.drafts[1].answers.length===1")
+    ev('start(1)')
+    assert ev("quiz.answers.length===1 && quiz.items[1].key===p.drafts[1].keys[1]")
+    ev("go('assessment');assessmentQuestion()")
+    assert page.get_by_text('B2 · 2/20',exact=True).is_visible()
+    ctx.set_offline(False)
+    other=browser.new_page()
+    other.goto(url)
+    other.evaluate('account()')
+    other.locator('input[type=file]').set_input_files(backup)
+    other.wait_for_function("()=>p.ready && p.name==='Mado'")
+    assert other.evaluate('JSON.stringify(sanitizeProfile(p))')==ev('JSON.stringify(sanitizeProfile(p))')
+    assert not errors, errors
+    print('PASS upgrade from',version,'offline reopen, 40 XP, lesson and assessment resume, old export restored')
+    browser.close()
+    server.shutdown()
