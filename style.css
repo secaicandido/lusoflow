@@ -809,3 +809,16 @@ progress { background: #ecebea; accent-color: var(--accent); }
 #grammar-input { width:100%; min-width:0; }
 .grammar-built { min-height:48px; border:2px dashed #a89b8e; padding:12px; border-radius:10px; overflow-wrap:anywhere; }
 #grammar-tokens button { white-space:normal; max-width:100%; }
+
+/* Reading and writing studio: readable documents and flexible personal drafts. */
+.literacy-panel .grid button { overflow-wrap:anywhere; }
+.literacy-document { line-height:1.65; }
+.literacy-document h2 { overflow-wrap:anywhere; }
+.literacy-source { font-size:1.08rem; white-space:pre-wrap; }
+#literacy-choices,#literacy-form { display:grid; gap:8px; min-width:0; }
+#literacy-input,#literacy-draft { width:100%; min-width:0; font:inherit; }
+#literacy-draft { resize:vertical; padding:12px; border:1px solid #a89b8e; border-radius:10px; }
+#literacy-draft:focus-visible { outline:3px solid #2858b6; outline-offset:3px; }
+.literacy-checks { border:1px solid #e5dcd3; border-radius:8px; min-width:0; padding:10px; margin:10px 0; }
+.literacy-checks label { display:flex; gap:8px; align-items:flex-start; margin:8px 0; }
+.literacy-checks input { width:auto; flex:none; margin-top:4px; }

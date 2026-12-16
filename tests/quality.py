@@ -25,11 +25,11 @@ with sync_playwright() as pw:
     page.goto(url)
     ev=page.evaluate
     page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{let c=await caches.open('lusoflow-10');return (await c.keys()).length===16}""")
+    assert ev("""async()=>{let c=await caches.open('lusoflow-11');return (await c.keys()).length===17}""")
     manifest=json.loads(Path('manifest.webmanifest').read_text())
     assert manifest['start_url']=='./' and manifest['scope']=='./' and manifest['display']=='standalone'
     assert all(Path(i['src']).is_file() for i in manifest['icons'])
-    assets=['index.html','app.js','srs.js','pronunciation.js','dialogues.js','grammar.js','cours.js','assessment.js','art.js','sync.js','style.css','icon.svg','manifest.webmanifest','400Regular.ttf','700Bold.ttf','sw.js']
+    assets=['index.html','app.js','srs.js','pronunciation.js','dialogues.js','grammar.js','literacy.js','cours.js','assessment.js','art.js','sync.js','style.css','icon.svg','manifest.webmanifest','400Regular.ttf','700Bold.ttf','sw.js']
     size=sum(Path(f).stat().st_size for f in assets)
     print(f'PASS PWA shell, 13 cached URLs, {size} bytes of first-party assets')
     # Verify actual runtime all-content structure independent of pedagogical ordering.

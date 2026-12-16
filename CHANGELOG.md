@@ -1,5 +1,12 @@
 # LusoFlow — notas de versão
 
+## 2.5.0 — proposta (fase 3.6)
+
+- 20 documentos originais fictícios, quatro por nível Pré-A1–B2, equilibrados pelos quatro objectivos e graduados em extensão. 80 actividades novas: 40 perguntas de compreensão, 20 completamentos e 20 produções orientadas.
+- Tradução francesa opcional com indicação de assistência, correcção das perguntas e completamentos, contador indicativo de palavras, exemplo possível e três critérios de auto-revisão por tarefa.
+- Balanço separado das respostas corrigidas e da escrita auto-avaliada; rascunhos temporários eliminados ao terminar ou sair. Nenhum envio ou armazenamento do texto pessoal, reconhecimento ou IA.
+- Recomendação pela lição relacionada com expressões vencidas, sem alterar perfil, XP ou calendário. Cache v11, documentação e testes. [Relatório](AUDIT-PHASE-3-6.md). Proposta não publicada na main.
+
 ## 2.4.0 — proposta (fase 3.5)
 
 - Laboratório de gramática contrastiva português/francês com 25 tópicos (cinco por nível Pré-A1–B2), 9 tabelas de conjugação e 75 actividades novas: escolha, completamento e construção frásica.
