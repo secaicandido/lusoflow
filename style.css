@@ -1,9 +1,11 @@
 @font-face {
   font-family: Nunito;
+  font-display: swap;
   src: url(400Regular.ttf);
 }
 @font-face {
   font-family: Nunito;
+  font-display: swap;
   font-weight: 700;
   src: url(700Bold.ttf);
 }
@@ -765,3 +767,19 @@ small {
 .eval-correction { padding: 12px 0; border-top: 1px solid #e5dcd3; }
 .evaluation-result h1 { font-size: clamp(42px, 10vw, 72px); margin: 6px 0; color: #b53715; }
 #evaluation-tokens button { max-width: 100%; overflow-wrap: anywhere; }
+
+/* Readable and keyboard-friendly controls at small widths. */
+:root { --accent: #c33d19; }
+.brand span { color: #b53715; }
+nav .ghost { min-height: 44px; min-width: 44px; }
+button:focus-visible, input:focus-visible, select:focus-visible,
+dialog:focus-visible { outline: 3px solid #2858b6; outline-offset: 3px; }
+h1:focus, h2:focus, main:focus { outline: none; }
+progress::-moz-progress-bar { background: var(--accent); }
+progress { background: #ecebea; accent-color: var(--accent); }
+@media (max-width: 360px) {
+  header { padding-inline: 8px; }
+  nav { gap: 1px; }
+  nav .ghost { min-width: 39px; }
+  .brand img { margin-right: 4px; }
+}
