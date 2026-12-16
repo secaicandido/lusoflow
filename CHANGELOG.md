@@ -1,5 +1,10 @@
 # LusoFlow — notas de versão
 
+## Etapa 3.8 — em revisão
+
+- Foco no conteúdo revelado nos laboratórios de gramática, escuta e leitura.
+- Testes de teclado, refluxo e persistência em três motores. [Auditoria](AUDIT-PHASE-3-8.md).
+
 ## 2.6.0 — proposta (fase 3.7)
 
 - Ligação para saltar a navegação, foco preservado na construção de frases e nomes acessíveis para as acções de adicionar e retirar palavras.

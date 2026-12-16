@@ -140,6 +140,9 @@ function literacyTranslate() {
   $('#literacy-translation').innerHTML='<h3>Traduction</h3><p>'+esc(s.x.fr)+'</p>'
   $('#literacy-translation').hidden=false
   $('#literacy-translate').disabled=true
+  const revealed=$('#literacy-translation')
+  revealed.tabIndex=-1
+  revealed.focus()
 }
 function literacyChoices(s) {
   const offset=(s.x.id+s.step)%3
