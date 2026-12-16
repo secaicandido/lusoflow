@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Branche de développement — phase 2.6.** Le programme élargi décrit ci-dessous n’est pas encore publié sur GitHub Pages.
+> **Branche de développement — phase 2.7.** Le programme élargi décrit ci-dessous n’est pas encore publié sur GitHub Pages.
 
 ## Premiers pas
 
@@ -124,6 +124,24 @@ O nível reúne 80 lições e 400 entradas, com 20 lições para cada objectivo.
 
 A prática inclui concessão, condição, discurso indirecto, conjuntivo, conectores argumentativos, registos e vocabulário contextualizado. As actividades sugerem produção oral e escrita, mas a aplicação não avalia automaticamente a produção livre nem certifica o nível B2. A validação de conteúdos com falantes e docentes de português de Angola e de francês permanece recomendada.
 
+## Avaliações de fim de nível (Fase 2.7)
+
+No percurso ou nas estatísticas, abre **Évaluation de fin de niveau**. É possível seleccionar qualquer nível (Pré-A1 a B2), sem bloquear o percurso nem o teste de posicionamento. O questionário sorteia 20 entradas distintas do nível escolhido, a partir das 1.250 existentes; não adiciona entradas fictícias nem altera os identificadores do currículo.
+
+| Tipo de tarefa | Perguntas |
+| --- | ---: |
+| Compreensão escrita (português → francês) | 4 |
+| Reconhecimento de vocabulário (francês → português) | 4 |
+| Escuta assistida (português → francês) | 4 |
+| Ordenação de palavras | 4 |
+| Tradução escrita (francês → português) | 4 |
+
+Cada tipo inclui uma situação de cada objectivo (quotidiano, viagem, estudos, trabalho). Cada tentativa corresponde a uma amostra diferente possível; não há limite de tempo. A meta interna é de **16/20 (80%) e pelo menos 2/4 em cada tipo de tarefa**. A classificação não equivale a uma certificação CECRL. A escuta usa a voz disponível no dispositivo e disponibiliza transcrição; as perguntas em que esta foi mostrada são contabilizadas como assistidas, inclusive após retoma. Não é feita avaliação automática de pronúncia, conversação espontânea ou escrita livre.
+
+O balanço mostra a classificação, o desempenho por tipo de tarefa e situação, as respostas esperadas nas perguntas erradas, as respectivas explicações e ligações às lições de revisão. As correcções aparecem somente no final. É possível passar uma pergunta (conta como errada), retomar a tentativa após recarregar a página ou repeti-la. As avaliações não acrescentam XP, não alteram as estatísticas diárias das lições e não desbloqueiam níveis automaticamente.
+
+As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil local, a exportação/importação e a cache offline. A sincronização opcional combina tentativas pelo identificador e conserva o rascunho mais recente ainda não concluído. Ao iniciar outra tentativa com uma em curso, é pedida confirmação. O perfil antigo continua válido; registos de avaliação inválidos são descartados sem invalidar as lições anteriores.
+
 ## Testes
 
 O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
@@ -132,6 +150,7 @@ O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis iso
 python3 -m pip install playwright
 python3 -m playwright install chromium
 python3 tests/audit.py
+python3 tests/assessment.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -148,13 +167,15 @@ A bateria compara a relação entre as 190 chaves originais, lições, níveis e
 
 A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 250 lições e 1.250 entradas reais, sem injectar lições sintéticas, valida 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico.
 
+O [teste de avaliações](tests/assessment.py) exercita os cinco níveis através da interface, a amostragem equilibrada, os limites de aprovação, a correcção e a recomendação de lições, o funcionamento offline, a recuperação de uma tentativa, a ausência de XP extra, o fallback de áudio, os perfis inválidos, a exportação/importação e a sincronização simulada.
+
 O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma o acesso às estatísticas após concluir o último nível.
 
 ## Contas opcionais
 
 A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. Nunca publiques uma chave secreta ou `service_role`.
 
-A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
+A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos de sessões e avaliações são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
 
 ## Como contribuir
 
