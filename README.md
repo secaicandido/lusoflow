@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 3.3.0 en révision (phase 4.3).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 3.3.0 (phase 4.4).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -337,5 +337,6 @@ O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão
 - [Etapa 4.1](AUDIT-PHASE-4-1.md) documenta os quatro desafios e os emblemas dos últimos sete dias.
 - [Etapa 4.2](AUDIT-PHASE-4-2.md) explica a ordem das sugestões, a preferência facultativa e os ensaios de actualização.
 - [Etapa 4.3](AUDIT-PHASE-4-3.md) descreve a ajuda local, a instalação facultativa de um módulo e os testes de privacidade.
+- [Etapa 4.4](AUDIT-PHASE-4-4.md) regista os testes finais da versão 3.3.0 e explica como verificar a actualização e recuperar a versão anterior.
 
 Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.

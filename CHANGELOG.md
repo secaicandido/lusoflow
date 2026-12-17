@@ -1,10 +1,10 @@
 # LusoFlow — notas de versão
 
-## 3.3.0 — etapa 4.3 (em revisão)
+## 3.3.0 — etapas 4.3 e 4.4 · 17 de Dezembro de 2026
 
 - **Mieux comprendre** reúne a nota da lição, as variantes aceites e um desafio curto depois da correcção dos quizzes e revisões. Funciona offline e mantém as avaliações independentes.
 - A integração facultativa de IA exige uma acção por pedido e permite cancelar. Nenhum fornecedor, modelo ou chave foi incluído. Os módulos antigos que dependem de dados além de `pt` e `fr` precisam de adaptação.
-- Cache v17 com 19 recursos. O formato do perfil, os XP e a agenda de revisão permanecem iguais. [Contrato e resultados dos testes](AUDIT-PHASE-4-3.md).
+- Cache v17 com 19 recursos. O formato do perfil, os XP e a agenda de revisão permanecem iguais. [Contrato da ajuda](AUDIT-PHASE-4-3.md) e [verificação da versão](AUDIT-PHASE-4-4.md).
 
 ## 3.2.0 — etapa 4.2
 
