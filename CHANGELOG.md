@@ -1,5 +1,11 @@
 # LusoFlow — notas de versão
 
+## 3.3.0 — etapa 4.3 (em revisão)
+
+- **Mieux comprendre** reúne a nota da lição, as variantes aceites e um desafio curto depois da correcção dos quizzes e revisões. Funciona offline e mantém as avaliações independentes.
+- A integração facultativa de IA exige uma acção por pedido e permite cancelar. Nenhum fornecedor, modelo ou chave foi incluído. Os módulos antigos que dependem de dados além de `pt` e `fr` precisam de adaptação.
+- Cache v17 com 19 recursos. O formato do perfil, os XP e a agenda de revisão permanecem iguais. [Contrato e resultados dos testes](AUDIT-PHASE-4-3.md).
+
 ## 3.2.0 — etapa 4.2
 
 - Plano de estudo facultativo com recomendações justificadas por objectivo, nível, tempo disponível, retomas, revisões e avaliações recentes.

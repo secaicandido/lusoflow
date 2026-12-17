@@ -875,3 +875,13 @@ main h1:focus-visible, main h2:focus-visible, dialog h2:focus-visible {
 .learning #plan-toggle {background:white;border:1px solid #56847a}
 .challenge progress {display:block; margin:14px 0}
 .learning .opt {overflow-wrap:anywhere}
+
+.tutor-help { margin-top:16px; padding:0 16px; border:1px solid #56847a; border-radius:16px; color:#173e38; background:#effaf7; overflow-wrap:anywhere }
+.tutor-help summary { cursor:pointer; padding:14px 0; font-weight:700 }
+.tutor-help :is(h3,h4) { margin:12px 0 6px }
+.tutor-help p { margin:6px 0 14px; line-height:1.55 }
+.tutor-option { border-top:1px solid #56847a; padding-bottom:6px }
+.tutor-option .sub { color:#414957; text-align:left }
+.tutor-option button { border-color:#56847a; color:#164f44; width:100% }
+.tutor-example { font-weight:700 }
+.tutor-result { white-space:pre-wrap }

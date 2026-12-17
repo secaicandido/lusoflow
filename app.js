@@ -1,4 +1,6 @@
 const profileKey = 'luso-v1'
+// The course must still start if the optional help script could not load.
+const tutorHelp = typeof lessonTutor === 'undefined' ? null : lessonTutor
 const $ = (s) => document.querySelector(s),
   main = $('main'),
   dialog = $('dialog'),
@@ -254,6 +256,7 @@ function pick(i) {
   topbar()
 }
 function intro() {
+  tutorHelp?.clear()
   literacyLeave()
   dialogueStop()
   stopRecording()
@@ -439,6 +442,7 @@ function orderedLessons(level, goal=p.goal) {
   return level === levels[0] ? list : [...list].sort((a,b)=>(b.g===goal)-(a.g===goal))
 }
 function go(where) {
+  tutorHelp?.clear()
   literacyLeave()
   dialogueStop()
   stopRecording()
@@ -651,6 +655,7 @@ function practiceTask(l) {
   return practiceTasks[levels.indexOf(l.level)][l.g]
 }
 function start(id) {
+  tutorHelp?.clear()
   literacyLeave()
   dialogueStop()
   stopRecording()
@@ -707,6 +712,7 @@ function start(id) {
   scrollTo(0, 0)
 }
 function ask() {
+  tutorHelp?.clear()
   stopRecording()
   window.speechSynthesis?.cancel()
   let q = quiz,
@@ -835,11 +841,7 @@ function answer(ok, b) {
       q.answers.length === q.items.length ? 'Voir mon bilan' : 'Continuer',
       'ask()',
     )
-  if (window.LusoFlow.explain)
-    $('#feedback').insertAdjacentHTML(
-      'beforeend',
-      button('Explication supplémentaire', 'explanation(this)', 'ghost'),
-    )
+  tutorHelp?.mount($('#feedback'), q.x.key, ok)
   $('#feedback').scrollIntoView({ block: 'nearest' })
   $('#feedback .primary').focus({preventScroll:true})
 }
@@ -853,14 +855,6 @@ document.addEventListener('visibilitychange', () => {
     quiz.since = null
   } else quiz.since = Date.now()
 })
-async function explanation(el) {
-  el.disabled = true
-  try {
-    el.textContent = await window.LusoFlow.explain({ ...quiz.x })
-  } catch {
-    el.textContent = 'Explication indisponible.'
-  }
-}
 function commitSession(q) {
   const log = {
     uid: crypto.randomUUID?.() || String(Date.now()),
@@ -937,12 +931,6 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       updateNotice.textContent = 'Mode hors ligne indisponible. Réessaie en ligne pour installer les ressources.'
     }
   })
-}
-// Point d’extension facultatif pour un tuteur externe, désactivé par défaut.
-window.LusoFlow = {
-  installTutor(fn) {
-    if (typeof fn === 'function') this.explain = fn
-  },
 }
 const placement = [
   ['Que signifie « Até amanhã » ?', ['À bientôt', 'À demain', 'À ce soir'], 1],
