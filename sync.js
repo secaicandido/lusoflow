@@ -107,6 +107,7 @@ function sanitizeProfile(data) {
     logs:source.logs.map(({id,uid,date,sec,answers})=>({id,...(uid!==undefined?{uid}:{}),date,sec,answers:pickAnswers(answers)})),
     drafts:Object.fromEntries(Object.entries(source.drafts).map(([key,{id,keys,answers,ms}])=>[key,{id,keys,answers:pickAnswers(answers),ms}])),
     assessments:source.assessments.map(copyAttempt)}
+  if(source.studyPlan===true) result.studyPlan=true
   if(source.assessmentDraft) result.assessmentDraft=copyAttempt(source.assessmentDraft)
   return result
 }
@@ -116,13 +117,14 @@ function eraseLocalProfile() {
   catch { return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>') }
   stopRecording()
   window.speechSynthesis?.cancel()
-  storageConflict=false; p=fresh(); editing=null; step=0; sound=true; stage=p.level; quiz=null; route='home'; warning=''
+  unreadableProfile=false; storageConflict=false; p=fresh(); editing=null; step=0; sound=true; stage=p.level; quiz=null; route='home'; warning=''
   dialog.close(); intro(); focusPage()
 }
 function applyProfile(data) {
   data=sanitizeProfile(data)
   data.logs.sort((a, b) => a.date.localeCompare(b.date))
   localStorage.setItem(profileKey, JSON.stringify(data))
+  unreadableProfile = false
   p = data
   storageConflict = false
   stage = p.level
@@ -131,16 +133,26 @@ function applyProfile(data) {
   dialog.close()
   go('home')
 }
+let importSequence = 0
 async function restore(file) {
-  if (!file) return
-  if (file.size > 10 * 1024 * 1024) { $('#notice').textContent='Fichier trop volumineux (10 Mo maximum).'; return }
+  const sequence = ++importSequence
+  const notice = $('#notice')
+  if (!file || !notice) return
+  if (file.size > 10 * 1024 * 1024) { notice.textContent='Fichier trop volumineux (10 Mo maximum).'; return }
   try {
-    let data = JSON.parse(await file.text())
+    const before = localStorage.getItem(profileKey)
+    const text = await file.text()
+    if (sequence !== importSequence || !dialog.open || notice !== $('#notice')) return
+    if (storageConflict || before !== localStorage.getItem(profileKey)) {
+      notice.textContent='Profil modifié. Recharge la page avant de réessayer.'
+      return
+    }
+    const data = JSON.parse(text)
     if (!valid(data)) throw Error()
-    if (!p.ready || confirm('Remplacer le profil sur cet appareil ?'))
+    if ((!p.ready && before === null) || confirm('Remplacer le profil sur cet appareil ?'))
       applyProfile(data)
   } catch {
-    $('#notice').textContent = 'Sauvegarde invalide ou espace insuffisant.'
+    if (sequence === importSequence) notice.textContent = 'Sauvegarde invalide ou espace insuffisant.'
   }
 }
 async function connect(e) {
@@ -173,6 +185,10 @@ async function connect(e) {
     })
     if (!res.ok) throw Error()
     const remote = (await res.json())[0]?.data
+    if (!dialog.open || !form.isConnected || storageConflict) {
+      notice.textContent='Profil modifié. Recharge la page avant de synchroniser.'
+      return
+    }
     if (remote && !valid(remote)) throw Error()
     if (!p.ready && !remote) {
       notice.textContent =
@@ -197,12 +213,17 @@ async function connect(e) {
     ].sort((a, b) => a.date.localeCompare(b.date))
     const data = sanitizeProfile(mergeAssessments(remote, local, { ...(remote || local), logs }))
     if (!valid(data)) throw Error()
+    const snapshot = JSON.stringify(p)
     res = await fetch(url, {
       method: 'POST',
       headers: { ...headers, Prefer: 'resolution=merge-duplicates' },
       body: JSON.stringify({ user_id: auth.user.id, data }),
     })
     if (!res.ok) throw Error()
+    if (!dialog.open || !form.isConnected || storageConflict || JSON.stringify(p) !== snapshot) {
+      notice.textContent='Envoi terminé. Le profil local a changé et reste intact.'
+      return
+    }
     applyProfile(data)
     modal(
       '<p>Progression synchronisée. Les prochaines séances seront sauvegardées localement.</p>',

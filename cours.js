@@ -12,7 +12,7 @@ const courseData = [
     entries: [
       [160,"Sim.","Oui.","Sim confirme une réponse. Pour la nier, emploie não."],
       [161,"Não.","Non.","Não suffit comme réponse négative. Devant un verbe, on dit par exemple não quero."],
-      [162,"Por favor.","S’il vous plaît.","Por favor peut précéder ou suivre une demande."],
+      [162,"Por favor.","S’il vous plaît.","Por favor peut précéder ou suivre une demande.",["Se faz favor."]],
       [163,"Desculpa.","Excuse-moi.","Desculpa s’adresse ici à une personne que l’on tutoie."],
       [164,"Adeus!","Au revoir !","Adeus sert à prendre congé."],
     ],
@@ -25,8 +25,8 @@ const courseData = [
       [165,"Olá!","Salut !","Olá est une salutation sans indication d’heure."],
       [166,"Obrigado!","Merci ! (dit par un homme)","La forme traditionnelle dépend de la personne qui remercie, ici un homme."],
       [167,"Obrigada!","Merci ! (dit par une femme)","La forme traditionnelle dépend de la personne qui remercie, ici une femme."],
-      [168,"De nada.","De rien.","De nada répond à un remerciement."],
-      [169,"Tudo bem?","Ça va ?","Tudo bem est une question courante sans verbe exprimé."],
+      [168,"De nada.","De rien.","De nada répond à un remerciement.",["Não tem de quê."]],
+      [169,"Tudo bem?","Ça va ?","Tudo bem est une question courante sans verbe exprimé.",["Está tudo bem?"]],
     ],
   },
   {
@@ -61,8 +61,8 @@ const courseData = [
       [180,"Quero pão.","Je veux du pain.","Quero est la forme de querer avec eu."],
       [181,"Quero água.","Je veux de l’eau.","Água sans article désigne ici une quantité indéterminée."],
       [182,"Não quero.","Je ne veux pas.","Não précède quero pour nier le souhait."],
-      [183,"Mais devagar!","Plus lentement !","Mais renforce l’adverbe devagar."],
-      [184,"Pode ajudar-me?","Pouvez-vous m’aider ?","Dans ajudar-me, me désigne la personne qui demande de l’aide."],
+      [183,"Mais devagar!","Plus lentement !","Mais renforce l’adverbe devagar.",["Mais lentamente!"]],
+      [184,"Pode ajudar-me?","Pouvez-vous m’aider ?","Dans ajudar-me, me désigne la personne qui demande de l’aide.",["Pode-me ajudar?"]],
     ],
   },
   {
@@ -94,10 +94,10 @@ const courseData = [
     title: "Je me présente",
     note: "Écoute la présentation de Bia. Remplace ensuite Bia et Viana par ton prénom et ton lieu de résidence.",
     entries: [
-      [195, "Eu sou a Bia.", "Je suis Bia.", "Eu signifie « je ». En portugais, on peut placer un article devant un prénom."],
+      [195,"Eu sou a Bia.","Je suis Bia.","Eu signifie « je ». En portugais, on peut placer un article devant un prénom.",["Sou a Bia.","Chamo-me Bia."]],
       [196, "Moro em Viana.", "J’habite à Viana.", "Devant Viana, em indique le lieu où l’on habite."],
       [197, "Falo francês.", "Je parle français.", "Falo signifie « je parle ». Le nom de la langue commence par une minuscule."],
-      [198, "Falo um pouco de português.", "Je parle un peu portugais.", "Um pouco de indique une petite quantité. Garde de devant português."],
+      [198,"Falo um pouco de português.","Je parle un peu portugais.","Um pouco de indique une petite quantité. Garde de devant português.",["Eu falo um pouco de português."]],
       [199, "E você?", "Et vous ?", "Você s’adresse ici à une seule personne. Pour plusieurs personnes, on dit vocês."],
     ],
   },
@@ -194,7 +194,7 @@ const courseData = [
       [236, "Vai para o centro?", "Vous allez au centre ?", "Vai est une forme de ir. Para introduit la destination."],
       [237, "Posso entrar?", "Je peux monter ?", "Entrar signifie « entrer ». Ici, il s’agit de monter dans le véhicule."],
       [238, "Uma pessoa.", "Une personne.", "Pessoa est toujours féminin, quelle que soit la personne qui voyage."],
-      [239, "Fico aqui.", "Je descends ici.", "Dans un taxi collectif, fico aqui signale que tu souhaites descendre à cet endroit."],
+      [239,"Fico aqui.","Je descends ici.","Dans un taxi collectif, fico aqui signale que tu souhaites descendre à cet endroit.",["Vou descer aqui."]],
     ],
   },
   {
@@ -226,10 +226,10 @@ const courseData = [
     title: "Quand je ne comprends pas",
     note: "Imagine que la personne en face de toi parle trop vite. Choisis une phrase pour lui demander de t’aider.",
     entries: [
-      [250, "Não sei.", "Je ne sais pas.", "Sei vient de saber. Place não avant le verbe pour dire que tu ne sais pas."],
+      [250,"Não sei.","Je ne sais pas.","Sei vient de saber. Place não avant le verbe pour dire que tu ne sais pas.",["Eu não sei."]],
       [251, "Não entendi.", "Je n’ai pas compris.", "Entendi indique ce que tu as compris à l’instant. Não inverse le sens."],
       [252, "Outra vez, por favor.", "Encore une fois, s’il vous plaît.", "Outra vez demande une répétition. Por favor rend la demande plus polie."],
-      [253, "Pode escrever?", "Pouvez-vous écrire ?", "Après pode, garde le verbe à l’infinitif, ici escrever."],
+      [253,"Pode escrever?","Pouvez-vous écrire ?","Après pode, garde le verbe à l’infinitif, ici escrever.",["Pode escrever, por favor?"]],
       [254, "O que significa?", "Qu’est-ce que ça veut dire ?", "O que sert à demander « quoi ». Significa permet de demander le sens d’un mot."],
     ],
   },
@@ -238,11 +238,11 @@ const courseData = [
     title: "Ma première visite à l’école",
     note: "À l’entrée d’une école de Luanda, salue la personne, présente-toi et cherche ta salle. Rejoue ensuite la scène sans lire.",
     entries: [
-      [255, "Boa tarde, professora!", "Bonjour, Madame la professeure !", "Boa tarde se dit l’après-midi. Professora désigne une enseignante."],
+      [255,"Boa tarde, professora!","Bonjour, Madame ! (l’après-midi)","Boa tarde se dit l’après-midi. Professora désigne l’enseignante à qui l’on s’adresse."],
       [256, "Chamo-me Rui.", "Je m’appelle Rui.", "Dans chamo-me, le pronom me vient après le verbe et s’écrit avec un trait d’union."],
       [257, "Onde é a sala dois?", "Où est la salle numéro deux ?", "Onde demande le lieu. Dois désigne ici le numéro de la salle."],
       [258, "É ali à direita.", "C’est là-bas à droite.", "Ali indique le lieu. À direita précise de quel côté regarder."],
-      [259, "Muito obrigado, professora!", "Merci beaucoup, Madame la professeure !", "Rui dit obrigado parce que c’est lui qui remercie. Muito renforce le remerciement."],
+      [259,"Muito obrigado, professora!","Merci beaucoup, Madame la professeure !","Obrigado ou obrigada s’accorde traditionnellement avec la personne qui remercie. Muito renforce le remerciement.",["Muito obrigada, professora!"]],
     ],
   },
   // A1
@@ -266,7 +266,7 @@ const courseData = [
       [5,"Como te chamas?","Comment t’appelles-tu ?","Avec tu, chamar prend la terminaison -as. Le pronom te se place avant le verbe après como.",["Como é que te chamas?","Qual é o teu nome?"]],
       [6,"Chamo-me Ana.","Je m’appelle Ana.","Dans chamo-me, le pronom suit le verbe affirmatif.",["Eu chamo-me Ana.","O meu nome é Ana."]],
       [7,"Sou de Luanda.","Je suis de Luanda.","Sou de indique l’origine.",["Eu sou de Luanda."]],
-      [8,"Muito prazer!","Enchanté !","Muito renforce le nom prazer."],
+      [8,"Muito prazer!","Enchanté !","Muito renforce le nom prazer.",["Prazer!"]],
       [9,"Onde moras?","Où habites-tu ?","Onde demande le lieu. Avec tu, morar devient moras.",["Onde vives?","Onde é que moras?"]],
     ],
   },
@@ -275,7 +275,7 @@ const courseData = [
     title: "Au marché",
     note: "Dis quanto custa pour un article et quanto custam pour plusieurs. La monnaie angolaise est le kwanza.",
     entries: [
-      [10,"Quanto custa?","Combien ça coûte ?","Quanto interroge sur le prix au singulier.",["Quanto é que custa?"]],
+      [10,"Quanto custa?","Combien ça coûte ?","Quanto interroge sur le prix au singulier.",["Quanto é que custa?","Qual é o preço?"]],
       [11,"São cem kwanzas.","Ça fait cent kwanzas.","São s’accorde ici avec le montant au pluriel.",["São 100 kwanzas.","São cem Kz."]],
       [12,"Quero duas mangas.","Je veux deux mangues.","Manga est féminin. Deux se traduit donc par duas et non dois.",["Eu quero duas mangas."]],
       [13,"Tem troco?","Vous avez de la monnaie ?","Tem peut s’adresser poliment à une personne."],
@@ -299,7 +299,7 @@ const courseData = [
     title: "À table",
     note: "En Angola, le funge est une pâte à base de farine de manioc ou de maïs. Queria adoucit une demande.",
     entries: [
-      [20,"Queria água.","Je voudrais de l’eau.","Queria est un imparfait de politesse, comme « je voudrais ».",["Gostaria de água.","Eu queria água."]],
+      [20,"Queria água.","Je voudrais de l’eau.","Queria est un imparfait de politesse, comme « je voudrais ».",["Gostaria de água.","Eu queria água.","Gostava de água."]],
       [21,"Gosto de funge.","J’aime le funge.","Gostar se construit avec de.",["Eu gosto de funge."]],
       [22,"Tenho fome.","J’ai faim.","Ter fome correspond à « avoir faim ». Tenho est la forme de ter avec eu.",["Estou com fome.","Eu tenho fome."]],
       [23,"A conta, por favor.","L’addition, s’il vous plaît.","Por favor peut suivre la demande.",["A conta, se faz favor."]],
@@ -311,9 +311,9 @@ const courseData = [
     title: "En classe",
     note: "Pode introduit une demande polie. Dans une phrase négative, não précède le verbe.",
     entries: [
-      [25,"Não percebo.","Je ne comprends pas.","La négation não précède le verbe percebo, comme dans não entendo.",["Não entendo.","Eu não percebo."]],
+      [25,"Não percebo.","Je ne comprends pas.","La négation não précède le verbe percebo, comme dans não entendo.",["Não entendo.","Eu não percebo.","Eu não entendo."]],
       [26,"Pode repetir?","Pouvez-vous répéter ?","Pode précède un infinitif sans préposition.",["Pode repetir, por favor?"]],
-      [27,"Tenho uma dúvida.","J’ai une question.","Tenho vient de ter. Dúvida est féminin."],
+      [27,"Tenho uma dúvida.","J’ai une question.","Tenho vient de ter. Dúvida est féminin.",["Tenho uma pergunta."]],
       [28,"Como se escreve?","Comment ça s’écrit ?","Se donne ici un sens général, comme « on »."],
       [29,"Abra o livro.","Ouvrez le livre.","Abra est un impératif de politesse de abrir."],
     ],
@@ -375,7 +375,7 @@ const courseData = [
       [271, "Está na mesa.", "C’est sur la table.", "Na peut signifier « sur la » quand un objet repose sur une surface.", ["Está em cima da mesa."]],
       [272, "O livro está no chão.", "Le livre est par terre.", "Chão désigne le sol. No associe em et o."],
       [273, "A mala está vazia.", "Le sac est vide.", "Vazia est le féminin de vazio et s’accorde avec mala."],
-      [274, "Os óculos estão aqui.", "Les lunettes sont ici.", "Óculos est au pluriel. On choisit estão au lieu de está."],
+      [274,"Os óculos estão aqui.","Les lunettes sont ici.","Óculos est au pluriel. On choisit estão au lieu de está.",["Aqui estão os óculos."]],
     ],
   },
   {
@@ -459,7 +459,7 @@ const courseData = [
       [306, "Vês a ponte?", "Tu vois le pont ?", "Vês vient de ver. Ponte est féminin en portugais.", ["Tu vês a ponte?"]],
       [307, "A loja fica ao lado.", "La boutique est à côté.", "Ao lado peut s’employer seul quand le repère est déjà connu.", ["A loja é mesmo ao lado."]],
       [308, "Estou de camisa branca.", "Je porte une chemise blanche.", "Estar de peut décrire les vêtements que l’on porte.", ["Estou a usar uma camisa branca."]],
-      [309, "Já te vejo!", "Maintenant, je te vois !", "Já indique que la situation vient de changer. Te désigne ton ami."],
+      [309,"Já te vejo!","Maintenant, je te vois !","Já indique que la situation vient de changer. Te désigne ton ami.",["Já te estou a ver!"]],
     ],
   },
   {
@@ -519,7 +519,7 @@ const courseData = [
       [331, "O meu apelido é Silva.", "Mon nom de famille est Silva.", "Dans ce formulaire, apelido désigne le nom de famille.", ["O meu sobrenome é Silva."]],
       [332, "Tenho o meu bilhete de identidade.", "J’ai ma carte d’identité.", "En Angola, on entend aussi les initiales BI pour bilhete de identidade.", ["Tenho o meu BI."]],
       [333, "Onde assino?", "Où est-ce que je signe ?", "Assino est la forme de assinar avec eu.", ["Onde é que assino?"]],
-      [334, "Preciso de um formulário.", "J’ai besoin d’un formulaire.", "Precisar de exprime un besoin. Garde la préposition de.", ["Eu preciso de um formulário."]],
+      [334,"Preciso de um formulário.","J’ai besoin d’un formulaire.","Precisar de exprime un besoin. Garde la préposition de.",["Eu preciso de um formulário.","Necessito de um formulário."]],
     ],
   },
   {
@@ -635,7 +635,7 @@ const courseData = [
     title: "Bienvenue dans l’équipe",
     note: "Accueille une nouvelle collègue et présente-lui deux personnes de ton équipe.",
     entries: [
-      [380, "Bem-vinda à equipa!", "Bienvenue dans l’équipe !", "Bienvenue à une femme se dit bem-vinda. À un homme, on dit bem-vindo."],
+      [380,"Bem-vinda à equipa!","Bienvenue dans l’équipe !","On dit bem-vinda à une femme et bem-vindo à un homme ; equipa signifie « équipe ».",["Bem-vindo à equipa!"]],
       [381, "Este é o João.", "Voici João.", "Este sert à présenter un homme qui est près de toi.", ["Este é João."]],
       [382, "Ela é a nossa chefe.", "C’est notre responsable.", "Nossa est féminin parce que la responsable présentée est une femme.", ["Ela é nossa chefe."]],
       [383, "Somos cinco aqui.", "Nous sommes cinq ici.", "Cinco donne la taille du groupe. Aqui précise le lieu.", ["Aqui somos cinco."]],
@@ -683,7 +683,7 @@ const courseData = [
     title: "Une demande simple",
     note: "Demande une petite faveur à un collègue. Écoute sa réponse et indique si tu peux attendre.",
     entries: [
-      [400, "Podes ajudar-me?", "Tu peux m’aider ?", "Podes correspond à tu. Pode est plus formel dans une demande.", ["Podes dar-me uma ajuda?"]],
+      [400,"Podes ajudar-me?","Tu peux m’aider ?","Podes correspond à tu. Pode est plus formel dans une demande.",["Podes dar-me uma ajuda?","Podes-me ajudar?"]],
       [401, "Preciso de ajuda.", "J’ai besoin d’aide.", "Ajuda est un nom dans cette phrase. Il suit de.", ["Eu preciso de ajuda."]],
       [402, "Um minuto, por favor.", "Une minute, s’il vous plaît.", "Minuto est masculin. On dit um minuto."],
       [403, "Agora não posso.", "Je ne peux pas maintenant.", "Não précède posso, même si agora passe en tête.", ["Não posso agora."]],
@@ -781,7 +781,7 @@ const courseData = [
     note: "Estar a suivi de l’infinitif décrit une action en cours. Telemóvel désigne un téléphone portable.",
     entries: [
       [60,"Estou a ligar de Luanda.","J’appelle de Luanda.","Estou a suivi de ligar décrit une action en cours."],
-      [61,"Quem fala?","Qui est à l’appareil ?","Quem appelle ici le verbe au singulier.",["Quem está a falar?"]],
+      [61,"Quem fala?","Qui est à l’appareil ?","Quem appelle ici le verbe au singulier.",["Quem está a falar?","Quem está ao telefone?"]],
       [62,"A rede está fraca.","Le signal est faible.","Fraca s’accorde avec rede au féminin."],
       [63,"Pode falar mais alto?","Pouvez-vous parler plus fort ?","Mais alto modifie la manière de parler."],
       [64,"Ligo mais tarde.","Je rappellerai plus tard.","Ligo est un présent à valeur future grâce à mais tarde.",["Volto a ligar mais tarde."]],
@@ -794,7 +794,7 @@ const courseData = [
     entries: [
       [65,"Queres sair comigo?","Tu veux sortir avec moi ?","Queres correspond à tu. Comigo signifie « avec moi »."],
       [66,"Vamos à praia?","On va à la plage ?","Une question avec vamos peut servir d’invitation."],
-      [67,"Hoje não posso.","Aujourd’hui je ne peux pas.","Não précède le verbe conjugué posso.",["Não posso hoje."]],
+      [67,"Hoje não posso.","Aujourd’hui je ne peux pas.","Não précède le verbe conjugué posso.",["Não posso hoje.","Hoje eu não posso."]],
       [68,"Que tal sábado?","Et si on se voyait samedi ?","Que tal introduit une suggestion sans verbe exprimé."],
       [69,"Fica combinado!","C’est entendu !","Fica combinado est une formule pour confirmer un accord."],
     ],
@@ -936,7 +936,7 @@ const courseData = [
     title: "Changer de programme",
     note: "Décline une invitation sans fermer la porte. Propose une autre date.",
     entries: [
-      [465, "Desculpa, estou ocupado.", "Désolé, je suis occupé.", "Un homme dit ocupado, une femme dit ocupada.", ["Desculpa, estou ocupado agora."]],
+      [465,"Desculpa, estou ocupado.","Désolé, je suis occupé.","Un homme dit ocupado, une femme dit ocupada."],
       [466, "Não posso ir contigo.", "Je ne peux pas venir avec toi.", "Contigo correspond à com et à la personne tutoyée."],
       [467, "Tenho de ficar em casa.", "Je dois rester chez moi.", "Ficar em casa signifie rester chez soi.", ["Tenho que ficar em casa."]],
       [468, "Pode ser na sexta-feira?", "Vendredi, ça te va ?", "Pode ser propose ici une possibilité.", ["Pode ser sexta-feira?"]],
@@ -1095,7 +1095,7 @@ const courseData = [
       [530, "Onde faço a matrícula?", "Où puis-je m’inscrire ?", "Fazer a matrícula signifie s’inscrire officiellement.", ["Onde posso fazer a matrícula?"]],
       [531, "Que documentos são necessários?", "Quels documents sont nécessaires ?", "Necessários s’accorde avec documentos.", ["Quais são os documentos necessários?"]],
       [532, "Trouxe duas fotografias.", "J’ai apporté deux photos.", "Trouxe vient de trazer au passé.", ["Trouxe duas fotos."]],
-      [533, "Falta uma cópia do bilhete.", "Il manque une copie de la carte d’identité.", "Bilhete désigne ici le bilhete de identidade.", ["Falta uma cópia do BI."]],
+      [533,"Falta uma cópia do bilhete.","Il manque une copie de la carte d’identité.","Bilhete désigne ici le bilhete de identidade.",["Falta uma cópia do BI.","Falta uma cópia do bilhete de identidade."]],
       [534, "Posso entregar tudo amanhã?", "Je peux tout remettre demain ?", "Tudo remplace ici l’ensemble des documents.", ["Amanhã posso entregar tudo?"]],
     ],
   },
@@ -1272,7 +1272,7 @@ const courseData = [
     title: "Accueillir un client",
     note: "Accueille une cliente et oriente-la vers le bon guichet.",
     entries: [
-      [605, "Em que posso ajudar?", "En quoi puis-je vous aider ?", "Em que introduit l’objet de la demande."],
+      [605,"Em que posso ajudar?","En quoi puis-je vous aider ?","Em que introduit l’objet de la demande.",["Como posso ajudar?"]],
       [606, "Queria levantar uma encomenda.", "Je voudrais retirer un colis.", "Levantar signifie récupérer un colis dans ce contexte.", ["Gostaria de levantar uma encomenda."]],
       [607, "Tem o número da encomenda?", "Avez-vous le numéro du colis ?", "Da relie número au nom féminin encomenda."],
       [608, "Mostre-me a mensagem, por favor.", "Montrez-moi le message, s’il vous plaît.", "Me suit l’impératif affirmatif mostre.", ["Por favor, mostre-me a mensagem."]],
@@ -1310,7 +1310,7 @@ const courseData = [
     entries: [
       [620, "O senhor Paulo está?", "Monsieur Paulo est là ?", "Está sans complément demande ici si Paulo est présent.", ["O senhor Paulo está aí?"]],
       [621, "Ele saiu há pouco.", "Il est sorti il y a peu de temps.", "Há pouco situe une action dans le passé récent.", ["Saiu há pouco."]],
-      [622, "Quer deixar recado?", "Souhaitez-vous laisser un message ?", "Recado est un message à transmettre à quelqu’un.", ["Quer deixar uma mensagem?"]],
+      [622,"Quer deixar recado?","Souhaitez-vous laisser un message ?","Recado est un message à transmettre à quelqu’un.",["Quer deixar uma mensagem?","Quer deixar um recado?"]],
       [623, "Diga que a Rosa ligou.", "Dites que Rosa a appelé.", "Ligou signifie ici a téléphoné.", ["Diga que a Rosa telefonou."]],
       [624, "Volto a ligar às onze.", "Je rappellerai à onze heures.", "Voltar a suivi d’un verbe indique la répétition.", ["Ligo novamente às onze."]],
     ],
@@ -1360,7 +1360,7 @@ const courseData = [
       [90,"Acho que o curso é útil.","Je pense que le cours est utile.","Acho que affirmatif est suivi ici de l’indicatif é."],
       [91,"Não acho que seja fácil.","Je ne pense pas que ce soit facile.","Não acho que introduit ici le subjonctif seja."],
       [92,"Na minha opinião, falta tempo.","À mon avis, le temps manque.","Minha s’accorde avec opinião au féminin."],
-      [93,"Concordo em parte.","Je suis en partie d’accord.","Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.",["Concordo parcialmente."]],
+      [93,"Concordo em parte.","Je suis en partie d’accord.","Concordo signifie « je suis d’accord ». Em parte limite la portée de cet accord.",["Concordo parcialmente.","Em parte, concordo."]],
       [94,"Podes dar um exemplo?","Peux-tu donner un exemple ?","Podes est la forme de poder avec tu."],
     ],
   },
@@ -1397,7 +1397,7 @@ const courseData = [
       [106,"Escolhemos este tema para mostrar o problema.","Nous avons choisi ce sujet pour montrer le problème.","Para suivi de mostrar introduit le but."],
       [107,"Vou resumir para que todos percebam.","Je vais résumer pour que tout le monde comprenne.","Para que introduit le subjonctif percebam."],
       [108,"Passemos ao segundo ponto.","Passons au deuxième point.","Passemos invite tout le groupe à avancer."],
-      [109,"Há alguma pergunta?","Y a-t-il une question ?","Há demande si quelque chose existe.",["Há perguntas?","Alguma pergunta?"]],
+      [109,"Há alguma pergunta?","Y a-t-il une question ?","Há demande si quelque chose existe.",["Há perguntas?","Alguma pergunta?","Há alguma questão?"]],
     ],
   },
   {
@@ -1561,7 +1561,7 @@ const courseData = [
     title: "Refuser sans blesser",
     note: "Remercie ton ami, explique pourquoi tu ne peux pas venir et propose une autre sortie.",
     entries: [
-      [685, "Obrigado por te lembrares de mim.", "Merci d’avoir pensé à moi.", "Lembrares est un infinitif personnel dont le sujet est tu.", ["Obrigada por te lembrares de mim."]],
+      [685,"Obrigado por te lembrares de mim.","Merci d’avoir pensé à moi.","Lembrares est un infinitif personnel dont le sujet est tu.",["Obrigada por te lembrares de mim.","Obrigado por te recordares de mim.","Obrigada por te recordares de mim."]],
       [686, "Gostava muito de ir convosco.", "J’aimerais beaucoup venir avec vous.", "Convosco renvoie ici à plusieurs amis.", ["Gostaria muito de ir convosco."]],
       [687, "Já tinha combinado outra coisa.", "J’avais déjà prévu autre chose.", "Tinha combinado renvoie à un arrangement antérieur.", ["Já tinha feito outros planos."]],
       [688, "Não quero que fiques triste.", "Je ne veux pas que tu sois triste.", "Quero que introduit le subjonctif fiques."],
@@ -1588,7 +1588,7 @@ const courseData = [
       [695, "Estávamos a pensar ir a Benguela.", "Nous pensions aller à Benguela.", "Estar a pensar exprime ici un projet encore ouvert.", ["Pensávamos ir a Benguela."]],
       [696, "Por onde preferes passar?", "Par où préfères-tu passer ?", "Por onde demande l’itinéraire plutôt que la destination."],
       [697, "Este caminho parece mais curto.", "Ce chemin semble plus court.", "Parecer exprime une impression que tu peux encore vérifier.", ["Este caminho parece ser mais curto."]],
-      [698, "O outro tem menos trânsito.", "L’autre est moins fréquenté.", "Menos devant trânsito indique une quantité inférieure.", ["Há menos trânsito no outro."]],
+      [698,"O outro tem menos trânsito.","Il y a moins de circulation sur l’autre.","Trânsito désigne ici la circulation routière. Menos indique une quantité inférieure.",["Há menos trânsito no outro.","O outro tem menos trânsito rodoviário."]],
       [699, "Decidimos sair antes do amanhecer.", "Nous avons décidé de partir avant le lever du jour.", "Decidir est directement suivi de sair.", ["Resolvemos sair antes do amanhecer."]],
     ],
   },
@@ -1621,7 +1621,7 @@ const courseData = [
     title: "Réserver pour un groupe",
     note: "Explique tes besoins à une pension et demande une confirmation écrite.",
     entries: [
-      [710, "Vamos chegar em dias diferentes.", "Nous allons arriver des jours différents.", "Em précède ici une indication de jours au pluriel.", ["Chegaremos em dias diferentes."]],
+      [710,"Vamos chegar em dias diferentes.","Nous allons arriver à des dates différentes.","Em précède ici une indication de jours au pluriel.",["Chegaremos em dias diferentes.","Vamos chegar em datas diferentes."]],
       [711, "Precisamos de dois quartos duplos.", "Nous avons besoin de deux chambres doubles.", "Duplos s’accorde au pluriel avec quartos."],
       [712, "Um dos quartos é para os meus pais.", "Une des chambres est pour mes parents.", "Um dos sélectionne un élément parmi plusieurs."],
       [713, "Seria possível pagar à chegada?", "Serait-il possible de payer à l’arrivée ?", "Seria rend la demande plus polie.", ["Podíamos pagar à chegada?"]],
@@ -1705,7 +1705,7 @@ const courseData = [
     title: "Recevoir un ami à Luanda",
     note: "Rédige les instructions pour rejoindre un ami qui arrive pour la première fois.",
     entries: [
-      [745, "Assim que chegares, manda-me uma mensagem.", "Dès que tu arrives, envoie-moi un message.", "Chegares renvoie à l’arrivée future de ton ami.", ["Manda-me uma mensagem assim que chegares."]],
+      [745,"Assim que chegares, manda-me uma mensagem.","Dès que tu arriveras, envoie-moi un message.","Chegares renvoie à l’arrivée future de ton ami.",["Manda-me uma mensagem assim que chegares.","Envia-me uma mensagem assim que chegares."]],
       [746, "Vou esperar por ti junto à saída.", "Je vais t’attendre près de la sortie.", "Après por, le pronom tu devient ti.", ["Vou esperar por ti perto da saída."]],
       [747, "Levo uma camisa às riscas.", "Je porte une chemise à rayures.", "Às riscas décrit le motif du vêtement.", ["Vou de camisa às riscas."]],
       [748, "Se não me vires, liga-me.", "Si tu ne me vois pas, appelle-moi.", "Vires vient ici de ver et indique une éventualité.", ["Liga-me se não me vires."]],
@@ -1861,7 +1861,7 @@ const courseData = [
     title: "Après une présentation",
     note: "Réponds à une question du public et reconnais une limite de ton travail.",
     entries: [
-      [810, "Obrigado pela pergunta.", "Merci pour la question.", "Pela contracte por et a pour introduire le motif du merci.", ["Obrigada pela pergunta."]],
+      [810,"Obrigado pela pergunta.","Merci pour la question.","Pela contracte por et a pour introduire le motif du merci.",["Obrigada pela pergunta.","Agradeço a pergunta."]],
       [811, "Se bem entendi, quer saber o motivo.", "Si j’ai bien compris, vous voulez connaître la raison.", "Se bem entendi permet de vérifier l’interprétation.", ["Se percebi bem, quer saber o motivo."]],
       [812, "Não estudámos esse aspecto.", "Nous n’avons pas étudié cet aspect.", "Esse reprend le point évoqué par la personne.", ["Não estudámos esse aspeto."]],
       [813, "Posso explicar o que observámos.", "Je peux expliquer ce que nous avons observé.", "O que est le complément de observámos."],
@@ -1997,7 +1997,7 @@ const courseData = [
       [866, "Ficaram dois pedidos por resolver.", "Deux demandes restent à traiter.", "Por resolver indique qu’une tâche reste inachevée.", ["Dois pedidos ficaram por resolver."]],
       [867, "O cliente pediu que lhe ligássemos.", "Le client a demandé que nous l’appelions.", "Pediu que au passé appelle ici ligássemos.", ["O cliente pediu que lhe telefonássemos."]],
       [868, "Deixei o contacto junto ao telefone.", "J’ai laissé les coordonnées près du téléphone.", "Junto a situe le contact à proximité d’un objet.", ["Deixei o contacto perto do telefone."]],
-      [869, "Se houver dúvidas, estou disponível.", "Si vous avez des questions, je suis disponible.", "Houver est le futur du subjonctif de haver.", ["Estou disponível se houver dúvidas."]],
+      [869,"Se houver dúvidas, estou disponível.","Si vous avez des questions, je suis disponible.","Houver est le futur du subjonctif de haver.",["Estou disponível se houver dúvidas.","Se tiver dúvidas, estou disponível."]],
     ],
   },
   {
@@ -2079,9 +2079,9 @@ const courseData = [
     note: "Os dados est une expression au pluriel. Les tournures impersonnelles permettent de distinguer une hypothèse d’un constat.",
     entries: [
       [130,"Os dados sugerem uma melhoria.","Les données suggèrent une amélioration.","Sugerem s’accorde avec os dados au pluriel."],
-      [131,"É provável que haja outras causas.","Il est probable qu’il y ait d’autres causes.","É provável que appelle le subjonctif haja."],
+      [131,"É provável que haja outras causas.","Il est probable qu’il existe d’autres causes.","É provável que est suivi ici du subjonctif haja. En français, il est probable que se construit normalement avec l’indicatif."],
       [132,"Convém salientar que a amostra é pequena.","Il convient de souligner que l’échantillon est petit.","Convém suivi d’un infinitif formule une recommandation.",["É importante salientar que a amostra é pequena."]],
-      [133,"Não se pode excluir essa hipótese.","On ne peut pas exclure cette hypothèse.","Se donne une valeur passive à excluir."],
+      [133,"Não se pode excluir essa hipótese.","On ne peut pas exclure cette hypothèse.","Se sert ici à présenter l’action sans nommer son auteur ; essa hipótese est ce que l’on ne peut pas exclure."],
       [134,"Torna-se necessário repetir o estudo.","Il devient nécessaire de répéter l’étude.","Necessário se rapporte ici à l’action de répéter."],
     ],
   },
@@ -2140,7 +2140,7 @@ const courseData = [
     entries: [
       [155,"Havia bué de gente.","Il y avait énormément de monde.","Bué de indique une grande quantité dans un registre familier."],
       [156,"A festa foi fixe.","La fête était sympa.","Foi est ici le passé de ser. Fixe est familier."],
-      [157,"O kota deu-me um conselho.","L’aîné m’a donné un conseil.","Me désigne la personne qui reçoit le conseil."],
+      [157,"O kota deu-me um conselho.","L’aîné m’a donné un conseil.","Kota désigne ici une personne plus âgée dans un registre familier. Dans un contexte formel, préfère uma pessoa mais velha."],
       [158,"Aquela música é uma boa onda.","Cette musique dégage une bonne énergie.","Aquela désigne un élément féminin éloigné."],
       [159,"Num contexto formal, diria de outra maneira.","Dans un contexte formel, je le dirais autrement.","Diria est le conditionnel de dizer."],
     ],
@@ -2187,7 +2187,7 @@ const courseData = [
     note: "Compare deux œuvres et justifie tes préférences avec des exemples.",
     entries: [
       [905,"O enredo é mais complexo do que parece.","L’intrigue est plus complexe qu’elle n’en a l’air.","Do que parece complète la comparaison."],
-      [906,"A interpretação deixou muito a desejar.","Le jeu des acteurs laissait beaucoup à désirer.","Deixar a desejar indique une qualité insuffisante."],
+      [906,"A interpretação deixou muito a desejar.","Le jeu des acteurs a laissé beaucoup à désirer.","Deixar a desejar indique une qualité insuffisante."],
       [907,"Gostei sobretudo da banda sonora.","J’ai surtout aimé la bande originale.","Gostar se construit avec de."],
       [908,"O desfecho surpreendeu-me pela sua subtileza.","Le dénouement m’a surpris par sa subtilité.","Pela réunit por et a."],
       [909,"Recomendaria o filme a quem aprecia histórias realistas.","Je recommanderais le film à ceux qui apprécient les histoires réalistes.","Quem désigne une personne non spécifiée."],
@@ -2262,7 +2262,7 @@ const courseData = [
       [936,"Receio que tenhas interpretado mal as minhas palavras.","Je crains que tu aies mal interprété mes paroles.","Tenhas interpretado est le subjonctif passé."],
       [937,"Não era minha intenção magoar-te.","Je n’avais pas l’intention de te blesser.","Magoar peut désigner une blessure morale."],
       [938,"Por vezes custa-me admitir que errei.","Parfois j’ai du mal à admettre que je me suis trompé.","Custar a alguém indique une difficulté."],
-      [939,"Sinto alívio por termos esclarecido tudo.","Je suis soulagé que nous ayons tout clarifié.","Termos esclarecido est l’infinitif personnel composé."],
+      [939,"Sinto alívio por termos esclarecido tudo.","Je suis soulagé que nous ayons tout clarifié.","Termos esclarecido est l’infinitif personnel composé.",["Estou aliviado por termos esclarecido tudo."]],
     ],
   },
   {
@@ -2294,7 +2294,7 @@ const courseData = [
     title: "Répondre à une critique",
     note: "Reformule une critique, reconnais un point valable et défends ton choix.",
     entries: [
-      [950,"Compreendo a tua preocupação, porém discordo da conclusão.","Je comprends ta préoccupation, toutefois je conteste la conclusion.","Porém est un connecteur adversatif."],
+      [950,"Compreendo a tua preocupação, porém discordo da conclusão.","Je comprends ta préoccupation, toutefois je ne suis pas d’accord avec la conclusion.","Porém est un connecteur adversatif."],
       [951,"Admito que poderia ter agido melhor.","J’admets que j’aurais pu mieux agir.","Poderia ter agido exprime une possibilité passée."],
       [952,"A questão merece ser analisada com calma.","La question mérite d’être analysée calmement.","Merecer suivi de ser exprime ici une nécessité d’examen."],
       [953,"Não confundamos intenção com resultado.","Ne confondons pas intention et résultat.","Confundamos est une exhortation à la première personne du pluriel."],
@@ -2558,7 +2558,7 @@ const courseData = [
     title: "Raconter une rencontre interculturelle",
     note: "Relate un malentendu et explique ce que tu en as appris.",
     entries: [
-      [1060,"Interpretei o gesto de maneira diferente da pretendida.","J’ai interprété le geste autrement que prévu.","Pretendida qualifie maneira."],
+      [1060,"Interpretei o gesto de maneira diferente da pretendida.","J’ai interprété le geste autrement que ne le voulait son auteur.","Pretendida qualifie maneira."],
       [1061,"Só mais tarde percebi que se tratava de uma saudação.","Ce n’est que plus tard que j’ai compris qu’il s’agissait d’une salutation.","Só mais tarde met l’accent sur le moment."],
       [1062,"A pessoa explicou-me o significado sem me constranger.","La personne m’a expliqué le sens sans me mettre mal à l’aise.","Constranger peut signifier embarrasser."],
       [1063,"Em vez de presumir, aprendi a perguntar.","Au lieu de présumer, j’ai appris à poser des questions.","Presumir signifie supposer."],
@@ -2630,7 +2630,7 @@ const courseData = [
     title: "Répondre à un jury",
     note: "Défends une méthode et reconnais honnêtement ses limites.",
     entries: [
-      [1090,"Agradeço a pertinência da pergunta.","Je vous remercie de la pertinence de la question.","Pertinência désigne le caractère approprié."],
+      [1090,"Agradeço a pertinência da pergunta.","Je vous remercie pour cette question pertinente.","Agradecer peut prendre directement ce dont on remercie. Pertinência désigne le caractère approprié.",["Agradeço a pergunta pertinente."]],
       [1091,"Optámos por este método devido às limitações de tempo.","Nous avons choisi cette méthode en raison des contraintes de temps.","Devido a exprime la cause."],
       [1092,"Reconheço que a escolha tem algumas limitações.","Je reconnais que ce choix présente certaines limites.","Reconhecer permet d’admettre une objection."],
       [1093,"Não dispomos de evidências suficientes para concluir isso.","Nous ne disposons pas de preuves suffisantes pour conclure cela.","Dispor de signifie avoir."],
@@ -2766,7 +2766,7 @@ const courseData = [
       [1146,"Não é necessário transcrever cada palavra do docente.","Il n’est pas nécessaire de transcrire chaque mot de l’enseignant.","Docente désigne le personnel enseignant."],
       [1147,"Assinalei os conceitos cuja definição não ficou clara.","J’ai signalé les concepts dont la définition n’était pas claire.","Cuja s’accorde avec definição."],
       [1148,"Ao rever os apontamentos, detectei uma lacuna.","En relisant mes notes, j’ai repéré une lacune.","Ao suivi de l’infinitif indique le moment."],
-      [1149,"Pretendo esclarecer a dúvida na próxima aula.","Je compte éclaircir ce doute au prochain cours.","Pretender exprime ici un projet."],
+      [1149,"Pretendo esclarecer a dúvida na próxima aula.","Je compte clarifier ce point au prochain cours.","Pretender exprime ici un projet.",["Pretendo esclarecer essa dúvida na próxima aula."]],
     ],
   },
   {
@@ -2847,7 +2847,7 @@ const courseData = [
     note: "Explique la valeur d’une offre et ses limites.",
     entries: [
       [1180,"A solução visa responder às necessidades identificadas.","La solution vise à répondre aux besoins identifiés.","Visar indique l’objectif."],
-      [1181,"O investimento inicial poderá ser recuperado gradualmente.","L’investissement initial pourrait être récupéré progressivement.","Poderá indique une possibilité future."],
+      [1181,"O investimento inicial poderá ser recuperado gradualmente.","L’investissement initial pourra être récupéré progressivement.","Poderá indique une possibilité future."],
       [1182,"As condições poderão ser ajustadas mediante acordo.","Les conditions pourront être adaptées moyennant un accord.","Mediante signifie sous réserve de."],
       [1183,"Importa esclarecer o que está excluído da proposta.","Il importe de préciser ce qui est exclu de la proposition.","Excluído de marque une limite."],
       [1184,"Estamos abertos a discutir modalidades de pagamento.","Nous sommes disposés à discuter des modalités de paiement.","Modalidades désigne différentes formes."],
@@ -2922,7 +2922,7 @@ const courseData = [
       [1211,"Sempre que tiveres dúvidas, consulta o manual.","Chaque fois que tu auras un doute, consulte le manuel.","Tiveres est au futur du subjonctif."],
       [1212,"A fim de evitar omissões, utiliza a lista de verificação.","Afin d’éviter des omissions, utilise la liste de contrôle.","A fim de exprime le but."],
       [1213,"À medida que ganhares experiência, assumirás outras tarefas.","À mesure que tu gagneras en expérience, tu prendras d’autres tâches en charge.","À medida que marque une évolution parallèle."],
-      [1214,"Gostaria que me descrevesses o processo pelas tuas palavras.","J’aimerais que tu me décrives le processus avec tes propres mots.","Descrevesses est au subjonctif imparfait."],
+      [1214,"Gostaria que me descrevesses o processo por palavras tuas.","J’aimerais que tu me décrives le processus avec tes propres mots.","Descrevesses est à l’imparfait du subjonctif. Por palavras tuas signifie « avec tes propres mots ».",["Gostaria que me descrevesses o processo com as tuas próprias palavras.","Gostaria que me descrevesses o processo pelas tuas palavras."]],
     ],
   },
   {
@@ -2944,7 +2944,7 @@ const courseData = [
     entries: [
       [1220,"Lamentamos os transtornos causados pela demora.","Nous regrettons les désagréments causés par le retard.","Transtornos désigne des désagréments.",["Lamentamos os inconvenientes causados pelo atraso."]],
       [1221,"A situação encontra-se a ser analisada.","La situation est en cours d’analyse.","Encontrar-se a ser indique un processus passif en cours."],
-      [1222,"Compreendemos que tenha ficado insatisfeito.","Nous comprenons que vous ayez été insatisfait.","Tenha ficado est le subjonctif passé."],
+      [1222,"Compreendemos que tenha ficado insatisfeito.","Nous comprenons que vous ayez été mécontent.","Tenha ficado est le subjonctif passé."],
       [1223,"Comprometemo-nos a prestar esclarecimentos.","Nous nous engageons à fournir des explications.","Comprometer-se a introduit un engagement.",["Comprometemo-nos a dar esclarecimentos."]],
       [1224,"Assim que apurarmos os factos, responderemos formalmente.","Dès que nous aurons établi les faits, nous répondrons officiellement.","Apurarmos est au futur du subjonctif."],
     ],
@@ -3006,7 +3006,7 @@ const courseData = [
       [1246,"Não seria razoável concentrar todas as decisões numa pessoa.","Il ne serait pas raisonnable de concentrer toutes les décisions sur une seule personne.","Seria nuance une appréciation."],
       [1247,"A responsabilidade deverá corresponder à autoridade atribuída.","La responsabilité devra correspondre à l’autorité attribuée.","Atribuída s’accorde avec autoridade."],
       [1248,"Acordemos previamente os mecanismos de acompanhamento.","Convenons à l’avance des mécanismes de suivi.","Acordemos est une exhortation collective."],
-      [1249,"Se os compromissos forem cumpridos, a colaboração será sustentável.","Si les engagements sont respectés, la collaboration sera durable.","Forem cumpridos est une passive au futur du subjonctif."],
+      [1249,"Se os compromissos forem cumpridos, a colaboração será sustentável.","Si les engagements sont respectés, la collaboration sera durable.","Forem cumpridos est une forme passive au futur du subjonctif."],
     ],
   },
 ]

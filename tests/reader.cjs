@@ -1,0 +1,17 @@
+const {JSDOM}=require('jsdom')
+const {window}=new JSDOM(require('fs').readFileSync(0,'utf8'),{pretendToBeVisual:true})
+for(const key of ['window','document','Node','Element','HTMLElement','MutationObserver','getComputedStyle','HTMLInputElement','HTMLSelectElement','HTMLTextAreaElement','NodeFilter','Document','ShadowRoot']) global[key]=window[key]
+const {virtual}=require('@guidepup/virtual-screen-reader')
+;(async()=>{
+  await virtual.start({container:document.body})
+  for(let i=0;i<100 && await virtual.lastSpokenPhrase()!=='end of document';i++) await virtual.next()
+  const log=await virtual.spokenPhraseLog()
+  const assert=require('node:assert/strict')
+  assert(log.includes('link, Aller au contenu principal'))
+  assert(log.includes('navigation, Navigation principale'))
+  assert(log.includes('main'))
+  const title=document.querySelector('main h1,main h2').textContent.trim()
+  assert(log.some(line=>line.startsWith('heading, ') && line.includes(title)),title)
+  console.log('PASS virtual reader',title)
+  await virtual.stop()
+})()

@@ -2,6 +2,7 @@
 import os, threading, json
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from shell_assets import ASSETS, check_shell
 from playwright.sync_api import sync_playwright
 
 failed_refresh = threading.Event()
@@ -25,13 +26,13 @@ with sync_playwright() as pw:
     page.goto(url)
     ev=page.evaluate
     page.wait_for_function('()=>navigator.serviceWorker.controller!==null')
-    assert ev("""async()=>{let c=await caches.open('lusoflow-5');return (await c.keys()).length===12}""")
+    check_shell(page)
     manifest=json.loads(Path('manifest.webmanifest').read_text())
     assert manifest['start_url']=='./' and manifest['scope']=='./' and manifest['display']=='standalone'
     assert all(Path(i['src']).is_file() for i in manifest['icons'])
-    assets=['index.html','app.js','cours.js','assessment.js','art.js','sync.js','style.css','icon.svg','manifest.webmanifest','400Regular.ttf','700Bold.ttf','sw.js']
+    assets=ASSETS+['sw.js']
     size=sum(Path(f).stat().st_size for f in assets)
-    print(f'PASS PWA shell, 12 cached URLs, {size} bytes of first-party assets')
+    print(f'PASS PWA shell, {len(ASSETS)} cached URLs, {size} bytes of first-party assets')
     # Verify actual runtime all-content structure independent of pedagogical ordering.
     info=ev("""()=>{
       const duplicates=[], variants=[]
@@ -45,8 +46,8 @@ with sync_playwright() as pw:
       }
       return {levels:levels.map(l=>byLevel.get(l).length),complete:corpus.length===1250&&corpus.every((x,i)=>x.key===i&&norm(x.pt)&&norm(x.fr)&&tips[i].trim()),duplicates,variants,variantCount:Object.values(alternatives).flat().length}
     }""")
-    assert info=={'levels':[20,40,50,60,80],'complete':True,'duplicates':[],'variants':[],'variantCount':553}
-    print('PASS all 1250 entries, 250 lessons, 553 variants, zero normalised option collisions')
+    assert info=={'levels':[20,40,50,60,80],'complete':True,'duplicates':[],'variants':[],'variantCount':593}
+    print('PASS all 1250 entries, 250 lessons, 593 variants, zero normalised option collisions')
     # CSP must stop external code and unapproved network endpoints, without weakening inline-event policy.
     reached=[]
     def block_probe(route):

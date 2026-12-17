@@ -1,5 +1,83 @@
 # LusoFlow — notas de versão
 
+## 3.2.0 — etapa 4.2
+
+- Plano de estudo facultativo com recomendações justificadas por objectivo, nível, tempo disponível, retomas, revisões e avaliações recentes.
+- Preferência de activação guardada no perfil. Cache v16, sem alterações à atribuição de XP ou aos intervalos de revisão. [Relatório](AUDIT-PHASE-4-2.md).
+
+## 3.1.0 — etapa 4.1
+
+- Quatro desafios rotativos, balanço de sete dias e três emblemas recalculados a partir das sessões concluídas. Sem novo registo de XP.
+- Cache v15, aviso de actualização também após a primeira instalação e [testes dos desafios](AUDIT-PHASE-4-1.md).
+
+## 3.0.0 — etapa 4.0
+
+- Consolidação do percurso e dos laboratórios, cache v14 e aviso de actualização nos separadores já controlados, sem interromper uma actividade.
+- Teste de migração com o código anterior, retoma offline e importação da cópia de segurança. [Relatório](AUDIT-PHASE-4-0.md).
+
+## 2.7.0 — proposta da etapa 3.9
+
+- Protecção de perfis ilegíveis, cancelamento de importações obsoletas e verificações adicionais na sincronização opcional.
+- Restrição dos elementos script, cache v13 com uma única cópia do HTML e testes de recuperação. [Relatório](AUDIT-PHASE-3-9.md).
+
+## Etapa 3.8 — em revisão
+
+- Foco no conteúdo revelado nos laboratórios de gramática, escuta e leitura.
+- Testes de teclado, refluxo e persistência em três motores. [Auditoria](AUDIT-PHASE-3-8.md).
+
+## 2.6.0 — proposta (fase 3.7)
+
+- Ligação para saltar a navegação, foco preservado na construção de frases e nomes acessíveis para as acções de adicionar e retirar palavras.
+- Histórico diário agrupado numa passagem e paginado em 30 dias. Índice do léxico criado ao pesquisar pela primeira vez.
+- Actualização da cache entregue ao ciclo de vida do service worker, sem recarga diária de todos os recursos. Cache v12.
+- Auditoria integrada de teclado, larguras, funcionamento offline e preservação de dados. [Relatório](AUDIT-PHASE-3-7.md). Proposta sem publicação na main.
+
+## 2.5.0 — proposta (fase 3.6)
+
+- 20 documentos originais fictícios, quatro por nível Pré-A1–B2, equilibrados pelos quatro objectivos e graduados em extensão. 80 actividades novas: 40 perguntas de compreensão, 20 completamentos e 20 produções orientadas.
+- Tradução francesa opcional com indicação de assistência, correcção das perguntas e completamentos, contador indicativo de palavras, exemplo possível e três critérios de auto-revisão por tarefa.
+- Balanço separado das respostas corrigidas e da escrita auto-avaliada; rascunhos temporários eliminados ao terminar ou sair. Nenhum envio ou armazenamento do texto pessoal, reconhecimento ou IA.
+- Recomendação pela lição relacionada com expressões vencidas, sem alterar perfil, XP ou calendário. Cache v11, documentação e testes. [Relatório](AUDIT-PHASE-3-6.md). Proposta não publicada na main.
+
+## 2.4.0 — proposta (fase 3.5)
+
+- Laboratório de gramática contrastiva português/francês com 25 tópicos (cinco por nível Pré-A1–B2), 9 tabelas de conjugação e 75 actividades novas: escolha, completamento e construção frásica.
+- Correcção de formas com acentuação significativa; ordenação de palavras com identificadores distintos para repetições, anulação e reinício.
+- Recomendações por lições com expressões vencidas, balanço temporário e ligação a revisão; perfil, XP, histórico e calendário preservados.
+- Cache v10, documentação e testes. [Relatório](AUDIT-PHASE-3-5.md). Proposta não publicada na main.
+
+## 2.3.0 — proposta (fase 3.4)
+
+- 20 situações originais do quotidiano angolano, quatro por nível do Pré-A1 ao B2, com 60 novas actividades: compreensão auditiva, ditado e conversação guiada.
+- Síntese local sequencial com prioridade pt-AO, dois ritmos, paragem, transcrição bilingue e indicação de assistência ou escuta incompleta no balanço.
+- Recomendações das situações pelo calendário de revisão e objectivo; ligação à lição, pronúncia e revisão existente. Nenhum novo campo de perfil, XP ou alteração automática de prazos.
+- Sem serviços pagos, captura do microfone, IA, reconhecimento ou classificação de conversação livre.
+- Cache v9 e testes de regressão. [Relatório](AUDIT-PHASE-3-4.md). Proposta não publicada na main.
+
+## 2.2.0 — proposta (fase 3.3)
+
+- Laboratório de pronúncia em francês, com as 1.250 expressões existentes do Pré-A1 ao B2, selecção de nível/lição, tradução, dois ritmos e auto-avaliação.
+- Prioridade às vozes locais pt-AO, pt-PT e pt-BR; as alternativas são identificadas como outros sotaques. Transcrição sempre disponível.
+- Captura facultativa até 12 segundos, reprodução e eliminação local, encerramento das faixas e invalidação de permissões pendentes ao sair ou ocultar a página.
+- Sem reconhecimento remoto, IA, classificação automática, alterações de perfil, XP ou revisão.
+- Cache v8 e nova bateria de testes. [Relatório](AUDIT-PHASE-3-3.md). Proposta não publicada na main.
+
+## 2.1.0 — proposta (fase 3.2)
+
+- Repetição espaçada adaptativa por expressão, com intervalos de referência de 1, 3, 7, 14, 30, 60 e 90 dias, ajustados à dificuldade.
+- Repetições antecipadas e sucessos no mesmo dia não aumentam o intervalo; erros reiniciam a progressão, e a fila roda para evitar bloqueios.
+- Revisões com dificuldade de tarefa adaptada ao histórico; painel de revisões e previsão de próxima data.
+- Nenhum novo campo de perfil; o algoritmo reconstrói as datas a partir do histórico existente sem afectar XP, sessões ou identificadores.
+- Cache v7 e testes de calendário, retoma offline, rotação, legado, XP e interface. [Relatório](AUDIT-PHASE-3-2.md). Proposta não publicada na main.
+
+## 2.0.1 — proposta (fase 3.1)
+
+- Revisão editorial de 49 entradas, incluindo 13 correcções de pares bilingues e explicações/variantes; 593 variantes registadas (40 adicionais em termos líquidos).
+- Desafios facultativos de produção oral ou escrita, com 20 combinações de nível e objectivo, sem XP ou avaliação automatizada.
+- Ordenação de palavras aceita variantes registadas construíveis com os mesmos elementos, no quiz e nas avaliações.
+- Identificadores e progresso preservados; cache offline v6 e manifesto de alterações editoriais auditável.
+- [Relatório de revisão e testes](AUDIT-PHASE-3-1.md). Ainda não publicado na main.
+
 ## 2.0.0 — 2026-12-16
 
 Segunda fase do projecto. A aplicação destina-se a francófonos que querem aprender português de Angola: gratuita, em JavaScript nativo, sem serviços de IA obrigatórios.

@@ -14,7 +14,9 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 2.0.0 · 16 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 3.2.0 (phase 4.2).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+
+Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
 ## Premiers pas
 
@@ -33,10 +35,102 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 Les **250 leçons et 1 250 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
 
+### Défis libres et variantes (phase 3.1)
+
+Après la découverte de chaque leçon, un défi facultatif propose de produire un court énoncé à l’oral ou à l’écrit, adapté au niveau et à l’objectif. Utilise les mots de la leçon dans une situation personnelle et vérifie si ton message, le vocabulaire et le registre sont appropriés. Ces activités ne rapportent pas de XP et ne sont pas évaluées automatiquement.
+
+La banque contient 593 variantes de réponse. La correction reste fondée sur des réponses enregistrées : une formulation valable mais non prévue peut nécessiter une révision humaine. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
+
+Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
+
+### Révisions adaptatives (phase 3.2)
+
+Dans **Mes révisions**, tu vois les expressions à revoir, celles programmées pour plus tard, celles dont l’intervalle atteint au moins 14 jours et les expressions à consolider. Les éléments à consolider peuvent aussi figurer dans les autres catégories. La prochaine échéance affichée concerne les révisions programmées à venir.
+
+- Une erreur remet l’expression à revoir aujourd’hui et réduit sa progression. Une réussite après une erreur relance à un jour. Les erreurs sur des jours distincts augmentent la difficulté, puis les réussites espacées permettent de la réduire.
+- Les séries de révision alternent progressivement reconnaissance, écoute, ordre des mots et traduction écrite. Au Pré-A1, elles restent accessibles avec des choix et de l’écoute.
+- En présence de nombreuses erreurs, les expressions déjà tentées aujourd’hui passent derrière celles encore non revues, puis la file tourne par ordre des tentatives.
+- Aucun nouveau compte, moteur d’IA, abonnement ou champ de profil n’est requis. L’historique des séances terminé sert à reconstruire le calendrier. Les révisions inachevées ne changent pas l’échéance avant la fin de la séance.
+
+Ce calendrier est une aide pratique, non une mesure scientifique de mémorisation ou de maîtrise linguistique. [Rapport technique et tests](AUDIT-PHASE-3-2.md).
+
+### Laboratoire de prononciation (phase 3.3)
+
+Depuis **Parcours → Laboratoire de prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 250 entrées du Pré-A1 au B2 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
+
+1. Écoute le modèle à vitesse normale ou lente. L’application privilégie une voix **locale pt-AO**. À défaut, elle indique explicitement si la voix locale est pt-PT ou pt-BR (accent de remplacement). Sans voix compatible, le texte reste disponible.
+2. Répète à voix haute. Si tu le souhaites, autorise le micro et enregistre jusqu’à 12 secondes ; tu peux arrêter plus tôt. Réécoute ta voix avec le lecteur intégré et compare le rythme, les syllabes et les pauses au modèle.
+3. Efface l’enregistrement, réessaie ou passe à une autre expression. Le changement d’expression, la sortie du laboratoire et la mise en arrière-plan effacent l’audio et ferment les pistes du micro.
+
+Aucun abonnement, serveur audio, reconnaissance vocale, service d’IA ou score automatique. L’audio temporaire n’entre ni dans le profil, ni dans les sauvegardes, ni dans la synchronisation. Les exercices oraux sont facultatifs et ne modifient ni XP ni calendrier de révision. Le micro nécessite un navigateur compatible et HTTPS (ou localhost). La synthèse dépend du système : l’étiquette pt-AO ne garantit pas une prononciation validée par un locuteur angolais. Les accents en Angola sont variés.
+
+[Rapport technique et tests de la phase 3.3](AUDIT-PHASE-3-3.md).
+
+### Écoute et conversations (phase 3.4)
+
+Depuis **Parcours → Écoute et conversations**, choisis l’un des cinq niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 20 dialogues avec 60 activités supplémentaires, distinctes des 1 250 expressions du parcours.
+
+- **Compréhension** : écoute trois répliques successives et choisis la réponse à une question en français.
+- **Dictée** : écoute une phrase différente et écris-la. La correction compare le texte attendu en ignorant les différences d’accents, de casse et de ponctuation ; elle ne corrige pas la grammaire libre.
+- **Jeu de rôle** : écoute l’interlocuteur et choisis une réponse adaptée parmi trois propositions en portugais. Découvre la suite du dialogue, puis propose ta propre formulation à voix haute.
+
+Tu peux ralentir, répéter ou arrêter l’écoute et afficher le texte bilingue. Le bilan de la situation indique les activités réussies, passées, assistées par le texte ou sans écoute complète. Une voix déclarée locale pt-AO est privilégiée ; les voix de remplacement pt-PT et pt-BR sont identifiées. Sans voix compatible, utilise le texte. Ce sont des conversations guidées, non des échanges libres évalués ou des enregistrements humains.
+
+Les situations liées aux leçons dont des expressions sont à revoir aujourd’hui passent en priorité ; l’objectif choisi départage les situations. Le bilan propose la leçon liée, le laboratoire de prononciation et, si disponible, la révision du jour. Le module ne modifie ni le calendrier, ni les XP, ni l’historique. Aucun micro ni service externe n’est requis ; le bilan temporaire n’est pas sauvegardé.
+
+[Rapport de tests de la phase 3.4](AUDIT-PHASE-3-4.md).
+
+### Atelier de grammaire (phase 3.5)
+
+Depuis **Parcours → Atelier de grammaire**, choisis l’un des 25 sujets (cinq par niveau, du Pré-A1 au B2). Les explications en français comparent les deux langues ; chaque sujet contient un exemple bilingue et, lorsque pertinent, l’un des neuf tableaux de conjugaison (personnes les plus courantes).
+
+- **Choix** : reconnais la bonne forme grammaticale.
+- **Complétion** : écris la forme attendue. Les majuscules, espaces et formes Unicode équivalentes sont normalisés mais les accents restent significatifs : `tem` et `têm` ne sont pas interchangeables. Seules les formes enregistrées sont acceptées.
+- **Construction** : reconstitue une phrase portugaise à partir de tous les mots, avec annulation et remise à zéro. La correction porte sur l’ordre du modèle, sans prétendre que d’autres ordres sont incorrects.
+
+Les sujets couvrent articles, genre, nombre, questions, négation, conjugaison régulière et irrégulière, prépositions, possessifs, pronoms, comparaison, temps du passé, futur, conditionnel, subjonctif, infinitif personnel, voix passive, discours rapporté et faux amis. Les exemples utilisent notamment le vocabulaire et les contextes angolais ; les registres et variantes sont signalés lorsque pertinents.
+
+Les sujets liés aux leçons contenant des expressions à revoir sont prioritaires. Le bilan temporaire indique les réponses correctes, passées et avec règle consultée pendant l’exercice ; il propose la leçon associée et la révision du jour. Aucune attribution d’XP, écriture du profil ou nouvelle échéance pour ces activités. Tout fonctionne sans IA, réseau ou microphone après la mise en cache.
+
+[Rapport technique et tests de la phase 3.5](AUDIT-PHASE-3-5.md).
+
+### Lecture et écriture (phase 3.6)
+
+Depuis **Parcours → Lecture et écriture**, choisis l’un des cinq niveaux. Chaque niveau propose quatre documents originaux fictifs correspondant aux objectifs vie quotidienne, voyage, études et travail. Les 20 textes progressent d’une courte pancarte ou d'un message à une lettre formelle, un récit ou une analyse (80 activités nouvelles, distinctes des 1 250 expressions du parcours).
+
+1. Lis le document en portugais d’Angola. La traduction française est disponible à la demande ; les réponses soumises après consultation sont identifiées dans le bilan.
+2. Réponds aux deux questions de compréhension et complète une expression du texte. La correction de la complétion conserve les accents, mais normalise la casse, les espaces et Unicode.
+3. Rédige un texte en t’appuyant sur la consigne (message, recette, récit, résumé, courriel, réclamation ou analyse). Le compteur de mots et la fourchette sont indicatifs, sans seuil de réussite.
+4. Compare ta rédaction avec un exemple possible et coche les trois critères de relecture personnelle. Si tu modifies le texte, les critères sont réinitialisés. Le bilan sépare les trois activités corrigées de la rédaction auto-évaluée, sans score de qualité linguistique.
+
+Les documents sont des exemples pédagogiques, pas des annonces, horaires ou nouvelles réels. Les brouillons et bilans sont temporaires, non enregistrés dans le profil ou exportés ; le brouillon est effacé en quittant le texte, en terminant la rédaction ou en rechargeant la page. Évite toute donnée personnelle. Il n’y a ni IA, ni envoi de rédaction, ni correction automatique du texte libre. Les consignes, critères et exemples sont structurés pour permettre une future évaluation pédagogique facultative, à concevoir avec consentement explicite.
+
+Les documents liés aux leçons avec des expressions à revoir sont recommandés en premier ; l’objectif départage les égalités. Le bilan donne accès à la leçon et aux révisions existantes sans ajouter d’XP, de journal ou d’échéance.
+
+[Rapport de tests de la phase 3.6](AUDIT-PHASE-3-6.md).
+
+### Accessibilité et performances (phase 3.7)
+
+Utilise le lien d’évitement au clavier pour rejoindre le contenu. Les boutons de construction de phrases annoncent leur action et conservent le focus après chaque modification. L’historique quotidien est paginé par 30 jours. Le lexique est indexé à sa première recherche. Les préférences de mouvement réduit du système sont respectées.
+
+Ces améliorations ont été vérifiées dans Chromium. Une validation complète avec lecteurs d’écran et appareils physiques reste à réaliser. [Rapport de la phase 3.7](AUDIT-PHASE-3-7.md).
+
+### Mon plan du jour
+
+Sur la page **Parcours**, sélectionne **Activer mes suggestions**. Tu verras jusqu’à trois activités et la raison de chaque choix. Une séance interrompue passe en priorité. Si ton objectif de temps est atteint, tu peux faire une pause ou continuer librement. Les exercices des laboratoires restent facultatifs et ne prolongent pas le compteur des leçons.
+
+Les suggestions sont calculées sur ton appareil, sans IA. Le profil conserve uniquement ton choix d’activation en plus des données habituelles. Pour revenir au parcours classique, ouvre **Comment sont choisies les activités ?** puis sélectionne **Désactiver mes suggestions**. Tes résultats restent disponibles.
+
+### Défi du jour
+
+Depuis **Parcours**, choisis **Continuer le défi** pour reprendre ta séance ou pratiquer. Tu peux aussi choisir une autre leçon ou une révision. Le défi change à minuit sur ton appareil. Selon le jour, réussis trois expressions différentes, travaille cinq expressions différentes, donne quatre bonnes réponses ou termine deux séances. Seules les séances terminées comptent.
+
+Dans **Progrès**, consulte tes étoiles sur les sept derniers jours. Les trois badges récompensent un premier défi, trois jours de pratique et cinq défis sur cette période. Les étoiles ne multiplient pas tes XP. Tu peux faire une pause sans perdre les points des séances passées.
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
-- Les erreurs sont à revoir immédiatement. Les bonnes réponses reviennent après 1, 3, 7, 14 puis 30 jours. Chaque révision propose jusqu’à cinq expressions.
+- Les erreurs reviennent dès aujourd’hui. Le calendrier adaptatif tient compte des difficultés et des pratiques espacées ; les intervalles de référence vont de 1 à 90 jours. Une réussite anticipée ou répétée le même jour ne repousse pas l’échéance. Chaque série propose jusqu’à cinq expressions, en donnant la priorité aux éléments échus non encore revus aujourd’hui.
 - **Progrès** affiche le temps, la précision, les XP et l’historique des jours de pratique. Le temps inclut la découverte des phrases, avec l’onglet visible.
 - Le profil reste dans ce navigateur. Avant de changer d’appareil ou d’effacer tes données, choisis **Avatar → Compte et sauvegarde → Exporter mon profil**. Sur le nouvel appareil, sélectionne **Importer**. Garde ce fichier privé.
 - Les leçons fonctionnent hors ligne après le premier chargement complet. Les voix dépendent de l’appareil. Le micro est facultatif. Tu peux réécouter ta voix localement, sans note automatique de prononciation.
@@ -51,17 +145,25 @@ cd lusoflow
 python3 -m http.server 8000
 ```
 
-Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a raiz da branch `main` no GitHub Pages. O teste de lançamento verifica também a instalação num subdirectório, como `/lusoflow/`. Após a abertura online com o serviço activo, o navegador revalida os recursos em segundo plano, no máximo uma vez por 24 horas por perfil de navegador. Uma nova versão de cache é instalada ao alterar o service worker. O conjunto actualizado fica disponível na abertura seguinte. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
+Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a raiz da branch `main` no GitHub Pages. O teste de lançamento verifica também a instalação num subdirectório, como `/lusoflow/`. O navegador verifica actualizações do service worker durante a navegação. Uma nova versão instala o conjunto completo de recursos antes de activar a cache. Mantém o separador online durante a primeira instalação e reabre a aplicação para usar a versão actualizada. Mantém a lista de recursos em `sw.js` actualizada quando adicionares ou removeres ficheiros.
 
 | Ficheiro | Responsabilidade |
 | --- | --- |
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
+| `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
+| `challenges.js` | Desafios diários e emblemas dos últimos sete dias |
+| `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
+| `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
+| `dialogues.js` | 20 contextos bilingues, escuta, ditado, conversa guiada e recomendações de revisão |
+| `grammar.js` | 25 tópicos contrastivos, tabelas de conjugação, exercícios e recomendações de revisão |
+| `literacy.js` | 20 documentos fictícios bilingues, interpretação, completamento, escrita orientada e critérios de auto-avaliação |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras mantém a frase original. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras aceita a frase original e as variantes registadas que podem ser construídas com as mesmas palavras fornecidas. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
 
 ## Como acrescentar lições
 
@@ -153,6 +255,16 @@ python3 tests/audit.py
 python3 tests/assessment.py
 python3 tests/quality.py
 python3 tests/release.py
+python3 tests/editorial.py
+python3 tests/srs.py
+python3 tests/pronunciation.py
+python3 tests/dialogues.py
+python3 tests/grammar.py
+python3 tests/literacy.py
+python3 tests/consolidation.py
+python3 tests/resilience.py
+python3 tests/challenges.py
+python3 tests/learning.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -165,7 +277,7 @@ O teste do B1 reproduz a actualização de um perfil com 118 lições concluída
 
 ### Capacidade e compatibilidade
 
-A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. Uma alteração intencional a uma tradução exige revisão dessa referência. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
+A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. As alterações editoriais intencionais são documentadas em `tests/editorial_changes.json`; os testes reconstituem o currículo anterior e validam as mesmas impressões digitais de referência, sem renumerar chaves. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
 
 A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 250 lições e 1.250 entradas reais, sem injectar lições sintéticas, valida 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico.
 
@@ -178,11 +290,11 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - O modo normal não cria contas nem envia o perfil a serviços externos. Nome/pseudónimo, preferências, progresso, sessões interrompidas e avaliações são guardados no armazenamento local do navegador.
 - **Profil → Compte et sauvegarde** exporta/importa o ficheiro JSON. A importação valida a estrutura e remove campos extra; o ficheiro não deve exceder 10 MB. Não partilhes a tua cópia com desconhecidos.
 - **Profil → Effacer mes données locales** elimina o perfil após confirmação, sem afectar outros dados do domínio, ficheiros exportados ou eventuais contas online. A eliminação local não é recuperação de conta nem eliminação de dados remotos.
-- O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas ao sair ou ocultar a página. Não existe avaliação automática da pronúncia.
-- Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar ou importar deliberadamente um perfil. Evita edições concorrentes; esta protecção não é um sistema transaccional.
-- A política de segurança de conteúdo limita scripts a recursos da própria origem e código inline, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
+- O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas e o áudio descartado ao mudar de expressão, sair ou ocultar a página. A aplicação não envia nem persiste a voz; o acesso depende das permissões do dispositivo. Não existe avaliação automática da pronúncia.
+- Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
+- A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 5 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 16 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -195,3 +307,24 @@ A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e
 ## Como contribuir
 
 Para sugerir uma correcção, abre uma [issue](https://github.com/secaicandido/lusoflow/issues) com o nome da lição, a frase original, a alternativa proposta e uma situação em que a usarias. São especialmente úteis exemplos de diferentes regiões de Angola. Evita publicar dados pessoais ou cópias do teu perfil.
+
+A [matriz WCAG 2.2 AA](AUDIT-PHASE-3-7.md#avaliação-wcag-22-aa-em-curso) identifica os controlos realizados e os critérios ainda em revisão.
+
+## Etapa 3.8 em revisão
+
+A [auditoria de compatibilidade e acessibilidade](AUDIT-PHASE-3-8.md) inclui a matriz individual WCAG 2.2 A e AA, os resultados e as instruções para executar `python3 tests/platforms.py` nos três motores.
+
+## Etapa 3.9 — candidato 2.7.0
+
+Consulte o [relatório de preparação](AUDIT-PHASE-3-9.md) para os testes, limites de segurança e procedimentos de recuperação.
+
+## Etapa 4.0 — distribuição e recuperação
+
+O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão 2.0.0, a reabertura offline, a importação e o procedimento de reversão. A versão indicada neste ficheiro identifica o código desta revisão. O site pode estar numa revisão anterior.
+
+## Desafios e plano de estudo
+
+- [Etapa 4.1](AUDIT-PHASE-4-1.md) documenta os quatro desafios e os emblemas dos últimos sete dias.
+- [Etapa 4.2](AUDIT-PHASE-4-2.md) explica a ordem das sugestões, a preferência facultativa e os ensaios de actualização.
+
+Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.
