@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 3.2.0 (phase 4.2).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 3.3.0 (phase 4.4).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -115,6 +115,14 @@ Utilise le lien d’évitement au clavier pour rejoindre le contenu. Les boutons
 
 Ces améliorations ont été vérifiées dans Chromium. Une validation complète avec lecteurs d’écran et appareils physiques reste à réaliser. [Rapport de la phase 3.7](AUDIT-PHASE-3-7.md).
 
+### Mieux comprendre une correction
+
+Après une réponse au quiz ou dans **Révision du jour**, ouvre **Mieux comprendre** sous la correction. Tu peux relire le conseil de la leçon, découvrir les autres formulations acceptées lorsqu’il y en a et essayer une courte activité. Par exemple, pour « S’il vous plaît », tu peux dire « Por favor » ou « Se faz favor ». Pour passer directement à la suite, choisis **Continuer**.
+
+Ces conseils viennent du cours. Ils fonctionnent hors ligne après le premier chargement complet, sans compte ni IA. Ils ne changent ni ta note ni tes XP. Le test de départ et les évaluations de fin de niveau ne proposent pas cette aide.
+
+Aucun service d’IA n’est installé. Si une autre installation propose un module facultatif, tu verras son nom et les deux phrases du cours avant de décider. Chaque demande nécessite ton accord. Fermer le panneau interrompt l’attente, mais ne peut pas rappeler des données déjà envoyées.
+
 ### Mon plan du jour
 
 Sur la page **Parcours**, sélectionne **Activer mes suggestions**. Tu verras jusqu’à trois activités et la raison de chaque choix. Une séance interrompue passe en priorité. Si ton objectif de temps est atteint, tu peux faire une pause ou continuer librement. Les exercices des laboratoires restent facultatifs et ne prolongent pas le compteur des leçons.
@@ -152,6 +160,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `tutor.js` | Ajuda após a correcção e interface facultativa para explicações adicionais |
 | `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
 | `challenges.js` | Desafios diários e emblemas dos últimos sete dias |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
@@ -265,6 +274,7 @@ python3 tests/consolidation.py
 python3 tests/resilience.py
 python3 tests/challenges.py
 python3 tests/learning.py
+python3 tests/tutor.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -292,9 +302,9 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - **Profil → Effacer mes données locales** elimina o perfil após confirmação, sem afectar outros dados do domínio, ficheiros exportados ou eventuais contas online. A eliminação local não é recuperação de conta nem eliminação de dados remotos.
 - O microfone só é aberto a pedido do utilizador. A gravação permanece na memória do navegador, é limitada a 12 segundos e as faixas de áudio são encerradas e o áudio descartado ao mudar de expressão, sair ou ocultar a página. A aplicação não envia nem persiste a voz; o acesso depende das permissões do dispositivo. Não existe avaliação automática da pronúncia.
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
-- A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
+- A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 16 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 17 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -322,9 +332,11 @@ Consulte o [relatório de preparação](AUDIT-PHASE-3-9.md) para os testes, limi
 
 O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão 2.0.0, a reabertura offline, a importação e o procedimento de reversão. A versão indicada neste ficheiro identifica o código desta revisão. O site pode estar numa revisão anterior.
 
-## Desafios e plano de estudo
+## Desafios, plano de estudo e ajuda
 
 - [Etapa 4.1](AUDIT-PHASE-4-1.md) documenta os quatro desafios e os emblemas dos últimos sete dias.
 - [Etapa 4.2](AUDIT-PHASE-4-2.md) explica a ordem das sugestões, a preferência facultativa e os ensaios de actualização.
+- [Etapa 4.3](AUDIT-PHASE-4-3.md) descreve a ajuda local, a instalação facultativa de um módulo e os testes de privacidade.
+- [Etapa 4.4](AUDIT-PHASE-4-4.md) regista os testes finais da versão 3.3.0 e explica como verificar a actualização e recuperar a versão anterior.
 
 Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.

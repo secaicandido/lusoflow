@@ -43,6 +43,11 @@ with sync_playwright() as pw:
         activate('main .primary')
         for _ in range(5):
             activate('#answers button.opt')
+            if _ == 0:
+                activate('.tutor-help summary')
+                assert page.locator('.tutor-help h3').is_visible()
+                page.keyboard.press('Shift+Tab')
+                assert ev("document.activeElement.matches('#feedback .primary')")
             activate('#feedback .primary')
         assert ev('p.logs.length===1')
         saved=ev('localStorage.getItem(profileKey)')
@@ -62,6 +67,6 @@ with sync_playwright() as pw:
         page.reload()
         assert ev('localStorage.getItem(profileKey)')==saved
         assert not errors,errors
-        print('PASS keyboard onboarding, lesson, recap, reflow, three labs and persistence',flush=True)
+        print('PASS keyboard onboarding, lesson, tutor help, recap, reflow, three labs and persistence',flush=True)
         browser.close()
 server.shutdown()
