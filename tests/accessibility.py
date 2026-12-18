@@ -71,6 +71,18 @@ with sync_playwright() as pw:
     page.locator('.tutor-result').get_by_text('Un exemple.').wait_for()
     check('optional tutor')
     assert ev('document.documentElement.scrollWidth<=innerWidth')
+    ev("""()=>{
+        applyProfile({...fresh(),ready:true,name:'Test',sound:false})
+        start(32)
+        for(let i=0;i<5;i++){ask();answer(true)}
+        ask()
+    }""")
+    assert page.locator('.new-badges').is_visible()
+    check('recap with new badges')
+    ev("go('home')")
+    page.locator('.unit summary').nth(1).click()
+    check('two open lesson groups')
+    assert ev("document.documentElement.scrollWidth<=innerWidth")
     assert not failures,failures
     browser.close()
 server.shutdown()

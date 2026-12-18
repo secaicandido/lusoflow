@@ -185,6 +185,7 @@ function modal(content) {
 function topbar() {
   $('#storage').hidden = !warning
   $('#storage').textContent = warning
+  header.classList.toggle('course-nav', p.ready && !quiz)
   header.innerHTML =
     '<div class="brand"><img src="icon.svg" alt="">Luso<span>Flow</span></div><nav aria-label="Navigation principale">' +
     (p.ready && !quiz
@@ -298,8 +299,8 @@ function intro() {
     goals,
     choices.map((v) => v + ' minutes par jour'),
   ][step]
-  main.innerHTML = `<div class="intro">${scene}<section><form onsubmit="advance(event)">
- <div class="steps">${Array.from({ length: 5 }, (_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('')}<b>${step + 1} / 5</b></div>
+  main.innerHTML = `<div class="intro">${welcomeScene(step)}<section><form onsubmit="advance(event)">
+ <div class="steps" aria-label="Étape ${step+1} sur 5" role="group">${Array.from({ length: 5 }, (_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('')}<b>${step + 1} / 5</b></div>
  <small>${['Bienvenue', 'Langue', 'Niveau', 'Motivation', 'Rythme'][step]}</small><h1>${titles[step]}</h1><p>${notes[step]}</p>
  ${
    step
@@ -398,11 +399,11 @@ function showHistoryPage(page) {
   $('#history-title').focus()
 }
 const duration = (s) => Math.floor(s / 60) + ' min ' + (s % 60) + ' s'
-function longest() {
+function longest(logs=p.logs) {
   let previous = '',
     best = 0,
     count = 0
-  for (const d of [...new Set(p.logs.map((l) => l.date))].sort()) {
+  for (const d of [...new Set(logs.map((l) => l.date))].sort()) {
     const yesterday = new Date(d + 'T12:00:00')
     yesterday.setDate(yesterday.getDate() - 1)
     count = day(yesterday) === previous ? count + 1 : 1
@@ -426,7 +427,7 @@ function due() {
   return reviewSchedule(p.logs).queue.map(x => corpus[x.k])
 }
 function reviewCard(showAction = true, r=reviewSchedule(p.logs)) {
-  return '<section class="card"><h2>Mes révisions</h2><div class="row wrap">'+
+  return '<section class="card review-summary"><h2 id="review-title">Mes révisions</h2><div class="row wrap">'+
     '<div class="metric"><b>'+r.queue.length+'</b>À revoir</div>'+
     '<div class="metric"><b>'+r.scheduled+'</b>Programmées</div>'+
     '<div class="metric"><b>'+r.stable+'</b>Intervalles ≥ 14 j</div></div>'+
@@ -465,19 +466,7 @@ function go(where) {
     list = orderedLessons(stage),
     l = list.find((x) => !done.has(x.id)),
     t = total(p.logs.filter((x) => x.date === day()))
-  main.innerHTML = `<div class="row spread wrap"><h1>Olá, ${esc(p.name)} !</h1><b>🔥 ${streak()} j · ⭐ ${total(p.logs).xp} XP</b></div>
- ${resumeCards()}
- <div class="hero card">${animal}<small>${stage} · ${l ? 'Prochaine leçon' : 'Niveau terminé'}</small><h2>${l ? l.title : 'Parabéns !'}</h2><p>Objectif du jour · ${Math.floor(t.sec / 60)} / ${p.time} min</p><progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${t.sec}"></progress>${l ? next('Commencer', 'start(' + l.id + ')') : levels[levels.indexOf(stage) + 1] ? next('Passer au niveau ' + levels[levels.indexOf(stage) + 1], "chooseLevel('" + levels[levels.indexOf(stage) + 1] + "')") : next('Voir mes progrès', "go('stats')")}</div>
- ${planCard(schedule)}
- ${challengeCard(groupHistory(p.logs),true)}
- ${reviewCard(true,schedule)}
- ${assessmentCard()}
- ${pronunciationCard()}
- ${dialogueCard()}
- ${grammarCard()}
- ${literacyCard()}
- <div class="row spread wrap" style="margin:26px 0 15px"><h2>Mon parcours</h2><div class="row levels">${levels.map((x) => button(x, "chooseLevel('" + x + "')", stage === x ? 'selected' : '')).join('')}</div></div>
- <div class="grid">${list.map((x, i) => button('<small>' + (done.has(x.id) ? '✓ Acquise' : stage + ' · ' + (i + 1)) + '</small>' + x.title, 'start(' + x.id + ')', done.has(x.id) ? 'good' : '')).join('')}</div><p class="sub">4 bonnes réponses sur 5 pour valider une leçon.</p>`
+  main.innerHTML = dashboard(list, l, done, t, schedule)
   focusPage()
 }
 function book() {
@@ -561,18 +550,11 @@ function stats(last) {
   const groups = groupHistory(p.logs)
   let dates = [...groups.keys()].sort().reverse(),
     today = total(groups.get(day()) || []),
-    all = total(p.logs)
+    all = total(p.logs),
+    badges = achievements(p.logs,all.xp)
   main.innerHTML = `<div class="panel">${
     last
-      ? '<div class="center">' +
-        animal +
-        '<h1>' +
-        (total([last]).ok >= last.answers.length * 0.8
-          ? 'Muito bem !'
-          : 'Continua !') +
-        '</h1><p>Session terminée · ' +
-        (last.id < 0 ? 'Révision' : lessons[last.id].title) +
-        '</p></div><div class="card">' +
+      ? sessionBanner(last,badges) + '<div class="card">' +
         metrics(total([last])) +
         last.answers
           .filter((a) => !a.ok)
@@ -591,14 +573,7 @@ function stats(last) {
   }
  <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p>Objectif de ${p.time} min ${today.sec >= p.time * 60 ? 'atteint !' : '· ' + Math.ceil((p.time * 60 - today.sec) / 60) + ' min restantes'}</p></div>
  <div class="card"><h2>Depuis le début</h2>${metrics(all)}<hr>🔥 ${streak()} j de suite · ${dates.length} j de pratique · ${p.logs.length} sessions
- ${[
-   ['Premier pas', all.n > 0],
-   ['Sans faute', p.logs.some((l) => l.answers.every((a) => a.ok))],
-   ['100 XP', all.xp >= 100],
-   ['7 jours', longest() >= 7],
- ]
-   .filter((b) => b[1])
-   .map((b) => '<div class="good">🏅 ' + b[0] + '</div>')
+ ${badges.map(title=>'<div class="good badge">'+icon('trophy',20)+title+'</div>')
    .join('')}</div>
  ${challengeCard(groups)}
  ${reviewCard(false)}
@@ -679,7 +654,7 @@ function start(id) {
   topbar()
   if (id < 0) return ask()
   main.innerHTML =
-    '<div class="panel">' +
+    '<div class="panel discovery">' +
     button(icon('back') + ' Parcours', "go('home')", 'ghost') +
     '<div class="card"><small>' +
     l.level +
@@ -770,7 +745,7 @@ function ask() {
     body =
       `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label><input id="reply" lang="pt-AO" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
       button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
-  main.innerHTML = `<div class="panel"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
+  main.innerHTML = `<div class="panel practice"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
   if (type === 2 && sound) say(x.pt)
   focusPage()
@@ -823,13 +798,14 @@ function answer(ok, b) {
   document
     .querySelectorAll('#answers button,#answers input')
     .forEach((el) => (el.disabled = true))
-  if (b) b.classList.add('selected')
+  if (b) b.classList.add('selected', ok ? 'right-choice' : 'retry-choice')
   $('#feedback').innerHTML =
     '<div class="' +
     (ok ? 'good' : 'bad') +
-    '"><b>' +
+    '"><div class="reaction">' +
+    kiala(ok?'cheer':'encourage',true) + '<b>' +
     (ok ? 'Boa ! +10 XP' : 'À revoir · La phrase attendue') +
-    '</b><div class="row spread">' +
+    '</b></div><div class="row spread">' +
     '<span lang="pt-AO">'+esc(q.x.pt)+'</span>' +
     audioButton('say(quiz.x.pt)') +
     '</div>' +
