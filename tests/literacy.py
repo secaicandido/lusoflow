@@ -34,6 +34,20 @@ with sync_playwright() as pw:
     assert '5 expression(s) de la leçon à revoir' in page.locator('.literacy-panel .grid button').first.text_content()
     page.locator('.literacy-panel .grid button').first.click()
     assert page.locator('#literacy-translation').is_hidden()
+    # Hovering 1 px above the lower edge used to move the button out
+    # from under the pointer on alternate frames, preventing a click.
+    choice=page.locator('#literacy-choices button').first
+    choice.evaluate("el=>el.scrollIntoView({block:'center'})")
+    rect=choice.bounding_box()
+    page.mouse.move(rect['x']+rect['width']/2,rect['y']+rect['height']-1)
+    assert choice.evaluate("""async (el,y)=>{
+      for(let i=0;i<12;i++){
+        await new Promise(requestAnimationFrame)
+        if(!el.matches(':hover') || Math.abs(el.getBoundingClientRect().top-y)>0.5) return false
+      }
+      return true
+    }""",rect['y'])
+    print('PASS pointer remains on the same answer at the lower edge for 12 frames')
     page.click('#literacy-choices button[onclick="literacyAnswer(0)"]')
     page.click('#literacy-feedback button')
     page.click('#literacy-translate')

@@ -47,7 +47,7 @@ function challengeCard(groups, home=false) {
   ].map(([earned,name])=>'<li class="'+(earned?'earned':'')+'">'+
     (earned?'✓ ':'')+name+'<span class="sr-only">'+(earned?' · obtenu':' · à découvrir')+'</span></li>').join('')
   return '<section class="card challenge" data-today="'+current.date+'" aria-label="Défi du jour">'+
-    '<div class="row wrap spread"><small>Défi du jour</small><b class="daily-score">'+
+    '<div class="row wrap spread"><small class="trophy">'+icon('trophy',20)+' Défi du jour</small><b class="daily-score">'+
     (complete?'★ Défi réussi':Math.min(count,theme.goal)+' / '+theme.goal)+'</b></div>'+
     '<h2 id="daily-title">'+theme.title+'</h2><p>'+theme.goal+' '+theme.label+
     ' dans les leçons ou les révisions.</p>'+

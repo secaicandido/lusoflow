@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 3.3.0 (phase 4.4).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 3.4.0 en révision (phases 4.5 et 4.6).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -56,7 +56,7 @@ Ce calendrier est une aide pratique, non une mesure scientifique de mémorisatio
 
 ### Laboratoire de prononciation (phase 3.3)
 
-Depuis **Parcours → Laboratoire de prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 250 entrées du Pré-A1 au B2 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
+Depuis **Parcours → Ateliers → Prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 250 entrées du Pré-A1 au B2 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
 
 1. Écoute le modèle à vitesse normale ou lente. L’application privilégie une voix **locale pt-AO**. À défaut, elle indique explicitement si la voix locale est pt-PT ou pt-BR (accent de remplacement). Sans voix compatible, le texte reste disponible.
 2. Répète à voix haute. Si tu le souhaites, autorise le micro et enregistre jusqu’à 12 secondes ; tu peux arrêter plus tôt. Réécoute ta voix avec le lecteur intégré et compare le rythme, les syllabes et les pauses au modèle.
@@ -68,7 +68,7 @@ Aucun abonnement, serveur audio, reconnaissance vocale, service d’IA ou score 
 
 ### Écoute et conversations (phase 3.4)
 
-Depuis **Parcours → Écoute et conversations**, choisis l’un des cinq niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 20 dialogues avec 60 activités supplémentaires, distinctes des 1 250 expressions du parcours.
+Depuis **Parcours → Ateliers → Conversations**, choisis l’un des cinq niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 20 dialogues avec 60 activités supplémentaires, distinctes des 1 250 expressions du parcours.
 
 - **Compréhension** : écoute trois répliques successives et choisis la réponse à une question en français.
 - **Dictée** : écoute une phrase différente et écris-la. La correction compare le texte attendu en ignorant les différences d’accents, de casse et de ponctuation ; elle ne corrige pas la grammaire libre.
@@ -82,7 +82,7 @@ Les situations liées aux leçons dont des expressions sont à revoir aujourd’
 
 ### Atelier de grammaire (phase 3.5)
 
-Depuis **Parcours → Atelier de grammaire**, choisis l’un des 25 sujets (cinq par niveau, du Pré-A1 au B2). Les explications en français comparent les deux langues ; chaque sujet contient un exemple bilingue et, lorsque pertinent, l’un des neuf tableaux de conjugaison (personnes les plus courantes).
+Depuis **Parcours → Ateliers → Grammaire**, choisis l’un des 25 sujets (cinq par niveau, du Pré-A1 au B2). Les explications en français comparent les deux langues ; chaque sujet contient un exemple bilingue et, lorsque pertinent, l’un des neuf tableaux de conjugaison (personnes les plus courantes).
 
 - **Choix** : reconnais la bonne forme grammaticale.
 - **Complétion** : écris la forme attendue. Les majuscules, espaces et formes Unicode équivalentes sont normalisés mais les accents restent significatifs : `tem` et `têm` ne sont pas interchangeables. Seules les formes enregistrées sont acceptées.
@@ -96,7 +96,7 @@ Les sujets liés aux leçons contenant des expressions à revoir sont prioritair
 
 ### Lecture et écriture (phase 3.6)
 
-Depuis **Parcours → Lecture et écriture**, choisis l’un des cinq niveaux. Chaque niveau propose quatre documents originaux fictifs correspondant aux objectifs vie quotidienne, voyage, études et travail. Les 20 textes progressent d’une courte pancarte ou d'un message à une lettre formelle, un récit ou une analyse (80 activités nouvelles, distinctes des 1 250 expressions du parcours).
+Depuis **Parcours → Ateliers → Lecture et écriture**, choisis l’un des cinq niveaux. Chaque niveau propose quatre documents originaux fictifs correspondant aux objectifs vie quotidienne, voyage, études et travail. Les 20 textes progressent d’une courte pancarte ou d'un message à une lettre formelle, un récit ou une analyse (80 activités nouvelles, distinctes des 1 250 expressions du parcours).
 
 1. Lis le document en portugais d’Angola. La traduction française est disponible à la demande ; les réponses soumises après consultation sont identifiées dans le bilan.
 2. Réponds aux deux questions de compréhension et complète une expression du texte. La correction de la complétion conserve les accents, mais normalise la casse, les espaces et Unicode.
@@ -122,6 +122,22 @@ Après une réponse au quiz ou dans **Révision du jour**, ouvre **Mieux compren
 Ces conseils viennent du cours. Ils fonctionnent hors ligne après le premier chargement complet, sans compte ni IA. Ils ne changent ni ta note ni tes XP. Le test de départ et les évaluations de fin de niveau ne proposent pas cette aide.
 
 Aucun service d’IA n’est installé. Si une autre installation propose un module facultatif, tu verras son nom et les deux phrases du cours avant de décider. Chaque demande nécessite ton accord. Fermer le panneau interrompt l’attente, mais ne peut pas rappeler des données déjà envoyées.
+
+### Retrouver ta prochaine leçon
+
+Dans **Parcours**, la carte de Kiala indique ta prochaine leçon et le temps déjà consacré à ton objectif du jour. Choisis **Commencer** ou **Reprendre**. Pour explorer un autre sujet, ouvre un groupe de cinq leçons sous **Mon parcours**. La mention **Acquise** indique que tu as obtenu au moins quatre bonnes réponses sur cinq.
+
+Les groupes contenant la prochaine leçon ou une séance en cours s’ouvrent automatiquement. À partir du deuxième groupe, le bouton **Aller à la leçon…** te conduit directement à la prochaine étape. Au clavier, utilise **Entrée** pour ouvrir un groupe, puis **Tab** pour atteindre ses leçons.
+
+Sur un petit écran, **Défi**, **Ateliers**, **Révisions** et **Mon plan** te permettent de passer directement à chaque rubrique. Utilise **Retour aux leçons** pour revenir à ton parcours.
+
+Kiala réagit à tes réponses. Le bilan met en avant les badges que tu viens de gagner. Retrouve tous tes badges dans **Progrès**. Pour désactiver les animations, active la réduction des mouvements sur ton appareil. Les corrections et le bilan restent lisibles.
+
+### Étudier sur un petit écran
+
+Pour changer ton temps de pratique, touche ton avatar et choisis **Objectif quotidien**. Le plan et le compteur sont mis à jour. Tu peux fermer le profil et poursuivre ton exercice ou retrouver le bilan de ta séance. Dans **Lecture et écriture**, ton texte reste disponible pendant ce réglage. Il est effacé si tu quittes le texte ou recharges la page.
+
+Si la correction est longue, le curseur du clavier se place au début de la réponse pour te laisser la lire. Utilise **Tab** pour atteindre **Écouter**, puis **Continuer** ou **Voir mon bilan**. En mode paysage, le bouton peut apparaître à côté de la correction.
 
 ### Mon plan du jour
 
@@ -160,6 +176,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `journey.js` | Percurso por grupos de cinco lições, atalhos, retomas e emblemas do balanço |
 | `tutor.js` | Ajuda após a correcção e interface facultativa para explicações adicionais |
 | `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
 | `challenges.js` | Desafios diários e emblemas dos últimos sete dias |
@@ -275,7 +292,11 @@ python3 tests/resilience.py
 python3 tests/challenges.py
 python3 tests/learning.py
 python3 tests/tutor.py
+python3 tests/journey.py chromium
+python3 tests/mobile.py chromium
 ```
+
+Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py` e `python3 tests/mobile.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
@@ -304,7 +325,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 17 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 19 guarda os 20 recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -332,11 +353,13 @@ Consulte o [relatório de preparação](AUDIT-PHASE-3-9.md) para os testes, limi
 
 O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão 2.0.0, a reabertura offline, a importação e o procedimento de reversão. A versão indicada neste ficheiro identifica o código desta revisão. O site pode estar numa revisão anterior.
 
-## Desafios, plano de estudo e ajuda
+## Desafios, plano de estudo, ajuda e percurso
 
 - [Etapa 4.1](AUDIT-PHASE-4-1.md) documenta os quatro desafios e os emblemas dos últimos sete dias.
 - [Etapa 4.2](AUDIT-PHASE-4-2.md) explica a ordem das sugestões, a preferência facultativa e os ensaios de actualização.
 - [Etapa 4.3](AUDIT-PHASE-4-3.md) descreve a ajuda local, a instalação facultativa de um módulo e os testes de privacidade.
 - [Etapa 4.4](AUDIT-PHASE-4-4.md) regista os testes finais da versão 3.3.0 e explica como verificar a actualização e recuperar a versão anterior.
+- [Etapa 4.5](AUDIT-PHASE-4-5.md) descreve o percurso interactivo, a retoma sem rede e os testes do novo painel.
+- [Etapa 4.6](AUDIT-PHASE-4-6.md) documenta a validação em ecrãs pequenos, os ajustes de acessibilidade e a preparação da publicação da versão 3.4.0.
 
 Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.
