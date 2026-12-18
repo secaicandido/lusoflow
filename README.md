@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 3.4.0 en révision (phase 4.5).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 3.4.0 en révision (phases 4.5 et 4.6).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -132,6 +132,12 @@ Les groupes contenant la prochaine leçon ou une séance en cours s’ouvrent au
 Sur un petit écran, **Défi**, **Ateliers**, **Révisions** et **Mon plan** te permettent de passer directement à chaque rubrique. Utilise **Retour aux leçons** pour revenir à ton parcours.
 
 Kiala réagit à tes réponses. Le bilan met en avant les badges que tu viens de gagner. Retrouve tous tes badges dans **Progrès**. Pour désactiver les animations, active la réduction des mouvements sur ton appareil. Les corrections et le bilan restent lisibles.
+
+### Étudier sur un petit écran
+
+Pour changer ton temps de pratique, touche ton avatar et choisis **Objectif quotidien**. Le plan et le compteur sont mis à jour. Tu peux fermer le profil et poursuivre ton exercice ou retrouver le bilan de ta séance. Dans **Lecture et écriture**, ton texte reste disponible pendant ce réglage. Il est effacé si tu quittes le texte ou recharges la page.
+
+Si la correction est longue, le curseur du clavier se place au début de la réponse pour te laisser la lire. Utilise **Tab** pour atteindre **Écouter**, puis **Continuer** ou **Voir mon bilan**. En mode paysage, le bouton peut apparaître à côté de la correction.
 
 ### Mon plan du jour
 
@@ -287,9 +293,10 @@ python3 tests/challenges.py
 python3 tests/learning.py
 python3 tests/tutor.py
 python3 tests/journey.py chromium
+python3 tests/mobile.py chromium
 ```
 
-Para repetir o teste do percurso nos três motores, instala também o Firefox e o WebKit com `python3 -m playwright install firefox webkit` e executa `python3 tests/journey.py`. A [auditoria da etapa 4.5](AUDIT-PHASE-4-5.md) explica como testar a migração de uma versão anterior.
+Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py` e `python3 tests/mobile.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
@@ -318,7 +325,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 18 guarda os 20 recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 19 guarda os 20 recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -353,5 +360,6 @@ O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão
 - [Etapa 4.3](AUDIT-PHASE-4-3.md) descreve a ajuda local, a instalação facultativa de um módulo e os testes de privacidade.
 - [Etapa 4.4](AUDIT-PHASE-4-4.md) regista os testes finais da versão 3.3.0 e explica como verificar a actualização e recuperar a versão anterior.
 - [Etapa 4.5](AUDIT-PHASE-4-5.md) descreve o percurso interactivo, a retoma sem rede e os testes do novo painel.
+- [Etapa 4.6](AUDIT-PHASE-4-6.md) documenta a validação em ecrãs pequenos, os ajustes de acessibilidade e a preparação da publicação da versão 3.4.0.
 
 Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.

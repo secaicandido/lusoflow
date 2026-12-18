@@ -1,10 +1,12 @@
 # LusoFlow — notas de versão
 
-## 3.4.0 — etapa 4.5 · em revisão
+## 3.4.0 — etapas 4.5 e 4.6 · em revisão
 
 - A Kiala acompanha as cinco etapas de inscrição, reage às respostas e destaca os novos emblemas no balanço. As animações respeitam a preferência de redução de movimento do dispositivo.
 - O percurso agrupa as lições de cinco em cinco, indica o que já foi concluído e dá acesso directo à próxima lição. Em ecrãs pequenos, há atalhos para o desafio, os quatro laboratórios, as revisões e o plano do dia.
-- A cache v18 inclui 20 recursos locais. O perfil, a atribuição de XP e o calendário de revisão mantêm o formato anterior. [Testes e limites da revisão](AUDIT-PHASE-4-5.md).
+- Ao voltar na inscrição ou fechar o teste de nível, o foco regressa à etapa certa. Os laboratórios mostram o título ao abrir a actividade. As respostas ficam imóveis durante a animação de entrada e as correcções adaptam-se à altura disponível.
+- Ajustar o tempo diário mantém a actividade, a redacção temporária e o balanço no ecrã correspondente. O plano e o contador reflectem a nova meta.
+- A cache v19 inclui 20 recursos locais. A chave do perfil, a atribuição de XP e o calendário de revisão mantêm-se. [Percurso interactivo](AUDIT-PHASE-4-5.md) e [validação da candidata](AUDIT-PHASE-4-6.md).
 
 ## 3.3.0 — etapas 4.3 e 4.4 · 17 de Dezembro de 2026
 

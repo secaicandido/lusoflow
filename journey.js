@@ -12,8 +12,8 @@ function courseHero(list, lesson, today) {
     <div class="hero-copy">
       <small><span>${stage}</span> ${status}</small>
       <h2>${lesson ? esc(lesson.title) : 'Parabéns !'}</h2>
-      <p>${icon('clock',17)} Objectif du jour <b>${Math.floor(today.sec/60)} / ${p.time} min</b></p>
-      <progress aria-label="Objectif quotidien" max="${p.time*60}" value="${today.sec}"></progress>
+      <p>${icon('clock',17)} Objectif du jour <b id="daily-summary">${Math.floor(today.sec/60)} / ${p.time} min</b></p>
+      <progress id="daily-progress" aria-label="Objectif quotidien" max="${p.time*60}" value="${today.sec}"></progress>
       ${action}
     </div>
   </div>`

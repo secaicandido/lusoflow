@@ -78,11 +78,20 @@ window.addEventListener('storage', e => {
   warning = 'Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
   $('#storage').hidden = false; $('#storage').textContent = warning
 })
-function toggleSound() {
+function soundLabel() {
+  return 'Sons · ' + (sound ? 'activés' : 'désactivés')
+}
+function toggleSound(control) {
   sound = !sound
   if (p.ready) save()
-  topbar()
-  header.querySelector('[aria-label="Effets sonores"]')?.focus()
+  if (control) {
+    control.textContent = soundLabel()
+    control.setAttribute('aria-pressed', sound)
+    control.focus()
+  } else {
+    topbar()
+    header.querySelector('[aria-label="Effets sonores"]')?.focus()
+  }
   chime(true)
 }
 function chooseLevel(level) {
@@ -90,11 +99,25 @@ function chooseLevel(level) {
   save()
   go('home')
 }
-function setChoice(key, value) {
+function setChoice(key, value, choice) {
   if (value === 'unknown') return assess()
+  // Preserve the current controls, scroll position and Kiala animation.
   p[key] = value
+  const previous = $('.intro .stack .selected')
+  if (previous !== choice) {
+    previous?.classList.remove('selected')
+    previous?.setAttribute('aria-pressed', 'false')
+    previous?.querySelector('svg')?.remove()
+    choice.classList.add('selected')
+    choice.setAttribute('aria-pressed', 'true')
+    choice.insertAdjacentHTML('beforeend', icon('check'))
+  }
+  choice.focus()
+}
+function previousStep() {
+  step--
   intro()
-  document.querySelector('.stack .selected')?.focus({ preventScroll: true })
+  focusPage()
 }
 function editProfile() {
   editing = structuredClone(p)
@@ -102,6 +125,7 @@ function editProfile() {
   p.ready = false
   step = 0
   intro()
+  focusPage()
 }
 function cancelEdit() {
   p = editing
@@ -128,6 +152,7 @@ function say(pt) {
   const fallback = () => {
     if (screen !== main.firstElementChild || quiz !== source || quiz?.x !== question) return
     if (question?.pt === pt && $('#heard')) {
+      $('#heard').lang = 'pt-AO'
       $('#heard').textContent = pt
       return
     }
@@ -150,7 +175,14 @@ function say(pt) {
 function focusPage(scope = main) {
   const heading = scope.querySelector('h1, h2') || scope
   heading.tabIndex = -1
+  if (scope === main && !dialog.open) window.scrollTo(0, 0)
+  if (scope === dialog) dialog.scrollTop = 0
   heading.focus({ preventScroll: true })
+  // A short landscape viewport may not reach a title below the artwork.
+  const rect = heading.getBoundingClientRect()
+  if (rect.bottom > innerHeight - 12 || rect.top < 0) {
+    heading.scrollIntoView({ block: 'start' })
+  }
 }
 function chime(ok) {
   if (!sound || !window.AudioContext) return
@@ -172,7 +204,18 @@ function chime(ok) {
     o.stop(t + 0.27)
   })
 }
-function modal(content) {
+// Re-rendering the header or the placement step can remove the native
+// return target. Resolve it at close time, unless navigation took focus.
+let dialogReturn = null
+dialog.addEventListener('close', () => {
+  if (dialog.open) return
+  const target = dialogReturn && $(dialogReturn)
+  dialogReturn = null
+  const active = document.activeElement
+  if (target && (active === document.body || dialog.contains(active))) target.focus()
+})
+function modal(content, returnSelector) {
+  if (!dialog.open || returnSelector) dialogReturn = returnSelector || null
   dialog.innerHTML =
     '<div class="row spread"><b>LusoFlow</b>' +
     button('Fermer ' + icon('close', 16), 'dialog.close()', 'ghost') +
@@ -253,8 +296,10 @@ function pick(i) {
   $('.choices').outerHTML = avatarList()
   $('.choices .chosen')?.focus()
   chime(true)
-  if (p.ready) save()
-  topbar()
+  if (p.ready) {
+    save()
+    $('header .profile').innerHTML = face(i)
+  }
 }
 function intro() {
   tutorHelp?.clear()
@@ -313,7 +358,7 @@ function intro() {
                key +
                "'," +
                (typeof v == 'string' ? "'" + v + "'" : v) +
-               ')',
+               ',this)',
              'opt spread ' + (p[key] === v ? 'selected' : ''),
            ).replace('<button', '<button aria-pressed="'+(p[key] === v)+'"'),
          )
@@ -325,7 +370,7 @@ function intro() {
        avatarList()
  }
  
- <div class="row">${step ? button(icon('back'), 'step--;intro()').replace('<button', '<button aria-label="Retour"') : ''}<button class="primary">${step === 4 ? 'Commencer' : 'Continuer'} ${icon('next')}</button></div>
+ <div class="row">${step ? button(icon('back'), 'previousStep()').replace('<button', '<button aria-label="Retour"') : ''}<button class="primary">${step === 4 ? 'Commencer' : 'Continuer'} ${icon('next')}</button></div>
  ${!step ? '<div class="row sub">' + icon('lock', 15) + ' Gratuit et sans compte obligatoire</div>' : ''}</form></section></div>`
 }
 function advance(e) {
@@ -349,7 +394,6 @@ function advance(e) {
   }
   chime(true)
   focusPage()
-  scrollTo(0, 0)
 }
 function day(date = new Date()) {
   return [
@@ -451,7 +495,6 @@ function go(where) {
   quiz = null
   route = where
   topbar()
-  scrollTo(0, 0)
   if (where === 'stats') { stats(); return focusPage() }
   if (where === 'book') { book(); return focusPage() }
   if (where === 'literacy') { literacyHome(); return focusPage() }
@@ -546,6 +589,10 @@ function showPage(page, moveFocus = true) {
 function metrics(t) {
   return `<div class="row"><div class="metric"><b>${t.ok}/${t.n}</b>Réussites</div><div class="metric"><b>${t.rate}</b>Précision</div><div class="metric"><b>${t.xp}</b>XP</div></div><div class="sub">${duration(t.sec)} · ${t.words} expression${t.words === 1 ? ' réussie' : 's réussies'}</div>`
 }
+function dailyGoalText(seconds) {
+  const remaining = Math.ceil((p.time * 60 - seconds) / 60)
+  return `Objectif de ${p.time} min ${remaining <= 0 ? 'atteint !' : '· ' + remaining + ' min restantes'}`
+}
 function stats(last) {
   const groups = groupHistory(p.logs)
   let dates = [...groups.keys()].sort().reverse(),
@@ -571,7 +618,7 @@ function stats(last) {
         next('Retour au parcours', "go(\'home\')")
       : '<h1>Mes progrès</h1>'
   }
- <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p>Objectif de ${p.time} min ${today.sec >= p.time * 60 ? 'atteint !' : '· ' + Math.ceil((p.time * 60 - today.sec) / 60) + ' min restantes'}</p></div>
+ <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress id="daily-progress" aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p id="daily-summary">${dailyGoalText(today.sec)}</p></div>
  <div class="card"><h2>Depuis le début</h2>${metrics(all)}<hr>🔥 ${streak()} j de suite · ${dates.length} j de pratique · ${p.logs.length} sessions
  ${badges.map(title=>'<div class="good badge">'+icon('trophy',20)+title+'</div>')
    .join('')}</div>
@@ -684,7 +731,6 @@ function start(id) {
     next('Passer au quiz', 'ask()') +
     '</div>'
   focusPage()
-  scrollTo(0, 0)
 }
 function ask() {
   tutorHelp?.clear()
@@ -749,7 +795,6 @@ function ask() {
   if (type === 3) tokens()
   if (type === 2 && sound) say(x.pt)
   focusPage()
-  scrollTo(0, 0)
 }
 function tokens(focusIndex, removed = false) {
   let q = quiz
@@ -818,8 +863,21 @@ function answer(ok, b) {
       'ask()',
     )
   tutorHelp?.mount($('#feedback'), q.x.key, ok)
-  $('#feedback').scrollIntoView({ block: 'nearest' })
-  $('#feedback .primary').focus({preventScroll:true})
+  const feedback = $('#feedback')
+  const proceed = feedback.querySelector('.primary')
+  // Keep the correction and action together when possible. If the text
+  // alone fills the window, begin reading at the result, not below it.
+  const top = feedback.getBoundingClientRect().top
+  if (proceed.getBoundingClientRect().bottom - top > innerHeight - 16) {
+    const result = feedback.querySelector('.reaction b')
+    result.tabIndex = -1
+    result.focus({preventScroll:true})
+    feedback.scrollIntoView({block:'start'})
+  } else {
+    feedback.scrollIntoView({block:'nearest'})
+    proceed.focus({preventScroll:true})
+    proceed.scrollIntoView({block:'nearest'})
+  }
 }
 window.addEventListener('pagehide', () => { literacyLeave(); dialogueStop(); stopRecording(); window.speechSynthesis?.cancel() })
 window.addEventListener('pageshow', e => { if (e.persisted && route === 'literacy') literacyHome() })
@@ -851,7 +909,24 @@ function finish() {
   topbar()
   stats(log)
   focusPage()
-  scrollTo(0, 0)
+}
+function changeDailyGoal(minutes) {
+  p.time = minutes
+  save()
+  // Leave open units, recaps and unsaved answers in place.
+  const progress = $('#daily-progress')
+  if (!progress) return
+  const seconds = total(p.logs.filter(log => log.date === day())).sec
+  progress.max = minutes * 60
+  progress.value = seconds
+  $('#daily-summary').textContent = route === 'stats'
+    ? dailyGoalText(seconds) : `${Math.floor(seconds / 60)} / ${minutes} min`
+  const plan = $('#study-plan')
+  if (plan && p.studyPlan) {
+    const expanded = plan.querySelector('details')?.open
+    plan.outerHTML = planCard()
+    if (expanded) $('#study-plan details').open = true
+  }
 }
 function profile() {
   dialogueStop()
@@ -862,7 +937,7 @@ function profile() {
       esc(p.name) +
       '</h2>' +
       avatarList() +
-      '<label>Objectif quotidien<select onchange="p.time=+this.value;save();go(route)">' +
+      '<label>Objectif quotidien<select onchange="changeDailyGoal(+this.value)">' +
       [5, 10, 15, 20, 30]
         .map(
           (t) =>
@@ -877,14 +952,13 @@ function profile() {
         .join('') +
       '</select></label>' +
       button('Modifier mon parcours', 'editProfile()', 'opt') +
-      button(
-        'Sons · ' + (sound ? 'activés' : 'désactivés'),
-        'toggleSound();profile()',
-        'opt',
+      button(soundLabel(), 'toggleSound(this)', 'opt').replace(
+        '<button', '<button aria-pressed="' + sound + '"',
       ) +
       button('Compte et sauvegarde', 'account()', 'opt') +
       button('Effacer mes données locales', 'eraseLocalProfile()', 'opt') +
       '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>',
+    'header .profile',
   )
 }
 p.ready ? go('home') : intro()
@@ -960,7 +1034,7 @@ function assess(choice) {
       intro()
       return modal('<h2>Point de départ conseillé · ' + p.level +
         '</h2><p>' + asked + ' questions. Ce test indicatif ne certifie pas ton niveau. Tu peux modifier la sélection.</p>' +
-        button('Compris', 'dialog.close()', 'primary'))
+        button('Compris', 'dialog.close()', 'primary'), '.intro .stack .selected')
     }
   }
   current = attempts === 2 ? tieBreakers[band] : placement[band * 2 + attempts]
@@ -968,7 +1042,7 @@ function assess(choice) {
   const [question, answers] = current
   modal('<small>Test adaptatif · Question ' + asked + '</small><h2>' + question + '</h2>' +
     answers.map((v,j) => button(v, 'assess(' + j + ')', 'opt')).join('') +
-    button('Je ne sais pas', 'assess(-1)', 'ghost'))
+    button('Je ne sais pas', 'assess(-1)', 'ghost'), '.intro .stack button:last-child')
 }
 // Audio is ephemeral; invalidate pending permission and onstop callbacks on exit.
 function clearRecordingAudio() {
