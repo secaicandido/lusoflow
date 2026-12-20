@@ -93,7 +93,7 @@ let assessmentView=null
 function assessmentQuestion() {
   const d=p.assessmentDraft
   if (!d) return go('assessment')
-  window.speechSynthesis?.cancel()
+  stopPortuguese()
   const n=d.answers.length, q=d.plan[n], x=corpus[q.k]
   route='assessment'; quiz=null; topbar()
   const v=assessmentView={uid:d.uid,n,mode:q.mode,assisted:d.revealed===true,order:[],words:[]}
@@ -122,15 +122,12 @@ function currentAssessment(n) {
 function assessmentAudio() {
   const v=assessmentView
   if(!v || !currentAssessment(v.n) || v.mode!==2) return
-  if(!window.speechSynthesis || !window.SpeechSynthesisUtterance) return assessmentReveal()
-  const x=corpus[p.assessmentDraft.plan[v.n].k], utter=new SpeechSynthesisUtterance(x.pt)
-  try {
-    utter.voice=localPortugueseVoice()
-    if (!utter.voice) return assessmentReveal()
-    utter.lang=utter.voice.lang; utter.rate=.86
-    utter.onerror=e=>{if(!['canceled','interrupted'].includes(e.error) && assessmentView===v && currentAssessment(v.n)) assessmentReveal()}
-    speechSynthesis.cancel(); speechSynthesis.speak(utter)
-  } catch { assessmentReveal() }
+  playPortuguese(corpus[p.assessmentDraft.plan[v.n].k], {
+    button: $('.big .round'),
+    failed() {
+      if (assessmentView === v && currentAssessment(v.n)) assessmentReveal()
+    },
+  })
 }
 function assessmentReveal() {
   const v=assessmentView
@@ -186,7 +183,7 @@ function assessmentAnswer(ok,n) {
 function assessmentResult(uid) {
   const a=(p.assessments||[]).find(x=>x.uid===uid)
   if(!a) return go('assessment')
-  window.speechSynthesis?.cancel()
+  stopPortuguese()
   route='assessment'; topbar()
   const s=assessmentSummary(a), wrong=a.plan.filter((_,i)=>!a.answers[i].ok), assisted=s.skills[2].assisted
   const bar=x=>'<div class="eval-meter"><div class="row spread"><b>'+esc(x.name)+'</b><span>'+x.ok+'/'+x.n+'</span></div><progress aria-label="'+esc(x.name)+'" max="'+x.n+'" value="'+x.ok+'"></progress></div>'

@@ -116,7 +116,7 @@ function eraseLocalProfile() {
   try { localStorage.removeItem(profileKey); localStorage.removeItem('luso-refresh') }
   catch { return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>') }
   stopRecording()
-  window.speechSynthesis?.cancel()
+  stopPortuguese()
   unreadableProfile=false; storageConflict=false; p=fresh(); editing=null; step=0; sound=true; stage=p.level; quiz=null; route='home'; warning=''
   dialog.close(); intro(); focusPage()
 }

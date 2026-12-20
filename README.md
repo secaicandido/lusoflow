@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **[Version 3.4.0](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.0) · 20 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **[Version publiée 3.4.0](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.0) · 20 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -54,15 +54,23 @@ Dans **Mes révisions**, tu vois les expressions à revoir, celles programmées 
 
 Ce calendrier est une aide pratique, non une mesure scientifique de mémorisation ou de maîtrise linguistique. [Rapport technique et tests](AUDIT-PHASE-3-2.md).
 
+### Écouter sans installer de voix (correctif 3.4.1)
+
+Appuie sur **Écouter** dans une leçon, un quiz, une révision, le lexique ou une évaluation. LusoFlow privilégie la voix locale de l’Angola (pt-AO), puis celles du Portugal (pt-PT), du Brésil (pt-BR) et enfin une voix portugaise sans région (pt). Si le navigateur bloque la lecture automatique, utilise le lecteur qui apparaît sous la phrase.
+
+Si aucune voix locale ne fonctionne, **la voix de secours est une synthèse du Portugal**. Son accent diffère des accents angolais. À la première écoute, LusoFlow télécharge depuis le site un groupe de 25 extraits (143 à 378 ko). Le navigateur peut le conserver pour les prochaines écoutes hors ligne. Si tu n’as ni réseau ni copie locale, le texte reste accessible et tu peux poursuivre l’activité. En évaluation, afficher la transcription compte comme une aide.
+
+Le site héberge uniquement les extraits du cours. La lecture de secours ne transmet ni ton nom, ni tes réponses, ni ta voix à un service de synthèse.
+
 ### Laboratoire de prononciation (phase 3.3)
 
 Depuis **Parcours → Ateliers → Prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 250 entrées du Pré-A1 au B2 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
 
-1. Écoute le modèle à vitesse normale ou lente. L’application privilégie une voix **locale pt-AO**. À défaut, elle indique explicitement si la voix locale est pt-PT ou pt-BR (accent de remplacement). Sans voix compatible, le texte reste disponible.
+1. Écoute le modèle à vitesse normale ou lente. Le laboratoire indique la voix utilisée et signale les accents de remplacement.
 2. Répète à voix haute. Si tu le souhaites, autorise le micro et enregistre jusqu’à 12 secondes ; tu peux arrêter plus tôt. Réécoute ta voix avec le lecteur intégré et compare le rythme, les syllabes et les pauses au modèle.
 3. Efface l’enregistrement, réessaie ou passe à une autre expression. Le changement d’expression, la sortie du laboratoire et la mise en arrière-plan effacent l’audio et ferment les pistes du micro.
 
-Aucun abonnement, serveur audio, reconnaissance vocale, service d’IA ou score automatique. L’audio temporaire n’entre ni dans le profil, ni dans les sauvegardes, ni dans la synchronisation. Les exercices oraux sont facultatifs et ne modifient ni XP ni calendrier de révision. Le micro nécessite un navigateur compatible et HTTPS (ou localhost). La synthèse dépend du système : l’étiquette pt-AO ne garantit pas une prononciation validée par un locuteur angolais. Les accents en Angola sont variés.
+Aucun abonnement, service de synthèse à distance, reconnaissance vocale ou score automatique. L’audio temporaire n’entre ni dans le profil, ni dans les sauvegardes, ni dans la synchronisation. Les exercices oraux sont facultatifs et ne modifient ni XP ni calendrier de révision. Le micro nécessite un navigateur compatible et HTTPS (ou localhost). La synthèse dépend du système : l’étiquette pt-AO ne garantit pas une prononciation validée par un locuteur angolais. Les accents en Angola sont variés.
 
 [Rapport technique et tests de la phase 3.3](AUDIT-PHASE-3-3.md).
 
@@ -74,7 +82,7 @@ Depuis **Parcours → Ateliers → Conversations**, choisis l’un des cinq nive
 - **Dictée** : écoute une phrase différente et écris-la. La correction compare le texte attendu en ignorant les différences d’accents, de casse et de ponctuation ; elle ne corrige pas la grammaire libre.
 - **Jeu de rôle** : écoute l’interlocuteur et choisis une réponse adaptée parmi trois propositions en portugais. Découvre la suite du dialogue, puis propose ta propre formulation à voix haute.
 
-Tu peux ralentir, répéter ou arrêter l’écoute et afficher le texte bilingue. Le bilan de la situation indique les activités réussies, passées, assistées par le texte ou sans écoute complète. Une voix déclarée locale pt-AO est privilégiée ; les voix de remplacement pt-PT et pt-BR sont identifiées. Sans voix compatible, utilise le texte. Ce sont des conversations guidées, non des échanges libres évalués ou des enregistrements humains.
+Tu peux ralentir, répéter ou arrêter l’écoute et afficher le texte bilingue. Le bilan de la situation indique les activités réussies, passées, assistées par le texte ou sans écoute complète. Les dialogues utilisent les mêmes voix locales et la même solution de secours que les leçons. Ce sont des conversations guidées, non des échanges libres évalués ou des enregistrements humains.
 
 Les situations liées aux leçons dont des expressions sont à revoir aujourd’hui passent en priorité ; l’objectif choisi départage les situations. Le bilan propose la leçon liée, le laboratoire de prononciation et, si disponible, la révision du jour. Le module ne modifie ni le calendrier, ni les XP, ni l’historique. Aucun micro ni service externe n’est requis ; le bilan temporaire n’est pas sauvegardé.
 
@@ -157,7 +165,7 @@ Dans **Progrès**, consulte tes étoiles sur les sept derniers jours. Les trois 
 - Les erreurs reviennent dès aujourd’hui. Le calendrier adaptatif tient compte des difficultés et des pratiques espacées ; les intervalles de référence vont de 1 à 90 jours. Une réussite anticipée ou répétée le même jour ne repousse pas l’échéance. Chaque série propose jusqu’à cinq expressions, en donnant la priorité aux éléments échus non encore revus aujourd’hui.
 - **Progrès** affiche le temps, la précision, les XP et l’historique des jours de pratique. Le temps inclut la découverte des phrases, avec l’onglet visible.
 - Le profil reste dans ce navigateur. Avant de changer d’appareil ou d’effacer tes données, choisis **Avatar → Compte et sauvegarde → Exporter mon profil**. Sur le nouvel appareil, sélectionne **Importer**. Garde ce fichier privé.
-- Les leçons fonctionnent hors ligne après le premier chargement complet. Les voix dépendent de l’appareil. Le micro est facultatif. Tu peux réécouter ta voix localement, sans note automatique de prononciation.
+- Les leçons fonctionnent hors ligne après le premier chargement complet. Pour réécouter un extrait de secours hors ligne, écoute-le d’abord en ligne et conserve le cache du site. Le micro est facultatif. Tu peux réécouter ta voix localement, sans note automatique de prononciation.
 
 ## Desenvolvimento
 
@@ -181,6 +189,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
 | `challenges.js` | Desafios diários e emblemas dos últimos sete dias |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
+| `speech.js` e [audio/](audio/README.md) | Vozes locais, reprodução de excertos do curso e cache de áudio a pedido |
 | `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
 | `dialogues.js` | 20 contextos bilingues, escuta, ditado, conversa guiada e recomendações de revisão |
 | `grammar.js` | 25 tópicos contrastivos, tabelas de conjugação, exercícios e recomendações de revisão |
@@ -189,7 +198,9 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
 
-A leitura dá prioridade às vozes **locais** pt-AO, pt-PT e pt-BR, por essa ordem. Se não existir uma voz local compatível, é apresentada a transcrição; vozes de rede não são utilizadas. A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras aceita a frase original e as variantes registadas que podem ser construídas com as mesmas palavras fornecidas. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
+A leitura procura vozes locais pt-AO, pt-PT, pt-BR e pt, por essa ordem. Se a síntese local falhar, tenta reproduzir um excerto estático pt-PT do próprio site. O texto continua disponível. A aplicação recusa vozes de rede.
+
+A tradução escrita aceita diferenças de acentuação e pontuação e as variantes explícitas de cada entrada em `cours.js`. A ordenação de palavras aceita a frase original e as variantes registadas que podem ser construídas com as mesmas palavras fornecidas. Após um erro, a aplicação mostra uma explicação em francês para a expressão em causa. O índice `tips` associa a explicação à chave permanente da expressão. A fonte Nunito é distribuída com a [licença OFL](OFL.txt).
 
 ## Como acrescentar lições
 
@@ -264,7 +275,7 @@ No percurso ou nas estatísticas, abre **Évaluation de fin de niveau**. É poss
 | Ordenação de palavras | 4 |
 | Tradução escrita (francês → português) | 4 |
 
-Cada tipo inclui uma situação de cada objectivo (quotidiano, viagem, estudos, trabalho). Cada tentativa corresponde a uma amostra diferente possível; não há limite de tempo. A meta interna é de **16/20 (80%) e pelo menos 2/4 em cada tipo de tarefa**. A classificação não equivale a uma certificação CECRL. A escuta usa a voz disponível no dispositivo e disponibiliza transcrição; as perguntas em que esta foi mostrada são contabilizadas como assistidas, inclusive após retoma. Não é feita avaliação automática de pronúncia, conversação espontânea ou escrita livre.
+Cada tipo inclui uma situação de cada objectivo (quotidiano, viagem, estudos, trabalho). Cada tentativa corresponde a uma amostra diferente possível; não há limite de tempo. A meta interna é de **16/20 (80%) e pelo menos 2/4 em cada tipo de tarefa**. A classificação não equivale a uma certificação CECRL. A escuta usa uma voz local ou o áudio de reserva e disponibiliza transcrição. As perguntas em que esta foi mostrada são contabilizadas como assistidas, inclusive após retoma. Não é feita avaliação automática de pronúncia, conversação espontânea ou escrita livre.
 
 O balanço mostra a classificação, o desempenho por tipo de tarefa e situação, as respostas esperadas nas perguntas erradas, as respectivas explicações e ligações às lições de revisão. As correcções aparecem somente no final. É possível passar uma pergunta (conta como errada), retomar a tentativa após recarregar a página ou repeti-la. As avaliações não acrescentam XP, não alteram as estatísticas diárias das lições e não desbloqueiam níveis automaticamente.
 
@@ -284,6 +295,8 @@ python3 tests/release.py
 python3 tests/editorial.py
 python3 tests/srs.py
 python3 tests/pronunciation.py
+python3 tools/audio.py  # requer Node.js para ler as frases do curso
+python3 tests/audio.py chromium
 python3 tests/dialogues.py
 python3 tests/grammar.py
 python3 tests/literacy.py
@@ -296,7 +309,7 @@ python3 tests/journey.py chromium
 python3 tests/mobile.py chromium
 ```
 
-Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py` e `python3 tests/mobile.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
+Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py`, `python3 tests/mobile.py` e `python3 tests/audio.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
@@ -325,7 +338,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 19 guarda os 20 recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v20 guarda os 21 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

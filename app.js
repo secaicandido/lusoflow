@@ -83,6 +83,7 @@ function soundLabel() {
 }
 function toggleSound(control) {
   sound = !sound
+  if (!sound) { dialogueStop(); labStopSpeech() }
   if (p.ready) save()
   if (control) {
     control.textContent = soundLabel()
@@ -141,36 +142,17 @@ const audioButton = (fn) =>
     '<button',
     '<button aria-label="Écouter"',
   )
-function localPortugueseVoice() {
-  const voices = window.speechSynthesis?.getVoices() || []
-  return ['pt-AO', 'pt-PT', 'pt-BR']
-    .map(lang => voices.find(v => v.lang.replaceAll('_', '-').toLowerCase() === lang.toLowerCase() && v.localService === true))
-    .find(Boolean) || null
-}
-function say(pt) {
-  const source = quiz, question = quiz?.x, screen = main.firstElementChild
-  const fallback = () => {
-    if (screen !== main.firstElementChild || quiz !== source || quiz?.x !== question) return
-    if (question?.pt === pt && $('#heard')) {
-      $('#heard').lang = 'pt-AO'
-      $('#heard').textContent = pt
-      return
-    }
-    if (!dialog.open) modal('<p>Voix portugaise locale indisponible. Installe une voix pt-AO, pt-PT ou pt-BR sur cet appareil.</p>')
-  }
-  try {
-    const selected = localPortugueseVoice()
-    if (!selected || !window.SpeechSynthesisUtterance) return fallback()
-    const voice = new SpeechSynthesisUtterance(pt)
-    voice.voice = selected
-    voice.lang = selected.lang
-    voice.rate = 0.86
-    voice.onerror = e => {
-      if (!['canceled', 'interrupted'].includes(e.error)) fallback()
-    }
-    speechSynthesis.cancel()
-    speechSynthesis.speak(voice)
-  } catch { fallback() }
+function say(item, control) {
+  const heard = $('#heard')
+  playPortuguese(item, {
+    button: control || $('.big .round'),
+    failed() {
+      if (heard?.isConnected && quiz?.x === item) {
+        heard.lang = 'pt-AO'
+        heard.textContent = item.pt
+      }
+    },
+  })
 }
 function focusPage(scope = main) {
   const heading = scope.querySelector('h1, h2') || scope
@@ -306,7 +288,6 @@ function intro() {
   literacyLeave()
   dialogueStop()
   stopRecording()
-  window.speechSynthesis?.cancel()
   topbar()
   let titles = [
     'Comment tu t’appelles ?',
@@ -516,7 +497,7 @@ function book() {
   main.innerHTML =
     '<div class="panel"><h1>Mon lexique</h1><p>' +
     corpus.length +
-    ' expressions · Voix de synthèse selon ton appareil, avec un accent qui peut varier.</p><label for="lexicon-search">Rechercher</label><input id="lexicon-search" aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
+    ' expressions · Voix locale ou synthèse de secours pt-PT, selon ton appareil.</p><label for="lexicon-search">Rechercher</label><input id="lexicon-search" aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
   search('')
 }
 const norm = (s) =>
@@ -544,6 +525,7 @@ function search(s) {
   showPage(0, false)
 }
 function showPage(page, moveFocus = true) {
+  stopPortuguese()
   const size = 10
   const pages = Math.ceil(matches.length / size)
   const controls = pages > 1
@@ -563,7 +545,7 @@ function showPage(page, moveFocus = true) {
               '</b><p>' +
               x.fr +
               '</p></div>' +
-              audioButton('say(corpus[' + x.key + '].pt)') +
+              audioButton('say(corpus[' + x.key + '],this)') +
               '</div>',
           )
           .join('')
@@ -681,7 +663,6 @@ function start(id) {
   literacyLeave()
   dialogueStop()
   stopRecording()
-  window.speechSynthesis?.cancel()
   route = 'home'
   const d = p.drafts?.[id]
   if (d) {
@@ -718,7 +699,7 @@ function start(id) {
           '</b><p>' +
           x.fr +
           '</p></div>' +
-          audioButton('say(corpus[' + x.key + '].pt)') +
+          audioButton('say(corpus[' + x.key + '],this)') +
           '</div>',
       )
       .join('') +
@@ -727,7 +708,7 @@ function start(id) {
       '<button',
       '<button id="mic"',
     ) +
-    '<audio hidden controls id="listen" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt')+'<div class="hint"><h3>Défi libre (facultatif)</h3><p>'+esc(practiceTask(l))+' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p><p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div></div>' +
+    '<audio hidden controls id="listen" onplay="stopPortuguese()" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt')+'<div class="hint"><h3>Défi libre (facultatif)</h3><p>'+esc(practiceTask(l))+' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p><p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div></div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
   focusPage()
@@ -735,7 +716,7 @@ function start(id) {
 function ask() {
   tutorHelp?.clear()
   stopRecording()
-  window.speechSynthesis?.cancel()
+  stopPortuguese()
   let q = quiz,
     i = q.answers.length,
     x = q.items[i]
@@ -762,14 +743,14 @@ function ask() {
   ][type]
   let prompt =
     type === 2
-      ? audioButton('say(quiz.x.pt)') +
+      ? audioButton('say(quiz.x,this)') +
         button(
           'Afficher la phrase',
           "this.lang='pt-AO';this.textContent=quiz.x.pt",
           'ghost',
         ).replace('<button', '<button id="heard" aria-live="polite"')
       : type === 0
-        ? '<span lang="pt-AO">' + esc(x.pt) + '</span>' + audioButton('say(quiz.x.pt)')
+        ? '<span lang="pt-AO">' + esc(x.pt) + '</span>' + audioButton('say(quiz.x,this)')
         : x.fr
   let body = options
     .map((a) =>
@@ -793,7 +774,7 @@ function ask() {
       button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel practice"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
-  if (type === 2 && sound) say(x.pt)
+  if (type === 2 && sound) say(x)
   focusPage()
 }
 function tokens(focusIndex, removed = false) {
@@ -833,6 +814,7 @@ function tokens(focusIndex, removed = false) {
 function answer(ok, b) {
   let q = quiz
   if (q.lock) return
+  stopPortuguese()
   q.lock = true
   q.answers.push({ k: q.x.key, ok })
   const progress = $('.panel progress')
@@ -852,7 +834,7 @@ function answer(ok, b) {
     (ok ? 'Boa ! +10 XP' : 'À revoir · La phrase attendue') +
     '</b></div><div class="row spread">' +
     '<span lang="pt-AO">'+esc(q.x.pt)+'</span>' +
-    audioButton('say(quiz.x.pt)') +
+    audioButton('say(quiz.x,this)') +
     '</div>' +
     esc(q.x.fr) +
     (q.id < 0 ? '<p class="sub">'+reviewLabel(reviewSchedule(q.log ? p.logs : [...p.logs,{date:day(),answers:q.answers}]).states.get(q.x.key))+(q.log?'':' · à la fin de la séance')+'</p>' : '') +
@@ -879,7 +861,7 @@ function answer(ok, b) {
     proceed.scrollIntoView({block:'nearest'})
   }
 }
-window.addEventListener('pagehide', () => { literacyLeave(); dialogueStop(); stopRecording(); window.speechSynthesis?.cancel() })
+window.addEventListener('pagehide', () => { literacyLeave(); dialogueStop(); stopRecording() })
 window.addEventListener('pageshow', e => { if (e.persisted && route === 'literacy') literacyHome() })
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { dialogueStop(); stopRecording(); labStopSpeech() }

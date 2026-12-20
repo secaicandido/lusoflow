@@ -199,6 +199,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     }""")
     ev("""()=>{
       Object.defineProperty(window,'speechSynthesis',{value:undefined})
+      Object.defineProperty(window,'Audio',{value:undefined})
       start(0);ask();answer(true);ask();answer(true);ask()
     }""")
     assert ev("$('#heard').textContent===quiz.x.pt")
