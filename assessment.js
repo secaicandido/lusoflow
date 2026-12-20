@@ -114,7 +114,6 @@ function assessmentQuestion() {
   if(q.mode===2 && v.assisted) assessmentReveal()
   else if(q.mode===2 && sound) assessmentAudio()
   focusPage()
-  scrollTo(0,0)
 }
 function currentAssessment(n) {
   const d=p.assessmentDraft,v=assessmentView
@@ -198,5 +197,4 @@ function assessmentResult(uid) {
     '<section class="card"><h2>Révision conseillée</h2>'+(wrong.length?wrong.map(q=>{const x=corpus[q.k],l=lessons[x.id];return '<div class="eval-correction"><b lang="pt">'+esc(x.pt)+'</b><p>'+esc(x.fr)+'</p><p class="hint">'+esc(tips[x.key]||l.note)+'</p>'+button('Revoir · '+esc(l.title),'start('+l.id+')','opt')+'</div>'}).join(''):'<p>Aucune erreur sur cet échantillon. Continue à pratiquer dans des situations nouvelles.</p>')+'</section>'+
     '<p class="sub">Ce bilan ne certifie pas un niveau. La production orale et écrite libre nécessite un retour humain.</p>'+button('Repasser cette évaluation','assessmentStart('+levels.indexOf(a.level)+')','primary')+'</div>'
   focusPage()
-  scrollTo(0,0)
 }
