@@ -108,14 +108,14 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         assert ev('document.documentElement.scrollWidth<=innerWidth')
     page.set_viewport_size({'width':320,'height':760})
     print('PASS zero score, 20 corrections and five viewport widths')
-    # A voice-less browser must provide transcript automatically and mark its use.
+    # A browser without synthesis or MP3 playback must provide transcript automatically and mark its use.
     ev("go('assessment');assessmentStart(0)")
     while ev('assessmentView.mode!==2'): ev(solve,False)
-    ev("Object.defineProperty(window,'speechSynthesis',{configurable:true,value:undefined});assessmentAudio()")
+    ev("Object.defineProperty(window,'speechSynthesis',{configurable:true,value:undefined});Object.defineProperty(window,'Audio',{configurable:true,value:undefined});assessmentAudio()")
     assert page.locator('#evaluation-transcript').is_visible()
     assert ev('p.assessmentDraft.revealed===true')
-    ev("delete window.speechSynthesis;delete p.assessmentDraft;save();go('assessment')")
-    print('PASS missing speech synthesis falls back to marked transcript')
+    ev("delete window.speechSynthesis;delete window.Audio;delete p.assessmentDraft;save();go('assessment')")
+    print('PASS missing synthesis and audio player falls back to marked transcript')
     # Check boundary threshold, malformed imports and merging independent histories.
     assert ev("""()=>{
       const a=structuredClone(p.assessments[0])

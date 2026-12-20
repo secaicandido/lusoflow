@@ -1,5 +1,12 @@
 # LusoFlow — notas de versão
 
+## 3.4.1 — correcção de áudio · 20 de Dezembro de 2026
+
+- A reprodução aguarda a lista de vozes e aceita português local sem região. A prioridade continua a ser pt-AO. O aviso que interrompia o quiz foi substituído por informação junto ao botão de escuta.
+- Se faltar a voz local ou a síntese falhar, a aplicação usa [1 350 excertos sintéticos pt-PT](audio/README.md) do próprio site. Apenas os grupos pedidos entram na cache de áudio. Sem áudio, o aluno pode continuar com o texto.
+- O leitor permite iniciar a escuta quando o navegador bloqueia a reprodução automática, sem revelar logo a resposta. Mudar de pergunta, sair ou gravar a voz interrompe a leitura.
+- A cache da aplicação passa a v20. A estrutura do perfil, os XP e a repetição espaçada mantêm-se.
+
 ## 3.4.0 — etapas 4.5 a 4.7 · 20 de Dezembro de 2026
 
 - A Kiala acompanha as cinco etapas de inscrição, reage às respostas e destaca os novos emblemas no balanço. As animações respeitam a preferência de redução de movimento do dispositivo.

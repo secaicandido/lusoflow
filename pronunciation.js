@@ -1,6 +1,6 @@
 // No profile writes, external service, speech recognition or pronunciation score.
 // The curriculum's permanent IDs provide the source text for every practice item.
-let labLesson = null, labIndex = 0, labRate = 0.86, labSpeech = 0
+let labLesson = null, labIndex = 0, labRate = 0.86
 function pronunciationCard() {
   return '<section class="card evaluation-card"><div><h2>🎙️ Laboratoire de prononciation</h2><p>Écoute, répète et compare ta voix. Sans note ni envoi audio.</p></div>'+
     button('Pratiquer à l’oral', "openPronunciation()", 'opt')+'</section>'
@@ -29,40 +29,14 @@ function labMove(delta) {
   $('#lab-phrase').focus()
 }
 function labVoiceStatus() {
-  const el = document.querySelector('#lab-voice'), play = document.querySelector('#lab-play')
-  if (!el || !play) return
-  let selected
-  try { selected = window.SpeechSynthesisUtterance && localPortugueseVoice() } catch {}
-  const lang = selected?.lang?.replaceAll('_','-').toLowerCase()
-  el.textContent = !selected ? 'Pas de voix locale compatible. Lis le texte et répète à voix haute.'
-    : lang === 'pt-ao' ? 'Voix locale pt-AO (Angola) · synthèse, non validée par un locuteur.'
-    : 'Voix locale '+selected.lang+' · accent de remplacement, pas un modèle angolais.'
-  play.disabled = !selected
+  updateVoiceLabel('#lab-voice')
 }
 function labStopSpeech() {
-  labSpeech++
-  window.speechSynthesis?.cancel()
+  stopPortuguese()
   if ($('#lab-play-status')) $('#lab-play-status').textContent = ''
 }
 function labSpeak() {
-  // Avoid accidentally recording the synthetic model.
-  if (activeRecording || $('#mic')?.disabled) return
-  $('#listen')?.pause()
-  labStopSpeech()
-  const token = labSpeech, status = $('#lab-play-status')
-  try {
-    const selected = localPortugueseVoice()
-    if (!selected || !window.SpeechSynthesisUtterance) return labVoiceStatus()
-    const u = new SpeechSynthesisUtterance(labLesson.items[labIndex].pt)
-    u.voice = selected
-    u.lang = selected.lang
-    u.rate = labRate
-    const update = msg => { if (token === labSpeech && document.contains(status)) status.textContent = msg }
-    u.onend = () => update('Écoute terminée.')
-    u.onerror = e => update(['canceled','interrupted'].includes(e.error) ? '' : 'Lecture indisponible. Répète en lisant le texte.')
-    update('Lecture du modèle…')
-    speechSynthesis.speak(u)
-  } catch { status.textContent = 'Lecture indisponible. Répète en lisant le texte.' }
+  playPortuguese(labLesson.items[labIndex], {rate: labRate, status: $('#lab-play-status')})
 }
 function pronunciationHome() {
   stopRecording()
@@ -91,7 +65,7 @@ function pronunciationHome() {
     '<div class="hint"><h3>Auto-évaluation</h3><p>Le sens est-il clair ? Les syllabes sont-elles reconnaissables ? Compare le rythme et les pauses, sans chercher à copier un accent de remplacement.</p></div>'+
     '<div class="row wrap spread"><button class="opt" onclick="labMove(-1)"'+(labIndex===0?' disabled':'')+'>Précédente</button>'+
     '<button class="opt" onclick="labMove(1)"'+(labIndex===labLesson.items.length-1?' disabled':'')+'>Suivante</button></div></div>'+
-    '<p class="sub">Les accents varient en Angola. La synthèse dépend de ton appareil et ne mesure pas ta prononciation.</p></div>'
+    '<p class="sub">Les accents varient en Angola. La voix de secours est synthétique et ne représente pas un accent angolais. Aucune voix ne mesure ta prononciation.</p></div>'
   labVoiceStatus()
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged', labVoiceStatus)

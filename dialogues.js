@@ -48,19 +48,12 @@ function dialogueOpen() {
 }
 function dialogueStop() {
   dialogueToken++
-  window.speechSynthesis?.cancel()
+  stopPortuguese()
   const status = document.querySelector('#dialogue-status')
   if (status) status.textContent = ''
 }
 function dialogueVoice() {
-  const status = document.querySelector('#dialogue-voice'), play = document.querySelector('#dialogue-play')
-  if (!status || !play) return
-  let v
-  try { v = window.SpeechSynthesisUtterance && localPortugueseVoice() } catch {}
-  status.textContent = !v ? 'Aucune voix locale compatible. Tu peux afficher le texte : l’activité devient assistée.'
-    : v.lang.replaceAll('_','-').toLowerCase()==='pt-ao' ? 'Voix locale pt-AO · synthèse non validée par un locuteur.'
-    : 'Voix locale '+v.lang+' · accent de remplacement, pas un modèle angolais.'
-  play.disabled = !v
+  updateVoiceLabel('#dialogue-voice')
 }
 function dialogueHome() {
   dialogueStop()
@@ -96,16 +89,9 @@ function dialoguePlay() {
   function nextLine() {
     if(!valid()) return
     if(i===lines.length){s.heard=true;status.textContent='Écoute terminée.';return}
-    try {
-      const v=localPortugueseVoice()
-      if(!v||!window.SpeechSynthesisUtterance) return fail()
-      const u=new SpeechSynthesisUtterance(lines[i++][0])
-      u.voice=v;u.lang=v.lang;u.rate=dialogueRate
-      u.onend=nextLine
-      u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))fail()}
-      status.textContent='Lecture en cours…'
-      speechSynthesis.speak(u)
-    } catch {fail()}
+    playPortuguese({pt:lines[i++][0], dialogue:s.x.id}, {
+      rate:dialogueRate, status, done:nextLine, failed:fail,
+    })
   }
   nextLine()
 }

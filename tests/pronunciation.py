@@ -42,9 +42,9 @@ with sync_playwright() as pw:
     ev("voices.pop();labVoiceStatus()");page.click('#lab-play')
     assert ev("spoken[2].lang==='pt-BR'")
     ev("voices.pop();labVoiceStatus()")
-    assert page.locator('#lab-play').is_disabled()
-    assert 'Pas de voix locale' in page.locator('#lab-voice').inner_text()
-    print('PASS pt-AO > pt-PT > pt-BR; remote rejected; slow/normal rates; offline text fallback')
+    assert page.locator('#lab-play').is_enabled()
+    assert 'Voix de secours pt-PT' in page.locator('#lab-voice').inner_text()
+    print('PASS pt-AO > pt-PT > pt-BR; remote rejected; slow/normal rates; static fallback offered')
     for level,count in [('Pré-A1',20),('A1',40),('A2',50),('B1',60),('B2',80)]:
         page.select_option('#lab-level',level)
         assert page.locator('#lab-lesson option').count()==count
