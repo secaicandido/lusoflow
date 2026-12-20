@@ -1,6 +1,6 @@
 # LusoFlow — notas de versão
 
-## 3.4.1 — correcção de áudio em revisão
+## 3.4.1 — correcção de áudio · 20 de Dezembro de 2026
 
 - A reprodução aguarda a lista de vozes e aceita português local sem região. A prioridade continua a ser pt-AO. O aviso que interrompia o quiz foi substituído por informação junto ao botão de escuta.
 - Se faltar a voz local ou a síntese falhar, a aplicação usa [1 350 excertos sintéticos pt-PT](audio/README.md) do próprio site. Apenas os grupos pedidos entram na cache de áudio. Sem áudio, o aluno pode continuar com o texto.
