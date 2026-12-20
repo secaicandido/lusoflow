@@ -1,6 +1,6 @@
 # LusoFlow — notas de versão
 
-## 3.4.0 — etapas 4.5 e 4.6 · em revisão
+## 3.4.0 — etapas 4.5 a 4.7 · 20 de Dezembro de 2026
 
 - A Kiala acompanha as cinco etapas de inscrição, reage às respostas e destaca os novos emblemas no balanço. As animações respeitam a preferência de redução de movimento do dispositivo.
 - O percurso agrupa as lições de cinco em cinco, indica o que já foi concluído e dá acesso directo à próxima lição. Em ecrãs pequenos, há atalhos para o desafio, os quatro laboratórios, as revisões e o plano do dia.
