@@ -159,6 +159,16 @@ Depuis **Parcours**, choisis **Continuer le défi** pour reprendre ta séance ou
 
 Dans **Progrès**, consulte tes étoiles sur les sept derniers jours. Les trois badges récompensent un premier défi, trois jours de pratique et cinq défis sur cette période. Les étoiles ne multiplient pas tes XP. Tu peux faire une pause sans perdre les points des séances passées.
 
+### Mes 7 derniers jours
+
+Après une leçon ou une révision, appuie sur **Voir ma semaine**. Tu peux aussi ouvrir **Progrès**. Le bilan couvre aujourd’hui et les six jours précédents. Si tu n’as encore rien terminé sur cette période, un message t’indique comment commencer.
+
+- **Rythme** coche chaque jour de pratique. Deux séances le même jour donnent une seule case cochée.
+- **XP** additionne les points de toutes tes bonnes réponses et compte les expressions réussies une seule fois chacune.
+- **Précision** indique la part de bonnes réponses sur l’ensemble des questions. Par exemple, 6 sur 11 donnent 55 %.
+
+Choisis une vue à ton rythme ou sélectionne **Rejouer l’animation** pour la revoir. Tes résultats restent identiques. Avec la réduction des animations activée sur ton appareil, les chiffres s’affichent directement.
+
 ### Progrès et confidentialité
 
 - Une bonne réponse vaut 10 XP. Quatre bonnes réponses sur cinq valident une leçon. Chaque réponse est sauvegardée dans ce navigateur. Sur la page Parcours, choisis **Reprendre** pour continuer à la question suivante ou **Recommencer** pour effacer les réponses partielles. Les XP et les statistiques ne sont comptés qu’à la dernière réponse. Une réponse non envoyée reste hors de la sauvegarde.
@@ -184,6 +194,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `recap.js` | [Balanço semanal animado](AUDIT-MOTION.md) calculado com as sessões concluídas no dispositivo |
 | `journey.js` | Percurso por grupos de cinco lições, atalhos, retomas e emblemas do balanço |
 | `tutor.js` | Ajuda após a correcção e interface facultativa para explicações adicionais |
 | `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
@@ -311,6 +322,14 @@ python3 tests/mobile.py chromium
 
 Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py`, `python3 tests/mobile.py` e `python3 tests/audio.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
+O teste do balanço usa o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
+
+```sh
+deps="$(mktemp -d)"
+npm install --prefix "$deps" axe-core@4.14.1
+NODE_PATH="$deps/node_modules" python3 tests/recap.py
+```
+
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
 Os testes do A1 simulam a conclusão do Pré-A1, a recuperação de um perfil com as oito lições A1 originais, a retoma na quinta pergunta e a passagem para A2 sem ligação à internet. Também verificam a ordem das lições nos quatro objectivos e o feedback dos 160 erros provocados nas novas entradas.
@@ -338,7 +357,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v20 guarda os 21 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v21 guarda os 22 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

@@ -1,5 +1,11 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · balanço semanal
+
+- **Progrès → Mes 7 derniers jours** apresenta dias de prática, XP e precisão. O aluno escolhe a vista e pode repetir a animação. **Voir ma semaine** abre o mesmo balanço no fim da lição ou revisão.
+- As saudações da Kiala, os títulos da inscrição e os resultados da sessão aparecem em sequência. Os botões permanecem disponíveis. A preferência de movimento reduzido dá acesso imediato ao resultado.
+- A cache v21 inclui `recap.js`. O balanço lê as sessões existentes e funciona offline. Mantêm-se o formato dos perfis, os exercícios, o áudio, as regras de XP e o calendário de revisões. [Análise e testes](AUDIT-MOTION.md).
+
 ## 3.4.1 — correcção de áudio · 20 de Dezembro de 2026
 
 - A reprodução aguarda a lista de vozes e aceita português local sem região. A prioridade continua a ser pt-AO. O aviso que interrompia o quiz foi substituído por informação junto ao botão de escuta.

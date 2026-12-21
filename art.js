@@ -92,7 +92,7 @@ function savanna(wide=false) {
 function welcomeScene(step) {
   return `<aside class="welcome">
     <div class="tall-sky">${savanna()}</div>
-    <b class="bubble" lang="pt-AO">${['Olá!', 'Oi!', 'Vamos!', 'Boa!', 'Força!'][step]}</b>
+    <b class="bubble" lang="pt-AO">${rippleText(['Olá!', 'Oi!', 'Vamos!', 'Boa!', 'Força!'][step])}</b>
     ${kiala(step===4?'cheer':'hello')}
   </aside>`
 }
@@ -100,4 +100,13 @@ function celebrate(){
   const colors=['#e45129','#11836b','#ffb321','#8267c9']
   return `<div class="confetti" aria-hidden="true">${Array.from({length:16},(_,i)=>
     `<i style="--x:${(i%2?-1:1)*(55+i*4)}px;--y:${(i*51)%119-66}px;--delay:${(i*57)%260}ms;background:${colors[(i+Math.floor(i/4))%4]}"></i>`).join('')}</div>`
+}
+
+// Keep each short Portuguese phrase intact for reading and copying. Only the
+// decorative layer is split into letters. No learner input is interpolated.
+function rippleText(text) {
+  let index = 0
+  const words = text.split(' ').map(word => '<span>' + Array.from(word, c =>
+    `<i style="--i:${index++}" data-letter="${esc(c)}"></i>`).join('') + '</span>')
+  return `<span class="sr-only">${esc(text)}</span><span aria-hidden="true" class="ripple">${words.join(' ')}</span>`
 }

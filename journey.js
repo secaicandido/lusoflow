@@ -131,7 +131,7 @@ function sessionBanner(last, badges) {
   const earned = badges.filter(title=>!previous.includes(title))
   return `<div class="center recap">
     <div class="ovation">${success || earned.length ? celebrate():''}${kiala(success?'cheer':'encourage')}</div>
-    <h1 lang="pt-AO">${success?'Muito bem !':'Continua !'}</h1>
+    <h1 lang="pt-AO">${rippleText(success?'Muito bem !':'Continua !')}</h1>
     <p>Session terminée · ${last.id<0?'Révision':esc(lessons[last.id].title)}</p>
     ${earned.length?`<div class="new-badges"><b>${earned.length===1?'Nouveau badge':'Nouveaux badges'}</b>
       ${earned.map(title=>`<span>${icon('trophy',18)}${title}</span>`).join('')}</div>`:''}
