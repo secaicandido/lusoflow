@@ -1165,3 +1165,142 @@ dialog .ghost,.practice .ghost { min-height:44px }
   overflow-wrap: anywhere;
 }
 .voice-player { display: block; width: 100%; min-width: 0; margin-bottom: 12px; }
+
+/* Kiala's short greetings and the end of a lesson */
+.intro-word,.ripple > span,.ripple i { display:inline-block; max-width:100% }
+.recap-actions { display:flex; gap:16px; flex-wrap:wrap }
+.recap-actions button { flex:1 0 min(230px,100%); min-height:50px; overflow-wrap:anywhere }
+.ripple i { font-style:normal; transform-origin:50% 80% }
+.ripple i::before { content:attr(data-letter) }
+/* Text decoration does not cross inline-block boundaries. */
+main .intro h1:focus-visible .intro-word { text-decoration:inherit }
+main .recap h1:focus-visible { text-decoration:none }
+main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
+@media (prefers-reduced-motion:no-preference) {
+  .intro-word { animation:result-in .36s calc(45ms * var(--i)) both }
+  .steps .on { transform-origin:left; animation:stage-fill .4s ease-out backwards }
+  @keyframes stage-fill { from { transform:scaleX(0) } }
+  .ripple i { animation:letter-wave .48s calc(34ms * var(--i)) both }
+  .recap + .card .metric { animation:result-in .42s .18s both }
+  .recap + .card .metric:nth-child(2) { animation-delay:.26s }
+  .recap + .card .metric:nth-child(3) { animation-delay:.34s }
+  .reaction .cheer + b { animation:result-in .32s both }
+  @keyframes letter-wave {
+    0% { transform:translateY(.28em) rotate(-16deg) scale(.76) }
+    55% { transform:translateY(-.1em) rotate(5deg) scale(1.06) }
+    80% { transform:translateY(.035em) rotate(-2deg) }
+    100% { transform:none }
+  }
+  @keyframes result-in {
+    from { transform:translateY(8px) scale(.94) }
+    65% { transform:translateY(-2px) scale(1.01) }
+    to { transform:none }
+  }
+}
+
+/* A seven-day story. The scenes share a grid cell, so their controls stay put. */
+.week-empty,.week {
+  border-radius:26px; margin:18px 0; padding:20px clamp(16px,4vw,32px) 24px;
+  background:#b4f1da; color:#0a433e;
+}
+.week-empty { display:flex; gap:15px; align-items:center }
+.week-empty svg { flex:none }
+.week p,.week-empty p { margin:0; color:inherit }
+.week { --deep:#0a433e; --tile:#118065; --edge:#075544; color:var(--deep); overflow:hidden }
+.week[data-scene="1"] { --deep:#522a17; background:#ffdb80 }
+.week[data-scene="2"] { --deep:#382663; background:#dfd3ff }
+.week h2 { margin:0; font-size:clamp(19px,3vw,23px); letter-spacing:-.6px; -webkit-text-stroke:0 }
+.week button { border:0; padding:6px; min-width:44px; min-height:44px; color:inherit; background:transparent; font-size:16px }
+.week button:focus-visible { outline-color:currentColor }
+.week .week-replay { border-radius:50%; background:#ffffff80 }
+.week button:hover { background:#ffffffba }
+.week button:active { box-shadow:inset 0 2px 0 #24163824 }
+.week-stage { display:grid; grid-template-columns:minmax(0,1fr); margin:6px 0 22px }
+.week-scene {
+  grid-area:1/1; visibility:hidden; display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); gap:14px; align-items:center;
+}
+.week-scene.show { visibility:visible }
+.week-copy b {
+  display:grid; grid-template-columns:minmax(0,1fr); font-size:clamp(60px,9vw,86px); font-variant-numeric:tabular-nums;
+  letter-spacing:-.055em; line-height:1; -webkit-text-stroke:.025em;
+}
+.week-copy b::before { content:attr(data-final); visibility:hidden }
+.week-copy b::before,.week-copy b > span { grid-area:1/1 }
+.week-copy b.large-total { font-size:clamp(38px,5.8vw,54px) }
+.week-copy strong { display:block; font-size:clamp(23px,3vw,29px); line-height:1.2; letter-spacing:-.8px; margin:2px 0 7px }
+.week-art { display:grid; place-items:center; position:relative; min-height:156px }
+.week-tiles { width:100%; display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(4px,.7vw,8px) }
+.week-tiles div { display:grid; gap:9px; text-align:center; font-size:clamp(13px,2.4vw,16px); font-weight:bold }
+.week-tiles b {
+  display:grid; place-items:center; aspect-ratio:1; background:#eefff8a3;
+  border-radius:26%; box-shadow:0 5px 0 #8bcebb; line-height:1;
+}
+.week-tiles .studied b { background:var(--tile); color:white; box-shadow:0 5px 0 var(--edge), inset 0 3px 0 #ffffff24 }
+.week-tiles svg { stroke-width:3; width:65% }
+.week-picks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:5px; gap:4px; border-radius:20px; background:#ffffff70 }
+.week-picks button { overflow-wrap:anywhere; transition:box-shadow .16s }
+.week-picks button[aria-pressed=true] { color:white; background:var(--deep); box-shadow:0 3px 0 #14101c22 }
+.week-picks button[aria-pressed=true]:focus-visible { outline-color:var(--deep) }
+.medal { display:flex; align-items:center; justify-content:center; isolation:isolate }
+.medal span {
+  border:5px solid #ef8a13; border-radius:50%; display:grid; place-items:center;
+  background:#ffbc28; width:71px; height:71px; color:#8a3e15; rotate:-21deg;
+  box-shadow:inset 0 0 0 4px #ffdf63,0 6px #c05919,0 12px 0 #58280717;
+}
+.medal span:nth-child(2) { width:110px; height:110px; z-index:1; margin:0 -15px; translate:0 -11px; rotate:9deg }
+.medal span:last-child { rotate:27deg }
+.medal svg { width:62%; height:62%; fill:#fff4a8; stroke-width:1.6 }
+.week-ring { width:148px; aspect-ratio:1; position:relative; display:grid; place-items:center; color:#6644ae }
+.week-ring > svg:last-child { position:absolute; width:100%; inset:0; transform:rotate(-90deg) }
+.week-ring .animal { width:72%; border-radius:50%; background:#fff5df; padding-top:7px }
+.week-scene:not(.show) * { animation:none }
+@media (max-width:650px) {
+  .week { padding:13px 14px 16px }
+  .week-scene { grid-template-columns:minmax(0,1fr); text-align:center; gap:0 }
+  .week-stage { margin:8px 0 12px }
+  .week-art { min-height:132px }
+  .week-tiles { max-width:348px; gap:5px }
+  .week-picks button { font-size:15px; gap:5px; padding-inline:2px }
+  .week-ring { width:115px }
+  .medal { scale:.86 }
+}
+@media (max-width:460px) {
+  .week-picks svg { display:none }
+  .week-picks button { font-size:14px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .week .week-replay { display:none }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .week { transition:background-color .34s, color .34s }
+  .week-replay:hover svg { animation:turn-back .5s ease-out }
+  .show .week-copy b { animation:result-in .28s both }
+  .show .week-copy b::before { content:attr(data-final); visibility:hidden }
+.week-copy b::before,.week-copy b > span { grid-area:1/1 }
+.week-copy b.large-total { font-size:clamp(38px,5.8vw,54px) }
+.week-copy strong { animation:result-in .36s .09s both }
+  .show .week-copy p { animation:result-in .38s .18s both }
+  .show .week-tiles b { animation:tile-drop .55s calc(var(--i) * 60ms) both }
+  .show .medal span { animation:coin-flip .72s calc(var(--i) * 95ms) backwards }
+  .show .week-ring circle:last-child { animation:trace .85s ease-out }
+  .show .week-ring .animal { animation:result-in .42s .2s both }
+  @keyframes turn-back { from {transform:rotate(100deg)} to {transform:none} }
+  @keyframes tile-drop {
+    0% { opacity:0; transform:translateY(-17px) rotate(-14deg) }
+    50% { opacity:1; transform:translateY(3px) scale(1.06,.88) }
+    72% { transform:translateY(-6px) scale(.98,1.04) }
+    100% { transform:none }
+  }
+  @keyframes coin-flip {
+    0% { opacity:0; transform:perspective(300px) translateY(24px) rotateY(-145deg) scale(.4) }
+    65% { opacity:1; transform:perspective(300px) translateY(-6px) rotateY(15deg) scale(1.06) }
+    100% { transform:perspective(300px) translateY(0) rotateY(0) scale(1) }
+  }
+  @keyframes trace { from { stroke-dashoffset:100 } }
+}
+@media (forced-colors:active) {
+  .week,.week button,.week-tiles b { border:1px solid ButtonText }
+  .week-picks button[aria-pressed=true] { text-decoration:underline }
+  .week button:focus-visible { outline-color:Highlight }
+}

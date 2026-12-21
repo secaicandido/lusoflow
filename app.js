@@ -327,7 +327,8 @@ function intro() {
   ][step]
   main.innerHTML = `<div class="intro">${welcomeScene(step)}<section><form onsubmit="advance(event)">
  <div class="steps" aria-label="Étape ${step+1} sur 5" role="group">${Array.from({ length: 5 }, (_, i) => '<i class="' + (i <= step ? 'on' : '') + '"></i>').join('')}<b>${step + 1} / 5</b></div>
- <small>${['Bienvenue', 'Langue', 'Niveau', 'Motivation', 'Rythme'][step]}</small><h1>${titles[step]}</h1><p>${notes[step]}</p>
+ <small>${['Bienvenue', 'Langue', 'Niveau', 'Motivation', 'Rythme'][step]}</small><h1>${titles[step].split(' ').map((word,i)=>
+   `<span class="intro-word" style="--i:${i}">${word}</span>`).join(' ')}</h1><p>${notes[step]}</p>
  ${
    step
      ? '<div class="stack">' +
@@ -597,8 +598,9 @@ function stats(last) {
           )
           .join('') +
         '</div>' +
-        next('Retour au parcours', "go(\'home\')")
-      : '<h1>Mes progrès</h1>'
+        '<div class="recap-actions">' + next('Retour au parcours', "go('home')") +
+        (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') + '</div>'
+      : '<h1>Mes progrès</h1><div id="week-story"></div>'
   }
  <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress id="daily-progress" aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p id="daily-summary">${dailyGoalText(today.sec)}</p></div>
  <div class="card"><h2>Depuis le début</h2>${metrics(all)}<hr>🔥 ${streak()} j de suite · ${dates.length} j de pratique · ${p.logs.length} sessions
@@ -612,6 +614,7 @@ function stats(last) {
  ${grammarCard()}
  ${literacyCard()}
  <h2 id="history-title" tabindex="-1">Historique quotidien</h2><div id="daily-history">${historyPage(dates,groups)}</div></div>`
+  if (!last && typeof mountWeek==='function') mountWeek($('#week-story'), groups)
 }
 function shuffle(items) {
   let a = items.slice()
