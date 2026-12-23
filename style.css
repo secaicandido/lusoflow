@@ -1306,6 +1306,11 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
 }
 
 /* Optional C1 inference task. Native radios keep keyboard and touch behaviour. */
+.production-model { margin-top:14px; background:white; border:1px solid #aaa6ca; border-radius:14px; padding:0 14px; color:var(--ink); overflow-wrap:anywhere }
+.production-model summary { cursor:pointer; font-weight:700; color:#402b68; min-height:44px; padding:13px 0 }
+.production-model p { margin:0 0 12px; line-height:1.5 }
+.production-model p[lang] { white-space:pre-line; padding-left:12px; border-left:3px solid #603e9d }
+.production-model strong { color:#402b68 }
 .nuance { margin:18px 0; background:#f1ecff; border:1px solid #a89ac7; padding:0 16px; border-radius:18px }
 .nuance summary { padding:14px 0; font-weight:bold; cursor:pointer; color:#402b68 }
 .nuance p { color:var(--ink); margin:0 0 12px }

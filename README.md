@@ -16,7 +16,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 > **[Version publiée 3.4.1](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.1) · 20 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
-**En développement dans cette branche** · Le [parcours C1](#pratiquer-le-c1) ajoute 40 leçons. Les indications ci-dessous décrivent cette version du code.
+**Depuis la version 3.4.1**, le [parcours C1](#pratiquer-le-c1) est accessible sur le site. Ce guide comprend aussi les exemples commentés et les variantes de la révision pédagogique de cette branche.
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -42,13 +42,15 @@ Les **290 leçons et 1 450 entrées bilingues** forment un parcours de pratique.
 
 Dans **Parcours → Mon parcours**, sélectionne **C1**. Tu peux aussi y accéder après le B2. Dans une leçon, ouvre **Lire entre les lignes · C1**. Par exemple, une personne soutient un projet de quartier à Luanda, puis hésite au moment de parler du financement. À quoi s’engage-t-elle réellement ? Choisis une interprétation et vérifie-la. L’explication en français indique les mots qui permettent de trancher. Tu peux réessayer librement, sans modifier tes XP ni tes révisions.
 
-Utilise ensuite les expressions de la leçon pour produire ta propre réponse, à l’oral ou à l’écrit. Pour travailler sur des textes plus longs, ouvre **Ateliers → Lecture et écriture**. Compare ta rédaction au modèle et aux critères proposés. La production libre reste en auto-évaluation.
+Dans **Défi libre**, prépare ta réponse à l’oral ou sur papier avant d’ouvrir **Comparer avec un exemple**. Lis la proposition en portugais et utilise la question en français pour relire ta propre réponse. Dans la leçon sur la réunion de quartier, as-tu distingué le tracé du fossé déjà approuvé du financement encore en discussion ? Tu peux répondre autrement que dans l’exemple.
+
+Le défi ne modifie ni tes XP ni tes révisions. Pour rédiger un texte plus long dans l’application, ouvre **Ateliers → Lecture et écriture**. La production libre reste en auto-évaluation.
 
 ### Défis libres et variantes (phase 3.1)
 
 Après la découverte de chaque leçon, un défi facultatif propose de produire un court énoncé à l’oral ou à l’écrit, adapté au niveau et à l’objectif. Utilise les mots de la leçon dans une situation personnelle et vérifie si ton message, le vocabulaire et le registre sont appropriés. Ces activités ne rapportent pas de XP et ne sont pas évaluées automatiquement.
 
-La banque contient 637 variantes de réponse. La correction reste fondée sur des réponses enregistrées : une formulation valable mais non prévue peut nécessiter une révision humaine. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
+La banque contient 793 variantes de réponse. Chacune des 200 phrases du C1 admet une autre formulation enregistrée. Le quiz écrit signale quand ta variante est acceptée et affiche aussi le modèle. Une réponse non reconnue peut être valable. Ouvre **Mieux comprendre** pour comparer les formulations. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
 
 Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
 
@@ -285,7 +287,7 @@ A prática inclui concessão, condição, discurso indirecto, conjuntivo, conect
 
 ### C1
 
-As 40 lições acrescentam 200 entradas com explicações em francês e 44 variantes de tradução. Os IDs vão de 250 a 289 e as chaves de 1250 a 1449. As 250 lições anteriores conservam o conteúdo e os identificadores.
+As 40 lições acrescentam 200 entradas com explicações em francês e 200 variantes de tradução. Os IDs vão de 250 a 289 e as chaves de 1250 a 1449. As 250 lições anteriores conservam o conteúdo e os identificadores.
 
 | Objectivo | Lições | Exemplo de tarefa |
 | --- | ---: | --- |
@@ -294,7 +296,7 @@ As 40 lições acrescentam 200 entradas com explicações em francês e 44 varia
 | Études | 10 | Defender uma escolha metodológica e reconhecer os seus limites |
 | Travail | 10 | Adaptar a linguagem de uma proposta a interlocutores diferentes |
 
-Cada lição inclui uma tarefa de produção em `task` e um exercício de interpretação em `nuance`. Os quatro elementos de `nuance` são a citação em português, a pergunta, três opções e a explicação em francês. A primeira opção é a correcta. A aplicação baralha as opções e não guarda a resposta. A [auditoria do C1](AUDIT-C1.md) descreve os testes e os limites pedagógicos.
+Cada lição inclui uma tarefa de produção em `task`, uma proposta de resposta em português com comentário em francês em `model` e um exercício de interpretação em `nuance`. Os quatro elementos de `nuance` são a citação em português, a pergunta, três opções e a explicação em francês. A primeira opção é a correcta. A aplicação baralha as opções e não guarda a resposta. Consulta a [auditoria inicial](AUDIT-C1.md) e a [revisão pedagógica do C1](AUDIT-C1-PEDAGOGIA.md) para conhecer os testes e os limites desta abordagem.
 
 ## Avaliações de fim de nível (Fase 2.7)
 
@@ -371,7 +373,7 @@ O [teste de avaliações](tests/assessment.py) exercita os seis níveis através
 
 O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma a passagem para C1.
 
-O [teste do C1](tests/c1.py) percorre as 120 opções de interpretação, verifica a navegação por teclado, a retoma da lição e da avaliação offline e a separação entre B2 e C1. O teste geral verifica as 200 explicações após erros e o acesso às estatísticas no fim do C1.
+O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções de interpretação, verifica a navegação por teclado, a retoma da lição e da avaliação offline e a separação entre B2 e C1. O [teste editorial](tests/editorial.py) verifica as 200 variantes no quiz escrito e dez exemplos que alteram o sentido. O teste geral verifica as 200 explicações após erros e o acesso às estatísticas no fim do C1.
 
 ## Privacidade, acessibilidade e preparação para publicação
 
@@ -382,7 +384,7 @@ O [teste do C1](tests/c1.py) percorre as 120 opções de interpretação, verifi
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v22 guarda os 22 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v23 guarda os 22 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

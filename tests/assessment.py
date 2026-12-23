@@ -53,7 +53,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         }
         document.querySelector('#evaluation-answers .primary').click()
       }else{
-        document.querySelector('#evaluation-reply').value=x.pt
+        document.querySelector('#evaluation-reply').value=d.level==='C1'?alternatives[x.key][0]:x.pt
         document.querySelector('#evaluation-answers form').requestSubmit()
       }
     }"""
