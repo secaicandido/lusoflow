@@ -35,7 +35,7 @@ with sync_playwright() as pw:
       }
       return true
     }""")
-    print('PASS opt-in, 100 level/goal/budget combinations and unique choices')
+    print('PASS opt-in, 120 level/goal/budget combinations and unique choices')
     page.locator('#study-plan [data-kind=lesson] button').click()
     assert ev('lessons[quiz.id].g===3 && lessons[quiz.id].level===stage')
     ev("ask();answer(true);go('home')")

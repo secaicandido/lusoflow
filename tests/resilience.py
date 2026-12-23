@@ -58,7 +58,7 @@ with sync_playwright() as pw:
     for path in ['', 'index.html','?offline=1','#main-content']:
         page.goto(url+path)
         page.reload()
-        assert ev("corpus.length===1250 && localStorage.getItem(profileKey)") == saved
+        assert ev("corpus.length===1450 && localStorage.getItem(profileKey)") == saved
     assert not errors,errors
     print('PASS simulated cache upgrade, retention of unrelated caches, offline root/index/query and unchanged profile')
     browser.close()

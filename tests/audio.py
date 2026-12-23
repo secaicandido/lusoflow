@@ -191,8 +191,8 @@ def verify_clips(page):
       }
       return total
     }""")
-    assert count == 1350
-    print('PASS 1250 course clips and 100 spoken dialogue lines decoded with non-silent PCM')
+    assert count == 1570
+    print('PASS 1450 course clips and 120 spoken dialogue lines decoded with non-silent PCM')
 
 
 with sync_playwright() as pw:

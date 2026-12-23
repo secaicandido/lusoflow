@@ -1,4 +1,4 @@
-"""Actual reading/writing studio: 20 original texts, 80 activities and local-only drafts."""
+"""Actual reading/writing studio: 24 original texts, 96 activities and local-only drafts."""
 import os, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from shell_assets import CACHE
@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     window.schedule=JSON.stringify([...reviewSchedule(p.logs).states]);
     window.micCalls=0;navigator.mediaDevices.getUserMedia=()=>{micCalls++;throw Error('Unexpected mic request')}
     }""")
-    assert ev("""()=>literacyTexts.length===20&&levels.every(l=>goals.every((g,i)=>literacyTexts.filter(x=>x.level===l&&x.goal===i).length===1))&&
+    assert ev("""()=>literacyTexts.length===24&&levels.every(l=>goals.every((g,i)=>literacyTexts.filter(x=>x.level===l&&x.goal===i).length===1))&&
     literacyTexts.every(x=>x.pt&&x.fr&&x.questions.length===2&&x.questions.every(q=>q[0]&&q[2]&&q[1].length===3&&new Set(q[1].map(literacyNorm)).size===3)&&
     x.cloze[1].length&&x.writing[2].length===3&&literacyWordCount(x.writing[3])>=x.writing[1][0]&&literacyWordCount(x.writing[3])<=x.writing[1][1]&&
     x.writing[2].every(Boolean))&&levels.slice(1).every((l,i)=>Math.min(...literacyTexts.filter(x=>x.level===l).map(x=>literacyWordCount(x.pt)))>Math.max(...literacyTexts.filter(x=>x.level===levels[i]).map(x=>literacyWordCount(x.pt))))""")
@@ -77,9 +77,9 @@ with sync_playwright() as pw:
     assert '3 mot(s) · 1 / 3 critères' in page.locator('main').inner_text()
     assert ev("literacySession.draft===''&&!JSON.stringify(literacySession).includes('Texto revisto pessoal')")
     assert page.get_by_role('button',name='Ouvrir les révisions du jour').is_visible()
-    print('PASS 20 balanced documents and increasing text length, models in suggested ranges, due-first recommendation, translation assistance, word count, escaped input, checklist reset and separate recap')
+    print('PASS 24 balanced documents and increasing text length, models in suggested ranges, due-first recommendation, translation assistance, word count, escaped input, checklist reset and separate recap')
     page.get_by_role('button',name='Textes').click()
-    for level in ['Pré-A1','A1','A2','B1','B2']:
+    for level in ['Pré-A1','A1','A2','B1','B2','C1']:
         page.select_option('#literacy-level',level)
         assert page.locator('.literacy-panel .grid button').count()==4
         for j in range(4):
@@ -98,7 +98,7 @@ with sync_playwright() as pw:
             assert '3 / 3 activités corrigées' in page.locator('main').inner_text()
             assert '3 / 3 critères déclarés vérifiés' in page.locator('main').inner_text()
             page.get_by_role('button',name='Textes').click()
-    print('PASS all 80 activities through rendered UI: 40 comprehension, 20 cloze, 20 guided writing tasks')
+    print('PASS all 96 activities through rendered UI: 48 comprehension, 24 cloze, 24 guided writing tasks')
     page.locator('.literacy-panel .grid button').first.click()
     page.click('#literacy-choices button[onclick="literacyAnswer(1)"]')
     assert 'À retravailler' in page.locator('#literacy-feedback').inner_text()

@@ -1,4 +1,4 @@
-"""Actual dialogue UI, 20 scenarios, synthetic local speech and offline isolation."""
+"""Actual dialogue UI, 24 scenarios, synthetic local speech and offline isolation."""
 import os, threading
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from shell_assets import CACHE
@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     window.finishSpeech=()=>{while(pendingSpeech.length)pendingSpeech.shift().onend?.()};
     window.micCalls=0;navigator.mediaDevices.getUserMedia=()=>{micCalls++;throw Error('Unexpected mic request')}
     }""")
-    assert ev("""()=>dialogues.length===20&&levels.every(l=>goals.every((g,i)=>dialogues.filter(x=>x.level===l&&x.goal===i).length===1))&&
+    assert ev("""()=>dialogues.length===24&&levels.every(l=>goals.every((g,i)=>dialogues.filter(x=>x.level===l&&x.goal===i).length===1))&&
     dialogues.every(x=>x.lines.length===3&&x.lines.every(a=>a.length===2&&a.every(Boolean))&&[x.dictation,x.prompt,x.continuation].every(a=>a.length===2&&a.every(Boolean))&&[x.choices,x.replies].every(a=>a.length===3&&new Set(a.map(norm)).size===3)&&lessons[x.lesson].level===x.level)""")
     page.get_by_role('button',name='Explorer les dialogues').click()
     assert page.locator('#dialogue-level').input_value()=='B2'
@@ -64,9 +64,9 @@ with sync_playwright() as pw:
     page.click('#dialogue-feedback button')
     assert '3 / 3' in page.locator('main').inner_text() and page.locator('main').inner_text().count('assistée par le texte')==2
     assert page.get_by_role('button',name='Ouvrir les révisions du jour').is_visible()
-    print('PASS 20 balanced original scenarios, due-first recommendation, sequential local pt-AO/pt-PT/pt-BR, slow/normal, remote rejection, assisted transcription, full recap')
+    print('PASS 24 balanced original scenarios, due-first recommendation, sequential local pt-AO/pt-PT/pt-BR, slow/normal, remote rejection, assisted transcription, full recap')
     page.get_by_role('button',name='Situations').click()
-    for level in ['Pré-A1','A1','A2','B1','B2']:
+    for level in ['Pré-A1','A1','A2','B1','B2','C1']:
         page.select_option('#dialogue-level',level)
         assert page.locator('.dialogue-panel .grid button').count()==4
         for j in range(4):
@@ -80,7 +80,7 @@ with sync_playwright() as pw:
             page.click('#dialogue-feedback button')
             assert '3 / 3' in page.locator('main').inner_text() and page.locator('main').inner_text().count('sans écoute complète')==2
             page.get_by_role('button',name='Situations').click()
-    print('PASS all 60 new activities via rendered controls, all five levels and four goals')
+    print('PASS all 72 activities via rendered controls, all six levels and four goals')
     page.locator('.dialogue-panel .grid button').first.click()
     page.locator('#dialogue-choices button[onclick="dialogueAnswer(1)"]').click()
     assert 'À retravailler' in page.locator('#dialogue-feedback').inner_text()

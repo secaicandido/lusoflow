@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory() as temp:
         page.get_by_role('button',name='Passer cette question').click()
         ctx.set_offline(True)
         page.reload()
-        assert page.evaluate("p.name==='Camille' && corpus.length===1250 && lessons.length===250 && p.assessmentDraft.answers.length===1 && total(p.logs).xp===50")
+        assert page.evaluate("p.name==='Camille' && corpus.length===1450 && lessons.length===290 && p.assessmentDraft.answers.length===1 && total(p.logs).xp===50")
         page.get_by_role('button',name='Reprendre ou consulter').click()
         page.get_by_role('button',name='Reprendre l’évaluation').click()
         assert page.get_by_text('B2 · 2/20',exact=True).is_visible()

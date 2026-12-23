@@ -44,10 +44,10 @@ with sync_playwright() as pw:
           if(l.items.some(y=>y.key!==x.key&&norm(y.pt)===norm(v)))variants.push(x.key)
         }
       }
-      return {levels:levels.map(l=>byLevel.get(l).length),complete:corpus.length===1250&&corpus.every((x,i)=>x.key===i&&norm(x.pt)&&norm(x.fr)&&tips[i].trim()),duplicates,variants,variantCount:Object.values(alternatives).flat().length}
+      return {levels:levels.map(l=>byLevel.get(l).length),complete:corpus.length===1450&&corpus.every((x,i)=>x.key===i&&norm(x.pt)&&norm(x.fr)&&tips[i].trim()),duplicates,variants,variantCount:Object.values(alternatives).flat().length}
     }""")
-    assert info=={'levels':[20,40,50,60,80],'complete':True,'duplicates':[],'variants':[],'variantCount':593}
-    print('PASS all 1250 entries, 250 lessons, 593 variants, zero normalised option collisions')
+    assert info=={'levels':[20,40,50,60,80,40],'complete':True,'duplicates':[],'variants':[],'variantCount':637}
+    print('PASS all 1450 entries, 290 lessons, 637 variants, zero normalised option collisions')
     # CSP must stop external code and unapproved network endpoints, without weakening inline-event policy.
     reached=[]
     def block_probe(route):
@@ -122,9 +122,9 @@ with sync_playwright() as pw:
     assert failed_refresh.wait(8)
     page.wait_for_timeout(350)
     ctx.set_offline(True);page.reload()
-    assert ev('corpus.length===1250 && stage==="B2"')
+    assert ev('corpus.length===1450 && stage==="B2"')
     ctx.set_offline(False);fail_course=False
-    print('PASS failed refresh preserves 1250-entry offline shell')
+    print('PASS failed refresh preserves 1450-entry offline shell')
     # Deletion is deliberate and scoped to application keys.
     ev("localStorage.setItem('unrelated','keep')")
     page.get_by_role('button',name='Profil').click()

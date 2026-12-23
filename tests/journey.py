@@ -52,7 +52,7 @@ with sync_playwright() as pw:
                 document.querySelectorAll('.unit .path-stop').length===byLevel.get(level).length &&
                 [...document.querySelectorAll('.unit button')].every(b=>b.getBoundingClientRect().height>=44)
             })"""), width
-        print('PASS 11 widths, five onboarding steps and five levels with all groups expanded')
+        print('PASS 11 widths, five onboarding steps and six levels with all groups expanded')
 
         page.set_viewport_size({'width': 320, 'height': 720})
         ev("stage=p.level;go('home')")
@@ -73,7 +73,13 @@ with sync_playwright() as pw:
         page.keyboard.press('Enter')
         assert ev('quiz.id===37')
         ev("go('home')")
-        loc('.levels button').last.click()
+        loc('.levels').get_by_role('button', name='C1', exact=True).click()
+        expect(loc('.levels [aria-pressed=true]')).to_be_focused()
+        assert ev("stage==='C1' && p.level==='C1'")
+        assert loc('.unit').count() == 8
+        page.reload()
+        assert ev("stage==='C1' && p.level==='C1'")
+        loc('.levels').get_by_role('button', name='B2', exact=True).click()
         expect(loc('.levels [aria-pressed=true]')).to_be_focused()
         assert ev("stage==='B2' && p.level==='B2'")
         assert loc('.unit').count() == 16

@@ -30,7 +30,7 @@ function updateVoiceLabel(selector) {
   if (el) el.textContent = voiceLabel(window.SpeechSynthesisUtterance && localPortugueseVoice())
 }
 
-// A pack holds 25 independently decodable MP3s. Its UTF-8 table pairs the
+// A pack holds up to 25 independently decodable MP3s. Its UTF-8 table pairs the
 // exact text with each length, so a stale file cannot read the wrong phrase.
 function extractClip(buffer, text) {
   const start = 4 + new DataView(buffer).getUint32(0, true)

@@ -23,7 +23,7 @@ with sync_playwright() as pw:
     window.schedule=JSON.stringify([...reviewSchedule(p.logs).states]);
     window.micCalls=0;navigator.mediaDevices.getUserMedia=()=>{micCalls++;throw Error('Unexpected mic request')}
     }""")
-    assert ev("""()=>grammarTopics.length===25&&levels.every(l=>grammarTopics.filter(x=>x.level===l).length===5)&&
+    assert ev("""()=>grammarTopics.length===30&&levels.every(l=>grammarTopics.filter(x=>x.level===l).length===5)&&
     grammarTopics.every(x=>x.rule&&x.example.length===2&&x.example.every(Boolean)&&x.question[1].length===3&&new Set(x.question[1].map(grammarNorm)).size===3&&
     x.cloze[1].length&&x.order[0].split(' ').length>=3&&grammarTokens(x.order[0]).map(t=>t.word).join(' ')!==x.order[0]&&
     (!x.table||x.table.length===6))&&grammarTopics.filter(x=>x.table).length===9""")
@@ -56,9 +56,9 @@ with sync_playwright() as pw:
     page.click('#grammar-check');page.click('#grammar-feedback button')
     assert '2 / 3' in page.locator('main').inner_text() and 'règle consultée' in page.locator('main').inner_text()
     assert page.get_by_role('button',name='Ouvrir les révisions du jour').is_visible()
-    print('PASS 25 balanced topics, 9 conjugation tables, due-first recommendation, accent-sensitive correction, rule assistance, token undo/reset and recap')
+    print('PASS 30 balanced topics, 9 conjugation tables, due-first recommendation, accent-sensitive correction, rule assistance, token undo/reset and recap')
     page.get_by_role('button',name='Sujets').click()
-    for level in ['Pré-A1','A1','A2','B1','B2']:
+    for level in ['Pré-A1','A1','A2','B1','B2','C1']:
         page.select_option('#grammar-level',level)
         assert page.locator('.grammar-panel .grid button').count()==5
         for j in range(5):
@@ -74,7 +74,7 @@ with sync_playwright() as pw:
             page.click('#grammar-check');page.click('#grammar-feedback button')
             assert '3 / 3' in page.locator('main').inner_text()
             page.get_by_role('button',name='Sujets').click()
-    print('PASS all 75 activities through rendered controls, 25 topics, five levels, repeated tokens with distinct IDs')
+    print('PASS all 90 activities through rendered controls, 30 topics, six levels, repeated tokens with distinct IDs')
     page.locator('.grammar-panel .grid button').first.click()
     page.get_by_role('button',name='Commencer les exercices').click()
     page.click('#grammar-choices button[onclick="grammarAnswer(1)"]')
