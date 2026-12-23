@@ -1,5 +1,12 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · revisão pedagógica do C1
+
+- Cada uma das 200 frases C1 tem uma segunda tradução aceite em português. O quiz distingue a aceitação de uma variante da apresentação da resposta de referência.
+- Cada desafio livre C1 inclui um exemplo em português e uma pergunta de auto-avaliação em francês. O aluno escolhe quando consultar o exemplo.
+- A revisão clarifica enunciados, traduções, explicações e opções de interpretação. Os modelos são ilustrativos e não recebem nota.
+- A cache da aplicação passa a v23. Mantêm-se as chaves das frases, os ficheiros de áudio, o histórico de estudo e as regras dos XP. [Análise e testes](AUDIT-C1-PEDAGOGIA.md).
+
 ## Em desenvolvimento · português de Angola até ao C1
 
 - O C1 acrescenta 40 lições com 200 expressões bilingues, 40 exercícios de interpretação e 40 propostas de produção oral ou escrita. Há dez lições para cada objectivo.

@@ -37,7 +37,7 @@ with sync_playwright() as pw:
             new Set([x.pt,...variants].map(norm)).size===variants.length+1
     })""")
     assert ev("accepts(corpus[380],'Bem-vindo à equipa!') && accepts(corpus[259],'Muito obrigada, professora!') && !accepts(corpus[465],'Desculpa, estou ocupado agora.')")
-    print('PASS 49 explicitly recorded changes, exact reconstruction of all 250 published lessons, 637 distinct variants accepted')
+    print('PASS 49 explicitly recorded changes, exact reconstruction of all 250 published lessons, 793 distinct variants accepted')
     ev("applyProfile({...fresh(),name:'Camille',ready:true,sound:false})")
     representatives=ev("levels.flatMap(l=>goals.map((_,g)=>byLevel.get(l).find(x=>x.g===g).id))")
     assert len(representatives)==24
@@ -69,6 +69,46 @@ with sync_playwright() as pw:
     page.locator('#evaluation-answers .primary').click()
     assert ev('p.assessmentDraft.answers[0].ok')
     print('PASS alternative order in level assessment')
+    # Exercise every C1 variant in the written position, independent of the shuffle.
+    # The first four responses are fixtures. Only the last goes through the form.
+    c1 = ev("corpus.slice(1250).map(x=>[x.id,x.key,x.pt])")
+    assert hashlib.sha256(json.dumps(c1,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()=='20f9ab1ade92b396541a7bcd27638d312c5cc9c2b473d4488b3697faace01b75'
+    assert ev("""()=>{
+      const submitted = new Set()
+      const wrong = [
+        [1250,'Oponho-me à obra.'],
+        [1262,'O aviso será retirado amanhã.'],
+        [1287,'Podemos exigir mais do que cada família pode dar.'],
+        [1306,'Salvo indicação em contrário, o pequeno-almoço não está incluído.'],
+        [1321,'O guia pediu que todos se afastassem do grupo.'],
+        [1358,'Mesmo que duplicássemos a amostra, o enviesamento desapareceria.'],
+        [1370,'A coincidência temporal prova uma relação de causa e efeito.'],
+        [1408,'O parecer favorável equivale a uma aprovação.'],
+        [1426,'Já foi possível isolar a causa da falha.'],
+        [1447,'Está demonstrado que o efeito é duradouro.']
+      ]
+      function submit(x, value, expected) {
+        start(x.id)
+        quiz.items = [...quiz.items.filter(item=>item!==x),x]
+        quiz.answers = quiz.items.slice(0,4).map(y=>({k:y.key,ok:true}))
+        ask()
+        const field = $('#answers textarea#reply')
+        field.value = value
+        field.form.requestSubmit()
+        if (!field.disabled || quiz.answers[4].ok!==expected ||
+          !$('.written-note')?.innerText.includes(expected?'acceptée':'non reconnue') ||
+          document.documentElement.scrollWidth>innerWidth) throw Error('C1 feedback '+x.key)
+      }
+      for (const x of corpus.slice(1250)) {
+        const variant = alternatives[x.key][0]
+        if (submitted.has(norm(variant))) throw Error('Reused C1 variant '+x.key)
+        submitted.add(norm(variant))
+        submit(x,variant,true)
+      }
+      for(const [key,text] of wrong) submit(corpus[key],text,false)
+      return submitted.size===200 && total(p.logs).xp===200*50 + wrong.length*40 && valid(p)
+    }""")
+    print('PASS 200 C1 variants in the written quiz, 10 changes of meaning refused, original Portuguese keys and XP')
     assert not errors,errors
     browser.close()
 server.shutdown()

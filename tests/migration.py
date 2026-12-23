@@ -40,8 +40,16 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
       start(0);ask()
       for(let i=0;i<5;i++){answer(i!==1);ask()}
       start(1);ask();answer(true)
+      if (levels.includes('C1')) {
+        start(251)
+        quiz.items = [...quiz.items.filter(x=>x.key!==1257),corpus[1257]]
+        for(let i=0;i<4;i++){ask();answer(true)}
+      }
       go('assessment');assessmentStart(4);assessmentAnswer(false,0)
     }""")
+    had_c1=ev("levels.includes('C1')")
+    if had_c1:
+        assert ev("p.drafts[251].answers.length===4 && p.drafts[251].keys[4]===1257")
     before=ev("localStorage.getItem(profileKey)")
     with page.expect_download() as download:
         ev('backup()')
@@ -80,6 +88,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     other.locator('input[type=file]').set_input_files(backup)
     other.wait_for_function("()=>p.ready && p.name==='Mado'")
     assert other.evaluate('JSON.stringify(sanitizeProfile(p))')==ev('JSON.stringify(sanitizeProfile(p))')
+    if had_c1:
+        ctx.set_offline(True)
+        ev("go('home');start(251)")
+        assert ev("quiz.x.key===1257 && quiz.answers.length===4")
+        page.fill('textarea#reply','Terias percebido se me tivesses ouvido até ao fim.')
+        page.locator('#answers .primary').click()
+        page.reload()
+        assert ev("total(p.logs).xp===90 && !p.drafts[251] && p.drafts[1].answers.length===1 && p.assessmentDraft.answers.length===1 && valid(p)")
+        print('PASS previous C1 draft, new variant accepted offline, +50 XP once, A1 and B2 drafts intact')
     assert not errors, errors
     print('PASS upgrade from',version,'offline reopen, 40 XP, lesson and assessment resume, old export restored')
     browser.close()

@@ -662,6 +662,24 @@ const practiceTasks = [
 function practiceTask(l) {
   return l.task || practiceTasks[levels.indexOf(l.level)][l.g]
 }
+// Each example stays hidden until the learner chooses to compare.
+function productionPractice(lesson) {
+  const intro = '<h3>Défi libre (facultatif)</h3><p>' + esc(practiceTask(lesson)) +
+    ' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p>'
+  if (!lesson.model) return '<div class="hint">' + intro +
+    '<p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div>'
+  const [example, reflection] = lesson.model
+  return `<section class="hint production">
+    ${intro}
+    <p>Essaie d’abord à l’oral ou sur papier. Ce défi n’est pas noté.</p>
+    <details class="production-model">
+      <summary>Comparer avec un exemple</summary>
+      <p lang="pt-AO">${esc(example)}</p>
+      <p><strong>À toi de vérifier</strong></p>
+      <p>${esc(reflection)}</p>
+    </details>
+  </section>`
+}
 // Optional inference practice. No new answers in the five-question log.
 function nuancePractice(lesson) {
   if (!lesson.nuance) return ''
@@ -738,7 +756,8 @@ function start(id) {
       '<button',
       '<button id="mic"',
     ) +
-    '<audio hidden controls id="listen" onplay="stopPortuguese()" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt')+'<div class="hint"><h3>Défi libre (facultatif)</h3><p>'+esc(practiceTask(l))+' Utilise les expressions de cette leçon ou adapte-les à ta situation.</p><p>À l’oral ou à l’écrit, vérifie : ai-je transmis mon idée, utilisé une expression de la leçon et adapté le registre ? Ce défi n’est pas noté.</p></div></div>' +
+    '<audio hidden controls id="listen" onplay="stopPortuguese()" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt') +
+    productionPractice(l) + '</div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
   focusPage()
@@ -863,13 +882,19 @@ function answer(ok, b) {
     .querySelectorAll('#answers button,#answers input,#answers textarea')
     .forEach((el) => (el.disabled = true))
   if (b) b.classList.add('selected', ok ? 'right-choice' : 'retry-choice')
+  const writtenC1 = $('#answers textarea#reply')
+  const alternative = ok && writtenC1 && norm(writtenC1.value) !== norm(q.x.pt)
+  const writtenNote = alternative ? 'Ta formulation est acceptée. Voici une autre possibilité.'
+    : !ok && writtenC1 ? 'Formulation non reconnue. Compare ta réponse avec cet exemple.' : ''
   $('#feedback').innerHTML =
     '<div class="' +
     (ok ? 'good' : 'bad') +
     '"><div class="reaction">' +
     kiala(ok?'cheer':'encourage',true) + '<b>' +
-    (ok ? 'Boa ! +10 XP' : 'À revoir · La phrase attendue') +
-    '</b></div><div class="row spread">' +
+    (ok ? 'Boa ! +10 XP' : writtenC1 ? 'À revoir' : 'À revoir · La phrase attendue') +
+    '</b></div>' +
+    (writtenNote ? '<p class="written-note">' + writtenNote + '</p>' : '') +
+    '<div class="row spread">' +
     '<span lang="pt-AO">'+esc(q.x.pt)+'</span>' +
     audioButton('say(quiz.x,this)') +
     '</div>' +

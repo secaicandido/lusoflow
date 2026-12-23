@@ -55,6 +55,8 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Origin) as server, sync_playwright() 
               l.id===250+i && l.g===Math.floor(i/10) &&
               l.items.every((x,j)=>x.key===1250+i*5+j)) &&
               new Set(list.map(l=>l.task)).size===40 &&
+              new Set(list.map(l=>l.model[0])).size===40 &&
+              new Set(list.map(l=>l.model[1])).size===40 &&
               new Set(list.map(l=>l.nuance[0])).size===40
         }""")
         loc('.hero .primary').click()
@@ -67,6 +69,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Origin) as server, sync_playwright() 
         expect(loc('.nuance button')).to_be_focused()
         page.keyboard.press('Enter')
         expect(loc('.nuance [role=status]')).not_to_be_empty()
+        model=loc('.production-model')
+        expect(model.locator('[lang="pt-AO"]')).not_to_be_visible()
+        model.locator('summary').focus()
+        page.keyboard.press('Enter')
+        expect(model.locator('[lang="pt-AO"]')).to_be_visible()
         if engine=='chromium':
             ev(Path(os.environ['NODE_PATH'],'axe-core/axe.min.js').read_text()+'\n;void 0')
             issues=ev("""async()=> (await axe.run(document,{
@@ -76,6 +83,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Origin) as server, sync_playwright() 
         assert ev("""()=>{
           for(const lesson of byLevel.get('C1')){
             start(lesson.id)
+            const panel=$('.production-model')
+            if(!panel || panel.open)return 'premature model '+lesson.id
+            panel.querySelector('summary').click()
+            if(!panel.open || panel.querySelector('[lang="pt-AO"]').textContent!==lesson.model[0] ||
+                !panel.innerText.includes(lesson.model[1]))return 'model '+lesson.id
             $('.nuance summary').click()
             const [quote,question,choices,why]=lesson.nuance
             const result=$('.nuance [role=status]')
@@ -96,13 +108,14 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Origin) as server, sync_playwright() 
           return true
         }""") is True
         assert ev("localStorage.getItem(profileKey)") == saved
-        print('PASS offline C1, 40 distinct production tasks, 120 inference choices, no extra XP or profile writes')
+        print('PASS offline C1, 40 tasks and annotated models, 120 inference choices, no extra XP or profile writes')
         ev("()=>{start(289);for(let i=0;i<4;i++){ask();answer(true)}ask()}")
         page.reload()
         ev('start(289)')
-        loc('textarea#reply').fill(ev('quiz.x.pt'))
+        loc('textarea#reply').fill(ev('alternatives[quiz.x.key][0]'))
         loc('#answers .primary').click()
         expect(loc('#reply')).to_be_disabled()
+        expect(loc('.written-note')).to_contain_text('Ta formulation est acceptée')
         loc('#feedback .primary').click()
         assert ev("p.logs.length===1 && total(p.logs).xp===50 && valid(p)")
         ev("go('assessment');assessmentStart(levels.indexOf('C1'))")
@@ -116,6 +129,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Origin) as server, sync_playwright() 
         assert ev("p.assessmentDraft.level==='C1' && p.assessmentDraft.answers.length===1 && valid(p)")
         ev("go('home');start(249)")
         expect(loc('.nuance')).to_have_count(0)
+        expect(model).to_have_count(0)
         assert not errors and not external,(errors,external)
         print('PASS offline fifth answer, 50 XP once, C1 assessment resume and B2 isolation')
         browser.close()

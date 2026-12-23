@@ -46,8 +46,8 @@ with sync_playwright() as pw:
       }
       return {levels:levels.map(l=>byLevel.get(l).length),complete:corpus.length===1450&&corpus.every((x,i)=>x.key===i&&norm(x.pt)&&norm(x.fr)&&tips[i].trim()),duplicates,variants,variantCount:Object.values(alternatives).flat().length}
     }""")
-    assert info=={'levels':[20,40,50,60,80,40],'complete':True,'duplicates':[],'variants':[],'variantCount':637}
-    print('PASS all 1450 entries, 290 lessons, 637 variants, zero normalised option collisions')
+    assert info=={'levels':[20,40,50,60,80,40],'complete':True,'duplicates':[],'variants':[],'variantCount':793}
+    print('PASS all 1450 entries, 290 lessons, 793 variants, zero normalised option collisions')
     # CSP must stop external code and unapproved network endpoints, without weakening inline-event policy.
     reached=[]
     def block_probe(route):
