@@ -320,7 +320,8 @@ function intro() {
       'A2 · Je me débrouille au quotidien',
       'B1 · Je peux discuter',
       'B2 · Je veux me perfectionner',
-      'Je ne sais pas · Faire le test (2 à 12 questions)',
+      'C1 · Je veux saisir les nuances et adapter mon registre',
+      'Je ne sais pas · Faire le test (2 à 15 questions)',
     ],
     goals,
     choices.map((v) => v + ' minutes par jour'),
@@ -659,7 +660,32 @@ const practiceTasks = [
   ['Présente ton avis, défends-le avec deux arguments et nuance une objection.', 'Explique un désaccord de voyage, négocie une solution et justifie-la.', 'Présente un raisonnement, illustre-le et indique une limite.', 'Formule une proposition professionnelle, réponds à une objection et conclus.'],
 ]
 function practiceTask(l) {
-  return practiceTasks[levels.indexOf(l.level)][l.g]
+  return l.task || practiceTasks[levels.indexOf(l.level)][l.g]
+}
+// Optional inference practice. No new answers in the five-question log.
+function nuancePractice(lesson) {
+  if (!lesson.nuance) return ''
+  const [quote, question, choices] = lesson.nuance
+  return `<details class="nuance">
+    <summary>Lire entre les lignes · C1</summary>
+    <p lang="pt-AO">« ${esc(quote)} »</p>
+    <form onchange="this.querySelector('[role=status]').textContent=''" onsubmit="event.preventDefault();checkNuance(this,${lesson.id})">
+      <fieldset><legend>${esc(question)}</legend>
+      ${shuffle([0,1,2]).map(i=>`<label>
+        <input type="radio" name="meaning" value="${i}" required>${esc(choices[i])}
+      </label>`).join('')}</fieldset>
+      <button type="submit">Vérifier mon interprétation</button>
+      <p role="status" aria-atomic="true"></p>
+    </form>
+  </details>`
+}
+function checkNuance(form, id) {
+  const [,,choices,why] = lessons[id].nuance
+  const answer = form.elements.meaning.value
+  if (!answer) return
+  const result = form.querySelector('[role=status]')
+  const solution = /[.!?…]$/.test(choices[0]) ? choices[0] : choices[0] + '.'
+  result.textContent = (answer === '0' ? 'Bien vu ! ' : 'À retenir · ' + solution + ' ') + why
 }
 function start(id) {
   tutorHelp?.clear()
@@ -706,6 +732,7 @@ function start(id) {
           '</div>',
       )
       .join('') +
+    nuancePractice(l) +
     '<hr><h3>À toi de parler</h3><p>Répète une phrase et compare ta voix au modèle. Enregistrement local de 12 secondes maximum, sans envoi.</p>' +
     button('Enregistrer ma voix', 'recordPhrase()', 'opt').replace(
       '<button',
@@ -715,6 +742,13 @@ function start(id) {
     next('Passer au quiz', 'ask()') +
     '</div>'
   focusPage()
+}
+// Keep longer C1 translations visible while typing on a small screen.
+function translationField(id, x) {
+  const attrs = `id="${id}" lang="pt-AO" autocomplete="off" required`
+  return lessons[x.id].level === 'C1'
+    ? `<textarea ${attrs} class="long-translation" rows="4"></textarea>`
+    : `<input ${attrs} placeholder="Ta réponse" aria-label="Ta réponse">`
 }
 function ask() {
   tutorHelp?.clear()
@@ -773,7 +807,7 @@ function ask() {
   }
   if (type === 4)
     body =
-      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label><input id="reply" lang="pt-AO" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse" required><p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label>${translationField('reply',x)}<p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
       button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel practice"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
@@ -826,7 +860,7 @@ function answer(ok, b) {
   else checkpoint(q)
   chime(ok)
   document
-    .querySelectorAll('#answers button,#answers input')
+    .querySelectorAll('#answers button,#answers input,#answers textarea')
     .forEach((el) => (el.disabled = true))
   if (b) b.classList.add('selected', ok ? 'right-choice' : 'retry-choice')
   $('#feedback').innerHTML =
@@ -996,12 +1030,18 @@ const placement = [
     ['teria vindo', 'venho', 'viesse'],
     0,
   ],
+  ['« Não é que discorde, mas faltam garantias. » Quelle est la position exprimée ?',
+    ['Un accord sans condition', 'Un refus définitif', 'Une réserve sans rejet de principe'], 2],
+  ['Quelle formulation reconnaît une limite sans invalider les résultats ?',
+    ['A limitação, por si só, não invalida os resultados.', 'A limitação torna os resultados inúteis.', 'Os resultados dispensam qualquer ressalva.'], 0],
 ]
 const tieBreakers = [
   ['Complète « Nós ___ em Luanda. »', ['mora', 'moramos', 'moras'], 1],
   ['« Vou sair daqui a dez minutos. » Quand ?', ['Il y a dix minutes', 'Depuis dix minutes', 'Dans dix minutes'], 2],
   ['« Quando cheguei, o táxi já tinha partido. » Que s’est-il passé en premier ?', ['Le départ du taxi', 'Mon arrivée', 'Les deux en même temps'], 0],
   ['« A medida teria sido aprovada. » Quelle nuance apporte le conditionnel dans ce titre ?', ['Une obligation', 'Une information à confirmer', 'Un ordre'], 1],
+  ['« Tivesse o aviso chegado a tempo, teríamos reagido. » Que comprend-on ?',
+    ['Le délai reste à fixer', 'L’avis est arrivé trop tard ou n’est pas parvenu', 'On a réagi à temps'], 1],
 ]
 let band, attempts, hits, asked, current
 function assess(choice) {
@@ -1014,7 +1054,7 @@ function assess(choice) {
       band++
       attempts = hits = 0
     }
-    if (band === 4 || attempts - hits === 2) {
+    if (band === levels.length - 1 || attempts - hits === 2) {
       p.level = levels[band]
       intro()
       return modal('<h2>Point de départ conseillé · ' + p.level +

@@ -16,12 +16,14 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 > **[Version publiée 3.4.1](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.1) · 20 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
+**En développement dans cette branche** · Le [parcours C1](#pratiquer-le-c1) ajoute 40 leçons. Les indications ci-dessous décrivent cette version du code.
+
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
 ## Premiers pas
 
 1. [Ouvre LusoFlow](https://secaicandido.github.io/lusoflow/), indique un prénom ou un pseudo et choisis un avatar. Kiala, l’hippotrague noir d’Angola, t’accompagne.
-2. Choisis ta langue maternelle, puis ton point de départ. Si tu connais seulement quelques salutations, sélectionne **Je pars de zéro**. Si tu hésites, **Je ne sais pas** ouvre un test facultatif de 2 à 12 questions. Deux bonnes réponses permettent de passer au palier suivant. Deux erreurs au même palier arrêtent le test. En cas d’égalité, une troisième question départage les réponses.
+2. Choisis ta langue maternelle, puis ton point de départ. Si tu connais seulement quelques salutations, sélectionne **Je pars de zéro**. Si tu hésites, **Je ne sais pas** ouvre un test facultatif de 2 à 15 questions. Deux bonnes réponses permettent de passer au palier suivant. Deux erreurs au même palier arrêtent le test. En cas d’égalité, une troisième question départage les réponses.
 3. Choisis ton objectif et ton rythme, de 5 à 30 minutes par jour. À partir du niveau A1, les thèmes liés à ton objectif passent en premier.
 4. Découvre cinq expressions, écoute-les et réponds au quiz. Consulte ton bilan, puis revois tes erreurs dans **Révision du jour**.
 
@@ -32,14 +34,21 @@ Si une mise à jour est prête, termine ton activité puis recharge la page. Ava
 | A2 | 50 | Raconter une visite, signaler un retard, organiser un travail de groupe, vérifier une livraison |
 | B1 | 60 | Raconter un imprévu, résumer une lecture, défendre une idée, expliquer une panne |
 | B2 | 80 | Argumenter, contester une facture, interpréter des résultats, négocier et rédiger un compte rendu |
+| C1 | 40 | Déceler un sous-entendu, nuancer un avis, comparer des sources et changer de registre |
 
-Les **250 leçons et 1 250 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
+Les **290 leçons et 1 450 entrées bilingues** forment un parcours de pratique. Certaines expressions reviennent dans plusieurs situations. Le test propose un point de départ indicatif et ne délivre aucune certification.
+
+### Pratiquer le C1
+
+Dans **Parcours → Mon parcours**, sélectionne **C1**. Tu peux aussi y accéder après le B2. Dans une leçon, ouvre **Lire entre les lignes · C1**. Par exemple, une personne soutient un projet de quartier à Luanda, puis hésite au moment de parler du financement. À quoi s’engage-t-elle réellement ? Choisis une interprétation et vérifie-la. L’explication en français indique les mots qui permettent de trancher. Tu peux réessayer librement, sans modifier tes XP ni tes révisions.
+
+Utilise ensuite les expressions de la leçon pour produire ta propre réponse, à l’oral ou à l’écrit. Pour travailler sur des textes plus longs, ouvre **Ateliers → Lecture et écriture**. Compare ta rédaction au modèle et aux critères proposés. La production libre reste en auto-évaluation.
 
 ### Défis libres et variantes (phase 3.1)
 
 Après la découverte de chaque leçon, un défi facultatif propose de produire un court énoncé à l’oral ou à l’écrit, adapté au niveau et à l’objectif. Utilise les mots de la leçon dans une situation personnelle et vérifie si ton message, le vocabulaire et le registre sont appropriés. Ces activités ne rapportent pas de XP et ne sont pas évaluées automatiquement.
 
-La banque contient 593 variantes de réponse. La correction reste fondée sur des réponses enregistrées : une formulation valable mais non prévue peut nécessiter une révision humaine. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
+La banque contient 637 variantes de réponse. La correction reste fondée sur des réponses enregistrées : une formulation valable mais non prévue peut nécessiter une révision humaine. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
 
 Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
 
@@ -58,13 +67,13 @@ Ce calendrier est une aide pratique, non une mesure scientifique de mémorisatio
 
 Appuie sur **Écouter** dans une leçon, un quiz, une révision, le lexique ou une évaluation. LusoFlow privilégie la voix locale de l’Angola (pt-AO), puis celles du Portugal (pt-PT), du Brésil (pt-BR) et enfin une voix portugaise sans région (pt). Si le navigateur bloque la lecture automatique, utilise le lecteur qui apparaît sous la phrase.
 
-Si aucune voix locale ne fonctionne, **la voix de secours est une synthèse du Portugal**. Son accent diffère des accents angolais. À la première écoute, LusoFlow télécharge depuis le site un groupe de 25 extraits (143 à 378 ko). Le navigateur peut le conserver pour les prochaines écoutes hors ligne. Si tu n’as ni réseau ni copie locale, le texte reste accessible et tu peux poursuivre l’activité. En évaluation, afficher la transcription compte comme une aide.
+Si aucune voix locale ne fonctionne, **la voix de secours est une synthèse du Portugal**. Son accent diffère des accents angolais. À la première écoute, LusoFlow télécharge depuis le site un groupe de 20 ou 25 extraits (143 à 378 ko). Le navigateur peut le conserver pour les prochaines écoutes hors ligne. Si tu n’as ni réseau ni copie locale, le texte reste accessible et tu peux poursuivre l’activité. En évaluation, afficher la transcription compte comme une aide.
 
 Le site héberge uniquement les extraits du cours. La lecture de secours ne transmet ni ton nom, ni tes réponses, ni ta voix à un service de synthèse.
 
 ### Laboratoire de prononciation (phase 3.3)
 
-Depuis **Parcours → Ateliers → Prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 250 entrées du Pré-A1 au B2 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
+Depuis **Parcours → Ateliers → Prononciation** ou la découverte d’une leçon, sélectionne un niveau, une leçon et une expression. Les 1 450 entrées du Pré-A1 au C1 sont disponibles, avec le texte en portugais d’Angola et la traduction en français.
 
 1. Écoute le modèle à vitesse normale ou lente. Le laboratoire indique la voix utilisée et signale les accents de remplacement.
 2. Répète à voix haute. Si tu le souhaites, autorise le micro et enregistre jusqu’à 12 secondes ; tu peux arrêter plus tôt. Réécoute ta voix avec le lecteur intégré et compare le rythme, les syllabes et les pauses au modèle.
@@ -76,7 +85,7 @@ Aucun abonnement, service de synthèse à distance, reconnaissance vocale ou sco
 
 ### Écoute et conversations (phase 3.4)
 
-Depuis **Parcours → Ateliers → Conversations**, choisis l’un des cinq niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 20 dialogues avec 60 activités supplémentaires, distinctes des 1 250 expressions du parcours.
+Depuis **Parcours → Ateliers → Conversations**, choisis l’un des six niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 24 dialogues avec 72 activités supplémentaires, distinctes des 1 450 expressions du parcours.
 
 - **Compréhension** : écoute trois répliques successives et choisis la réponse à une question en français.
 - **Dictée** : écoute une phrase différente et écris-la. La correction compare le texte attendu en ignorant les différences d’accents, de casse et de ponctuation ; elle ne corrige pas la grammaire libre.
@@ -90,7 +99,7 @@ Les situations liées aux leçons dont des expressions sont à revoir aujourd’
 
 ### Atelier de grammaire (phase 3.5)
 
-Depuis **Parcours → Ateliers → Grammaire**, choisis l’un des 25 sujets (cinq par niveau, du Pré-A1 au B2). Les explications en français comparent les deux langues ; chaque sujet contient un exemple bilingue et, lorsque pertinent, l’un des neuf tableaux de conjugaison (personnes les plus courantes).
+Depuis **Parcours → Ateliers → Grammaire**, choisis l’un des 30 sujets (cinq par niveau, du Pré-A1 au C1). Les explications en français comparent les deux langues ; chaque sujet contient un exemple bilingue et, lorsque pertinent, l’un des neuf tableaux de conjugaison (personnes les plus courantes).
 
 - **Choix** : reconnais la bonne forme grammaticale.
 - **Complétion** : écris la forme attendue. Les majuscules, espaces et formes Unicode équivalentes sont normalisés mais les accents restent significatifs : `tem` et `têm` ne sont pas interchangeables. Seules les formes enregistrées sont acceptées.
@@ -104,7 +113,7 @@ Les sujets liés aux leçons contenant des expressions à revoir sont prioritair
 
 ### Lecture et écriture (phase 3.6)
 
-Depuis **Parcours → Ateliers → Lecture et écriture**, choisis l’un des cinq niveaux. Chaque niveau propose quatre documents originaux fictifs correspondant aux objectifs vie quotidienne, voyage, études et travail. Les 20 textes progressent d’une courte pancarte ou d'un message à une lettre formelle, un récit ou une analyse (80 activités nouvelles, distinctes des 1 250 expressions du parcours).
+Depuis **Parcours → Ateliers → Lecture et écriture**, choisis l’un des six niveaux. Chaque niveau propose quatre documents originaux fictifs correspondant aux objectifs vie quotidienne, voyage, études et travail. Les 24 textes progressent d’une courte pancarte ou d'un message à une lettre formelle, un récit ou une analyse (96 activités, distinctes des 1 450 expressions du parcours).
 
 1. Lis le document en portugais d’Angola. La traduction française est disponible à la demande ; les réponses soumises après consultation sont identifiées dans le bilan.
 2. Réponds aux deux questions de compréhension et complète une expression du texte. La correction de la complétion conserve les accents, mais normalise la casse, les espaces et Unicode.
@@ -202,9 +211,9 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
 | `speech.js` e [audio/](audio/README.md) | Vozes locais, reprodução de excertos do curso e cache de áudio a pedido |
 | `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
-| `dialogues.js` | 20 contextos bilingues, escuta, ditado, conversa guiada e recomendações de revisão |
-| `grammar.js` | 25 tópicos contrastivos, tabelas de conjugação, exercícios e recomendações de revisão |
-| `literacy.js` | 20 documentos fictícios bilingues, interpretação, completamento, escrita orientada e critérios de auto-avaliação |
+| `dialogues.js` | 24 contextos bilingues, escuta, ditado, conversa guiada e recomendações de revisão |
+| `grammar.js` | 30 tópicos contrastivos, tabelas de conjugação, exercícios e recomendações de revisão |
+| `literacy.js` | 24 documentos fictícios bilingues, interpretação, completamento, escrita orientada e critérios de auto-avaliação |
 | `art.js` e `style.css` | Kiala, avatares, animações e apresentação adaptável |
 | `sync.js` e `setup.sql` | Importação, exportação e integração opcional com Supabase |
 | `sw.js` e `manifest.webmanifest` | Cache e instalação nos navegadores compatíveis |
@@ -274,9 +283,22 @@ O nível reúne 80 lições e 400 entradas, com 20 lições para cada objectivo.
 
 A prática inclui concessão, condição, discurso indirecto, conjuntivo, conectores argumentativos, registos e vocabulário contextualizado. As actividades sugerem produção oral e escrita, mas a aplicação não avalia automaticamente a produção livre nem certifica o nível B2. A validação de conteúdos com falantes e docentes de português de Angola e de francês permanece recomendada.
 
+### C1
+
+As 40 lições acrescentam 200 entradas com explicações em francês e 44 variantes de tradução. Os IDs vão de 250 a 289 e as chaves de 1250 a 1449. As 250 lições anteriores conservam o conteúdo e os identificadores.
+
+| Objectivo | Lições | Exemplo de tarefa |
+| --- | ---: | --- |
+| Vie quotidienne | 10 | Explicar a um vizinho o que ficou por decidir numa reunião |
+| Voyage | 10 | Negociar uma mudança de trajecto e explicar as consequências |
+| Études | 10 | Defender uma escolha metodológica e reconhecer os seus limites |
+| Travail | 10 | Adaptar a linguagem de uma proposta a interlocutores diferentes |
+
+Cada lição inclui uma tarefa de produção em `task` e um exercício de interpretação em `nuance`. Os quatro elementos de `nuance` são a citação em português, a pergunta, três opções e a explicação em francês. A primeira opção é a correcta. A aplicação baralha as opções e não guarda a resposta. A [auditoria do C1](AUDIT-C1.md) descreve os testes e os limites pedagógicos.
+
 ## Avaliações de fim de nível (Fase 2.7)
 
-No percurso ou nas estatísticas, abre **Évaluation de fin de niveau**. É possível seleccionar qualquer nível (Pré-A1 a B2), sem bloquear o percurso nem o teste de posicionamento. O questionário sorteia 20 entradas distintas do nível escolhido, a partir das 1.250 existentes; não adiciona entradas fictícias nem altera os identificadores do currículo.
+No percurso ou nas estatísticas, abre **Évaluation de fin de niveau**. É possível seleccionar qualquer nível (Pré-A1 a C1), sem bloquear o percurso nem o teste de posicionamento. O questionário sorteia 20 entradas distintas do nível escolhido, a partir das 1.450 existentes; não adiciona entradas fictícias nem altera os identificadores do currículo.
 
 | Tipo de tarefa | Perguntas |
 | --- | ---: |
@@ -322,15 +344,16 @@ python3 tests/mobile.py chromium
 
 Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py`, `python3 tests/mobile.py` e `python3 tests/audio.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
-O teste do balanço usa o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
+Os testes do balanço e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
 
 ```sh
 deps="$(mktemp -d)"
 npm install --prefix "$deps" axe-core@4.14.1
 NODE_PATH="$deps/node_modules" python3 tests/recap.py
+NODE_PATH="$deps/node_modules" python3 tests/c1.py
 ```
 
-A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
+A bateria verifica o perfil, os seis resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.450 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
 
 Os testes do A1 simulam a conclusão do Pré-A1, a recuperação de um perfil com as oito lições A1 originais, a retoma na quinta pergunta e a passagem para A2 sem ligação à internet. Também verificam a ordem das lições nos quatro objectivos e o feedback dos 160 erros provocados nas novas entradas.
 
@@ -342,11 +365,13 @@ O teste do B1 reproduz a actualização de um perfil com 118 lições concluída
 
 A bateria compara a relação entre as 190 chaves originais, lições, níveis e traduções com a versão da Fase 1. As alterações editoriais intencionais são documentadas em `tests/editorial_changes.json`; os testes reconstituem o currículo anterior e validam as mesmas impressões digitais de referência, sem renumerar chaves. O teste também inverte a ordem das lições e introduz oito erros de estrutura, um de cada vez.
 
-A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 250 lições e 1.250 entradas reais, sem injectar lições sintéticas, valida 12.500 XP, recarrega o perfil e verifica as 25 páginas do léxico.
+A bateria verifica também a correspondência das 890 chaves existentes na fase 2.5 com as traduções originais. Num navegador isolado, percorre as 290 lições e 1.450 entradas reais, sem injectar lições sintéticas, valida 14.500 XP, recarrega o perfil e verifica as 29 páginas do léxico.
 
-O [teste de avaliações](tests/assessment.py) exercita os cinco níveis através da interface, a amostragem equilibrada, os limites de aprovação, a correcção e a recomendação de lições, o funcionamento offline, a recuperação de uma tentativa, a ausência de XP extra, o fallback de áudio, os perfis inválidos, a exportação/importação e a sincronização simulada.
+O [teste de avaliações](tests/assessment.py) exercita os seis níveis através da interface, a amostragem equilibrada, os limites de aprovação, a correcção e a recomendação de lições, o funcionamento offline, a recuperação de uma tentativa, a ausência de XP extra, o fallback de áudio, os perfis inválidos, a exportação/importação e a sincronização simulada.
 
-O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma o acesso às estatísticas após concluir o último nível.
+O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, verifica as 20 lições de cada objectivo, retoma offline a quinta questão, força 360 erros para validar o feedback e a revisão, pesquisa nas duas línguas e confirma a passagem para C1.
+
+O [teste do C1](tests/c1.py) percorre as 120 opções de interpretação, verifica a navegação por teclado, a retoma da lição e da avaliação offline e a separação entre B2 e C1. O teste geral verifica as 200 explicações após erros e o acesso às estatísticas no fim do C1.
 
 ## Privacidade, acessibilidade e preparação para publicação
 
@@ -357,7 +382,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v21 guarda os 22 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v22 guarda os 22 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

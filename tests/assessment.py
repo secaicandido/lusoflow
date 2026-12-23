@@ -33,7 +33,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
       }
       return signatures.size>1
     })""")
-    print('PASS 125 random balanced plans, unique keys, five modes and four goals')
+    print('PASS 150 random balanced plans, unique keys, five modes and four goals')
     # Answer by interacting with real rendered controls, including repeated words.
     solve="""(correct)=> {
       const d=p.assessmentDraft,n=d.answers.length,q=d.plan[n],x=corpus[q.k],v=assessmentView
@@ -77,7 +77,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     assert page.get_by_text('Pré-A1 · 100 %',exact=True).is_visible()
     page.context.set_offline(False)
     print('PASS offline cache, interrupted assessment, transcript flag and completed result persistence')
-    for level in ['A1','A2','B1','B2']:
+    for level in ['A1','A2','B1','B2','C1']:
         page.get_by_role('button',name=level+' · Commencer').click()
         while ev('!!p.assessmentDraft'): ev(solve,True)
         assert ev('assessmentSummary(p.assessments.at(-1)).passed')
@@ -85,8 +85,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
         assert ev('assessmentSummary(p.assessments.at(-1)).topics.every(s=>s.ok===5)')
         assert ev('document.documentElement.scrollWidth<=innerWidth')
         page.get_by_role('button',name='Toutes les évaluations').click()
-    assert ev('p.assessments.length===5 && p.logs.length===0 && total(p.logs).xp===0')
-    print('PASS 100 real prompts through rendered controls, five perfect assessments, no lesson XP')
+    assert ev('p.assessments.length===6 && p.logs.length===0 && total(p.logs).xp===0')
+    print('PASS 120 real prompts through rendered controls, six perfect assessments, no lesson XP')
     # Failure despite 80%+ overall if one type of task is weak.
     page.get_by_role('button',name='B2 · Repasser').click()
     while ev('!!p.assessmentDraft'):
@@ -129,7 +129,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
       const profile=cleanAssessments({...structuredClone(p),assessments:[a,bad,bad2,a],assessmentDraft:{uid:'bad'}})
       if(profile.assessments.length!==1||profile.assessmentDraft)return false
       const merged=mergeAssessments({assessments:[p.assessments[0]]},{assessments:p.assessments},{})
-      return merged.assessments.length===7
+      return merged.assessments.length===8
     }""")
     page.get_by_role('button',name='B2 · Repasser').click()
     ev(solve,True)
@@ -140,19 +140,19 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     assert ev('JSON.stringify(p.assessmentDraft)')==draft
     page.once('dialog',lambda d:d.accept())
     page.get_by_role('button',name='Abandonner').click()
-    assert ev('!p.assessmentDraft && p.assessments.length===7')
+    assert ev('!p.assessmentDraft && p.assessments.length===8')
     print('PASS exact threshold, malformed records, merge/deduplication, confirmed discard')
     # Real export/import into another browser context.
     page.get_by_role('button',name='Profil').click()
     page.get_by_text('Compte et sauvegarde',exact=True).click()
     with page.expect_download() as info: page.get_by_text('Exporter mon profil',exact=True).click()
     path=Path(tmp)/'profile.json';info.value.save_as(path)
-    assert len(json.loads(path.read_text())['assessments'])==7
+    assert len(json.loads(path.read_text())['assessments'])==8
     other=browser.new_page(service_workers='block')
     other.on('pageerror',lambda e:errors.append(str(e)))
     other.goto(url);other.get_by_role('button',name='Importer',exact=True).click()
     other.locator('input[type=file]').set_input_files(path)
-    other.wait_for_function('()=>p.ready && p.assessments.length===7')
+    other.wait_for_function('()=>p.ready && p.assessments.length===8')
     assert other.evaluate('p.logs.length===0')
     print('PASS actual export/import into isolated browser')
     # Mock actual optional sync endpoint and round-trip assessment histories.
@@ -180,8 +180,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     mock.fill('#email','test@example.invalid');mock.fill('#pass','fixture-only')
     mock.click('button[value=login]')
     mock.wait_for_selector('text=Progression synchronisée')
-    assert len(store[0]['data']['assessments'])==7
-    assert mock.evaluate('p.assessments.length')==7
+    assert len(store[0]['data']['assessments'])==8
+    assert mock.evaluate('p.assessments.length')==8
     print('PASS simulated sync combines histories without duplicates')
     assert not errors,errors
     browser.close()

@@ -19,7 +19,7 @@ def phrases():
       [...d.lines,d.dictation,d.prompt].map(pair=>pair[0]))]))
     """
     groups = json.loads(subprocess.check_output(['node'], input=source.encode()))
-    assert list(map(len, groups)) == [1250, 100]
+    assert list(map(len, groups)) == [1450, 120]
     for prefix, texts in zip(('c', 'd'), groups):
         for i in range(0, len(texts), 25):
             yield OUT / f'{prefix}{i//25}.bin', texts[i:i+25]

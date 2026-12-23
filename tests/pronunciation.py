@@ -45,16 +45,16 @@ with sync_playwright() as pw:
     assert page.locator('#lab-play').is_enabled()
     assert 'Voix de secours pt-PT' in page.locator('#lab-voice').inner_text()
     print('PASS pt-AO > pt-PT > pt-BR; remote rejected; slow/normal rates; static fallback offered')
-    for level,count in [('Pré-A1',20),('A1',40),('A2',50),('B1',60),('B2',80)]:
+    for level,count in [('Pré-A1',20),('A1',40),('A2',50),('B1',60),('B2',80),('C1',40)]:
         page.select_option('#lab-level',level)
         assert page.locator('#lab-lesson option').count()==count
-    assert ev("""()=>{let seen=new Set();for(const level of levels){labChangeLevel(level);for(const l of byLevel.get(level)){labChangeLesson(l.id);for(let j=0;j<5;j++){const x=l.items[j];if($('#lab-phrase').textContent!==x.pt||!$('.lab-exercise').textContent.includes(x.fr))return false;seen.add(x.key);if(j<4)labMove(1)}if(!$('.lab-exercise .row:last-child button:last-child').disabled)return false}}return seen.size===1250}""")
+    assert ev("""()=>{let seen=new Set();for(const level of levels){labChangeLevel(level);for(const l of byLevel.get(level)){labChangeLesson(l.id);for(let j=0;j<5;j++){const x=l.items[j];if($('#lab-phrase').textContent!==x.pt||!$('.lab-exercise').textContent.includes(x.fr))return false;seen.add(x.key);if(j<4)labMove(1)}if(!$('.lab-exercise .row:last-child button:last-child').disabled)return false}}return seen.size===1450}""")
     for width in [320,375,768,1024,1440]:
         page.set_viewport_size({'width':width,'height':760})
         assert ev('document.documentElement.scrollWidth<=innerWidth')
     page.get_by_role('button',name='Précédente').click()
     assert ev('labIndex===3')
-    print('PASS all 250 lessons and 1250 expressions rendered with French translation, five levels and mobile/desktop widths')
+    print('PASS all 290 lessons and 1450 expressions rendered with French translation, six levels and mobile/desktop widths')
     page.click('#mic');page.wait_for_function('()=>activeRecording!==null')
     ev('window.tracks=activeRecording.stream.getTracks()')
     page.wait_for_timeout(450);page.click('#mic')

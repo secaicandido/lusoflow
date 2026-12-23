@@ -47,7 +47,7 @@ with sync_playwright() as pw:
         {name:' ',mode:'local',explain:()=>''}].every(a=>{
         try {LusoFlow.installTutor(a);return false} catch(e){return e instanceof TypeError}
     })""")
-    print('PASS local help after correction, keyboard, variants and practice inputs across 1,250 entries')
+    print('PASS local help after correction, keyboard, variants and practice inputs across 1,450 entries')
     ev("""()=>{
       window.calls=[]
       window.releaseA=LusoFlow.installTutor({name:'<i>Exemple</i>',mode:'remote',

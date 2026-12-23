@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     assert ev('lexicon===null')
     ev("()=>{p={...fresh(),name:'Audit',ready:true,level:'B2',sound:false};stage=p.level;save();go('home')}")
     page.get_by_role('button',name='Lexique').click()
-    assert ev('lexicon.length===250')
+    assert ev('lexicon.length===290')
     page.get_by_label('Rechercher').fill('água')
     assert 'água' in page.locator('#results').inner_text().lower()
     print('PASS skip link via keyboard, focus target, lazy lexicon index and accented search')

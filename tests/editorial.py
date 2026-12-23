@@ -18,7 +18,8 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url)
     ev=page.evaluate
-    data=ev('courseData')
+    data=ev('courseData.slice(0,250)')
+    assert ev('courseData.slice(250).every(l=>l.level==="C1" && l.task && l.id>=250)')
     count=0
     for lesson in data:
         for index, entry in enumerate(lesson['entries']):
@@ -36,17 +37,17 @@ with sync_playwright() as pw:
             new Set([x.pt,...variants].map(norm)).size===variants.length+1
     })""")
     assert ev("accepts(corpus[380],'Bem-vindo à equipa!') && accepts(corpus[259],'Muito obrigada, professora!') && !accepts(corpus[465],'Desculpa, estou ocupado agora.')")
-    print('PASS 49 explicitly recorded changes, exact reconstruction of all 250 published lessons, 593 distinct variants accepted')
+    print('PASS 49 explicitly recorded changes, exact reconstruction of all 250 published lessons, 637 distinct variants accepted')
     ev("applyProfile({...fresh(),name:'Camille',ready:true,sound:false})")
     representatives=ev("levels.flatMap(l=>goals.map((_,g)=>byLevel.get(l).find(x=>x.g===g).id))")
-    assert len(representatives)==20
+    assert len(representatives)==24
     for lesson in representatives:
         ev('id=>start(id)',lesson)
         assert page.get_by_role('heading',name='Défi libre (facultatif)').is_visible()
         assert page.get_by_text('Ce défi n’est pas noté.',exact=False).is_visible()
         assert ev('document.documentElement.scrollWidth<=innerWidth')
     assert ev('p.logs.length===0 && total(p.logs).xp===0')
-    print('PASS 20 level/goal production prompts, mobile width, no XP or lesson credit')
+    print('PASS 24 level/goal production prompts, mobile width, no XP or lesson credit')
     # Force the target into the fourth quiz position, then use actual word controls.
     ev("""()=>{start(13);const x=corpus[67];const others=quiz.items.filter(y=>y!==x);
         quiz.items=[...others.slice(0,3),x,others[3]];

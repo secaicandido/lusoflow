@@ -886,7 +886,7 @@ dialog::backdrop { background:#16132980; backdrop-filter:blur(3px) }
 .path-heading h2 { margin:0; font-size:25px }
 .acquired { font-size:15px; font-weight:bold; color:var(--green) }
 .levels { display:flex; gap:4px; border-radius:16px; padding:5px; background:#ebeae6; margin:0 0 14px }
-.levels button { flex:1; border:none; border-radius:12px; background:none; padding:9px 4px; min-height:44px; color:#454959 }
+.levels button { flex:1; min-width:44px; border:none; border-radius:12px; background:none; padding:9px 4px; min-height:44px; color:#454959 }
 .levels button[aria-pressed=true] { color:white; background:var(--green); box-shadow:0 2px 4px #08685823 }
 .levels button:not([aria-pressed=true]):hover { background:white }
 .trail { grid-template-columns:minmax(0,1fr); gap:12px }
@@ -1114,7 +1114,7 @@ dialog::backdrop { background:#16132980; backdrop-filter:blur(3px) }
   .welcome-row h1 { font-size:22px }
   .points b { padding:5px 6px }
   .shortcuts button { font-size:12px }
-  .levels { flex-wrap:wrap }
+  .levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
 }
 @media (forced-colors:active) {
   .levels [aria-pressed=true],.trail .up-next,.trail .paused,.selected { outline:2px solid Highlight; outline-offset:-4px }
@@ -1304,3 +1304,16 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
   .week-picks button[aria-pressed=true] { text-decoration:underline }
   .week button:focus-visible { outline-color:Highlight }
 }
+
+/* Optional C1 inference task. Native radios keep keyboard and touch behaviour. */
+.nuance { margin:18px 0; background:#f1ecff; border:1px solid #a89ac7; padding:0 16px; border-radius:18px }
+.nuance summary { padding:14px 0; font-weight:bold; cursor:pointer; color:#402b68 }
+.nuance p { color:var(--ink); margin:0 0 12px }
+.nuance fieldset { min-width:0; padding:0; margin:0; border:0 }
+.nuance legend { font-weight:bold; padding:0; max-width:100%; overflow-wrap:anywhere }
+.nuance label { display:flex; align-items:center; gap:12px; margin:8px 0; padding:11px; min-height:48px; background:white; color:var(--ink); border:1px solid #9485b0; border-radius:12px; cursor:pointer; font-weight:400; overflow-wrap:anywhere }
+.nuance input { flex:none; margin:0; padding:0; width:20px; height:20px; accent-color:#53348b }
+.nuance button { margin:12px 0 16px; padding-inline:10px; width:100%; color:white; background:#53348b; overflow-wrap:anywhere }
+.nuance [role=status]:not(:empty) { border-left:3px solid #603e9d; padding-left:10px }
+.long-translation { display:block; width:100%; padding:12px; font:inherit; color:inherit; border:2px solid #776658; border-radius:15px; resize:vertical; line-height:1.45 }
+.long-translation:focus-visible { outline:3px solid #2459ac; outline-offset:3px }

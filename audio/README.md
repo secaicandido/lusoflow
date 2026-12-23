@@ -4,14 +4,14 @@ A aplicação usa a síntese local do navegador quando disponível. A alternativ
 
 ## Dados, origem e carregamento
 
-- Os 50 grupos `c0` a `c49` cobrem as 1 250 entradas de `cours.js`, pela chave permanente. Os quatro grupos `d0` a `d3` contêm as três falas, o ditado e a pergunta de cada um dos 20 diálogos.
-- Cada ficheiro contém 25 excertos. São 13 694 239 bytes no conjunto, entre 143 121 e 377 975 bytes por pedido. A instalação da aplicação não os descarrega em bloco.
+- Os 58 grupos `c0` a `c57` cobrem as 1 450 entradas de `cours.js`, pela chave permanente. Os cinco grupos `d0` a `d4` contêm as três falas, o ditado e a pergunta de cada um dos 24 diálogos.
+- O ficheiro `d4` contém 20 excertos e os restantes contêm 25 cada. São 16 675 108 bytes no conjunto, entre 143 121 e 377 975 bytes por pedido. A instalação da aplicação não os descarrega em bloco.
 - O leitor pede um ficheiro da própria origem, sem credenciais, quando a voz local falha. O alojamento recebe o pedido do grupo como qualquer pedido de recurso estático. O texto, as respostas, o perfil e as gravações do aluno não fazem parte do pedido.
 - A cache `lusoflow-audio-pt-pt-1` é independente da cache da aplicação. Sem acesso à cache, ainda é possível escutar em linha. A limpeza dos dados do site ou a falta de espaço pode retirar a cópia local.
 
 ## Como verificar e gerar
 
-A partir da raiz, com Python 3 e Node.js, executa `python3 tools/audio.py` para validar os textos, os limites dos excertos e os cabeçalhos. O comando sem argumentos apenas verifica. Com Playwright e os três motores instalados, executa `python3 tests/audio.py`. O teste também descodifica os 1 350 excertos no Chromium e procura sinal em cada um. A presença de sinal não certifica a pronúncia.
+A partir da raiz, com Python 3 e Node.js, executa `python3 tools/audio.py` para validar os textos, os limites dos excertos e os cabeçalhos. O comando sem argumentos apenas verifica. Com Playwright e os três motores instalados, executa `python3 tests/audio.py`. O teste também descodifica os 1 570 excertos no Chromium e procura sinal em cada um. A presença de sinal não certifica a pronúncia.
 
 A geração é opcional e ocorre fora da aplicação. Usámos Piper TTS 1.9.2, ONNX Runtime 1.32.0 em CPU, FFmpeg com libmp3lame, áudio mono a 22 050 Hz e 40 kbit/s. A [ficha da voz Tugão medium](https://huggingface.co/rhasspy/piper-voices/blob/main/pt/pt_PT/tug%C3%A3o/medium/MODEL_CARD) identifica a língua pt-PT e o conjunto de treino CC0. O modelo e o motor de síntese não são distribuídos nesta pasta.
 

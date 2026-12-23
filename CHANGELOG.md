@@ -1,5 +1,12 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · português de Angola até ao C1
+
+- O C1 acrescenta 40 lições com 200 expressões bilingues, 40 exercícios de interpretação e 40 propostas de produção oral ou escrita. Há dez lições para cada objectivo.
+- O aluno pode escolher C1, obter uma indicação pelo teste de nível ou continuar depois do B2. O C1 inclui avaliação de prática, revisão espaçada, pronúncia, quatro diálogos, cinco tópicos de gramática e quatro textos com produção orientada.
+- Os seis níveis cabem em duas filas nos ecrãs mais estreitos. As respostas escritas do C1 aceitam várias linhas. A interpretação é facultativa e não altera os XP.
+- A cache v22 mantém os 22 recursos da aplicação. Nove grupos de áudio acrescentam 220 excertos de reserva pt-PT a pedido. A voz local pt-AO mantém a prioridade. Os identificadores anteriores e o formato dos perfis mantêm-se. [Auditoria do C1](AUDIT-C1.md).
+
 ## Em desenvolvimento · balanço semanal
 
 - **Progrès → Mes 7 derniers jours** apresenta dias de prática, XP e precisão. O aluno escolhe a vista e pode repetir a animação. **Voir ma semaine** abre o mesmo balanço no fim da lição ou revisão.

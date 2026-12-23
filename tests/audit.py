@@ -43,7 +43,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     for _ in range(2):click('dialog > .ghost:last-child')
     assert 'conseillé · Pré-A1' in page.inner_text('dialog')
     click('text=Compris')
-    for band in range(5):
+    for band in range(6):
         for split in [False,True]:
             result=ev("""([target, split])=>{
               assess()
@@ -52,7 +52,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
                 if(split) assess(-1)
                 assess(current[2])
               }
-              if(target<4){
+              if(target<5){
                 assess(-1)
                 if(split) assess(current[2])
                 assess(-1)
@@ -60,7 +60,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
               dialog.close()
               return [p.level,asked]
             }""",[band,split])
-            assert result==[['Pré-A1','A1','A2','B1','B2'][band],min(4,band+1)*(3 if split else 2)]
+            assert result==[['Pré-A1','A1','A2','B1','B2','C1'][band],min(5,band+1)*(3 if split else 2)]
     page.get_by_role("button",name="Je pars de zéro · Pré-A1").click()
     click('.primary')
     click('text=Travail')
@@ -144,8 +144,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
       return [p.logs.length,total(p.logs).xp,total(p.logs).words,due().length,valid(p)]
     }"""
     count=ev("lessons.length")
-    assert count==250
-    assert ev("corpus.length")==1250
+    assert count==290
+    assert ev("corpus.length")==1450
     result=ev(run_course)
     assert result==[count,count*50,count*5,0,True],result
     print('PASS all',count*5,'prompts via DOM, validation, XP, totals')
@@ -518,7 +518,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
           save()
           return p.logs.length
         }""",level)
-        assert old_count=={'A2':68,'B1':118,'B2':178}[level]
+        assert old_count=={'A2':68,'B1':118,'B2':178,'C1':250}[level]
         old_xp=old_count*50
         page.reload()
         assert ev("id=>$('.hero h2').textContent===lessons[id].title",first)
@@ -561,9 +561,9 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         else:
             assert ev("$('.hero small').textContent.includes('Niveau terminé')"),page.inner_text('.hero')
             click('text=Voir mes progrès')
-            assert ev("route==='stats' && stage==='B2'")
+            assert ev("route==='stats' && stage==='C1'")
             page.reload()
-            assert ev("[stage,total(p.logs).xp]")==['B2',xp]
+            assert ev("[stage,total(p.logs).xp]")==['C1',xp]
         page.context.set_offline(False)
         print('PASS',level,'offline from',old_xp,'to',old_xp+50,'XP,',prompts,
               'tips and reviews, lexicon, goals and transition to',next_level or 'final statistics')
@@ -571,7 +571,8 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     upgrade('A2','B1',84,126,[13,13,12,12],[('encomenda','colis'),('plombier','canalizador')])
     upgrade('B1','B2',126,178,[15,15,15,15],[('atalho','raccourci'),('réfrigérateur','frigorífico')])
 
-    upgrade('B2',None,178,250,[20,20,20,20],[('subtileza','subtilité'),('procès-verbaux','actas')])
+    upgrade('B2','C1',178,250,[20,20,20,20],[('subtileza','subtilité'),('procès-verbaux','actas')])
+    upgrade('C1',None,250,290,[10,10,10,10],[('enviesamento','biais'),('belvédère','miradouro')])
 
     # Full real curriculum, without test-only injected lessons.
     large=browser.new_page(service_workers='block',viewport={'width':320,'height':760})
@@ -594,16 +595,16 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         chooseLevel(level)
         return document.querySelectorAll('.grid button').length
       })
-    }""")==[20,40,50,60,80]
+    }""")==[20,40,50,60,80,40]
     le("go('book')")
     assert le("document.documentElement.scrollWidth<=innerWidth")
     large.get_by_text('Suivant',exact=True).click()
-    assert 'Page 2 / 25' in large.inner_text('#results')
+    assert 'Page 2 / 29' in large.inner_text('#results')
     large.get_by_text('Précédent',exact=True).click()
-    assert 'Page 1 / 25' in large.inner_text('#results')
+    assert 'Page 1 / 29' in large.inner_text('#results')
     assert le("""()=>{
       const titles=new Set(), keys=new Set()
-      for(let i=0;i<25;i++){
+      for(let i=0;i<29;i++){
         showPage(i)
         const cards=document.querySelectorAll('#results .card h2')
         if(cards.length!==10)return false
@@ -612,18 +613,18 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
         if(audio.length!==50)return false
         for(const b of audio)keys.add(Number(b.getAttribute('onclick').split('[')[1].split(']')[0]))
       }
-      return titles.size===250 && keys.size===1250 && corpus.every(x=>keys.has(x.key))
+      return titles.size===290 && keys.size===1450 && corpus.every(x=>keys.has(x.key))
     }""")
-    last=le('corpus[1249]')
+    last=le('corpus[1449]')
     large.fill('input',last['pt'])
     assert last['fr'] in large.inner_text('#results')
     large.fill('input',last['fr'])
     assert last['pt'] in large.inner_text('#results')
-    assert le(run_course)==[250,12500,1250,0,True]
+    assert le(run_course)==[290,14500,1450,0,True]
     large.reload()
-    assert le("p.logs.length===250 && total(p.logs).xp===12500 && valid(p)")
+    assert le("p.logs.length===290 && total(p.logs).xp===14500 && valid(p)")
     large.close()
-    print('PASS real 250 lessons, 1250 prompts, lexicon, legacy draft, persistence')
+    print('PASS real 290 lessons, 1450 prompts, lexicon, legacy draft, persistence')
     assert not errors,errors
     browser.close()
 server.shutdown()
