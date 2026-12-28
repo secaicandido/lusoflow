@@ -1486,7 +1486,7 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
 .mission-switch button:hover { background:white }
 .mission-switch [aria-pressed=true],.mission-switch [aria-pressed=true]:hover { color:white; background:#49387a; box-shadow:0 2px 4px #33215126 }
 .mission-art { background:radial-gradient(circle at 80% -30%,#317385,transparent 80%),#113d52; border-radius:17px; color:white; padding:17px; gap:17px; justify-content:center }
-.mission-art.month { background:radial-gradient(circle at 80% -30%,#805294,transparent 80%),#382a5e }
+.mission-art[data-period="month"] { background:radial-gradient(circle at 80% -30%,#805294,transparent 80%),#382a5e }
 .mission-stamp { display:block; width:41%; max-width:142px; flex:none; transform:rotate(-6deg); filter:drop-shadow(0 4px 3px #17102c40) }
 .mission-art span,.mission-art strong,.mission-earned span,.mission-prize b { display:block }
 .mission-art span { font-size:14px; color:#fff3bc; font-weight:700 }

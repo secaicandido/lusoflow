@@ -1,48 +1,33 @@
 # LusoFlow — notas de versão
 
-## Em desenvolvimento · missões semanais e mensais
+## 3.5.0 — Português de Angola até ao C1, progresso e conquistas
 
-- Em **Mes missions**, a semana recompensa expressões diferentes acertadas e o mês recompensa lições diferentes validadas. Os objectivos têm três etapas e adaptam-se do Pré-A1 ao C1.
-- Cada missão concluída dá direito a um selo datado. O álbum reúne seis ilustrações originais de destinos angolanos e reconhece as conquistas de sessões antigas.
-- As missões usam o histórico local e funcionam offline. Mantêm-se o perfil, os XP, as medalhas, os desafios diários e o calendário de revisão. A cache passa a v27. [Critérios e testes](AUDIT-MISSOES.md).
+[Notas de versão em francês](RELEASE-v3.5.0.md) · [Validação da actualização](AUDIT-3.5.0.md)
 
-## Em desenvolvimento · medalhas favoritas
+### Percurso e prática
 
-- O aluno pode destacar até três medalhas no perfil e no percurso, pela ordem que escolher. O patamar acompanha a evolução de cada medalha.
-- Os detalhes de uma medalha conquistada permitem adicioná-la ou retirá-la directamente. O perfil permite rever a selecção antes de a guardar.
-- A escolha é facultativa e acompanha a cópia de segurança. A aplicação aceita perfis anteriores e preserva os XP, os rascunhos e o histórico de aprendizagem. A cache passa a v26. [Critérios e testes](AUDIT-FAVORITAS.md).
+- O C1 acrescenta 40 lições e 200 expressões ao percurso. As 290 lições abrangem seis níveis, do Pré-A1 ao C1. O aluno pode continuar depois do B2, seleccionar C1 directamente ou fazer o teste de posicionamento.
+- Cada lição C1 inclui uma pergunta de interpretação, um desafio de produção oral ou escrita e um exemplo comentado. As 200 expressões aceitam uma segunda tradução no quiz escrito.
+- A prática C1 inclui quatro diálogos, cinco tópicos de gramática, quatro textos, pronúncia, revisão espaçada e avaliação de fim de nível. A voz local pt-AO tem prioridade. Nove pacotes acrescentam 220 excertos de reserva pt-PT a pedido.
+- [Conteúdos do C1](AUDIT-C1.md) · [Revisão pedagógica](AUDIT-C1-PEDAGOGIA.md)
 
-## Em desenvolvimento · medalhas de Angola
+### Acompanhamento da aprendizagem
 
-- A colecção **Mes médailles** reúne seis ilustrações originais e 24 patamares. Cada medalha mostra a meta seguinte e as datas das conquistas anteriores.
-- O balanço de fim de sessão destaca os novos patamares. A animação respeita a preferência do dispositivo por movimento reduzido.
-- O histórico anterior entra no cálculo. Mantêm-se os quatro emblemas originais, os desafios semanais, o formato do perfil, os XP e a revisão espaçada. A cache v25 inclui o módulo das medalhas. [Critérios e testes](AUDIT-MEDALHAS.md).
+- **Mes 7 derniers jours** mostra os dias de prática, os XP e a precisão. As animações do balanço, da inscrição e dos resultados respeitam a preferência de movimento reduzido.
+- **Mes tendances** compara os últimos 7 ou 30 dias com o período anterior e permite consultar todo o histórico. O aluno pode analisar o desempenho por nível e tema e retomar uma lição sugerida.
+- [Balanço semanal](AUDIT-MOTION.md) · [Estatísticas](AUDIT-STATISTIQUES.md)
 
-## Em desenvolvimento · estatísticas de aprendizagem
+### Medalhas e missões
 
-- Em **Progrès → Mes tendances**, o aluno pode consultar os últimos 7 ou 30 dias ou todo o histórico. Pode comparar a precisão entre períodos e ver os resultados por nível e tema.
-- O painel distingue as expressões recuperadas das que ainda precisam de prática e permite retomar a lição sugerida.
-- A cache passa a v24. O perfil, o cálculo dos XP e o calendário de revisões mantêm-se. [Critérios e testes](AUDIT-STATISTIQUES.md).
+- **Mes médailles** reúne seis medalhas com 24 patamares. O aluno pode escolher até três favoritas, pela ordem que quiser, para o perfil e o percurso.
+- As missões semanais e mensais adaptam-se ao nível praticado. Cada missão tem três metas e atribui um selo datado. O álbum inclui seis ilustrações de destinos angolanos.
+- [Medalhas](AUDIT-MEDALHAS.md) · [Favoritas](AUDIT-FAVORITAS.md) · [Missões](AUDIT-MISSOES.md)
 
-## Em desenvolvimento · revisão pedagógica do C1
+### Actualização e compatibilidade
 
-- Cada uma das 200 frases C1 tem uma segunda tradução aceite em português. O quiz distingue a aceitação de uma variante da apresentação da resposta de referência.
-- Cada desafio livre C1 inclui um exemplo em português e uma pergunta de auto-avaliação em francês. O aluno escolhe quando consultar o exemplo.
-- A revisão clarifica enunciados, traduções, explicações e opções de interpretação. Os modelos são ilustrativos e não recebem nota.
-- A cache da aplicação passa a v23. Mantêm-se as chaves das frases, os ficheiros de áudio, o histórico de estudo e as regras dos XP. [Análise e testes](AUDIT-C1-PEDAGOGIA.md).
-
-## Em desenvolvimento · português de Angola até ao C1
-
-- O C1 acrescenta 40 lições com 200 expressões bilingues, 40 exercícios de interpretação e 40 propostas de produção oral ou escrita. Há dez lições para cada objectivo.
-- O aluno pode escolher C1, obter uma indicação pelo teste de nível ou continuar depois do B2. O C1 inclui avaliação de prática, revisão espaçada, pronúncia, quatro diálogos, cinco tópicos de gramática e quatro textos com produção orientada.
-- Os seis níveis cabem em duas filas nos ecrãs mais estreitos. As respostas escritas do C1 aceitam várias linhas. A interpretação é facultativa e não altera os XP.
-- A cache v22 mantém os 22 recursos da aplicação. Nove grupos de áudio acrescentam 220 excertos de reserva pt-PT a pedido. A voz local pt-AO mantém a prioridade. Os identificadores anteriores e o formato dos perfis mantêm-se. [Auditoria do C1](AUDIT-C1.md).
-
-## Em desenvolvimento · balanço semanal
-
-- **Progrès → Mes 7 derniers jours** apresenta dias de prática, XP e precisão. O aluno escolhe a vista e pode repetir a animação. **Voir ma semaine** abre o mesmo balanço no fim da lição ou revisão.
-- As saudações da Kiala, os títulos da inscrição e os resultados da sessão aparecem em sequência. Os botões permanecem disponíveis. A preferência de movimento reduzido dá acesso imediato ao resultado.
-- A cache v21 inclui `recap.js`. O balanço lê as sessões existentes e funciona offline. Mantêm-se o formato dos perfis, os exercícios, o áudio, as regras de XP e o calendário de revisões. [Análise e testes](AUDIT-MOTION.md).
+- O perfil apresenta a versão instalada. A cache v28 contém 25 recursos da aplicação. O áudio utiliza uma cache separada.
+- As cópias anteriores continuam válidas. O campo facultativo `favoriteMedals` guarda apenas a ordem das favoritas. As conquistas derivam das sessões concluídas e não alteram os XP nem as revisões.
+- A missão semanal passou a usar um atributo próprio para evitar que herdasse os estilos do balanço semanal.
 
 ## 3.4.1 — correcção de áudio · 20 de Dezembro de 2026
 

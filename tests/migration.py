@@ -22,6 +22,12 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
             if f.suffix in ('.js','.html','.css','.webmanifest','.ttf','.svg'):
                 shutil.copyfile(f,root/f.name)
     deploy(old)
+    # Exercise a real audio pack when present in both checkouts.
+    pack=Path('audio/pt-pt-1/c0.bin')
+    with_audio=(old/pack).is_file() and pack.is_file()
+    if with_audio:
+        (root/pack).parent.mkdir(parents=True)
+        shutil.copyfile(old/pack,root/pack)
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/lusoflow/'
@@ -35,10 +41,20 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.wait_for_function('()=>!!navigator.serviceWorker.controller')
     page.reload()  # Reopen under the installed controller before starting the session.
     version=page.locator('meta[name=application-version]').get_attribute('content')
+    previous_cache=ev("async()=>(await caches.keys()).filter(k=>/^lusoflow-[0-9]+$/.test(k))")
+    assert len(previous_cache)==1 and previous_cache[0]!=CACHE
+    previous_keys=ev("corpus.map(x=>[x.key,x.id,lessons[x.id].level,x.pt])")
+    if with_audio:
+        clip_size=ev("async()=>(await loadClip(corpus[0],new AbortController().signal)).size")
+        assert clip_size>0 and ev("async()=>!!(await (await caches.open(audioCache)).match(audioFolder+'c0.bin'))")
     ev("""()=>{
       applyProfile({...fresh(),name:'Mado',ready:true,sound:false})
       start(0);ask()
       for(let i=0;i<5;i++){answer(i!==1);ask()}
+      if (typeof medals!=='undefined' && medals.cleanFavorites) {
+        p.favoriteMedals=['kiala']
+        save()
+      }
       start(1);ask();answer(true)
       if (levels.includes('C1')) {
         start(251)
@@ -48,6 +64,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
       go('assessment');assessmentStart(4);assessmentAnswer(false,0)
     }""")
     had_c1=ev("levels.includes('C1')")
+    had_favorites=ev("p.favoriteMedals?.[0]==='kiala'")
     if had_c1:
         assert ev("p.drafts[251].answers.length===4 && p.drafts[251].keys[4]===1257")
     before=ev("localStorage.getItem(profileKey)")
@@ -65,6 +82,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     }""")
     page.wait_for_function("()=>window.updated && navigator.serviceWorker.controller.state==='activated'")
     assert ev("async cache=>(await caches.keys()).includes(cache)",CACHE)
+    assert not ev("cache=>caches.has(cache)",previous_cache[0])
     if page.locator('#new-release').count():
         page.locator('#new-release').wait_for(state='visible')
     assert ev("localStorage.getItem(profileKey)")==before
@@ -75,6 +93,18 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.goto(url)
     check_shell(page)
     ev=page.evaluate
+    if version=='3.4.1':
+        assert ev("corpus.map(x=>[x.key,x.id,lessons[x.id].level,x.pt])")[:len(previous_keys)]==previous_keys
+        print('PASS',len(previous_keys),'existing expression keys, lesson IDs, levels and Portuguese texts')
+    if with_audio:
+        assert ev("async()=>(await loadClip(corpus[0],new AbortController().signal)).size")==clip_size
+        print('PASS cached audio pack available offline after upgrade')
+    if had_favorites:
+        assert page.locator('.favorite-home li').inner_text()=='Kiala · Bronze'
+    ev("go('stats')")
+    assert page.locator('#medal-0').get_attribute('data-tier')=='1'
+    assert page.locator('.insights').is_visible()
+    assert page.locator('.mission-tally strong').inner_text()=='4 / 12'
     assert ev("localStorage.getItem(profileKey)")==before
     assert ev("p.name==='Mado' && total(p.logs).xp===40 && p.assessmentDraft.answers.length===1 && p.drafts[1].answers.length===1")
     ev('start(1)')
@@ -98,6 +128,6 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
         assert ev("total(p.logs).xp===90 && !p.drafts[251] && p.drafts[1].answers.length===1 && p.assessmentDraft.answers.length===1 && valid(p)")
         print('PASS previous C1 draft, new variant accepted offline, +50 XP once, A1 and B2 drafts intact')
     assert not errors, errors
-    print('PASS upgrade from',version,'offline reopen, 40 XP, lesson and assessment resume, old export restored')
+    print('PASS upgrade from',version,previous_cache[0],'to',CACHE,'offline reopen, 40 XP, lesson and assessment resume, old export restored')
     browser.close()
     server.shutdown()

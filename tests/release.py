@@ -40,6 +40,23 @@ with tempfile.TemporaryDirectory() as temp:
         ctx.set_offline(True)
         page.reload()
         assert page.evaluate("p.name==='Camille' && corpus.length===1450 && lessons.length===290 && p.assessmentDraft.answers.length===1 && total(p.logs).xp===50")
+        # Verify the installed version and all new panels under the actual Pages scope.
+        page.get_by_role('button',name='Profil',exact=True).click()
+        assert page.locator('#profile-version').inner_text() == f'LusoFlow · Version {VERSION}'
+        page.keyboard.press('Escape')
+        page.get_by_role('button',name='Progrès',exact=True).click()
+        assert page.locator('.week').is_visible() and page.locator('.insights').is_visible()
+        assert page.locator('.medal-tile').count()==6
+        page.locator('#medal-0').click()
+        page.locator('.favorite-pin').click()
+        page.keyboard.press('Escape')
+        assert page.locator('.mission-tally strong').inner_text()=='5 / 10'
+        page.locator('.mission-switch [data-kind=month]').click()
+        assert page.locator('.mission-tally strong').inner_text()=='1 / 5'
+        page.reload()
+        assert page.locator('.favorite-home li').inner_text()=='Kiala · Bronze'
+        assert page.evaluate("total(p.logs).xp===50 && p.assessmentDraft.answers.length===1")
+        print('PASS version in profile, weekly recap, insights, medals, favourites and missions offline')
         page.get_by_role('button',name='Reprendre ou consulter').click()
         page.get_by_role('button',name='Reprendre l’évaluation').click()
         assert page.get_by_text('B2 · 2/20',exact=True).is_visible()

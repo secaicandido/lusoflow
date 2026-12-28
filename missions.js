@@ -164,7 +164,7 @@ const missions = (() => {
       `Réussis ${m.goal} expressions différentes en leçon ou en révision.` :
       `Valide ${m.goal} leçons différentes avec au moins 4 bonnes réponses sur 5.`
     const action = m.won ? 'Voir mon timbre' : p.drafts?.[suggest(m)] ? 'Reprendre la leçon' : 'Continuer la mission'
-    return `<div class="mission-art ${m.kind}">${stamp(m)}
+    return `<div class="mission-art" data-period="${m.kind}">${stamp(m)}
         <div><span>${m.won?'Timbre obtenu':'Timbre à gagner'}</span><strong>${place(m)[0]}</strong></div>
       </div>
       <p class="mission-dates">${format(m.from)} – ${format(m.to)} · ${m.level}</p>

@@ -14,9 +14,9 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **[Version publiée 3.4.1](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.1) · 20 décembre 2026.** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **LusoFlow 3.5.0** · 290 leçons et 1 450 expressions, du Pré-A1 au C1. [Nouveautés](RELEASE-v3.5.0.md) · [Versions publiées sur GitHub](https://github.com/secaicandido/lusoflow/releases)
 
-**Depuis la version 3.4.1**, le [parcours C1](#pratiquer-le-c1) est accessible sur le site. Ce guide comprend aussi les exemples commentés et les variantes de la révision pédagogique de cette branche.
+Découvre le [parcours C1](#pratiquer-le-c1), consulte [tes tendances](#mes-tendances) ou retrouve [tes médailles](#mes-médailles) et [tes missions](#mes-missions). Pour connaître la version installée dans ton navigateur, ouvre **Profil** et regarde en bas de la fenêtre.
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -383,6 +383,8 @@ As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil 
 
 ## Testes
 
+O [relatório da versão 3.5.0](AUDIT-3.5.0.md) explica como repetir a bateria completa, incluindo a migração entre versões. Os comandos abaixo também permitem executar grupos de testes separadamente.
+
 O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
 
 ```sh
@@ -415,7 +417,7 @@ Os testes do balanço semanal, das estatísticas, das medalhas, das favoritas, d
 
 ```sh
 deps="$(mktemp -d)"
-npm install --prefix "$deps" axe-core@4.14.1
+npm install --prefix "$deps" axe-core@4.10.3
 NODE_PATH="$deps/node_modules" python3 tests/recap.py
 NODE_PATH="$deps/node_modules" python3 tests/insights.py
 NODE_PATH="$deps/node_modules" python3 tests/medals.py
@@ -453,7 +455,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v27 guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v28 guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -469,19 +471,21 @@ Para sugerir uma correcção, abre uma [issue](https://github.com/secaicandido/l
 
 A [matriz WCAG 2.2 AA](AUDIT-PHASE-3-7.md#avaliação-wcag-22-aa-em-curso) identifica os controlos realizados e os critérios ainda em revisão.
 
-## Etapa 3.8 em revisão
+## Histórico de validação
+
+### Etapa 3.8 — acessibilidade
 
 A [auditoria de compatibilidade e acessibilidade](AUDIT-PHASE-3-8.md) inclui a matriz individual WCAG 2.2 A e AA, os resultados e as instruções para executar `python3 tests/platforms.py` nos três motores.
 
-## Etapa 3.9 — candidato 2.7.0
+### Etapa 3.9 — candidato 2.7.0
 
 Consulte o [relatório de preparação](AUDIT-PHASE-3-9.md) para os testes, limites de segurança e procedimentos de recuperação.
 
-## Etapa 4.0 — distribuição e recuperação
+### Etapa 4.0 — distribuição e recuperação
 
 O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão 2.0.0, a reabertura offline, a importação e o procedimento de reversão. A versão indicada neste ficheiro identifica o código desta revisão. O site pode estar numa revisão anterior.
 
-## Desafios, plano de estudo, ajuda e percurso
+### Desafios, plano de estudo, ajuda e percurso
 
 - [Etapa 4.1](AUDIT-PHASE-4-1.md) documenta os quatro desafios e os emblemas dos últimos sete dias.
 - [Etapa 4.2](AUDIT-PHASE-4-2.md) explica a ordem das sugestões, a preferência facultativa e os ensaios de actualização.
@@ -490,5 +494,5 @@ O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão
 - [Etapa 4.5](AUDIT-PHASE-4-5.md) descreve o percurso interactivo, a retoma sem rede e os testes do novo painel.
 - [Etapa 4.6](AUDIT-PHASE-4-6.md) documenta a validação em ecrãs pequenos, os ajustes de acessibilidade e a preparação da publicação da versão 3.4.0.
 - [Etapa 4.7](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.0) reúne as notas de lançamento da versão 3.4.0.
-
-Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.
+- [Correcção 3.4.1](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.1) acrescenta a voz de reserva.
+- [Validação da versão 3.5.0](AUDIT-3.5.0.md) reúne a regressão e os ensaios de migração.
