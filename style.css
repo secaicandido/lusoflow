@@ -1474,3 +1474,53 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
 @media(forced-colors:active) {
   .favorite-grid [aria-pressed=true] { border-color:Highlight }
 }
+
+/* Calendar missions and the local stamp album */
+.missions { overflow-wrap:anywhere; font-variant-numeric:tabular-nums }
+.mission-header,.mission-tally,.mission-art,.mission-earned,.mission-prize { display:flex; align-items:center; gap:12px }
+.mission-header,.mission-tally { justify-content:space-between; flex-wrap:wrap }
+.mission-header h2 { font-size:23px; margin:0 }
+.mission-header svg { color:#4c427e }
+.mission-switch { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); background:#f1eff9; border-radius:15px; gap:4px; padding:4px; margin:14px 0 }
+.mission-switch button { background:transparent; font-size:15px; padding:8px 4px; color:#443869; min-height:44px; border:0; border-radius:12px }
+.mission-switch button:hover { background:white }
+.mission-switch [aria-pressed=true],.mission-switch [aria-pressed=true]:hover { color:white; background:#49387a; box-shadow:0 2px 4px #33215126 }
+.mission-art { background:radial-gradient(circle at 80% -30%,#317385,transparent 80%),#113d52; border-radius:17px; color:white; padding:17px; gap:17px; justify-content:center }
+.mission-art.month { background:radial-gradient(circle at 80% -30%,#805294,transparent 80%),#382a5e }
+.mission-stamp { display:block; width:41%; max-width:142px; flex:none; transform:rotate(-6deg); filter:drop-shadow(0 4px 3px #17102c40) }
+.mission-art span,.mission-art strong,.mission-earned span,.mission-prize b { display:block }
+.mission-art span { font-size:14px; color:#fff3bc; font-weight:700 }
+.mission-art strong { font-size:clamp(19px,2vw,24px); margin-top:4px; line-height:1.11; letter-spacing:-.35px }
+.missions.card p { font-size:15px; margin:10px 0; line-height:1.45 }
+.missions.card .mission-dates { font-size:14px; color:#535168; margin:13px 0 4px }
+.missions.card .mission-rule { color:var(--ink); margin:4px 0 14px }
+.mission-tally { font-size:15px; gap:5px; color:#0d6453 }
+.mission-track { display:grid; padding:0; margin:7px 0 12px; list-style:none; grid-template-columns:repeat(3,1fr); gap:5px; text-align:right; color:#58556c; font-size:14px }
+.mission-track span[aria-hidden] { display:block; background:#eeebf8; border-radius:10px; height:9px; margin-bottom:3px }
+.mission-track i { display:block; background:#0c7965; height:100%; border-radius:inherit }
+.mission-go { width:100%; min-height:46px; font-size:16px; color:#fff; background:#146958; border:1px solid #146958; padding:10px 8px; margin-bottom:14px }
+.mission-go:hover { background:#094d41; border-color:#094d41 }
+.missions summary { cursor:pointer; min-height:44px; padding:13px 0 9px; font-size:15px; font-weight:700; border-top:1px solid var(--line); color:#464363 }
+.mission-earned { padding:12px 4px; gap:15px; font-size:16px }
+.mission-earned:focus-visible { outline:3px solid #2459ac; border-radius:8px }
+.mission-earned span { font-size:14px; color:#555368 }
+.mission-earned .mission-stamp,.mission-prize .mission-stamp { width:31%; max-width:90px }
+.mission-album .ghost { width:100%; color:#49387a; min-height:44px }
+.mission-prize { margin:14px 0; padding:15px 20px; background:#f1effb; color:#483679; border-radius:18px; font-size:15px; gap:18px }
+.mission-prize b { font-size:19px }
+@media(max-width:400px) {
+  .missions.card { padding:16px }
+  .mission-art { padding:14px 11px; gap:13px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .mission-prize .mission-stamp { animation:stamp-arrival .46s ease-out }
+  @keyframes stamp-arrival {
+    from { transform:translateY(-6px) rotate(10deg) scale(1.15) }
+    72% { transform:rotate(-8deg) scale(.95) }
+    to { transform:rotate(-6deg) }
+  }
+}
+@media(forced-colors:active) {
+  .mission-switch [aria-pressed=true] { outline:2px solid Highlight; text-decoration:underline }
+  .mission-track i { background:Highlight; forced-color-adjust:none }
+}

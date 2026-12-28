@@ -1,5 +1,11 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · missões semanais e mensais
+
+- Em **Mes missions**, a semana recompensa expressões diferentes acertadas e o mês recompensa lições diferentes validadas. Os objectivos têm três etapas e adaptam-se do Pré-A1 ao C1.
+- Cada missão concluída dá direito a um selo datado. O álbum reúne seis ilustrações originais de destinos angolanos e reconhece as conquistas de sessões antigas.
+- As missões usam o histórico local e funcionam offline. Mantêm-se o perfil, os XP, as medalhas, os desafios diários e o calendário de revisão. A cache passa a v27. [Critérios e testes](AUDIT-MISSOES.md).
+
 ## Em desenvolvimento · medalhas favoritas
 
 - O aluno pode destacar até três medalhas no perfil e no percurso, pela ordem que escolher. O patamar acompanha a evolução de cada medalha.

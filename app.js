@@ -493,7 +493,9 @@ function go(where) {
     list = orderedLessons(stage),
     l = list.find((x) => !done.has(x.id)),
     t = total(p.logs.filter((x) => x.date === day()))
-  main.innerHTML = dashboard(list, l, done, t, schedule)
+  const groups = groupHistory(p.logs)
+  main.innerHTML = dashboard(list, l, done, t, schedule, groups)
+  if (typeof missions!=='undefined') missions.mount(groups)
   focusPage()
 }
 function book() {
@@ -600,7 +602,7 @@ function stats(last) {
           )
           .join('') +
         '</div>' +
-        '<div id="medal-shelf"></div><div class="recap-actions">' + next('Retour au parcours', "go('home')") +
+        '<div id="medal-shelf"></div><div id="mission-receipt"></div><div class="recap-actions">' + next('Retour au parcours', "go('home')") +
         (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') + '</div>'
       : '<h1>Mes progrès</h1><div id="week-story"></div><div id="medal-shelf"></div><div id="study-insights"></div>'
   }
@@ -609,6 +611,7 @@ function stats(last) {
  ${badges.map(title=>'<div class="good badge">'+icon('trophy',20)+title+'</div>')
    .join('')}</div>
  ${challengeCard(groups)}
+ ${typeof missions!=='undefined' ? missions.section() : ''}
  ${reviewCard(false)}
  ${assessmentCard()}
  ${pronunciationCard()}
@@ -616,6 +619,7 @@ function stats(last) {
  ${grammarCard()}
  ${literacyCard()}
  <h2 id="history-title" tabindex="-1">Historique quotidien</h2><div id="daily-history">${historyPage(dates,groups)}</div></div>`
+  if (typeof missions!=='undefined') missions.mount(groups,last)
   if (typeof medals!=='undefined') medals.mount($('#medal-shelf'),groups,last)
   if (!last) {
     if (typeof mountWeek==='function') mountWeek($('#week-story'), groups)

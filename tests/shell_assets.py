@@ -1,8 +1,8 @@
 """Independent release expectations shared by local browser suites."""
 VERSION = '3.4.1'
-REVISION = 26
+REVISION = 27
 CACHE = f'lusoflow-{REVISION}'
-ASSETS = ['index.html','app.js','speech.js','journey.js','recap.js','insights.js','medals.js','tutor.js','learning-plan.js','challenges.js','srs.js','pronunciation.js','dialogues.js',
+ASSETS = ['index.html','app.js','speech.js','journey.js','recap.js','insights.js','medals.js','tutor.js','learning-plan.js','missions.js','challenges.js','srs.js','pronunciation.js','dialogues.js',
           'grammar.js','literacy.js','art.js','cours.js','assessment.js','sync.js',
           'style.css','manifest.webmanifest','icon.svg','400Regular.ttf','700Bold.ttf']
 
