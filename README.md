@@ -180,6 +180,25 @@ Après une leçon ou une révision, appuie sur **Voir ma semaine**. Tu peux auss
 
 Choisis une vue à ton rythme ou sélectionne **Rejouer l’animation** pour la revoir. Tes résultats restent identiques. Avec la réduction des animations activée sur ton appareil, les chiffres s’affichent directement.
 
+### Mes médailles
+
+Ouvre **Progrès → Mes médailles** et choisis un symbole de l’Angola. Tu verras la condition à remplir, les dates de tes réussites et ton prochain objectif. Les rangs sont **Bronze**, **Argent**, **Or** et **Diamant**. Par exemple, **×3** indique que tu as obtenu les trois premiers rangs. Le compteur de la collection additionne les rangs des six médailles, jusqu’à 24.
+
+| Médaille | Ce qui compte | Bronze | Argent | Or | Diamant |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Kiala | Leçons différentes validées avec au moins 4 bonnes réponses sur 5 | 1 | 10 | 50 | 150 |
+| Imbondeiro | Jours de pratique, même espacés | 3 | 10 | 30 | 90 |
+| Kalandula | Leçons différentes réussies sans faute | 1 | 5 | 25 | 100 |
+| Lua | Expressions différentes réussies en leçon ou en révision | 10 | 100 | 500 | 1 000 |
+| Semba | Expressions différentes réussies après une erreur | 1 | 5 | 20 | 50 |
+| Farol | Expressions différentes réussies en révision | 1 | 10 | 30 | 100 |
+
+Tu peux commencer par **Kiala** en terminant une leçon avec quatre bonnes réponses. Rejoue-la sans faute pour gagner aussi **Kalandula**. Ta première leçon comptera toujours une seule fois pour Kiala.
+
+Les médailles s’appuient sur les séances terminées dans ton historique, y compris celles d’une sauvegarde importée. Une pause ou une erreur ultérieure ne retire aucun rang. Les médailles fonctionnent hors connexion et n’ajoutent pas de points à tes XP.
+
+[Voir un exemple de collection](docs/medailles.png)
+
 ### Mes tendances
 
 Après ta première leçon ou révision terminée, ouvre **Progrès → Mes tendances**. La vue s’ouvre sur les **30 derniers jours**, aujourd’hui compris. Choisis **7 jours** pour voir chaque journée ou **Tout** pour remonter à la première séance enregistrée.
@@ -216,6 +235,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `recap.js` | [Balanço semanal animado](AUDIT-MOTION.md) calculado com as sessões concluídas no dispositivo |
+| `medals.js` | [Colecção de medalhas](AUDIT-MEDALHAS.md), cálculo dos patamares e apresentação no fim da sessão |
 | `insights.js` | [Estatísticas por período, nível e tema](AUDIT-STATISTIQUES.md) e sugestão de lição a rever |
 | `journey.js` | Percurso por grupos de cinco lições, atalhos, retomas e emblemas do balanço |
 | `tutor.js` | Ajuda após a correcção e interface facultativa para explicações adicionais |
@@ -357,13 +377,14 @@ python3 tests/mobile.py chromium
 
 Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py`, `python3 tests/mobile.py` e `python3 tests/audio.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
-Os testes do balanço semanal, das estatísticas e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
+Os testes do balanço semanal, das estatísticas, das medalhas e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
 
 ```sh
 deps="$(mktemp -d)"
 npm install --prefix "$deps" axe-core@4.14.1
 NODE_PATH="$deps/node_modules" python3 tests/recap.py
 NODE_PATH="$deps/node_modules" python3 tests/insights.py
+NODE_PATH="$deps/node_modules" python3 tests/medals.py
 NODE_PATH="$deps/node_modules" python3 tests/c1.py
 ```
 
@@ -396,7 +417,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v24 guarda os 23 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v25 guarda os 24 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
