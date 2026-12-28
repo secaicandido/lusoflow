@@ -107,6 +107,10 @@ function sanitizeProfile(data) {
     logs:source.logs.map(({id,uid,date,sec,answers})=>({id,...(uid!==undefined?{uid}:{}),date,sec,answers:pickAnswers(answers)})),
     drafts:Object.fromEntries(Object.entries(source.drafts).map(([key,{id,keys,answers,ms}])=>[key,{id,keys,answers:pickAnswers(answers),ms}])),
     assessments:source.assessments.map(copyAttempt)}
+  if (typeof medals!=='undefined') {
+    const favorites = medals.cleanFavorites(source)
+    if (favorites.length) result.favoriteMedals = favorites
+  }
   if(source.studyPlan===true) result.studyPlan=true
   if(source.assessmentDraft) result.assessmentDraft=copyAttempt(source.assessmentDraft)
   return result

@@ -1,5 +1,11 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · medalhas favoritas
+
+- O aluno pode destacar até três medalhas no perfil e no percurso, pela ordem que escolher. O patamar acompanha a evolução de cada medalha.
+- Os detalhes de uma medalha conquistada permitem adicioná-la ou retirá-la directamente. O perfil permite rever a selecção antes de a guardar.
+- A escolha é facultativa e acompanha a cópia de segurança. A aplicação aceita perfis anteriores e preserva os XP, os rascunhos e o histórico de aprendizagem. A cache passa a v26. [Critérios e testes](AUDIT-FAVORITAS.md).
+
 ## Em desenvolvimento · medalhas de Angola
 
 - A colecção **Mes médailles** reúne seis ilustrações originais e 24 patamares. Cada medalha mostra a meta seguinte e as datas das conquistas anteriores.

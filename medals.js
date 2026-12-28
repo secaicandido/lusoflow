@@ -8,17 +8,17 @@ const medals = (() => {
     ['Diamant', 'Légendaire', '#bafff6', '#7d42cd'],
   ]
   const families = [
-    ['Kiala', 'La palanca negra', 'Valide des leçons différentes avec au moins 4 bonnes réponses sur 5.', 'Leçons validées', [1, 10, 50, 150]],
-    ['Imbondeiro', 'Le baobab', 'Termine une leçon ou une révision à des dates différentes. Les jours peuvent être espacés.', 'Jours de pratique', [3, 10, 30, 90]],
-    ['Kalandula', 'Les chutes de Kalandula', 'Réussis les cinq questions de leçons différentes sans erreur.', 'Leçons sans faute', [1, 5, 25, 100]],
-    ['Lua', 'Le Miradouro da Lua', 'Réponds juste pour des expressions différentes, en leçon ou en révision.', 'Expressions réussies', [10, 100, 500, 1000]],
-    ['Semba', 'Le rythme du semba', 'Réussis des expressions que tu avais manquées. Chaque expression compte une seule fois.', 'Erreurs corrigées', [1, 5, 20, 50]],
-    ['Farol', 'Le phare de Luanda', 'En révision, donne la bonne réponse pour des expressions différentes.', 'Expressions réussies en révision', [1, 10, 30, 100]],
+    ['kiala', 'Kiala', 'La palanca negra', 'Valide des leçons différentes avec au moins 4 bonnes réponses sur 5.', 'Leçons validées', [1, 10, 50, 150]],
+    ['imbondeiro', 'Imbondeiro', 'Le baobab', 'Termine une leçon ou une révision à des dates différentes. Les jours peuvent être espacés.', 'Jours de pratique', [3, 10, 30, 90]],
+    ['kalandula', 'Kalandula', 'Les chutes de Kalandula', 'Réussis les cinq questions de leçons différentes sans erreur.', 'Leçons sans faute', [1, 5, 25, 100]],
+    ['lua', 'Lua', 'Le Miradouro da Lua', 'Réponds juste pour des expressions différentes, en leçon ou en révision.', 'Expressions réussies', [10, 100, 500, 1000]],
+    ['semba', 'Semba', 'Le rythme du semba', 'Réussis des expressions que tu avais manquées. Chaque expression compte une seule fois.', 'Erreurs corrigées', [1, 5, 20, 50]],
+    ['farol', 'Farol', 'Le phare de Luanda', 'En révision, donne la bonne réponse pour des expressions différentes.', 'Expressions réussies en révision', [1, 10, 30, 100]],
   ]
 
   function collect(groups, today = day()) {
-    const rows = families.map(([name, subtitle, rule, label, steps], index) =>
-      ({index, name, subtitle, rule, label, steps, dates:[], value:0}))
+    const rows = families.map(([key, name, subtitle, rule, label, steps], index) =>
+      ({index, key, name, subtitle, rule, label, steps, dates:[], value:0}))
     const [kiala, tree, falls, moon, rhythm, light] = rows
     const seen = rows.map(() => new Set())
     const missed = new Set()
@@ -124,14 +124,20 @@ const medals = (() => {
     </svg>`
   }
 
-  function tile(row, prefix) {
+  function tileInfo(row, active) {
     const level = row.dates.length
     const rank = level ? ranks[level-1][0] : 'À obtenir'
-    const target = row.steps[level]
-    const progress = target ? row.value+' / '+target : 'Maximum'
-    const label = `${row.name}, ${rank}, ${row.label} · ${progress}. Voir les rangs`
+    const progress = row.steps[level] ? row.value+' / '+row.steps[level] : 'Maximum'
+    const label = `${row.name}${active?' · Favorite':''}, ${rank}, ${row.label} · ${progress}. Voir les rangs`
+    return {rank,progress,label}
+  }
+
+  function tile(row, prefix) {
+    const level = row.dates.length
+    const active = p.favoriteMedals?.includes(row.key) && level>0
+    const {rank,progress,label} = tileInfo(row,active)
     return `<button type="button" aria-haspopup="dialog" aria-label="${label}"
-      class="medal-tile" id="${prefix}${row.index}" data-tier="${level}">
+      class="medal-tile${active?' is-favorite':''}" id="${prefix}${row.index}" data-tier="${level}">
       <span class="medal-disc">${disc(row,prefix)}
         ${level ? `<span class="medal-count">×${level}</span>` : ''}
       </span>
@@ -140,7 +146,147 @@ const medals = (() => {
     </button>`
   }
 
-  function details(row, source) {
+  const limit = 3
+  // Only stable family IDs belong in a backup. Artwork, ranks and dates come
+  // from the local catalogue and session history, never from imported markup.
+  function selected(rows, ids) {
+    if (!Array.isArray(ids)) return []
+    const result = []
+    for (const id of ids) {
+      const row = rows.find(r=>r.key===id && r.dates.length)
+      if (row && !result.includes(row)) result.push(row)
+      if (result.length===limit) break
+    }
+    return result
+  }
+
+  function cleanFavorites(data) {
+    if (!Array.isArray(data.favoriteMedals) || !data.favoriteMedals.length) return []
+    return selected(collect(groupHistory(data.logs)), data.favoriteMedals).map(r=>r.key)
+  }
+
+  function home() {
+    if (!p.favoriteMedals?.length) return ''
+    const pins = selected(collect(groupHistory(p.logs)), p.favoriteMedals)
+    if (!pins.length) return ''
+    return `<ul class="favorite-home" aria-label="Mes médailles favorites">
+      ${pins.map(r=>{
+        const label = r.name+' · '+ranks[r.dates.length-1][0]
+        return `<li title="${label}">${disc(r,'home')}<span class="sr-only">${label}</span></li>`
+      }).join('')}
+    </ul>`
+  }
+
+  function persist(rows, ids) {
+    const keys = selected(rows, ids).map(r=>r.key)
+    const previous = p.favoriteMedals
+    if (keys.length) p.favoriteMedals = keys
+    else delete p.favoriteMedals
+    if (!save()) {
+      if (previous) p.favoriteMedals = previous
+      else delete p.favoriteMedals
+      return false
+    }
+    const host = $('#favorite-home')
+    if (host) host.innerHTML = home()
+    for (const row of rows) {
+      const tile = $('#medal-'+row.index) || $('#award-'+row.index)
+      if (tile) mark(tile, row, keys.includes(row.key))
+    }
+    return true
+  }
+
+  function mark(tile, row, active) {
+    tile.classList.toggle('is-favorite', active)
+    tile.setAttribute('aria-label',tileInfo(row,active).label)
+  }
+
+  function profileShelf() {
+    const rows = collect(groupHistory(p.logs))
+    const pins = selected(rows, p.favoriteMedals)
+    const unlocked = rows.some(row=>row.dates.length)
+    return `<section class="favorite-shelf" aria-labelledby="favorites-title">
+      <div class="favorite-heading"><h3 id="favorites-title">Mes médailles favorites</h3>
+        <span>${pins.length} / ${limit}</span></div>
+      ${pins.length ? `<ol>${pins.map(row=>`<li>${disc(row,'profile')}
+        <b>${row.name}</b><span>${ranks[row.dates.length-1][0]}</span></li>`).join('')}</ol>`
+        : `<p>${unlocked?'Mets en avant tes réussites sur ton profil et dans ton parcours.':
+          'Valide une leçon avec au moins 4 bonnes réponses sur 5 pour obtenir Kiala.'}</p>`}
+      ${unlocked ? button(icon('star',18)+(pins.length?'Modifier mes favorites':'Choisir mes favorites'),
+        'medals.edit()', 'favorite-open') : ''}
+    </section>`
+  }
+
+  function edit() {
+    const rows = collect(groupHistory(p.logs))
+    const ids = selected(rows,p.favoriteMedals).map(r=>r.key)
+    modal(`<div class="favorite-edit">
+      <h2>Mes médailles favorites</h2>
+      <p>Choisis jusqu’à trois médailles dans l’ordre d’affichage. Pour en déplacer une à la fin, retire-la puis sélectionne-la à nouveau.</p>
+      <div class="favorite-grid">${rows.map(row=>`<button type="button"
+        aria-pressed="false" ${row.dates.length?'':'disabled'}>
+        ${disc(row,'pick')}<b>${row.name}</b>
+        <span>${row.dates.length?ranks[row.dates.length-1][0]:'À obtenir'}</span>
+        <span class="favorite-order"></span>
+      </button>`).join('')}</div>
+      <p role="status" aria-atomic="true"></p>
+      <div class="favorite-actions">
+        <button type="button" class="ghost">Annuler</button>
+        <button type="button" class="primary">Enregistrer</button>
+      </div>
+    </div>`)
+    const buttons = dialog.querySelectorAll('.favorite-grid button')
+    const status = dialog.querySelector('[role=status]')
+    const confirm = dialog.querySelector('.favorite-actions .primary')
+    function refresh() {
+      buttons.forEach((btn,i)=>{
+        const pos = ids.indexOf(rows[i].key)
+        btn.setAttribute('aria-pressed',String(pos>=0))
+        btn.querySelector('.favorite-order').textContent = pos<0?'':pos+1
+        btn.setAttribute('aria-disabled',String(btn.disabled || (pos<0 && ids.length===limit)))
+      })
+      confirm.disabled = ids.join() === (p.favoriteMedals||[]).join()
+      status.textContent = ids.length+' / '+limit+' · '+(ids.length===limit
+        ? 'Retire une favorite pour en choisir une autre.'
+        : ids.length ? selected(rows,ids).map(r=>r.name).join(' → ') : 'Aucune médaille en avant.')
+    }
+    buttons.forEach((btn,i)=>btn.onclick=()=>{
+      const key = rows[i].key
+      const index = ids.indexOf(key)
+      if (index>=0) ids.splice(index,1)
+      else if (!btn.disabled && ids.length<limit) ids.push(key)
+      refresh()
+    })
+    function back() {
+      profile()
+      dialog.querySelector('.favorite-open')?.focus()
+    }
+    dialog.querySelector('.favorite-actions .ghost').onclick = back
+    confirm.onclick = ()=>{
+      if (persist(rows,ids)) back()
+      else status.textContent = warning
+    }
+    refresh()
+  }
+
+  function bindPin(row, rows) {
+    const btn = dialog.querySelector('.favorite-pin')
+    const status = dialog.querySelector('[role=status]')
+    const ids = selected(rows,p.favoriteMedals).map(r=>r.key)
+    const pinned = ids.includes(row.key)
+    const full = !pinned && ids.length===limit
+    btn.textContent = pinned ? 'Retirer de mes favorites' : 'Ajouter à mes favorites'
+    btn.disabled = full
+    if (full) status.textContent = 'Tes trois places sont prises. Modifie tes favorites dans ton profil.'
+    btn.onclick = ()=>{
+      const next = pinned ? ids.filter(id=>id!==row.key) : [...ids,row.key]
+      if (!persist(rows,next)) { status.textContent = warning; return }
+      status.textContent = pinned ? 'Médaille retirée du profil.' : 'Médaille ajoutée au profil.'
+      bindPin(row,rows)
+    }
+  }
+
+  function details(row, source, rows) {
     const count = row.dates.length
     const date = val => val.split('-').reverse().join('/')
     const next = row.steps[count]
@@ -154,11 +300,13 @@ const medals = (() => {
         ${next ? `<progress aria-label="${row.label} · ${ranks[count][0]}" value="${row.value}" max="${next}"></progress>
           Encore ${next-row.value} pour atteindre le rang ${ranks[count][0]}.` : 'Les quatre rangs sont à toi !'}
       </div>
+      ${count ? `<button type="button" class="favorite-pin"></button><p role="status"></p>` : ''}
       <ol>${ranks.map(([name, rarity],i)=>`<li class="${i<count?'medal-won':''}">
         <span><b>${name}</b> · ${rarity} · ${row.steps[i]}</span>
         <span>${i<count ? 'Obtenu le '+date(row.dates[i]) : 'À obtenir'}</span>
       </li>`).join('')}</ol>
     </div>`, '#'+source.id)
+    if (count) bindPin(row,rows)
   }
 
   function mount(root, groups, last) {
@@ -180,8 +328,8 @@ const medals = (() => {
       <div class="medal-grid">${shown.map(row=>tile(row,prefix)).join('')}</div>
     </section>`
     root.querySelectorAll('button').forEach((button,i)=>{
-      button.onclick = () => details(shown[i],button)
+      button.onclick = () => details(shown[i],button,rows)
     })
   }
-  return {collect, mount}
+  return {collect, mount, cleanFavorites, profileShelf, edit, home}
 })()
