@@ -1,5 +1,11 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · estatísticas de aprendizagem
+
+- Em **Progrès → Mes tendances**, o aluno pode consultar os últimos 7 ou 30 dias ou todo o histórico. Pode comparar a precisão entre períodos e ver os resultados por nível e tema.
+- O painel distingue as expressões recuperadas das que ainda precisam de prática e permite retomar a lição sugerida.
+- A cache passa a v24. O perfil, o cálculo dos XP e o calendário de revisões mantêm-se. [Critérios e testes](AUDIT-STATISTIQUES.md).
+
 ## Em desenvolvimento · revisão pedagógica do C1
 
 - Cada uma das 200 frases C1 tem uma segunda tradução aceite em português. O quiz distingue a aceitação de uma variante da apresentação da resposta de referência.

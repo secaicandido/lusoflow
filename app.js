@@ -601,7 +601,7 @@ function stats(last) {
         '</div>' +
         '<div class="recap-actions">' + next('Retour au parcours', "go('home')") +
         (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') + '</div>'
-      : '<h1>Mes progrès</h1><div id="week-story"></div>'
+      : '<h1>Mes progrès</h1><div id="week-story"></div><div id="study-insights"></div>'
   }
  <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress id="daily-progress" aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p id="daily-summary">${dailyGoalText(today.sec)}</p></div>
  <div class="card"><h2>Depuis le début</h2>${metrics(all)}<hr>🔥 ${streak()} j de suite · ${dates.length} j de pratique · ${p.logs.length} sessions
@@ -615,7 +615,10 @@ function stats(last) {
  ${grammarCard()}
  ${literacyCard()}
  <h2 id="history-title" tabindex="-1">Historique quotidien</h2><div id="daily-history">${historyPage(dates,groups)}</div></div>`
-  if (!last && typeof mountWeek==='function') mountWeek($('#week-story'), groups)
+  if (!last) {
+    if (typeof mountWeek==='function') mountWeek($('#week-story'), groups)
+    if (typeof mountInsights==='function') mountInsights($('#study-insights'), groups)
+  }
 }
 function shuffle(items) {
   let a = items.slice()
