@@ -1,4 +1,4 @@
-const cacheName = 'lusoflow-27'
+const cacheName = 'lusoflow-28'
 const assets = [
   'index.html',
   'app.js',
@@ -47,7 +47,7 @@ self.onactivate = (e) =>
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => /^lusoflow-\d+$/.test(k) && Number(k.slice(9)) < 27)
+            .filter((k) => /^lusoflow-\d+$/.test(k) && Number(k.slice(9)) < 28)
             .map((k) => caches.delete(k)),
         ),
       )

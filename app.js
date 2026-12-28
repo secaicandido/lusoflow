@@ -1011,7 +1011,9 @@ function profile() {
       ) +
       button('Compte et sauvegarde', 'account()', 'opt') +
       button('Effacer mes données locales', 'eraseLocalProfile()', 'opt') +
-      '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>',
+      '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>' +
+      '<p class="sub" id="profile-version">LusoFlow · Version ' +
+      esc($('meta[name="application-version"]').content) + '</p>',
     'header .profile',
   )
 }
