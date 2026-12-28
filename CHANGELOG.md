@@ -1,5 +1,11 @@
 # LusoFlow — notas de versão
 
+## Em desenvolvimento · medalhas de Angola
+
+- A colecção **Mes médailles** reúne seis ilustrações originais e 24 patamares. Cada medalha mostra a meta seguinte e as datas das conquistas anteriores.
+- O balanço de fim de sessão destaca os novos patamares. A animação respeita a preferência do dispositivo por movimento reduzido.
+- O histórico anterior entra no cálculo. Mantêm-se os quatro emblemas originais, os desafios semanais, o formato do perfil, os XP e a revisão espaçada. A cache v25 inclui o módulo das medalhas. [Critérios e testes](AUDIT-MEDALHAS.md).
+
 ## Em desenvolvimento · estatísticas de aprendizagem
 
 - Em **Progrès → Mes tendances**, o aluno pode consultar os últimos 7 ou 30 dias ou todo o histórico. Pode comparar a precisão entre períodos e ver os resultados por nível e tema.
