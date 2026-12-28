@@ -143,7 +143,7 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() a
                     })).violations.map(v=>[v.id,v.nodes[0].target])""",selector)
                     assert not issues,issues
                 if selector=='dialog':
-                    loc('dialog button').click()
+                    page.get_by_role('button',name='Fermer',exact=True).click()
                     expect(loc('dialog')).not_to_be_visible()
         assert ev("localStorage.getItem(profileKey)")==saved
         print('PASS retroactive 24/24, no replay, four widths, touch and unchanged profile')

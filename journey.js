@@ -92,6 +92,7 @@ function workshops() {
 function dashboard(list, lesson, done, today, schedule) {
   return `<div class="welcome-row row spread wrap">
     <h1>Olá, ${esc(p.name)} !</h1>
+    <div id="favorite-home">${typeof medals!=='undefined' ? medals.home() : ''}</div>
     <div class="points row"><b>${icon('fire',21)} ${streak()} j<span class="sr-only"> de suite</span></b><b>${icon('star',20)} ${total(p.logs).xp} XP</b></div></div>
     ${resumeCards()}
     <div class="dashboard">

@@ -1427,3 +1427,50 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
 }
 .medal-goal progress::-webkit-progress-value { background:#58428a }
 .medal-goal progress::-moz-progress-bar { background:#58428a }
+
+/* Profile favourites */
+#favorite-home:empty { display:none }
+#favorite-home { margin-right:auto }
+.favorite-home,.favorite-shelf ol { display:flex; align-items:flex-start; margin:0; padding:0; list-style:none }
+.favorite-home li { width:41px }
+.favorite-home li+li { margin-left:-5px }
+.favorite-shelf { background:radial-gradient(ellipse at 95% 0,#54417c,transparent 70%),#292343; border-radius:19px; margin:18px 0; padding:16px; color:white; overflow-wrap:anywhere }
+.favorite-heading,.favorite-actions { display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:space-between }
+.favorite-heading h3 { font-size:17px; margin:0 }
+.favorite-heading span { font-size:14px; font-weight:700; color:#ffedb0 }
+.favorite-shelf p { margin:8px 0; color:#f3edff; font-size:15px }
+.favorite-shelf ol { margin:14px 0; justify-content:center; gap:6px }
+.favorite-shelf li { text-align:center; font-size:15px; width:32%; line-height:1.35 }
+.favorite-shelf .medal-art { max-width:80px; margin:auto auto 4px }
+.favorite-shelf li span { display:block; color:#ffedb0; font-size:14px }
+.favorite-open,.favorite-pin { width:100%; background:#fff1c8; color:#502d10; font-size:15px; min-height:44px; border:1px solid #ffe095; margin:10px 0 0; padding:9px }
+.favorite-open:hover,.favorite-pin:hover { background:#ffe399; border-color:#865526 }
+.favorite-pin:disabled { opacity:1; background:#eeeaf6; border-color:#e1daed; color:#544c66 }
+.favorite-pin+p:empty { display:none }
+.medal-tile.is-favorite .medal-disc::before { content:'★'; position:absolute; z-index:1; left:-1px; top:1px; border:2px solid white; background:#35294e; color:#ffdf72; width:24px; line-height:24px; border-radius:50%; font-size:17px }
+.favorite-edit { overflow-wrap:anywhere }
+.favorite-edit h2 { margin:4px 0; font-size:23px }
+.favorite-edit p { line-height:1.4; margin:8px 0 14px }
+.favorite-edit [role=status] { font-size:15px; font-weight:700; color:#473679; margin:14px 0 6px }
+.favorite-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px }
+.favorite-grid button { font-size:15px; display:flex; flex-direction:column; gap:1px; margin:0; padding:10px 1px; border:2px solid var(--line); position:relative; line-height:1.35 }
+.favorite-grid .medal-art { width:min(85%,82px); margin-bottom:5px }
+.favorite-grid button>span { font-size:14px; font-weight:400 }
+.favorite-grid [aria-pressed=true] { border-color:#58408b; background:#f2eeff; color:#402567 }
+.favorite-grid button:disabled { opacity:1; color:#5c566b }
+.favorite-grid [aria-disabled=true] .medal-art { filter:saturate(.2) }
+.favorite-grid .favorite-order:not(:empty) { position:absolute; right:3px; top:3px; width:24px; line-height:24px; border:2px solid white; border-radius:50%; color:white; font-weight:700; font-size:14px; background:#503481 }
+.favorite-actions button { flex:1; min-height:44px; padding:10px 7px; font-size:16px }
+@media(max-width:420px) {
+  .favorite-shelf { padding:12px 9px }
+  .favorite-shelf li,.favorite-grid button { font-size:14px }
+  .favorite-grid { gap:5px }
+  .favorite-home li { width:34px }
+  .favorite-heading h3 { font-size:16px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .favorite-grid [aria-pressed=true] .medal-art { animation:medal-arrive .38s ease-out }
+}
+@media(forced-colors:active) {
+  .favorite-grid [aria-pressed=true] { border-color:Highlight }
+}

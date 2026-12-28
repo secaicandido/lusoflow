@@ -199,6 +199,17 @@ Les médailles s’appuient sur les séances terminées dans ton historique, y c
 
 [Voir un exemple de collection](docs/medailles.png)
 
+### Mes médailles favorites
+
+Ouvre **Profil** avec ton avatar puis sélectionne **Choisir mes favorites**. Choisis jusqu’à trois médailles déjà obtenues, dans l’ordre où tu souhaites les voir. Appuie sur **Enregistrer** pour les afficher dans ton profil et à côté de ton prénom dans **Parcours**.
+
+- Pour modifier l’ordre, retire une médaille puis sélectionne-la de nouveau. Elle passe en dernière position. **Annuler** conserve ta sélection précédente.
+- Dans **Progrès → Mes médailles** ou à la fin d’une séance, ouvre une médaille obtenue et appuie sur **Ajouter à mes favorites** ou **Retirer de mes favorites**. Ce raccourci enregistre le changement immédiatement.
+- Si les trois places sont prises, retire une favorite pour en choisir une autre. Tu conserves tes médailles et tes XP. Le rang affiché évolue automatiquement.
+- Tes choix restent disponibles hors connexion et sont inclus dans le fichier de sauvegarde. Si tu importes un ancien profil sans choix de favorites, tu peux les sélectionner à nouveau.
+
+[Voir la sélection](docs/choix-favorites.png) · [Voir le profil personnalisé](docs/profil-favorites.png)
+
 ### Mes tendances
 
 Après ta première leçon ou révision terminée, ouvre **Progrès → Mes tendances**. La vue s’ouvre sur les **30 derniers jours**, aujourd’hui compris. Choisis **7 jours** pour voir chaque journée ou **Tout** pour remonter à la première séance enregistrée.
@@ -235,7 +246,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
 | `recap.js` | [Balanço semanal animado](AUDIT-MOTION.md) calculado com as sessões concluídas no dispositivo |
-| `medals.js` | [Colecção de medalhas](AUDIT-MEDALHAS.md), cálculo dos patamares e apresentação no fim da sessão |
+| `medals.js` | [Colecção de medalhas](AUDIT-MEDALHAS.md), cálculo dos patamares e [escolha de favoritas](AUDIT-FAVORITAS.md) |
 | `insights.js` | [Estatísticas por período, nível e tema](AUDIT-STATISTIQUES.md) e sugestão de lição a rever |
 | `journey.js` | Percurso por grupos de cinco lições, atalhos, retomas e emblemas do balanço |
 | `tutor.js` | Ajuda após a correcção e interface facultativa para explicações adicionais |
@@ -377,7 +388,7 @@ python3 tests/mobile.py chromium
 
 Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py`, `python3 tests/mobile.py` e `python3 tests/audio.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
-Os testes do balanço semanal, das estatísticas, das medalhas e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
+Os testes do balanço semanal, das estatísticas, das medalhas, das favoritas e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
 
 ```sh
 deps="$(mktemp -d)"
@@ -385,6 +396,7 @@ npm install --prefix "$deps" axe-core@4.14.1
 NODE_PATH="$deps/node_modules" python3 tests/recap.py
 NODE_PATH="$deps/node_modules" python3 tests/insights.py
 NODE_PATH="$deps/node_modules" python3 tests/medals.py
+NODE_PATH="$deps/node_modules" python3 tests/favorites.py
 NODE_PATH="$deps/node_modules" python3 tests/c1.py
 ```
 
@@ -417,7 +429,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v25 guarda os 24 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v26 guarda os 24 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

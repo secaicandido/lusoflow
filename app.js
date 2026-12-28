@@ -71,6 +71,7 @@ function save() {
   const notice = document.querySelector('#storage')
   notice.hidden = !warning
   notice.textContent = warning
+  return !warning
 }
 window.addEventListener('storage', e => {
   if (e.key !== profileKey && e.key !== null) return
@@ -985,6 +986,7 @@ function profile() {
       esc(p.name) +
       '</h2>' +
       avatarList() +
+      (typeof medals!=='undefined' ? medals.profileShelf() : '') +
       '<label>Objectif quotidien<select onchange="changeDailyGoal(+this.value)">' +
       [5, 10, 15, 20, 30]
         .map(
