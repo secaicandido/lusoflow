@@ -170,6 +170,28 @@ Depuis **Parcours**, choisis **Continuer le défi** pour reprendre ta séance ou
 
 Dans **Progrès**, consulte tes étoiles sur les sept derniers jours. Les trois badges récompensent un premier défi, trois jours de pratique et cinq défis sur cette période. Les étoiles ne multiplient pas tes XP. Tu peux faire une pause sans perdre les points des séances passées.
 
+### Mes missions
+
+Dans **Parcours** ou **Progrès**, ouvre **Mes missions** juste après le défi du jour. Choisis **Semaine** ou **Mois**. Les trois repères montrent ta progression vers le timbre. **Continuer la mission** propose une leçon de ton niveau actuel qui peut encore te faire avancer. Si une telle leçon est en pause, tu peux la reprendre.
+
+- **Semaine** va du lundi au dimanche. Réussis des expressions différentes dans les leçons ou les révisions. Une expression réussie trois fois compte une seule fois dans la semaine.
+- **Mois** suit le calendrier. Valide des leçons différentes avec au moins quatre bonnes réponses sur cinq. Tu peux rejouer une leçon d’un mois précédent. Une révision seule ne valide pas une leçon.
+
+| Niveau de référence | Expressions par semaine | Leçons par mois |
+| --- | ---: | ---: |
+| Pré-A1 | 10 | 5 |
+| A1 | 12 | 6 |
+| A2 | 15 | 8 |
+| B1 | 20 | 10 |
+| B2 | 25 | 12 |
+| C1 | 30 | 15 |
+
+Avant la première séance, l’objectif affiché dépend du niveau choisi. La première séance terminée de chaque période fixe sa cible. Pour une révision qui mélange plusieurs niveaux, le plus élevé sert de référence. Les résultats de tous les niveaux comptent ensuite. Une séance interrompue compte seulement à la date locale où tu la termines.
+
+Une même leçon peut te faire gagner les deux timbres. Dans **Mon album de timbres**, retrouve chaque destination et la date de ta réussite. Les six illustrations reviennent au fil du calendrier. Les timbres obtenus restent dans ton historique, sans XP supplémentaire. Si tu retrouves un ancien profil, l’album se reconstitue à partir des séances enregistrées.
+
+[Voir une mission](docs/mission-semaine.png) · [Voir l’album](docs/album-missions.png)
+
 ### Mes 7 derniers jours
 
 Après une leçon ou une révision, appuie sur **Voir ma semaine**. Tu peux aussi ouvrir **Progrès**. Le bilan couvre aujourd’hui et les six jours précédents. Si tu n’as encore rien terminé sur cette période, un message t’indique comment commencer.
@@ -251,6 +273,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `journey.js` | Percurso por grupos de cinco lições, atalhos, retomas e emblemas do balanço |
 | `tutor.js` | Ajuda após a correcção e interface facultativa para explicações adicionais |
 | `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
+| `missions.js` | [Missões semanais e mensais](AUDIT-MISSOES.md), metas por nível e álbum de selos de Angola |
 | `challenges.js` | Desafios diários e emblemas dos últimos sete dias |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
 | `speech.js` e [audio/](audio/README.md) | Vozes locais, reprodução de excertos do curso e cache de áudio a pedido |
@@ -388,7 +411,7 @@ python3 tests/mobile.py chromium
 
 Para repetir os testes do percurso e do telemóvel nos três motores, instala os restantes navegadores com `python3 -m playwright install firefox webkit`. Executa `python3 tests/journey.py`, `python3 tests/mobile.py` e `python3 tests/audio.py`. A [auditoria da etapa 4.6](AUDIT-PHASE-4-6.md) descreve as migrações, a medição dos movimentos dos botões e os testes ainda pendentes em aparelhos físicos.
 
-Os testes do balanço semanal, das estatísticas, das medalhas, das favoritas e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
+Os testes do balanço semanal, das estatísticas, das medalhas, das favoritas, das missões e do C1 usam o axe-core em Chromium. Para instalar a dependência de teste fora do projecto e verificar os três motores com Playwright, executa os comandos abaixo num terminal com Bash, depois de instalares os navegadores.
 
 ```sh
 deps="$(mktemp -d)"
@@ -397,6 +420,7 @@ NODE_PATH="$deps/node_modules" python3 tests/recap.py
 NODE_PATH="$deps/node_modules" python3 tests/insights.py
 NODE_PATH="$deps/node_modules" python3 tests/medals.py
 NODE_PATH="$deps/node_modules" python3 tests/favorites.py
+NODE_PATH="$deps/node_modules" python3 tests/missions.py
 NODE_PATH="$deps/node_modules" python3 tests/c1.py
 ```
 
@@ -429,7 +453,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v26 guarda os 24 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v27 guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 

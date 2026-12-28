@@ -89,7 +89,7 @@ function workshops() {
     button(`<span class="tile">${icon(symbol)}</span><span>${title}<span class="sr-only"> · ${label}</span></span>${icon('chevron',18)}`,action,'workshop')).join('')}</div>`
 }
 
-function dashboard(list, lesson, done, today, schedule) {
+function dashboard(list, lesson, done, today, schedule, groups) {
   return `<div class="welcome-row row spread wrap">
     <h1>Olá, ${esc(p.name)} !</h1>
     <div id="favorite-home">${typeof medals!=='undefined' ? medals.home() : ''}</div>
@@ -107,7 +107,8 @@ function dashboard(list, lesson, done, today, schedule) {
         ${coursePath(list, lesson, done)}
       </div>
       <div class="tools">
-        ${challengeCard(groupHistory(p.logs),true)}
+        ${challengeCard(groups,true)}
+        ${typeof missions!=='undefined' ? missions.section() : ''}
         ${workshops()}
         ${reviewCard(true,schedule)}
         ${planCard(schedule)}

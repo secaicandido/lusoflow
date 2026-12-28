@@ -76,6 +76,7 @@ function playChallenge() {
 
 // Refresh just the challenge, leaving the rest of the page and any draft alone.
 function refreshChallenge() {
+  if (typeof missions!=='undefined') missions.refresh()
   const card = document.querySelector('.challenge')
   if (!card || card.dataset.today===day()) return
   const plan = document.querySelector('#study-plan')
