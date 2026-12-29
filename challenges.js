@@ -46,7 +46,7 @@ function challengeCard(groups, home=false) {
     [wins>=5, 'Cinq défis réussis']
   ].map(([earned,name])=>'<li class="'+(earned?'earned':'')+'">'+
     (earned?'✓ ':'')+name+'<span class="sr-only">'+(earned?' · obtenu':' · à découvrir')+'</span></li>').join('')
-  return '<section class="card challenge" data-today="'+current.date+'" aria-labelledby="daily-title">'+
+  return '<section class="card challenge" data-today="'+current.date+'" aria-label="Défi du jour">'+
     '<div class="row wrap spread"><small>Défi du jour</small><b class="daily-score">'+
     (complete?'★ Défi réussi':Math.min(count,theme.goal)+' / '+theme.goal)+'</b></div>'+
     '<h2 id="daily-title">'+theme.title+'</h2><p>'+theme.goal+' '+theme.label+
@@ -78,6 +78,12 @@ function playChallenge() {
 function refreshChallenge() {
   const card = document.querySelector('.challenge')
   if (!card || card.dataset.today===day()) return
+  const plan = document.querySelector('#study-plan')
+  if (plan && p.studyPlan && !plan.contains(document.activeElement)) {
+    const expanded=plan.querySelector('details').open
+    plan.outerHTML=planCard()
+    document.querySelector('#study-plan details').open=expanded
+  }
   const open = card.querySelector('details').open
   const focus = card.contains(document.activeElement) ? document.activeElement.localName : ''
   card.outerHTML = challengeCard(groupHistory(p.logs),route==='home')

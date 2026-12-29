@@ -14,7 +14,7 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **Version 3.1.0 (phase 4.1).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
+> **Version 3.2.0 (phase 4.2).** 250 leçons, 1 250 entrées bilingues et évaluations de pratique du Pré-A1 au B2. [Notes de version](CHANGELOG.md).
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
 
@@ -115,6 +115,12 @@ Utilise le lien d’évitement au clavier pour rejoindre le contenu. Les boutons
 
 Ces améliorations ont été vérifiées dans Chromium. Une validation complète avec lecteurs d’écran et appareils physiques reste à réaliser. [Rapport de la phase 3.7](AUDIT-PHASE-3-7.md).
 
+### Mon plan du jour
+
+Sur la page **Parcours**, sélectionne **Activer mes suggestions**. Tu verras jusqu’à trois activités et la raison de chaque choix. Une séance interrompue passe en priorité. Si ton objectif de temps est atteint, tu peux faire une pause ou continuer librement. Les exercices des laboratoires restent facultatifs et ne prolongent pas le compteur des leçons.
+
+Les suggestions sont calculées sur ton appareil, sans IA. Le profil conserve uniquement ton choix d’activation en plus des données habituelles. Pour revenir au parcours classique, ouvre **Comment sont choisies les activités ?** puis sélectionne **Désactiver mes suggestions**. Tes résultats restent disponibles.
+
 ### Défi du jour
 
 Depuis **Parcours**, choisis **Continuer le défi** pour reprendre ta séance ou pratiquer. Tu peux aussi choisir une autre leçon ou une révision. Le défi change à minuit sur ton appareil. Selon le jour, réussis trois expressions différentes, travaille cinq expressions différentes, donne quatre bonnes réponses ou termine deux séances. Seules les séances terminées comptent.
@@ -146,6 +152,7 @@ Abre [localhost:8000](http://localhost:8000/). A distribuição pública usa a r
 | `cours.js` | Dados das lições, validação e índices por nível, identificador e chave de expressão. |
 | `assessment.js` | Tests de niveau, reprise et bilan des évaluations |
 | `app.js` | Perfil, teste, exercícios, áudio, revisões e estatísticas |
+| `learning-plan.js` | Recomendações locais facultativas por tempo, nível, objectivo e desempenho |
 | `challenges.js` | Desafios diários e emblemas dos últimos sete dias |
 | `srs.js` | Agendamento adaptativo de revisões a partir do histórico de sessões |
 | `pronunciation.js` | Laboratório oral, selecção de expressões e controlo de síntese local |
@@ -257,6 +264,7 @@ python3 tests/literacy.py
 python3 tests/consolidation.py
 python3 tests/resilience.py
 python3 tests/challenges.py
+python3 tests/learning.py
 ```
 
 A bateria verifica o perfil, os cinco resultados do teste adaptativo, os desempates, a retoma offline, as variantes de tradução, a actualização da cache, as 1.250 entradas reais dos quizzes, o léxico, as estatísticas, a revisão, os ficheiros de recuperação e o funcionamento offline. Inclui larguras de 320 a 1440 píxeis. Usa microfone virtual e respostas simuladas do Supabase. A qualidade do sotaque, a ergonomia em aparelhos físicos e o isolamento de contas reais exigem testes separados.
@@ -286,7 +294,7 @@ O teste do B2 reproduz um perfil com as 178 lições anteriores concluídas, ver
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. O ponto de extensão de IA permanece desactivado; uma futura integração requer consentimento, política de dados e revisão da configuração de segurança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache de versão 15 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache de versão 16 guarda todos os recursos necessários à prática offline. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -313,3 +321,10 @@ Consulte o [relatório de preparação](AUDIT-PHASE-3-9.md) para os testes, limi
 ## Etapa 4.0 — distribuição e recuperação
 
 O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão 2.0.0, a reabertura offline, a importação e o procedimento de reversão. A versão indicada neste ficheiro identifica o código desta revisão. O site pode estar numa revisão anterior.
+
+## Desafios e plano de estudo
+
+- [Etapa 4.1](AUDIT-PHASE-4-1.md) documenta os quatro desafios e os emblemas dos últimos sete dias.
+- [Etapa 4.2](AUDIT-PHASE-4-2.md) explica a ordem das sugestões, a preferência facultativa e os ensaios de actualização.
+
+Para completar a bateria, executar também os testes de [acessibilidade](AUDIT-PHASE-3-7.md), [plataformas](AUDIT-PHASE-3-8.md) e [migração](AUDIT-PHASE-4-0.md) nos ambientes indicados nos relatórios.
