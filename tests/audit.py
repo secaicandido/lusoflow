@@ -286,7 +286,7 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
     print('PASS offline resume, single XP credit, review, restart, corrupt draft, alternatives')
     # A successful refresh replaces stale data.
     ev("""async()=>{
-      const c=await caches.open('lusoflow-6')
+      const c=await caches.open('lusoflow-7')
       await c.put('icon.svg',new Response('stale'))
       navigator.serviceWorker.controller.postMessage('refresh')
     }""")
@@ -438,6 +438,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
       for(const l of lessons.slice(startId,endId)){
         start(l.id)
         if(document.documentElement.scrollWidth>innerWidth)return 'intro '+l.id
+        // Choose a token-order question with an actually incorrect reversal.
+        // Since phase 3.1 a reversed two-word phrase may be a valid variant.
+        const candidate=quiz.items.findIndex(x=>x.pt.includes(' ') &&
+          !accepts(x,x.pt.split(' ').reverse().join(' ')))
+        if(candidate<0)return 'no invalid ordering '+l.id
+        ;[quiz.items[3],quiz.items[candidate]]=[quiz.items[candidate],quiz.items[3]]
         ask()
         for(let i=0;i<5;i++){
           const x=quiz.x
@@ -446,8 +452,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as work:
             $('#reply').value='xyz'
             $('#answers form').requestSubmit()
           }else if($('#tokens')){
-            quiz.order=quiz.words.map((_,j)=>j).sort((a,b)=>
-              x.pt.split(' ').indexOf(quiz.words[b])-x.pt.split(' ').indexOf(quiz.words[a]))
+            quiz.order=[]
+            for(const word of x.pt.split(' ').reverse()){
+              const index=quiz.words.findIndex((w,j)=>w===word&&!quiz.order.includes(j))
+              quiz.order.push(index)
+            }
+            if(accepts(x,quiz.order.map(j=>quiz.words[j]).join(' ')))return 'valid reversal '+x.key
             tokens()
             $('#answers .primary').click()
           }else{
