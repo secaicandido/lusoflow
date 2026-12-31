@@ -11,6 +11,8 @@ A candidata parte da [v3.5.0](https://github.com/secaicandido/lusoflow/commit/0c
 | Até 50 botões de som do léxico tinham o mesmo nome acessível por página. Era necessário voltar ao topo para mudar de página. | O nome inclui a frase visível no léxico e na descoberta. As perguntas de escuta conservam a resposta oculta. Há paginação no fim da lista, contagem de expressões e regresso à pesquisa. | [Léxico sem rede](tests/lexicon_mobile.py) e [matriz de perguntas](tools/quiz_matrix.py) |
 | A descoberta da lição não oferecia eliminação directa da gravação. | Os dois ecrãs partilham os mesmos controlos. É possível abandonar um pedido, interromper a captação ou apagar a gravação. | [Privacidade da gravação](tests/recording_privacy.py) e [laboratório](tests/pronunciation.py) |
 | Na v3.5.0, após abrir o perfil A e gravar B noutro separador, a confirmação de apagar A eliminava B. | Cada separador compara o valor guardado com a sua última leitura ou gravação. As operações destrutivas voltam a verificar o valor após a confirmação. O aviso também aparece no perfil aberto. | [Dois separadores](tests/quality.py) e [alterações durante a confirmação](tests/resilience.py) |
+| O título do separador mantinha-se igual entre perguntas. O botão de som reiniciava a reprodução em curso. | Títulos por actividade e botão de paragem no mesmo lugar. A paragem mantém a resposta oculta. | [Navegação e áudio](tests/navigation_audio.py) |
+| Com uma conta simulada, o perfil remoto substituiu uma lição local em curso. Uma avaliação com uma resposta voltou à primeira pergunta. | Confirmação do envio, união das continuações compatíveis e interrupção em caso de conflito. As contas continuam desactivadas no site público. | [Sincronização local simulada](tests/sync_progress.py) |
 | Na primeira proposta de alteração, a revisão do instalador mudou para 29 mas a limpeza ainda usava 28. | O limite de limpeza deriva do nome da cache activa. As caches de áudio, de outros tipos e de revisões posteriores são preservadas. | [Migração](tests/migration.py) e [recuperação](tests/resilience.py) |
 
 O ensaio do Firefox deixou de detectar o clique no botão de regresso após uma sequência de redimensionamentos. A instrumentação não recebeu o evento de clique. O mesmo teste passou nos três motores com a margem inferior revista, sem remover a asserção sobre o foco. A causa exacta no navegador continua por confirmar.
@@ -21,7 +23,7 @@ O ensaio do Firefox deixou de detectar o clique no botão de regresso após uma 
 - Os três motores passaram a pesquisa e a navegação depois de encerrar o servidor. A pesquisa sem acento, os resultados vazios, o regresso do foco, o último grupo de lições e a conservação do perfil foram exercitados.
 - O microfone virtual de Chromium permitiu testar a rejeição, o cancelamento enquanto a autorização estava pendente, a concessão tardia, a interrupção e a revogação do endereço de áudio. O teste da lição não registou pedidos HTTP nem mudanças no armazenamento local durante a gravação e a eliminação.
 - A validação do material confirmou 1 570 excertos em 63 pacotes. A voz local pt-AO tem prioridade. O áudio de reserva é síntese pt-PT.
-- As migrações para a cache 29 passaram em Chromium a partir das caches 5, 17, 19, 20, 27 e 28, correspondentes à v2.0.0, v3.3.0, v3.4.0, v3.4.1, ao estado após o PR #33 e à v3.5.0. Os ensaios verificaram o perfil antes e depois da actualização, reabertura offline, 40 XP, retomas e importação da cópia anterior. Onde já existiam, foram também verificadas favoritas, gravações de progresso no C1 e a cache de áudio.
+- Na primeira revisão do PR, as migrações para a cache 29 passaram em Chromium a partir das caches 5, 17, 19, 20, 27 e 28, correspondentes à v2.0.0, v3.3.0, v3.4.0, v3.4.1, ao estado após o PR #33 e à v3.5.0. Os ensaios verificaram o perfil antes e depois da actualização, reabertura offline, 40 XP, retomas e importação da cópia anterior. Onde já existiam, foram também verificadas favoritas, gravações de progresso no C1 e a cache de áudio.
 - A [ficha de ensaio](docs/essai-mobile.html) foi verificada nos três motores com respostas sintéticas. O teste comparou o ficheiro descarregado com o texto apresentado, cancelou e confirmou a reposição da ficha e verificou a ausência de pedidos HTTP.
 
 ## Reproduzir
@@ -48,6 +50,12 @@ for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 
   LUSO_PREVIOUS="$work/$ref" python3 tests/migration.py
   git worktree remove "$work/$ref"
 done
+```
+
+Para incluir todas as lições na prova por teclado, executa o comando abaixo. O teste abre cada lição por código e usa o teclado na descoberta, nas perguntas e nas correcções. Interrompe a lição após a terceira resposta, recarrega sem servidor disponível e verifica a retoma e a persistência do histórico. As respostas incluem erros intencionais.
+
+```bash
+python3 tests/keyboard_course.py --all
 ```
 
 Para variar a posição de cada expressão nas cinco perguntas, executa a bateria complementar. O comando com `--errors` escolhe respostas erradas e tenta inverter a ordem das palavras. Se a inversão for válida, respeita a classificação do curso. Nos níveis iniciais, uma mesma modalidade pode repetir-se.

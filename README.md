@@ -71,6 +71,8 @@ Ce calendrier est une aide pratique, non une mesure scientifique de mémorisatio
 
 Appuie sur **Écouter** dans une leçon, un quiz, une révision, le lexique ou une évaluation. LusoFlow privilégie la voix locale de l’Angola (pt-AO), puis celles du Portugal (pt-PT), du Brésil (pt-BR) et enfin une voix portugaise sans région (pt). Si le navigateur bloque la lecture automatique, utilise le lecteur qui apparaît sous la phrase.
 
+Pendant la lecture, le bouton **Écouter** devient **Arrêter la lecture**. Tu peux utiliser le même bouton avec le doigt, Entrée ou la barre d’espace. Dans un quiz ou une évaluation, arrêter le son ne révèle pas la phrase. Tu peux la réécouter.
+
 Si aucune voix locale ne fonctionne, **la voix de secours est une synthèse du Portugal**. Son accent diffère des accents angolais. À la première écoute, LusoFlow télécharge depuis le site un groupe de 20 ou 25 extraits (143 à 378 ko). Le navigateur peut le conserver pour les prochaines écoutes hors ligne. Si tu n’as ni réseau ni copie locale, le texte reste accessible et tu peux poursuivre l’activité. En évaluation, afficher la transcription compte comme une aide.
 
 Le site héberge uniquement les extraits du cours. La lecture de secours ne transmet ni ton nom, ni tes réponses, ni ta voix à un service de synthèse.
@@ -391,7 +393,7 @@ Cada tipo inclui uma situação de cada objectivo (quotidiano, viagem, estudos, 
 
 O balanço mostra a classificação, o desempenho por tipo de tarefa e situação, as respostas esperadas nas perguntas erradas, as respectivas explicações e ligações às lições de revisão. As correcções aparecem somente no final. É possível passar uma pergunta (conta como errada), retomar a tentativa após recarregar a página ou repeti-la. As avaliações não acrescentam XP, não alteram as estatísticas diárias das lições e não desbloqueiam níveis automaticamente.
 
-As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil local, a exportação/importação e a cache offline. A sincronização opcional combina tentativas pelo identificador e conserva o rascunho mais recente ainda não concluído. Ao iniciar outra tentativa com uma em curso, é pedida confirmação. O perfil antigo continua válido; registos de avaliação inválidos são descartados sem invalidar as lições anteriores.
+As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil local, a exportação/importação e a cache offline. Na candidata, a sincronização opcional combina tentativas pelo identificador e mantém a continuação compatível com mais respostas. Se duas avaliações em curso forem incompatíveis, interrompe a operação antes do envio. Ao iniciar outra tentativa com uma em curso, é pedida confirmação. O perfil antigo continua válido; registos de avaliação inválidos são descartados sem invalidar as lições anteriores.
 
 ## Testes
 
@@ -468,7 +470,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v29 da candidata guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v30 da candidata guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -476,7 +478,7 @@ Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os res
 
 A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. A política de conteúdo permite `https://*.supabase.co`; uma instalação com domínio personalizado necessita de configurar explicitamente esse domínio em `connect-src` no `index.html`. Nunca publiques uma chave secreta ou `service_role`.
 
-A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos de sessões e avaliações são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
+A sincronização é manual ao iniciar sessão. Na candidata, o aluno confirma o envio do perfil local. As preferências da conta têm prioridade. Os históricos são combinados e os rascunhos de lições diferentes podem coexistir. Duas versões da mesma lição só se juntam quando usam as mesmas perguntas pela mesma ordem e concordam nas respostas comuns. Em caso de conflito, a aplicação interrompe o envio e conserva os dois perfis nos respectivos locais. Exporta uma cópia em cada aparelho antes de resolver as diferenças. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
 
 ## Como contribuir
 

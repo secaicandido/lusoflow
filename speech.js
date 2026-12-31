@@ -71,6 +71,19 @@ function stopPortuguese() {
   document.querySelector('.voice-note')?.remove()
 }
 
+// The same button stops an automatic prompt or a manual replay without
+// revealing the transcript. Keep the element in place for keyboard users.
+function offerSpeechStop(button, signal) {
+  const play = button.onclick
+  button.onclick = stopPortuguese
+  button.setAttribute('aria-label', 'Arrêter la lecture')
+  button.innerHTML = icon('stop')
+  signal.addEventListener('abort', () => {
+    button.onclick = play
+    button.setAttribute('aria-label', 'Écouter')
+    button.innerHTML = icon('sound')
+  }, {once:true})
+}
 function playPortuguese(item, {rate = 0.86, button, status, done, failed} = {}) {
   stopPortuguese()
   if (activeRecording || document.querySelector('#mic[aria-disabled=true]') || document.hidden) return
@@ -84,6 +97,7 @@ function playPortuguese(item, {rate = 0.86, button, status, done, failed} = {}) 
   const controller = new AbortController()
   currentSpeech = controller
   const {signal} = controller
+  if (button) offerSpeechStop(button, signal)
   const synth = window.speechSynthesis
   let timer, utterance, audio, url
   const report = message => { if (status && !signal.aborted) status.textContent = message }

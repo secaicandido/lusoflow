@@ -7,7 +7,9 @@
 - Gravação opcional com cancelamento, eliminação e estados acessíveis nas lições e no laboratório. A aplicação ignora uma autorização tardia após cancelamento.
 - Correcções de leitura com texto ampliado. A navegação e os comandos de inscrição podem ocupar mais de uma linha.
 - Protecção contra a eliminação ou substituição de um perfil actualizado noutro separador, incluindo alterações durante a confirmação.
-- A cache v29 usa a própria revisão para identificar cópias antigas. O formato do perfil, a cache de áudio e as chaves do curso mantêm-se.
+- O título do separador identifica a actividade e o número da pergunta sem incluir dados do aluno. O botão de leitura também permite interromper o áudio sem mostrar a transcrição.
+- Em instalações com conta, a sincronização pede confirmação e conserva a retoma de lições e avaliações compatíveis. A versão pública continua local.
+- A cache v30 usa a própria revisão para identificar cópias antigas. O formato do perfil, a cache de áudio e as chaves do curso mantêm-se.
 - [Testes automáticos e limites](AUDIT-3.6.0.md) · [Protocolo para aparelhos físicos](docs/ESSAI-MOBILE.md)
 
 ## 3.5.0 — Português de Angola até ao C1, progresso e conquistas

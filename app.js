@@ -89,6 +89,10 @@ function save() {
 }
 window.addEventListener('storage', e => {
   if (e.key !== profileKey && e.key !== null) return
+  try {
+    if (e.storageArea && e.storageArea !== localStorage) return
+    if (localStorage.getItem(profileKey) === storedProfile) return
+  } catch {} // If storage became inaccessible, keep the conservative warning.
   reportProfileConflict()
 })
 function soundLabel() {
@@ -177,7 +181,30 @@ function say(item, control) {
     },
   })
 }
+// Keep personal details, searches, answers and scores out of tab titles.
+function pageTitle() {
+  if (!p.ready) return 'Premiers pas · ' + (step + 1) + '/5'
+  if (quiz) {
+    const name = quiz.id < 0 ? 'Révision' : 'Quiz'
+    return quiz.x
+      ? name + ' · ' + (quiz.answers.length + 1) + '/' + quiz.items.length
+      : 'Découverte · ' + lessons[quiz.id].title
+  }
+  if (route === 'assessment' && $('#evaluation-answers') && p.assessmentDraft)
+    return 'Évaluation · ' + (p.assessmentDraft.answers.length + 1) + '/' + assessmentSize
+  if (route === 'stats' && main.querySelector('.recap')) return 'Bilan de la séance'
+  return {
+    home:'Mon parcours', book:'Mon lexique', stats:'Mes progrès',
+    assessment:'Mes évaluations', pronunciation:'Prononciation',
+    dialogue:'Conversations', grammar:'Grammaire', literacy:'Lecture et écriture',
+  }[route] || 'Portugais d’Angola'
+}
+function updateTitle() {
+  const value = pageTitle() + ' · LusoFlow'
+  if (document.title !== value) document.title = value
+}
 function focusPage(scope = main) {
+  if (scope === main) updateTitle()
   const heading = scope.querySelector('h1, h2') || scope
   heading.tabIndex = -1
   if (scope === main && !dialog.open) window.scrollTo(0, 0)
@@ -307,6 +334,7 @@ function pick(i) {
   }
 }
 function intro() {
+  updateTitle()
   tutorHelp?.clear()
   literacyLeave()
   dialogueStop()

@@ -176,6 +176,28 @@ async function restore(file) {
     if (sequence === importSequence) notice.textContent = 'Sauvegarde invalide ou espace insuffisant.'
   }
 }
+// Work on sanitised copies. A null result keeps both original profiles intact.
+function mergeProgress(remote, local) {
+  const account = remote && sanitizeProfile(remote)
+  const device = sanitizeProfile(local)
+  const sessions = new Map()
+  for (const log of [...(account?.logs || []), ...device.logs]) {
+    const key = log.uid || JSON.stringify(log)
+    if (sessions.has(key) && JSON.stringify(sessions.get(key)) !== JSON.stringify(log)) return null
+    sessions.set(key, log)
+  }
+  const logs = [...sessions.values()].sort((a, b) => a.date.localeCompare(b.date))
+  const drafts = { ...account?.drafts }
+  for (const [key, draft] of Object.entries(device.drafts)) {
+    const other = drafts[key]
+    if (!other) { drafts[key] = draft; continue }
+    const [first, last] = draft.answers.length < other.answers.length ? [draft, other] : [other, draft]
+    if (JSON.stringify(first.keys) !== JSON.stringify(last.keys) ||
+        first.answers.some(({ok}, i) => ok !== last.answers[i].ok)) return null
+    drafts[key] = { ...last, ms: Math.max(first.ms, last.ms) }
+  }
+  return mergeAssessments(account, device, { ...(account || device), logs, drafts })
+}
 async function connect(e) {
   e.preventDefault()
   if(storageConflict) { $('#notice').textContent='Recharge la page avant de synchroniser.'; return }
@@ -216,28 +238,22 @@ async function connect(e) {
         'Compte prêt. Termine ton profil, puis reconnecte-toi pour le sauvegarder.'
       return
     }
-    const local = p.ready ? p : fresh()
-    if (
-      (local.logs.length || local.assessments?.length || local.assessmentDraft) &&
-      !confirm('Envoyer tes séances locales vers ce compte ?')
-    ) {
+    const data = mergeProgress(remote, p.ready ? p : fresh())
+    if (!data) {
+      notice.textContent = 'Deux progressions incompatibles. Aucun envoi. Exporte ta sauvegarde avant de terminer les activités en cours sur chaque appareil.'
+      return
+    }
+    if (!valid(data)) throw Error()
+    if (p.ready && !confirm(remote
+      ? 'Envoyer tes séances, tes leçons en cours et tes évaluations à ce compte ? Les préférences du compte remplaceront celles de cet appareil.'
+      : 'Envoyer ton profil, tes préférences, tes séances et tes activités en cours à ce compte ?')) {
       notice.textContent = 'Synchronisation annulée.'
       return
     }
-    if (savedProfileChanged()) {
+    if (!dialog.open || !form.isConnected || savedProfileChanged()) {
       notice.textContent='Profil modifié. Recharge la page avant de synchroniser.'
       return
     }
-    const logs = [
-      ...new Map(
-        [...(remote?.logs || []), ...local.logs].map((l) => [
-          l.uid || JSON.stringify(l),
-          l,
-        ]),
-      ).values(),
-    ].sort((a, b) => a.date.localeCompare(b.date))
-    const data = sanitizeProfile(mergeAssessments(remote, local, { ...(remote || local), logs }))
-    if (!valid(data)) throw Error()
     const snapshot = JSON.stringify(p)
     res = await fetch(url, {
       method: 'POST',

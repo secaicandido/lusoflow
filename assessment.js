@@ -45,10 +45,34 @@ function cleanAssessments(data) {
     delete data.assessmentDraft
   return data
 }
+// Only combine identical attempts or an exact continuation. Never silently
+// replace the single draft slot with a different assessment on another device.
 function mergeAssessments(remote, local, data) {
-  const r = cleanAssessments(structuredClone(remote || {})), l = cleanAssessments(structuredClone(local))
-  data.assessments = [...r.assessments, ...l.assessments]
-  data.assessmentDraft = [r.assessmentDraft,l.assessmentDraft].filter(Boolean).sort((a,b)=>b.created-a.created)[0]
+  const attempts = new Map()
+  for (const profile of [remote, local]) {
+    const {assessments, assessmentDraft} = cleanAssessments(structuredClone(profile || {}))
+    for (const a of [...assessments, ...(assessmentDraft ? [assessmentDraft] : [])]) {
+      const other = attempts.get(a.uid)
+      if (!other) { attempts.set(a.uid, a); continue }
+      const [first, last] = a.answers.length < other.answers.length ? [a, other] : [other, a]
+      if (first.level !== last.level || first.created !== last.created ||
+          first.plan.some(({k, mode}, i) => k !== last.plan[i].k || mode !== last.plan[i].mode) ||
+          first.answers.some(({ok, assisted}, i) =>
+            ok !== last.answers[i].ok || assisted !== last.answers[i].assisted)) return null
+      if (first.revealed) {
+        if (first.answers.length === last.answers.length) last.revealed = true
+        else if (!last.answers[first.answers.length].assisted) return null
+      }
+      attempts.set(a.uid, last)
+    }
+  }
+  data.assessments = []
+  delete data.assessmentDraft
+  for (const a of attempts.values()) {
+    if (a.answers.length === assessmentSize) data.assessments.push(a)
+    else if (data.assessmentDraft) return null
+    else data.assessmentDraft = a
+  }
   return cleanAssessments(data)
 }
 function assessmentSummary(a) {
