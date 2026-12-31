@@ -115,10 +115,23 @@ function sanitizeProfile(data) {
   if(source.assessmentDraft) result.assessmentDraft=copyAttempt(source.assessmentDraft)
   return result
 }
+function savedProfileChanged() {
+  if (!storageConflict && localStorage.getItem(profileKey) === storedProfile) return false
+  reportProfileConflict()
+  return true
+}
 function eraseLocalProfile() {
-  if (!confirm('Effacer définitivement le profil, les séances et les évaluations de ce navigateur ? Les sauvegardes exportées et les comptes en ligne ne sont pas effacés.')) return
-  try { localStorage.removeItem(profileKey); localStorage.removeItem('luso-refresh') }
-  catch { return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>') }
+  try {
+    if (savedProfileChanged()) return
+    if (!confirm('Effacer définitivement le profil, les séances et les évaluations de ce navigateur ? Les sauvegardes exportées et les comptes en ligne ne sont pas effacés.')) return
+    // A second tab can change the profile while the confirmation is visible.
+    if (savedProfileChanged()) return
+    localStorage.removeItem(profileKey)
+    storedProfile = null
+  } catch {
+    return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>')
+  }
+  try { localStorage.removeItem('luso-refresh') } catch {}
   stopRecording()
   stopPortuguese()
   unreadableProfile=false; storageConflict=false; p=fresh(); editing=null; step=0; sound=true; stage=p.level; quiz=null; route='home'; warning=''
@@ -127,7 +140,7 @@ function eraseLocalProfile() {
 function applyProfile(data) {
   data=sanitizeProfile(data)
   data.logs.sort((a, b) => a.date.localeCompare(b.date))
-  localStorage.setItem(profileKey, JSON.stringify(data))
+  writeProfile(data)
   unreadableProfile = false
   p = data
   storageConflict = false
@@ -147,14 +160,18 @@ async function restore(file) {
     const before = localStorage.getItem(profileKey)
     const text = await file.text()
     if (sequence !== importSequence || !dialog.open || notice !== $('#notice')) return
-    if (storageConflict || before !== localStorage.getItem(profileKey)) {
+    if (savedProfileChanged() || before !== storedProfile) {
       notice.textContent='Profil modifié. Recharge la page avant de réessayer.'
       return
     }
     const data = JSON.parse(text)
     if (!valid(data)) throw Error()
-    if ((!p.ready && before === null) || confirm('Remplacer le profil sur cet appareil ?'))
-      applyProfile(data)
+    if ((p.ready || before !== null) && !confirm('Remplacer le profil sur cet appareil ?')) return
+    if (savedProfileChanged() || before !== storedProfile) {
+      notice.textContent='Profil modifié. Recharge la page avant de réessayer.'
+      return
+    }
+    applyProfile(data)
   } catch {
     if (sequence === importSequence) notice.textContent = 'Sauvegarde invalide ou espace insuffisant.'
   }
@@ -189,7 +206,7 @@ async function connect(e) {
     })
     if (!res.ok) throw Error()
     const remote = (await res.json())[0]?.data
-    if (!dialog.open || !form.isConnected || storageConflict) {
+    if (!dialog.open || !form.isConnected || savedProfileChanged()) {
       notice.textContent='Profil modifié. Recharge la page avant de synchroniser.'
       return
     }
@@ -205,6 +222,10 @@ async function connect(e) {
       !confirm('Envoyer tes séances locales vers ce compte ?')
     ) {
       notice.textContent = 'Synchronisation annulée.'
+      return
+    }
+    if (savedProfileChanged()) {
+      notice.textContent='Profil modifié. Recharge la page avant de synchroniser.'
       return
     }
     const logs = [
@@ -224,7 +245,7 @@ async function connect(e) {
       body: JSON.stringify({ user_id: auth.user.id, data }),
     })
     if (!res.ok) throw Error()
-    if (!dialog.open || !form.isConnected || storageConflict || JSON.stringify(p) !== snapshot) {
+    if (!dialog.open || !form.isConnected || savedProfileChanged() || JSON.stringify(p) !== snapshot) {
       notice.textContent='Envoi terminé. Le profil local a changé et reste intact.'
       return
     }

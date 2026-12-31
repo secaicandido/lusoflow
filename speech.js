@@ -73,7 +73,7 @@ function stopPortuguese() {
 
 function playPortuguese(item, {rate = 0.86, button, status, done, failed} = {}) {
   stopPortuguese()
-  if (activeRecording || document.querySelector('#mic')?.disabled || document.hidden) return
+  if (activeRecording || document.querySelector('#mic[aria-disabled=true]') || document.hidden) return
   document.querySelector('#listen')?.pause()
   if (!status && button) {
     status = document.createElement('p')

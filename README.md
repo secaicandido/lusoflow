@@ -14,11 +14,13 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **LusoFlow 3.5.0** · 290 leçons et 1 450 expressions, du Pré-A1 au C1. [Nouveautés](RELEASE-v3.5.0.md) · [Versions publiées sur GitHub](https://github.com/secaicandido/lusoflow/releases)
+> **Version publique · LusoFlow 3.5.0** · 290 leçons et 1 450 expressions, du Pré-A1 au C1. [Nouveautés](RELEASE-v3.5.0.md) · [Versions publiées sur GitHub](https://github.com/secaicandido/lusoflow/releases)
 
 Découvre le [parcours C1](#pratiquer-le-c1), consulte [tes tendances](#mes-tendances) ou retrouve [tes médailles](#mes-médailles) et [tes missions](#mes-missions). Pour connaître la version installée dans ton navigateur, ouvre **Profil** et regarde en bas de la fenêtre.
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
+
+**Version en essai · 3.6.0-rc.1** — [Essai sur téléphone](docs/ESSAI-MOBILE.md) · [Rapport technique](AUDIT-3.6.0.md)
 
 ## Premiers pas
 
@@ -127,6 +129,16 @@ Les documents sont des exemples pédagogiques, pas des annonces, horaires ou nou
 Les documents liés aux leçons avec des expressions à revoir sont recommandés en premier ; l’objectif départage les égalités. Le bilan donne accès à la leçon et aux révisions existantes sans ajouter d’XP, de journal ou d’échéance.
 
 [Rapport de tests de la phase 3.6](AUDIT-PHASE-3-6.md).
+
+### Chercher et écouter sur téléphone
+
+Dans **Lexique**, saisis un mot en français ou en portugais. « agua » retrouve aussi « água ». Le nombre d’expressions correspond à toute la recherche. Chaque page regroupe au maximum dix leçons. Tu peux avancer ou reculer en haut et en bas de la liste. **Retour à la recherche** conserve ton texte. La croix **Effacer la recherche** rétablit la liste complète.
+
+Dans le lexique et les leçons, le nom accessible de chaque bouton d’écoute comprend la phrase en portugais. Dans un exercice d’écoute, la réponse reste masquée.
+
+Dans une leçon ou dans le laboratoire de prononciation, le micro est facultatif. **Annuler la demande** indique à LusoFlow d’ignorer une autorisation tardive. Le navigateur peut encore afficher sa propre question. **Annuler et effacer** arrête la prise en cours. **Effacer mon enregistrement** supprime la prise après réécoute.
+
+Si ton profil est ouvert dans deux onglets, un avertissement apparaît quand l’autre onglet enregistre une modification. Exporte les changements que tu souhaites conserver dans **Profil → Compte et sauvegarde**, puis recharge la page. Tant que l’onglet est périmé, l’application bloque la suppression et le remplacement du profil partagé.
 
 ### Accessibilité et performances (phase 3.7)
 
@@ -383,7 +395,7 @@ As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil 
 
 ## Testes
 
-O [relatório da versão 3.5.0](AUDIT-3.5.0.md) explica como repetir a bateria completa, incluindo a migração entre versões. Os comandos abaixo também permitem executar grupos de testes separadamente.
+O [relatório da candidata 3.6.0](AUDIT-3.6.0.md) explica como repetir a bateria completa, incluindo a migração entre versões. Os comandos abaixo também permitem executar grupos de testes separadamente.
 
 O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
 
@@ -397,6 +409,7 @@ python3 tests/release.py
 python3 tests/editorial.py
 python3 tests/srs.py
 python3 tests/pronunciation.py
+python3 tests/recording_privacy.py
 python3 tools/audio.py  # requer Node.js para ler as frases do curso
 python3 tests/audio.py chromium
 python3 tests/dialogues.py
@@ -455,7 +468,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v28 guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v29 da candidata guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -496,3 +509,4 @@ O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão
 - [Etapa 4.7](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.0) reúne as notas de lançamento da versão 3.4.0.
 - [Correcção 3.4.1](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.1) acrescenta a voz de reserva.
 - [Validação da versão 3.5.0](AUDIT-3.5.0.md) reúne a regressão e os ensaios de migração.
+- [Auditoria móvel da candidata 3.6.0](AUDIT-3.6.0.md) e [guião de ensaio em francês](docs/ESSAI-MOBILE.md).

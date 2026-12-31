@@ -1,5 +1,15 @@
 # LusoFlow — notas de versão
 
+## 3.6.0-rc.1 — Em validação
+
+- Pesquisa bilingue com contagem de expressões, paginação nos dois extremos da lista e regresso ao campo de pesquisa. Os botões de áudio identificam a frase nos ecrãs de estudo.
+- Alvos de toque de pelo menos 44 píxeis CSS nos controlos revistos e mais espaço no fundo do percurso em telemóveis.
+- Gravação opcional com cancelamento, eliminação e estados acessíveis nas lições e no laboratório. A aplicação ignora uma autorização tardia após cancelamento.
+- Correcções de leitura com texto ampliado. A navegação e os comandos de inscrição podem ocupar mais de uma linha.
+- Protecção contra a eliminação ou substituição de um perfil actualizado noutro separador, incluindo alterações durante a confirmação.
+- A cache v29 usa a própria revisão para identificar cópias antigas. O formato do perfil, a cache de áudio e as chaves do curso mantêm-se.
+- [Testes automáticos e limites](AUDIT-3.6.0.md) · [Protocolo para aparelhos físicos](docs/ESSAI-MOBILE.md)
+
 ## 3.5.0 — Português de Angola até ao C1, progresso e conquistas
 
 [Notas de versão em francês](RELEASE-v3.5.0.md) · [Validação da actualização](AUDIT-3.5.0.md)

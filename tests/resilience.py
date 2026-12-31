@@ -2,7 +2,7 @@
 import os, threading
 from pathlib import Path
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-from shell_assets import CACHE, REVISION
+from shell_assets import CACHE
 from playwright.sync_api import sync_playwright
 
 legacy=True
@@ -10,7 +10,7 @@ class Handler(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
     def do_GET(self):
         if legacy and self.path=='/sw.js':
-            body=Path('sw.js').read_text().replace(CACHE,'lusoflow-12').replace(f'< {REVISION}','< 12').encode()
+            body=Path('sw.js').read_text().replace(CACHE,'lusoflow-12').encode()
             self.send_response(200)
             self.send_header('Content-Type','text/javascript')
             self.send_header('Cache-Control','no-store')
@@ -48,6 +48,25 @@ with sync_playwright() as pw:
         assert ev('localStorage.getItem(profileKey)')==saved
     assert ev("document.querySelector('#notice').textContent.includes('modifié')")
     print('PASS delayed reads cancelled on close, new selection and storage conflict')
+    # Simulate an update while the blocking native confirmation is shown.
+    # The storage event cannot be relied upon until control returns to JS.
+    for action in ['eraseLocalProfile()', 'restore(file)']:
+        page.reload()
+        ev("""()=>{
+          account()
+          window.file = new File([JSON.stringify({...p,name:'Import'})], 'test.json')
+          window.confirm=()=>{
+            localStorage.setItem(profileKey,JSON.stringify({...p,name:p.name+'!'}))
+            return true
+          }
+        }""")
+        ev(action)
+        assert ev("storageConflict && JSON.parse(localStorage.getItem(profileKey)).name===p.name+'!'")
+        ev('save()')
+        assert ev("JSON.parse(localStorage.getItem(profileKey)).name===p.name+'!'")
+    page.reload()
+    saved=ev('localStorage.getItem(profileKey)')
+    print('PASS late changes during delete and import confirmation survive a stale save')
     ev("""async()=>{await caches.open('lusoflow-other');await caches.open('lusoflow-99')}""")
     assert ev("caches.has('lusoflow-12')")
     legacy=False

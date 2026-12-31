@@ -23,12 +23,29 @@ const fresh = () => ({
 })
 let recordingEpoch = 0, activeRecording = null
 let storageConflict = false
+// Keep the last serialised value so a suspended tab can spot a missed storage
+// event before a destructive operation, even with a legacy or unreadable file.
+let storedProfile = null
+function writeProfile(data) {
+  const raw = JSON.stringify(data)
+  localStorage.setItem(profileKey, raw)
+  storedProfile = raw
+}
+function reportProfileConflict() {
+  storageConflict = true
+  warning = 'Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
+  $('#storage').hidden = false
+  $('#storage').textContent = warning
+  const alert = $('dialog[open] #profile-warning')
+  if (alert) alert.textContent = warning
+}
 let warning = '',
   editing = null
 let unreadableProfile = false
 function loadProfile() {
   try {
     const raw = localStorage.getItem(profileKey)
+    storedProfile = raw
     if (raw === null) return fresh()
     const data = JSON.parse(raw)
     if (valid(data)) return sanitizeProfile(data)
@@ -48,20 +65,17 @@ let p = loadProfile(),
   quiz = null
 function save() {
   p.sound = sound
-  if (storageConflict) {
-    warning='Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
-    $('#storage').hidden=false; $('#storage').textContent=warning
-    return
-  }
   try {
-    if (unreadableProfile && localStorage.getItem(profileKey) !== null &&
+    if (savedProfileChanged()) return
+    if (unreadableProfile && storedProfile !== null &&
         !confirm('Un profil illisible existe sur cet appareil. Le remplacer définitivement par ta progression actuelle ?')) {
       warning = 'Ancien profil conservé. Exporte ta progression actuelle avant de quitter.'
       $('#storage').hidden = false
       $('#storage').textContent = warning
       return
     }
-    localStorage.setItem(profileKey, JSON.stringify(p))
+    if (unreadableProfile && savedProfileChanged()) return
+    writeProfile(p)
     unreadableProfile = false
     warning = ''
   } catch {
@@ -75,9 +89,7 @@ function save() {
 }
 window.addEventListener('storage', e => {
   if (e.key !== profileKey && e.key !== null) return
-  storageConflict = true
-  warning = 'Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
-  $('#storage').hidden = false; $('#storage').textContent = warning
+  reportProfileConflict()
 })
 function soundLabel() {
   return 'Sons · ' + (sound ? 'activés' : 'désactivés')
@@ -143,6 +155,16 @@ const audioButton = (fn) =>
     '<button',
     '<button aria-label="Écouter"',
   )
+// Reference the visible Portuguese text only in study lists. A listening
+// question must never disclose the answer through its accessible name.
+function phraseRow(x) {
+  const id = 'phrase-' + x.key
+  return `<div class="row spread">
+    <div><b id="${id}" lang="pt-AO">${esc(x.pt)}</b><p>${esc(x.fr)}</p></div>
+    <button type="button" class="round" onclick="say(corpus[${x.key}],this)"
+      aria-label="Écouter" id="play-${x.key}" aria-labelledby="play-${x.key} ${id}">${icon('sound')}</button>
+  </div>`
+}
 function say(item, control) {
   const heard = $('#heard')
   playPortuguese(item, {
@@ -502,7 +524,14 @@ function book() {
   main.innerHTML =
     '<div class="panel"><h1>Mon lexique</h1><p>' +
     corpus.length +
-    ' expressions · Voix locale ou synthèse de secours pt-PT, selon ton appareil.</p><label for="lexicon-search">Rechercher</label><input id="lexicon-search" aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
+    ` expressions · Voix locale ou synthèse de secours pt-PT, selon ton appareil.</p>
+    <label for="lexicon-search">Rechercher</label>
+    <div class="row lexicon-query">
+      <input id="lexicon-search" placeholder="Français ou portugais" aria-controls="results"
+        autocapitalize="none" spellcheck="false" oninput="search(this.value)">
+      <button type="button" hidden onclick="resetSearch()" aria-label="Effacer la recherche">${icon('close', 20)}</button>
+    </div>
+    <div id="results"><p id="search-status" role="status" aria-atomic="true"></p><div id="lexicon-list"></div></div></div>`
   search('')
 }
 const norm = (s) =>
@@ -521,7 +550,18 @@ function buildLexicon() { return levels.flatMap(level => byLevel.get(level)).map
   }))
 })) }
 let matches = []
+function returnToSearch() {
+  const input = $('#lexicon-search')
+  input.focus()
+  input.scrollIntoView({block:'center'})
+}
+function resetSearch() {
+  $('#lexicon-search').value = ''
+  search('')
+  returnToSearch()
+}
 function search(s) {
+  $('.lexicon-query button').hidden = !s
   lexicon ||= buildLexicon()
   const query = norm(s)
   matches = lexicon.map(({ lesson, rows }) => ({
@@ -533,27 +573,18 @@ function showPage(page, moveFocus = true) {
   stopPortuguese()
   const size = 10
   const pages = Math.ceil(matches.length / size)
-  const controls = pages > 1
-    ? '<div class="row wrap spread">' +
-      (page ? button('Précédent', 'showPage(' + (page - 1) + ')') : '') +
-      '<span aria-live="polite">Page ' + (page + 1) + ' / ' + pages + '</span>' +
-      (page + 1 < pages ? button('Suivant', 'showPage(' + (page + 1) + ')') : '') +
-      '</div>'
-    : ''
+  const controls = (bottom) => {
+    if (pages <= 1) return ''
+    const previous = bottom ? 'Page précédente' : 'Précédent'
+    const nextPage = bottom ? 'Page suivante' : 'Suivant'
+    return `<div class="lexicon-pages" role="group" aria-label="Page ${page + 1} sur ${pages}">
+      ${page ? button(previous, 'showPage(' + (page - 1) + ')') : ''}
+      ${page + 1 < pages ? button(nextPage, 'showPage(' + (page + 1) + ')') : ''}
+    </div>`
+  }
   const cards = matches.slice(page * size, (page + 1) * size)
       .map(({ lesson: l, rows: results }) => {
-        const rows = results.map(row => row.item)
-          .map(
-            (x) =>
-              '<div class="row spread"><div><b lang="pt-AO">' +
-              x.pt +
-              '</b><p>' +
-              x.fr +
-              '</p></div>' +
-              audioButton('say(corpus[' + x.key + '],this)') +
-              '</div>',
-          )
-          .join('')
+        const rows = results.map(row => phraseRow(row.item)).join('')
         return '<div class="card"><small>' +
               l.level +
               '</small><h2>' +
@@ -566,8 +597,12 @@ function showPage(page, moveFocus = true) {
       })
       .join('')
   const status = $('#search-status')
-  status.textContent = pages ? matches.length+' leçon(s) · Page '+(page+1)+' / '+pages : 'Aucune expression trouvée.'
-  $('#results').innerHTML = controls + (cards || '<p>Aucune expression trouvée.</p>')
+  const count = matches.reduce((sum, group) => sum + group.rows.length, 0)
+  status.textContent = count
+    ? `${count} expression${count === 1 ? '' : 's'} · Page ${page + 1} / ${pages}`
+    : 'Aucune expression trouvée.'
+  const back = button('Retour à la recherche', 'returnToSearch()', 'ghost lexicon-back')
+  $('#lexicon-list').innerHTML = controls(false) + cards + controls(true) + (count ? back : '')
   if (moveFocus) {
     const heading = $('#results h2')
     if (heading) { heading.tabIndex = -1; heading.focus() }
@@ -747,25 +782,11 @@ function start(id) {
     '</h1><div class="hint">' +
     l.note +
     '</div>' +
-    l.items
-      .map(
-        (x) =>
-          '<div class="row spread"><div><b lang="pt-AO">' +
-          x.pt +
-          '</b><p>' +
-          x.fr +
-          '</p></div>' +
-          audioButton('say(corpus[' + x.key + '],this)') +
-          '</div>',
-      )
-      .join('') +
+    l.items.map(phraseRow).join('') +
     nuancePractice(l) +
     '<hr><h3>À toi de parler</h3><p>Répète une phrase et compare ta voix au modèle. Enregistrement local de 12 secondes maximum, sans envoi.</p>' +
-    button('Enregistrer ma voix', 'recordPhrase()', 'opt').replace(
-      '<button',
-      '<button id="mic"',
-    ) +
-    '<audio hidden controls id="listen" onplay="stopPortuguese()" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt') +
+    recordingControls() +
+    button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt') +
     productionPractice(l) + '</div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
@@ -1010,6 +1031,7 @@ function profile() {
         '<button', '<button aria-pressed="' + sound + '"',
       ) +
       button('Compte et sauvegarde', 'account()', 'opt') +
+      '<p id="profile-warning" role="alert">' + (storageConflict ? esc(warning) : '') + '</p>' +
       button('Effacer mes données locales', 'eraseLocalProfile()', 'opt') +
       '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>' +
       '<p class="sub" id="profile-version">LusoFlow · Version ' +
@@ -1107,6 +1129,23 @@ function assess(choice) {
     button('Je ne sais pas', 'assess(-1)', 'ghost'), '.intro .stack button:last-child')
 }
 // Audio is ephemeral; invalidate pending permission and onstop callbacks on exit.
+function recordingControls() {
+  return `<button type="button" id="mic" class="opt" onclick="recordPhrase()">Enregistrer ma voix</button>
+    <p id="lab-record-status" role="status" aria-atomic="true">Aucun enregistrement conservé.</p>
+    <audio id="listen" hidden controls aria-label="Réécouter ma voix" onplay="labStopSpeech()"></audio>
+    <button type="button" id="lab-delete" class="ghost" onclick="discardRecording()" disabled>Effacer mon enregistrement</button>`
+}
+// Only an explicit discard moves focus. Background and navigation cleanup must not.
+function discardRecording() {
+  stopRecording()
+  $('#mic')?.focus()
+}
+function recordingAction(label) {
+  const discard = $('#lab-delete')
+  if (!discard) return
+  discard.disabled = !label
+  discard.textContent = label || 'Effacer mon enregistrement'
+}
 function clearRecordingAudio() {
   const audio = $('#listen')
   if (audio) {
@@ -1118,12 +1157,12 @@ function clearRecordingAudio() {
     }
     audio.hidden = true
   }
-  if ($('#lab-delete')) $('#lab-delete').disabled = true
+  recordingAction()
 }
 function resetRecordingButton() {
   const control = $('#mic')
   if (control) {
-    control.disabled = false
+    control.removeAttribute('aria-disabled')
     control.textContent = 'Enregistrer ma voix'
     control.onclick = recordPhrase
   }
@@ -1145,13 +1184,18 @@ function stopRecording() {
   if ($('#lab-record-status')) $('#lab-record-status').textContent = 'Aucun enregistrement conservé.'
 }
 async function recordPhrase() {
+  const status = $('#mic')
+  // Keep keyboard focus while the browser requests permission, without
+  // launching a second request when Enter is pressed again.
+  if (!status || document.hidden || status.hasAttribute('aria-disabled')) return
   stopRecording()
   labStopSpeech()
-  const epoch = recordingEpoch, status = $('#mic')
-  if (!status) return
+  const epoch = recordingEpoch
   const report = msg => { if ($('#lab-record-status')) $('#lab-record-status').textContent = msg }
-  status.disabled = true
+  status.setAttribute('aria-disabled', 'true')
   status.textContent = 'Autorisation du micro…'
+  recordingAction('Annuler la demande')
+  report('En attente de l’autorisation du micro. Tu peux continuer sans enregistrer.')
   let stream
   try {
     if (!window.MediaRecorder || !navigator.mediaDevices?.getUserMedia) throw Error()
@@ -1172,12 +1216,12 @@ async function recordPhrase() {
       const a = $('#listen')
       if (!a) return
       resetRecordingButton()
-      if (!parts.length) { report('Aucun son enregistré. Réessaie.'); return }
       clearRecordingAudio()
+      if (!parts.length) { report('Aucun son enregistré. Réessaie.'); return }
       a.src = URL.createObjectURL(new Blob(parts, {type: recorder.mimeType}))
       a.hidden = false
       status.textContent = 'Réessayer'
-      if ($('#lab-delete')) $('#lab-delete').disabled = false
+      recordingAction('Effacer mon enregistrement')
       report('Enregistrement disponible uniquement sur cette page.')
     }
     recorder.onerror = () => {
@@ -1187,15 +1231,17 @@ async function recordPhrase() {
     }
     recorder.start()
     activeRecording = {recorder, stream, timer: setTimeout(finishRecording, 12000)}
-    status.disabled = false
+    status.removeAttribute('aria-disabled')
     status.textContent = 'Arrêter et réécouter'
     status.onclick = finishRecording
+    recordingAction('Annuler et effacer')
     report('Enregistrement en cours · 12 secondes maximum.')
   } catch {
     stream?.getTracks().forEach(t => t.stop())
     if (epoch !== recordingEpoch || !document.contains(status)) return
     resetRecordingButton()
-    status.textContent = $('#lab-record-status') ? 'Réessayer le micro' : 'Micro indisponible · Réessayer'
+    recordingAction()
+    status.textContent = 'Réessayer le micro'
     report('Micro indisponible ou refusé. Tu peux répéter à voix haute.')
   }
 }

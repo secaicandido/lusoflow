@@ -93,7 +93,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.goto(url)
     check_shell(page)
     ev=page.evaluate
-    if version=='3.4.1':
+    if version in ('3.4.1', '3.5.0'):
         assert ev("corpus.map(x=>[x.key,x.id,lessons[x.id].level,x.pt])")[:len(previous_keys)]==previous_keys
         print('PASS',len(previous_keys),'existing expression keys, lesson IDs, levels and Portuguese texts')
     if with_audio:

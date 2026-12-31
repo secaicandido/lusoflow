@@ -108,8 +108,21 @@ with sync_playwright() as pw:
     print('PASS local-only Portuguese voice selection and rejection of remote voice')
     # Two tabs: an older screen cannot silently overwrite a newer saved profile.
     other=ctx.new_page();other.goto(url)
+    ev('profile()')
     other.evaluate("chooseLevel('B2')")
     page.wait_for_function('()=>storageConflict')
+    # The stale tab must not be able to erase the new profile, even if a
+    # confirmation would be accepted. Warnings must be inside the open dialog.
+    assert 'autre onglet' in page.locator('#profile-warning').inner_text()
+    confirms = []
+    def accept_dialog(d):
+        confirms.append(d.message)
+        d.accept()
+    page.on('dialog', accept_dialog)
+    page.get_by_role('button',name='Effacer mes données locales').click()
+    page.remove_listener('dialog', accept_dialog)
+    assert not confirms and ev("JSON.parse(localStorage.getItem(profileKey)).level==='B2'")
+    page.keyboard.press('Escape')
     ev("chooseLevel('A2')")
     assert ev("JSON.parse(localStorage.getItem(profileKey)).level==='B2'")
     page.reload()

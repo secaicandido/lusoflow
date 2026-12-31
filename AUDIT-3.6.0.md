@@ -1,0 +1,66 @@
+# LusoFlow 3.6.0-rc.1 · Auditoria móvel
+
+A candidata parte da [v3.5.0](https://github.com/secaicandido/lusoflow/commit/0c3b3a5b0111736dcb3636416cc178c66915deba). A versão de produção permanece separada. O ensaio usa perfis fictícios em origens locais isoladas.
+
+## Problemas reproduzidos e correcções
+
+| Observação | Alteração | Verificação |
+| --- | --- | --- |
+| O resumo semanal do desafio media 33 px em Chromium e Firefox. Alguns comandos de regresso mediam 39 px. | Mínimo de 44 px CSS nos controlos revistos, com mais espaço no fim do percurso. | [Toque e percurso](tests/journey.py) e [léxico móvel](tests/lexicon_mobile.py) |
+| Com o texto duplicado num ecrã de 320 px, o cabeçalho da inscrição excedia a largura disponível em 68 px. | O cabeçalho, a navegação, os níveis e a fila de acções podem ocupar várias linhas. | [Ampliação do texto](tests/text_resize.py) |
+| Até 50 botões de som do léxico tinham o mesmo nome acessível por página. Era necessário voltar ao topo para mudar de página. | O nome inclui a frase visível no léxico e na descoberta. As perguntas de escuta conservam a resposta oculta. Há paginação no fim da lista, contagem de expressões e regresso à pesquisa. | [Léxico sem rede](tests/lexicon_mobile.py) e [matriz de perguntas](tools/quiz_matrix.py) |
+| A descoberta da lição não oferecia eliminação directa da gravação. | Os dois ecrãs partilham os mesmos controlos. É possível abandonar um pedido, interromper a captação ou apagar a gravação. | [Privacidade da gravação](tests/recording_privacy.py) e [laboratório](tests/pronunciation.py) |
+| Na v3.5.0, após abrir o perfil A e gravar B noutro separador, a confirmação de apagar A eliminava B. | Cada separador compara o valor guardado com a sua última leitura ou gravação. As operações destrutivas voltam a verificar o valor após a confirmação. O aviso também aparece no perfil aberto. | [Dois separadores](tests/quality.py) e [alterações durante a confirmação](tests/resilience.py) |
+| Na primeira proposta de alteração, a revisão do instalador mudou para 29 mas a limpeza ainda usava 28. | O limite de limpeza deriva do nome da cache activa. As caches de áudio, de outros tipos e de revisões posteriores são preservadas. | [Migração](tests/migration.py) e [recuperação](tests/resilience.py) |
+
+O ensaio do Firefox deixou de detectar o clique no botão de regresso após uma sequência de redimensionamentos. A instrumentação não recebeu o evento de clique. O mesmo teste passou nos três motores com a margem inferior revista, sem remover a asserção sobre o foco. A causa exacta no navegador continua por confirmar.
+
+## Evidência recolhida
+
+- Chromium 158, Firefox 153 e WebKit 26.5 em Linux passaram o ensaio de texto ampliado. Foram 27 estados por largura, em 320, 390, 680, 768 e 1 024 px, num total de 405 combinações. O teste duplica os tamanhos calculados dos elementos HTML antes de medir o documento e os controlos.
+- Os três motores passaram a pesquisa e a navegação depois de encerrar o servidor. A pesquisa sem acento, os resultados vazios, o regresso do foco, o último grupo de lições e a conservação do perfil foram exercitados.
+- O microfone virtual de Chromium permitiu testar a rejeição, o cancelamento enquanto a autorização estava pendente, a concessão tardia, a interrupção e a revogação do endereço de áudio. O teste da lição não registou pedidos HTTP nem mudanças no armazenamento local durante a gravação e a eliminação.
+- A validação do material confirmou 1 570 excertos em 63 pacotes. A voz local pt-AO tem prioridade. O áudio de reserva é síntese pt-PT.
+- As migrações para a cache 29 passaram em Chromium a partir das caches 5, 17, 19, 20, 27 e 28, correspondentes à v2.0.0, v3.3.0, v3.4.0, v3.4.1, ao estado após o PR #33 e à v3.5.0. Os ensaios verificaram o perfil antes e depois da actualização, reabertura offline, 40 XP, retomas e importação da cópia anterior. Onde já existiam, foram também verificadas favoritas, gravações de progresso no C1 e a cache de áudio.
+- A [ficha de ensaio](docs/essai-mobile.html) foi verificada nos três motores com respostas sintéticas. O teste comparou o ficheiro descarregado com o texto apresentado, cancelou e confirmou a reposição da ficha e verificou a ausência de pedidos HTTP.
+
+## Reproduzir
+
+Na raiz do projecto, usa Bash, Python, Node.js e uma cópia Git com as tags disponíveis. As dependências de teste são instaladas fora do projecto.
+
+```bash
+set -eu
+work="$(mktemp -d)"
+python3 -m venv "$work/venv"
+source "$work/venv/bin/activate"
+python3 -m pip install playwright==1.62.0
+python3 -m playwright install chromium firefox webkit
+npm install --prefix "$work" axe-core@4.10.3 jsdom@26.1.0 @guidepup/virtual-screen-reader@0.36.0
+export NODE_PATH="$work/node_modules"
+for f in *.js; do node --check "$f"; done
+python3 tools/audio.py
+for test in tests/*.py; do
+  case "$test" in tests/shell_assets.py|tests/migration.py) continue ;; esac
+  python3 "$test"
+done
+for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0; do
+  git worktree add --detach "$work/$ref" "$ref"
+  LUSO_PREVIOUS="$work/$ref" python3 tests/migration.py
+  git worktree remove "$work/$ref"
+done
+```
+
+Para variar a posição de cada expressão nas cinco perguntas, executa a bateria complementar. O comando com `--errors` escolhe respostas erradas e tenta inverter a ordem das palavras. Se a inversão for válida, respeita a classificação do curso. Nos níveis iniciais, uma mesma modalidade pode repetir-se.
+
+```bash
+for engine in chromium firefox webkit; do
+  python3 tools/quiz_matrix.py --engine "$engine" --spacing --errors
+  python3 tools/quiz_matrix.py --engine "$engine" --width 568 --height 250
+done
+```
+
+## Limites e ensaio com participantes
+
+Os tamanhos simulados não medem o comportamento do teclado físico ou virtual de um aparelho específico. O leitor virtual e as verificações automáticas não demonstram conformidade integral com as WCAG. O jsdom avisa que não calcula os estilos de pseudoelementos. A comparação entre separadores reduz o risco de sobrescrita, mas o armazenamento local não oferece uma transacção atómica de leitura e escrita entre janelas.
+
+Ainda não há sessões com participantes, testes em aparelhos físicos, avaliação por utilizadores habituais de TalkBack e VoiceOver ou validação humana da pronúncia. Usar o [guião em francês](docs/ESSAI-MOBILE.md) e uma origem de ensaio isolada. Documentar cada bloqueio e repetir a tarefa afectada antes de propor uma versão estável.

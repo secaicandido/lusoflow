@@ -73,7 +73,8 @@ main {
 }
 header {
   justify-content: space-between;
-  height: 85px;
+  min-height: 85px;
+  flex-wrap: wrap;
 }
 .brand {
   font-size: 29px;
@@ -495,9 +496,6 @@ b {
   }
 }
 @media (max-width: 680px) {
-  header {
-    height: 74px;
-  }
   .brand {
     font-size: 22px;
   }
@@ -513,7 +511,7 @@ b {
     padding: 8px;
   }
   main {
-    padding: 0 13px 28px;
+    padding: 0 13px calc(48px + env(safe-area-inset-bottom, 0px));
   }
   .intro {
     display: block;
@@ -799,8 +797,9 @@ header::before {
   content:""; position:absolute; inset:0; z-index:-1; box-shadow:0 0 0 100vmax white; clip-path:inset(0 -100vmax);
   background:#fff; border-bottom:1px solid var(--line);
 }
-header nav { gap:12px }
-header nav .ghost { border-radius:14px; padding:11px 16px; gap:8px }
+header nav { gap:12px; flex-wrap:wrap; max-width:100% }
+header:not(.course-nav) nav { margin-left:auto }
+header nav .ghost { overflow-wrap:anywhere; border-radius:14px; padding:11px 16px; gap:8px }
 header nav .ghost.active { background:#ffefe3 }
 header nav .profile { margin-left:9px; box-shadow:0 0 0 3px white,0 0 0 4px #ddd9d2 }
 .login,.round,.profile { min-width:44px; min-height:44px }
@@ -818,6 +817,10 @@ dialog { color:var(--ink) }
 dialog::backdrop { background:#16132980; backdrop-filter:blur(3px) }
 .intro { box-shadow:0 20px 58px #5034170b; border-radius:30px }
 .intro section { min-width:0 }
+/* When text is enlarged, keep both actions visible even on a narrow screen. */
+.intro form > .row { flex-wrap:wrap }
+.intro form > .row .primary { flex:1 1 10em; max-width:100% }
+.intro form button, .hero .primary, .practice .big, #heard { overflow-wrap:anywhere }
 .intro small { display:inline-block; color:var(--green); letter-spacing:2px }
 .intro h1 { margin:9px 0 14px }
 .intro p { max-width:42ch }
@@ -885,7 +888,7 @@ dialog::backdrop { background:#16132980; backdrop-filter:blur(3px) }
 .path-heading { margin-bottom:16px }
 .path-heading h2 { margin:0; font-size:25px }
 .acquired { font-size:15px; font-weight:bold; color:var(--green) }
-.levels { display:flex; gap:4px; border-radius:16px; padding:5px; background:#ebeae6; margin:0 0 14px }
+.levels { display:flex; flex-wrap:wrap; gap:4px; border-radius:16px; padding:5px; background:#ebeae6; margin:0 0 14px }
 .levels button { flex:1; min-width:44px; border:none; border-radius:12px; background:none; padding:9px 4px; min-height:44px; color:#454959 }
 .levels button[aria-pressed=true] { color:white; background:var(--green); box-shadow:0 2px 4px #08685823 }
 .levels button:not([aria-pressed=true]):hover { background:white }
@@ -1052,13 +1055,13 @@ dialog::backdrop { background:#16132980; backdrop-filter:blur(3px) }
   .intro .stack .opt { min-height:44px }
   .intro .steps { margin-bottom:13px }
   .steps b { margin-left:2px }
-  header { height:73px; padding-inline:14px }
+  header { min-height:73px; padding:8px 14px }
   header nav { gap:8px }
-  header.course-nav { height:117px; display:block; padding-top:14px }
-  .course-nav .brand { height:42px }
+  header.course-nav { min-height:117px; display:block; padding-top:14px }
+  .course-nav .brand { min-height:42px; margin-right:58px }
   .course-nav .profile { position:absolute; right:18px; top:14px }
   header.course-nav nav { justify-content:space-between; gap:2px; margin-top:8px }
-  header nav .ghost { font-size:14px; min-width:0; padding:7px 4px; flex:1 }
+  header nav .ghost { font-size:14px; min-width:0; padding:7px 4px; flex:1 1 6.2em }
   header nav .ghost svg { width:18px }
   .profile svg { width:40px }
   .profile { min-width:44px; min-height:44px }
@@ -1124,7 +1127,7 @@ dialog::backdrop { background:#16132980; backdrop-filter:blur(3px) }
 /* Keep a large touch target even when the portrait itself is small. */
 .avatar { min-width:44px; min-height:44px }
 .choices { flex-wrap:wrap }
-dialog .ghost,.practice .ghost { min-height:44px }
+.ghost, .challenge summary, .learning summary { min-height:44px }
 @media (max-width:400px) {
   dialog { padding:16px 12px }
   .choices { margin-inline:0; gap:6px }
@@ -1524,3 +1527,23 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
   .mission-switch [aria-pressed=true] { outline:2px solid Highlight; text-decoration:underline }
   .mission-track i { background:Highlight; forced-color-adjust:none }
 }
+
+/* Lexique: keep search and page controls in flow, clear of the keyboard. */
+.lexicon-query input { min-width:0; flex:1 }
+.lexicon-query button { flex:none; width:46px; height:46px; padding:0; color:var(--green); border-color:#56847a }
+.lexicon-query button[hidden] { display:none }
+#search-status { margin:12px 0; color:var(--muted); font-size:16px; font-weight:700; font-variant-numeric:tabular-nums }
+.lexicon-pages { display:flex; flex-wrap:wrap; gap:10px; margin-block:14px }
+.lexicon-pages button { flex:1 1 8em; min-height:46px; padding:10px 6px; font-size:16px; color:#075449; background:#e4f5ef; border-color:#56847a; overflow-wrap:anywhere }
+.lexicon-back { margin:12px auto; color:var(--green) }
+.discovery .card > .row > div, #results .card > .row > div { min-width:0; overflow-wrap:anywhere }
+
+/* The same local recording controls are available in lessons and in the lab. */
+#listen { width:100%; max-width:100% }
+#lab-record-status { margin:8px 0; font-size:16px; color:var(--muted); overflow-wrap:anywhere }
+#lab-delete { max-width:100%; overflow-wrap:anywhere }
+#lab-delete:enabled { color:#9e3014; text-decoration:underline; text-underline-offset:3px }
+#mic[aria-disabled=true] { cursor:wait; background:#f0ece6 }
+
+#profile-warning:empty { margin:0 }
+#profile-warning:not(:empty) { padding:12px; background:#ffe6c7; color:#6a2800; border-radius:12px }
