@@ -2,6 +2,7 @@
 
 ## 3.6.0-rc.1 — Em validação
 
+- Acesso directo no balanço às expressões falhadas da sessão, antes das medalhas e missões.
 - Preparação opcional do áudio de reserva de cada lição, com tamanho, cancelamento e verificação local.
 - Filtros do léxico por revisão vencida, última resposta incorrecta e dificuldade. Prática livre e escolha temporária de actividade sem alterar o plano.
 - Quatro variantes adicionais com sujeito explícito, distinção de contrastes acentuados e explicação de uma negação em falta. Tentativa facultativa sem pontuação após erro. O balanço indica o resultado da gravação local e oferece cópia em caso de falha.

@@ -567,7 +567,7 @@ function book() {
       <option value="hard">À consolider</option>
     </select>
     <p class="sub" id="filter-reason"></p>
-    <button type="button" class="opt" id="free-start" onclick="freeRecall(0)">Pratiquer sans points</button>
+    <button type="button" class="opt" id="free-start" onclick="freeRecall()">Pratiquer sans points</button>
     <div id="free-recall" hidden></div>
     <div id="results"><p id="search-status" role="status" aria-atomic="true"></p><div id="lexicon-list"></div></div></div>`
   search('')
@@ -636,22 +636,53 @@ function endRecall(focus = true) {
   $('#free-start').hidden = !matches.length
   if (focus) $('#free-start').focus()
 }
-function freeRecall(index) {
-  const rows = matches.flatMap(group => group.rows)
-  const item = rows[index]?.item
-  if (!item) return endRecall()
-  stopPortuguese()
+function freeRecall() {
+  const items = matches.flatMap(group => group.rows.map(row => row.item))
+  if (!items.length) return endRecall()
   $('#free-start').hidden = true
   $('#results').hidden = true
-  const drill = $('#free-recall')
+  renderRecall($('#free-recall'), items, 'Retour aux résultats', () => endRecall())
+}
+function renderRecall(drill, items, exitLabel, exit, index = 0) {
+  stopPortuguese()
+  const item = items[index]
   drill.hidden = false
-  drill.innerHTML = '<h2 tabindex="-1">Entraînement libre · '+(index+1)+' / '+rows.length+'</h2>'+
+  drill.innerHTML = '<h2 tabindex="-1">Entraînement libre · '+(index+1)+' / '+items.length+'</h2>'+
     '<p class="sub">Sans points. Tes dates de révision restent les mêmes.</p>'+
     practiceForm(item) +
-    (index+1 < rows.length ? button('Expression suivante','freeRecall('+(index+1)+')','opt') : '') +
-    button('Retour aux résultats','endRecall()','ghost')
+    (index+1 < items.length ? '<button type="button" class="opt recall-next">Expression suivante</button>' : '') +
+    '<button type="button" class="ghost">'+esc(exitLabel)+'</button>'
   bindPractice(drill,item)
+  const advance = drill.querySelector('.recall-next')
+  if (advance) advance.onclick = () => renderRecall(drill, items, exitLabel, exit, index+1)
+  drill.querySelector('.ghost').onclick = exit
   drill.querySelector('h2').focus()
+}
+function sessionRecall(last) {
+  const items = last.answers.filter(a => !a.ok).map(a => corpus[a.k])
+  if (!items.length) return
+  const trigger = document.createElement('button')
+  trigger.type = 'button'
+  trigger.className = 'opt'
+  trigger.id = 'retry-session'
+  trigger.textContent = 'Reprendre mes erreurs sans points ('+items.length+')'
+  const actions = $('.recap-actions')
+  actions.prepend(trigger)
+  const drill = document.createElement('div')
+  drill.id = 'free-recall'
+  drill.hidden = true
+  actions.after(drill)
+  trigger.onclick = () => {
+    $('#session-answers').hidden = true
+    actions.hidden = true
+    renderRecall(drill, items, 'Retour au bilan', () => {
+      drill.replaceChildren()
+      drill.hidden = true
+      $('#session-answers').hidden = false
+      actions.hidden = false
+      trigger.focus()
+    })
+  }
 }
 function showPage(page, moveFocus = true) {
   stopPortuguese()
@@ -709,6 +740,9 @@ function stats(last) {
     last
       ? sessionBanner(last,badges) + '<div class="card">' +
         metrics(total([last])) +
+        '<div class="recap-actions">' + next('Retour au parcours', "go('home')") +
+        (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') +
+        '</div><div id="session-answers">' +
         last.answers
           .filter((a) => !a.ok)
           .map(
@@ -720,9 +754,7 @@ function stats(last) {
               '</div>',
           )
           .join('') +
-        '</div>' +
-        '<div id="medal-shelf"></div><div id="mission-receipt"></div><div class="recap-actions">' + next('Retour au parcours', "go('home')") +
-        (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') + '</div>'
+        '</div></div><div id="medal-shelf"></div><div id="mission-receipt"></div>'
       : '<h1>Mes progrès</h1><div id="week-story"></div><div id="medal-shelf"></div><div id="study-insights"></div>'
   }
  <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress id="daily-progress" aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p id="daily-summary">${dailyGoalText(today.sec)}</p></div>
@@ -738,6 +770,7 @@ function stats(last) {
  ${grammarCard()}
  ${literacyCard()}
  <h2 id="history-title" tabindex="-1">Historique quotidien</h2><div id="daily-history">${historyPage(dates,groups)}</div></div>`
+  if (last) sessionRecall(last)
   if (typeof missions!=='undefined') missions.mount(groups,last)
   if (typeof medals!=='undefined') medals.mount($('#medal-shelf'),groups,last)
   if (!last) {

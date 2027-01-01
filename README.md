@@ -54,7 +54,7 @@ Après la découverte de chaque leçon, un défi facultatif propose de produire 
 
 La banque contient 797 variantes de réponse. Chacune des 200 phrases du C1 admet une autre formulation enregistrée. Le quiz écrit signale quand ta variante est acceptée et affiche aussi le modèle. Une réponse non reconnue peut être valable. Ouvre **Mieux comprendre** pour comparer les formulations. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
 
-Après une erreur, ouvre **Réessayer sans points** pour écrire une autre réponse. Seul ton premier résultat compte. Le nouvel essai reste sur la page et disparaît à la fermeture. Tu peux omettre les accents, mais certains accents changent le sens (avó / avô) ou le temps (pode / pôde). Si le bilan ne confirme pas la sauvegarde locale, exporte une copie avant de quitter.
+Depuis le bilan, choisis **Reprendre mes erreurs sans points** pour travailler les expressions manquées dans cette séance, puis revenir au même bilan. Après une erreur, ouvre **Réessayer sans points** pour écrire une autre réponse. Seul ton premier résultat compte. Le nouvel essai reste sur la page et disparaît à la fermeture. Tu peux omettre les accents, mais certains accents changent le sens (avó / avô) ou le temps (pode / pôde). Si le bilan ne confirme pas la sauvegarde locale, exporte une copie avant de quitter.
 
 Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
 

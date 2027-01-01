@@ -64,3 +64,7 @@ Base 1bbdc88 no PR #35, cache 34. Léxico filtrado e exercício livre, escolha p
 ## 12. Preparação de áudio · 2027-01-01
 
 Base 712215b, PR #35 em rascunho, cache 35. As 290 lições oferecem preparação facultativa do pacote de reserva pt-PT. Ver AUDIT-3.6.0.md e tests/prepare_audio.py. As provas técnicas não validam a pronúncia. Próximo passo autónomo — dar acesso directo ao treino dos erros da sessão no balanço, antes das recompensas secundárias. Ensaios físicos e humanos adiados.
+
+## 13. Balanço · 2027-01-01
+
+Base 973a799, PR #35, cache 36. Treino opcional dos erros da sessão antes das recompensas secundárias. A prova de perfil preservado e as três migrações constam de AUDIT-3.6.0.md. Próximo passo autónomo — experimentar uma sequência facultativa de três diálogos Pré-A1 já existentes, com progresso temporário e sem XP. Sem alterar a main.

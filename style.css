@@ -1556,3 +1556,4 @@ main .recap h1:focus-visible .ripple { border-bottom:2px solid var(--green) }
 #free-recall { overflow-wrap:anywhere }
 #free-recall button, #plan-choices button { margin-block:5px }
 #free-start[hidden], #free-recall[hidden], #results[hidden], #plan-choices[hidden] { display:none }
+.recap-actions[hidden] { display:none }

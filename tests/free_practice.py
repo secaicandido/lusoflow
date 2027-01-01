@@ -81,6 +81,17 @@ def check(page):
     assert len(backup['logs'])==1 and backup['logs'][0]['answers'][-1]=={'k':25,'ok':False}
     assert ev('total(p.logs).xp===40 && valid(p)')
     print('PASS retry before/after completion, offline resume, quota failure, saved copy and 40 XP')
+    snapshot=ev('JSON.stringify(p)')
+    loc('#retry-session').click()
+    expect(loc('#session-answers')).to_be_hidden()
+    expect(loc('#free-recall h2')).to_be_focused()
+    loc('#retry-text').fill('Não percebo')
+    loc('#free-recall form button').click()
+    expect(loc('#free-recall [role=status]')).to_contain_text('Essai réussi')
+    page.get_by_text('Retour au bilan',exact=True).click()
+    expect(loc('#retry-session')).to_be_focused()
+    assert ev('JSON.stringify(p)')==snapshot and ev('localStorage.getItem(profileKey)')==old
+    print('PASS practice from recap preserves original result and previous disk profile')
     page.reload()
     ev("applyProfile({...fresh(),name:'Essai',ready:true,level:'Pré-A1',sound:false})")
     for n in range(12):

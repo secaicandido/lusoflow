@@ -53,13 +53,14 @@ def exercise(page, width):
     ev('dialog.close()')
     for route in ['book', 'stats', 'assessment', 'grammar', 'literacy', 'dialogue', 'pronunciation']:
         check(f"go('{route}')")
-    check("go('book');freeRecall(0)")
+    check("go('book');freeRecall()")
     check("p.studyPlan=true;go('home');document.querySelector('[aria-controls=plan-choices]').click()")
     check("start(289)")
     for _ in range(5):
         check('ask()')
         check('answer(false)')
     check('ask()')
+    check("document.querySelector('#retry-session').click()")
     return count
 
 
