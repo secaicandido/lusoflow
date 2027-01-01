@@ -21,10 +21,10 @@ Leia [AUDIT-3.6.0.md](AUDIT-3.6.0.md), [README.md](README.md), [CHANGELOG.md](CH
 - Ampliação a 200%, controlos de toque de 44 px nas áreas revistas, layout/refluxo, navegação por teclado; título por actividade e paragem de áudio.
 - Cancelamento de pedidos de microfone pendentes, interrupção/eliminação de gravações, protecção contra separadores obsoletos/importações destrutivas, retoma local e sincronização simulada com conflitos.
 - Cache 32 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
-- Evidência já documentada: 405 combinações de texto/largura em Linux (Chromium, Firefox, WebKit), 1.570 excertos, seis migrações locais na primeira revisão e testes específicos de privacidade. A descrição do PR ainda assinala regressão final e matriz de perguntas em execução; confirmar o estado actual e repetir o necessário. Não afirmar que passaram sem logs.
+- Evidência já documentada: 405 combinações de texto/largura em Linux (Chromium, Firefox, WebKit), 1.570 excertos, seis migrações locais na primeira revisão e testes específicos de privacidade. A secção 9 documenta a regressão final e a matriz.
 - Pendentes: aparelhos físicos Android Chrome/TalkBack e iPhone Safari/VoiceOver, alunos francófonos, validação humana da naturalidade pt-AO e do sotaque. Sem observações reais reportadas. Não inventá-las.
 
-## 4. Próxima sequência de trabalho
+## 4. Protocolo de revisão (estado actual na secção 9)
 1. Obter `git status`, `git fetch`, comparar HEAD com `origin/audit/v3.6.0-mobile` e `origin/main`; consultar PR #35 e commits recentes. Preservar alterações locais e não fazer reset destrutivo.
 2. Rever documentação, diffs e testes para identificar o que de facto falta; executar regressão final e matriz indicada no relatório. Corrigir falhas reproduzíveis de cada vez, repetir a área afectada e registar resultados exactos, incluindo ambiente e limites.
 3. Executar regressão do caminho completo por teclado, modos de quiz incluindo erros, e matriz de viewport/escuta nos três motores. Verificar PWA/migração de seis versões com worktrees isolados, sem tocar no perfil do aluno ou produção.
@@ -44,3 +44,11 @@ Na branch audit/v3.6.0-mobile, candidata 3.6.0-rc.1 do PR #35, partimos de f2bc1
 ## 8. Foco no C1 e privacidade · 2027-01-01
 
 Base 02f0a29 na mesma branch e PR #35. Em Firefox, no ID 262, o botão de balanço ficava fora da janela apesar de ter foco. Após a correcção, as 40 lições C1 passaram por teclado em 568 × 250. O teste regista agora a geometria do foco se o problema reaparecer. Em Chromium, o regresso simulado à página após pedido de microfone pendente descartou uma autorização tardia. Oito migrações para a cache 32 passaram. Ver AUDIT-3.6.0.md. Próximo passo — consolidar a regressão completa da cache 32. Continuam pendentes os ensaios físicos e humanos.
+
+## 9. Estado actual · 2027-01-01
+
+PR #35 em rascunho, audit/v3.6.0-mobile, v3.6.0-rc.1, código testado em 51b74df (cache 32). O commit seguinte só acrescenta documentação. Main em 0c3b3a5, sem publicação. [Registo final](docs/REGRESSAO-3.6.0.txt) e [auditoria](AUDIT-3.6.0.md).
+
+Passaram as 33 suites, 8 migrações, 1 570 excertos, 405 combinações com texto ampliado, seis matrizes (43 500 respostas) e as 290 lições por teclado em cada motor. Na reprodução anterior, também o ID 252 deixava o botão de balanço fora de vista em Firefox. A nova execução integral passou nos três motores. Os testes de microfone usam áudio virtual e os de contas usam simulação.
+
+Próximo passo único — organizar [o ensaio móvel em francês](docs/ESSAI-MOBILE.md) com perfis fictícios, em Android Chrome/TalkBack e iPhone Safari/VoiceOver, com participantes francófonos. Registar resultados reais antes de ponderar a estabilização. Continuam pendentes a revisão humana do português de Angola e do sotaque. Não integrar nem publicar sem autorização.

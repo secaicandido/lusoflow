@@ -36,6 +36,18 @@ Na quinta pergunta da lição de ID 262 em Firefox 153, «Voir mon bilan» tinha
 
 As oito migrações em Chromium 158 das caches 5, 17, 19, 20, 27, 28, 30 e 31 para 32 passaram com 40 XP, retoma de lição e avaliação, reabertura offline e restauro da cópia anterior. Durante a transição para 31, a expectativa independente de cache ainda apontava para 30 e falhou. A expectativa acompanha agora a revisão do instalador.
 
+## Resultado final da regressão automática · 51b74df
+
+[Extractos dos registos e códigos de saída](docs/REGRESSAO-3.6.0.txt). Em Linux com Playwright 1.62.0, passaram 33 suites, 8 migrações separadas, a sintaxe dos scripts da aplicação e os 1 570 excertos em 63 pacotes. A distribuição habitual do Chrome devolveu HTTP 403. Usámos CHROME com Chromium 158.0.8127.0 de @sparticuz/chromium, Firefox 153 e WebKit 26.5 do Playwright, com bibliotecas locais para WebKit. Estas dependências servem apenas aos testes.
+
+| Motor | Alvos por teclado | 320 × 568 com erros e espaçamento | 568 × 250 com acertos | Texto a 200% |
+| --- | ---: | ---: | ---: | ---: |
+| Chromium | 5 837 | 7 250 | 7 250 | 135 |
+| Firefox | 5 849 | 7 250 | 7 250 | 135 |
+| WebKit | 5 809 | 7 250 | 7 250 | 135 |
+
+A matriz exercitou 43 500 respostas nos controlos renderizados, em cinco rotações, incluindo escuta e transcrição. Cada percurso por teclado verificou 290 lições e 1 450 respostas com reabertura após a terceira resposta. Em WebKit o servidor foi encerrado sem forçar a opção offline do navegador. A prova de publicação abriu a aplicação local em /lusoflow/. O ensaio em produção e o uso de perfis reais ficaram fora desta execução.
+
 ## Reproduzir
 
 Na raiz do projecto, usa Bash, Python, Node.js e uma cópia Git com as tags disponíveis. As dependências de teste são instaladas fora do projecto.
