@@ -2,6 +2,8 @@
 
 ## 3.6.0-rc.1 — Em validação
 
+- Referência facultativa de correcção pronta a copiar, sem identificação do aluno, respostas pessoais ou envio de dados. A cache 38 mantém o formato do perfil e a cache separada da voz de reserva.
+
 - Piloto Pré-A1 «Une matinée à Luanda» com três situações existentes, nove actividades e uma pergunta de aplicação ao mercado.
 - Acesso directo no balanço às expressões falhadas da sessão, antes das medalhas e missões.
 - Preparação opcional do áudio de reserva de cada lição, com tamanho, cancelamento e verificação local.

@@ -111,7 +111,32 @@ const lessonTutor = (() => {
     trigger.addEventListener('click',()=>requestHelp(adapter,item,trigger,status))
   }
 
-  function mount(container, key, correct) {
+  // Build from fixed labels and public curriculum metadata only. The learner
+  // chooses whether to copy the selection. No clipboard permission or request.
+  function correctionReference(box, key, reason) {
+    const version = document.querySelector('meta[name="application-version"]').content
+    const mode = document.querySelector('#reply') ? 'écriture' :
+      document.querySelector('#tokens') ? 'ordre' :
+      document.querySelector('#heard') ? 'écoute' : 'choix'
+    const category = {negation:'négation', contrast:'accent'}[reason] || 'à vérifier'
+    const reference = ['LusoFlow '+version, 'expression '+key, mode, category].join(' · ')
+    const trigger = add(box,'button','Sélectionner la référence de cet exercice','opt')
+    trigger.type = 'button'
+    trigger.onclick = () => {
+      let field = box.querySelector('.exercise-reference')
+      if (!field) {
+        const label = add(box,'label','Référence à copier si tu le souhaites. Aucun envoi automatique.')
+        field = add(label,'textarea','','exercise-reference long-translation')
+        field.readOnly = true
+        field.rows = 4
+        field.value = reference
+      }
+      field.focus()
+      field.select()
+    }
+  }
+
+  function mount(container, key, correct, reason) {
     clear()
     const item = corpus[key]
     const lesson = lessons[item.id]
@@ -131,6 +156,7 @@ const lessonTutor = (() => {
     }
     add(box,'h4','À toi de jouer')
     add(box,'p',practiceTask(lesson))
+    if (!correct) correctionReference(box,key,reason)
     box.addEventListener('toggle',()=>{
       if (panel !== box) return
       if (box.open) showOption(item)

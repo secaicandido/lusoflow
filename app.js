@@ -1090,7 +1090,8 @@ function answer(ok, b) {
     .forEach((el) => (el.disabled = true))
   if (b) b.classList.add('selected', ok ? 'right-choice' : 'retry-choice')
   const written = $('#answers #reply')
-  const writtenNote = written ? writtenFeedback(classifyAnswer(q.x, written.value)) : ''
+  const verdict = written && classifyAnswer(q.x, written.value)
+  const writtenNote = verdict ? writtenFeedback(verdict) : ''
   $('#feedback').innerHTML =
     '<div class="' +
     (ok ? 'good' : 'bad') +
@@ -1111,7 +1112,7 @@ function answer(ok, b) {
       q.answers.length === q.items.length ? 'Voir mon bilan' : 'Continuer',
       'ask()',
     )
-  tutorHelp?.mount($('#feedback'), q.x.key, ok)
+  tutorHelp?.mount($('#feedback'), q.x.key, ok, verdict?.reason)
   const feedback = $('#feedback')
   if (!ok) offerRetry(feedback, q.x)
   const proceed = feedback.querySelector('.primary')

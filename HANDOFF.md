@@ -12,7 +12,7 @@ Actualizado: 2027-01-01. Este documento é um ponto de retoma, não uma certific
 - Repositório: https://github.com/secaicandido/lusoflow ; branch principal `main` no commit `0c3b3a5b0111736dcb3636416cc178c66915deba`, versão pública v3.5.0 (PR #34 integrado). [Release](https://github.com/secaicandido/lusoflow/releases/tag/v3.5.0).
 - 290 lições, 1.450 expressões/exercícios, 1.570 excertos em 63 pacotes. Pré-A1 20, A1 40, A2 50, B1 60, B2 80 e C1 40 lições, cinco expressões por lição. Inclui posicionamento, avaliações, SRS, pronúncia, diálogos, gramática, leitura/escrita, ajuda local, percurso, estatísticas, balanço semanal, 6 medalhas/24 patamares, favoritas e missões semanais/mensais.
 - [AUDIT-3.5.0.md](https://github.com/secaicandido/lusoflow/blob/main/AUDIT-3.5.0.md) reporta 27 suites, 5 migrações e 1.570 áudios verificados na versão anterior. Não tratar como resultados actuais da candidata.
-- **Ponto de retoma: [PR #35](https://github.com/secaicandido/lusoflow/pull/35), aberto em rascunho, branch `audit/v3.6.0-mobile`, commit de implementação `5b2382196190035f09208463415a8854a27f0934`.** Não criar outra implementação paralela sem verificar mudanças posteriores. PRs antigos empilhados (#13–21, entre outros) não devem ser integrados sem reconciliar o estado actual; parte do trabalho já está presente na versão pública.
+- **Ponto de retoma: [PR #35](https://github.com/secaicandido/lusoflow/pull/35), aberto em rascunho, branch `audit/v3.6.0-mobile`, consultar a secção 15 e confirmar o HEAD remoto antes de retomar.** Não criar outra implementação paralela sem verificar mudanças posteriores. PRs antigos empilhados (#13–21, entre outros) não devem ser integrados sem reconciliar o estado actual; parte do trabalho já está presente na versão pública.
 - Não integrar PR #35, não abrir release estável nem publicar na main sem autorização explícita; manter alterações em revisão até validar. Não alterar configuração de produção.
 
 ## 3. Candidata 3.6.0-rc.1
@@ -20,11 +20,11 @@ Leia [AUDIT-3.6.0.md](AUDIT-3.6.0.md), [README.md](README.md), [CHANGELOG.md](CH
 - Léxico bilingue: pesquisa sem acentos, resultados/estado vazio, paginação inferior e retorno à pesquisa; nomes acessíveis específicos nos botões de áudio sem revelar respostas.
 - Ampliação a 200%, controlos de toque de 44 px nas áreas revistas, layout/refluxo, navegação por teclado; título por actividade e paragem de áudio.
 - Cancelamento de pedidos de microfone pendentes, interrupção/eliminação de gravações, protecção contra separadores obsoletos/importações destrutivas, retoma local e sincronização simulada com conflitos.
-- Cache 32 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
-- Evidência já documentada: 405 combinações de texto/largura em Linux (Chromium, Firefox, WebKit), 1.570 excertos, seis migrações locais na primeira revisão e testes específicos de privacidade. A secção 9 documenta a regressão final e a matriz.
+- Cache 38 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
+- Evidência já documentada: 405 combinações de texto/largura em Linux (Chromium, Firefox, WebKit), 1.570 excertos, seis migrações locais na primeira revisão e testes específicos de privacidade. A secção 9 documenta a regressão da cache 32. Consultar a secção 15 para a cache 38.
 - Pendentes: aparelhos físicos Android Chrome/TalkBack e iPhone Safari/VoiceOver, alunos francófonos, validação humana da naturalidade pt-AO e do sotaque. Sem observações reais reportadas. Não inventá-las.
 
-## 4. Protocolo de revisão (estado actual na secção 9)
+## 4. Protocolo de revisão (estado actual na secção 15)
 1. Obter `git status`, `git fetch`, comparar HEAD com `origin/audit/v3.6.0-mobile` e `origin/main`; consultar PR #35 e commits recentes. Preservar alterações locais e não fazer reset destrutivo.
 2. Rever documentação, diffs e testes para identificar o que de facto falta; executar regressão final e matriz indicada no relatório. Corrigir falhas reproduzíveis de cada vez, repetir a área afectada e registar resultados exactos, incluindo ambiente e limites.
 3. Executar regressão do caminho completo por teclado, modos de quiz incluindo erros, e matriz de viewport/escuta nos três motores. Verificar PWA/migração de seis versões com worktrees isolados, sem tocar no perfil do aluno ou produção.
@@ -45,7 +45,7 @@ Na branch audit/v3.6.0-mobile, candidata 3.6.0-rc.1 do PR #35, partimos de f2bc1
 
 Base 02f0a29 na mesma branch e PR #35. Em Firefox, no ID 262, o botão de balanço ficava fora da janela apesar de ter foco. Após a correcção, as 40 lições C1 passaram por teclado em 568 × 250. O teste regista agora a geometria do foco se o problema reaparecer. Em Chromium, o regresso simulado à página após pedido de microfone pendente descartou uma autorização tardia. Oito migrações para a cache 32 passaram. Ver AUDIT-3.6.0.md. Próximo passo — consolidar a regressão completa da cache 32. Continuam pendentes os ensaios físicos e humanos.
 
-## 9. Estado actual · 2027-01-01
+## 9. Registo histórico da cache 32 · 2027-01-01
 
 PR #35 em rascunho, audit/v3.6.0-mobile, v3.6.0-rc.1, código testado em 51b74df (cache 32). O commit seguinte só acrescenta documentação. Main em 0c3b3a5, sem publicação. [Registo final](docs/REGRESSAO-3.6.0.txt) e [auditoria](AUDIT-3.6.0.md).
 
@@ -72,3 +72,11 @@ Base 973a799, PR #35, cache 36. Treino opcional dos erros da sessão antes das r
 ## 14. Piloto de diálogos · 2027-01-01
 
 Base b771d3e, cache 37, PR #35. O piloto reutiliza três situações do Pré-A1 e as falas já instaladas. Passaram tests/morning.py nos três motores e tests/dialogues.py em Chromium. Ver AUDIT-3.6.0.md. Próximo passo autónomo — permitir copiar uma referência de correcção sem divulgar a resposta, testar a privacidade e fechar os registos da revisão. A expansão editorial depende de evidência futura.
+
+## 15. Estado actual · 2027-01-01
+
+PR #35 em rascunho, audit/v3.6.0-mobile, v3.6.0-rc.1, cache 38 sobre 03d185c. A main mantém a v3.5.0. Para localizar a revisão executar `git log -1 -- docs/REGRESSAO-CACHE-38.txt`. A referência de correcção pode ser seleccionada manualmente sem incluir a resposta nem o perfil.
+
+[Regressão](docs/REGRESSAO-CACHE-38.txt) concluída com 36 programas de teste, três migrações em Chromium e seis matrizes com 43 500 respostas. Consultar AUDIT-3.6.0.md para âmbito e limites.
+
+Próximo passo autónomo — alargar os testes de pares mínimos e comparar as classificações antes e depois de cada alteração de variantes, incluindo o exame. A preparação explícita de áudio cobre as lições. Avaliar o custo por diálogo antes de a alargar. As validações físicas, pedagógicas e de pronúncia estão adiadas e não impedem estes testes. Manter o PR em rascunho até autorização.

@@ -36,7 +36,7 @@ Na quinta pergunta da lição de ID 262 em Firefox 153, «Voir mon bilan» tinha
 
 As oito migrações em Chromium 158 das caches 5, 17, 19, 20, 27, 28, 30 e 31 para 32 passaram com 40 XP, retoma de lição e avaliação, reabertura offline e restauro da cópia anterior. Durante a transição para 31, a expectativa independente de cache ainda apontava para 30 e falhou. A expectativa acompanha agora a revisão do instalador.
 
-## Resultado final da regressão automática · 51b74df
+## Regressão histórica da cache 32 · 51b74df
 
 [Extractos dos registos e códigos de saída](docs/REGRESSAO-3.6.0.txt). Em Linux com Playwright 1.62.0, passaram 33 suites, 8 migrações separadas, a sintaxe dos scripts da aplicação e os 1 570 excertos em 63 pacotes. A distribuição habitual do Chrome devolveu HTTP 403. Usámos CHROME com Chromium 158.0.8127.0 de @sparticuz/chromium, Firefox 153 e WebKit 26.5 do Playwright, com bibliotecas locais para WebKit. Estas dependências servem apenas aos testes.
 
@@ -67,7 +67,7 @@ for test in tests/*.py; do
   case "$test" in tests/shell_assets.py|tests/migration.py) continue ;; esac
   python3 "$test"
 done
-for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0 f2bc1b9 02f0a29; do
+for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0 f2bc1b9 02f0a29 3725967 03d185c; do
   git worktree add --detach "$work/$ref" "$ref"
   LUSO_PREVIOUS="$work/$ref" python3 tests/migration.py
   git worktree remove "$work/$ref"
@@ -118,3 +118,17 @@ A revisão de 973a799 colocava as acções do balanço depois dos erros, medalha
 ## Piloto narrativo · cache 37 · 2027-01-01
 
 Sobre b771d3e, as situações ligadas às lições 37, 47 e 51 formam uma sequência temporária. tests/morning.py percorreu o atalho real de Conversas, nove actividades com texto, uma passagem sem responder, as três escolhas do mercado, repetição e saída, em Chromium, Firefox e WebKit. Servidor desligado, perfil fictício e rascunho preservados. A primeira tentativa procurou apenas parte do nome acessível com correspondência exacta. Corrigido o selector, os três motores passaram. tests/dialogues.py conservou a cobertura das 72 actividades originais. Não houve ensaio de transferência com alunos. Os exemplos são didácticos e não informam preços ou itinerários reais.
+
+## Referência da correcção e regressão · cache 38 · 2027-01-01
+
+Base 03d185c. Depois de um erro, « Mieux comprendre » permite seleccionar uma referência em leitura apenas. Contém versão, chave da expressão, modo e categoria. Exclui resposta e identificação do aluno. A selecção deixa a cópia e qualquer partilha ao critério do aluno. A aplicação não escreve na área de transferência nem envia o texto.
+
+[Registo final](docs/REGRESSAO-CACHE-38.txt) com identificadores Git dos ficheiros centrais e resultados em Linux com perfis fictícios.
+
+- 36 programas de teste concluídos com código zero. Três migrações em Chromium desde v3.5.0, 3725967 e 03d185c.
+- Chromium, Firefox e WebKit percorreram 1 450 expressões em cinco rotações por cenário. Com erros e espaçamento alterado a 320 × 568 e com acertos a 568 × 250, foram 43 500 respostas ao todo. A matriz verifica a interface, o foco e os registos. Não comprova todas as equivalências linguísticas possíveis.
+- 450 combinações de redimensionamento. Nesta revisão o percurso por teclado abrangeu seis lições por motor. A passagem integral por teclado pertence à cache 32.
+- Em cada motor, tests/free_practice.py percorreu 12 sessões consecutivas sem rede, conta ou pagamento. Verificou a repetição sem pontos, o perfil após o balanço e a recuperação por cópia perante falta de espaço. A amostra não garante a disponibilidade futura do armazenamento.
+- 1 570 gravações em 63 pacotes. Cinco eventos de reprodução por motor na lição preparada sem servidor. A sincronização usou um serviço simulado.
+
+Ficam adiadas as provas em aparelhos físicos, a observação com francófonos e a revisão humana da pronúncia. Não se conclui conformidade WCAG integral.

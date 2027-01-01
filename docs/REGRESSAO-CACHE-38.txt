@@ -1,0 +1,134 @@
+LusoFlow 3.6.0-rc.1 · cache 38 · 2027-01-01 · Linux · perfis fictícios
+Registos seleccionados dos testes executados após 03d185c. Ver AUDIT-3.6.0.md para reprodução e limites.
+app.js ec743eb5da076986e8e93a89a95b72794eb9c26c
+cours.js a62ecf7e0e30270828b5b6fad41109f2b5db6c99
+assessment.js d4bfd934a4b4673684df24c042938c06d1f4eb85
+learning-plan.js d3f66888eb31501950fb906e10e60ea2d1dc62ab
+speech.js 3d494fb119854f2ae829f7139a4c2e4c12d8afb7
+dialogues.js b675c74d790bd3ff79942bb6687d21f806b5be96
+tutor.js 24f2bcb8bffa7d8d459f051733acd0b71381cdbe
+style.css 680c6fb927520af3eae55a9560cddc06865bbf0d
+sw.js 21b69f976630fb2b5d387e8b791343fa2b3b5231
+
+PASS 1570 Portuguese clips in 63 packs
+v3.5.0 PASS upgrade from 3.5.0 lusoflow-28 to lusoflow-38 offline reopen, 40 XP, lesson and assessment resume, old export restored
+3725967 PASS upgrade from 3.6.0-rc.1 lusoflow-32 to lusoflow-38 offline reopen, 40 XP, lesson and assessment resume, old export restored
+03d185c PASS upgrade from 3.6.0-rc.1 lusoflow-37 to lusoflow-38 offline reopen, 40 XP, lesson and assessment resume, old export restored
+
+chromium 158.0.8127.0 320 568 negative spacing True 1450 entries, 7250 answers {'read': 1550, 'translate': 1551, 'listen': 1450, 'order': 1349, 'write': 1350}
+PASS rotated quiz, answer controls, focus, width and saved logs
+chromium 158.0.8127.0 568 250 positive spacing False 1450 entries, 7250 answers {'read': 1550, 'translate': 1551, 'listen': 1450, 'order': 1349, 'write': 1350}
+PASS rotated quiz, answer controls, focus, width and saved logs
+firefox 153.0 320 568 negative spacing True 1450 entries, 7250 answers {'read': 1550, 'translate': 1551, 'listen': 1450, 'order': 1349, 'write': 1350}
+PASS rotated quiz, answer controls, focus, width and saved logs
+firefox 153.0 568 250 positive spacing False 1450 entries, 7250 answers {'read': 1550, 'translate': 1551, 'listen': 1450, 'order': 1349, 'write': 1350}
+PASS rotated quiz, answer controls, focus, width and saved logs
+webkit 26.5 320 568 negative spacing True 1450 entries, 7250 answers {'read': 1550, 'translate': 1551, 'listen': 1450, 'order': 1349, 'write': 1350}
+PASS rotated quiz, answer controls, focus, width and saved logs
+webkit 26.5 568 250 positive spacing False 1450 entries, 7250 answers {'read': 1550, 'translate': 1551, 'listen': 1450, 'order': 1349, 'write': 1350}
+PASS rotated quiz, answer controls, focus, width and saved logs
+
+tests/accessibility.py exit 0
+tests/assessment.py exit 0
+tests/audio.py exit 0
+tests/audit.py exit 0
+tests/c1.py exit 0
+tests/challenges.py exit 0
+tests/consolidation.py exit 0
+tests/dialogues.py exit 0
+tests/editorial.py exit 0
+  PASS 53 explicitly recorded changes, exact reconstruction of all 250 published lessons, 797 distinct variants accepted
+  PASS 24 level/goal production prompts, mobile width, no XP or lesson credit
+  PASS alternative order in lesson quiz
+  PASS alternative order in level assessment
+  PASS 200 C1 variants in the written quiz, 10 changes of meaning refused, original Portuguese keys and XP
+tests/favorites.py exit 0
+tests/free_practice.py exit 0
+  chromium 158.0.8127.0
+  PASS models and variants, NFD, accent omission, contrast, negation and person
+  PASS opt-in reference without learner text or identity
+  PASS retry before/after completion, offline resume, quota failure, saved copy and 40 XP
+  PASS practice from recap preserves original result and previous disk profile
+  PASS 12 consecutive sessions from the course, 60 answers, no payment or account
+  firefox 153.0
+  PASS models and variants, NFD, accent omission, contrast, negation and person
+  PASS opt-in reference without learner text or identity
+  PASS retry before/after completion, offline resume, quota failure, saved copy and 40 XP
+  PASS practice from recap preserves original result and previous disk profile
+  PASS 12 consecutive sessions from the course, 60 answers, no payment or account
+  webkit 26.5
+  PASS models and variants, NFD, accent omission, contrast, negation and person
+  PASS opt-in reference without learner text or identity
+  PASS retry before/after completion, offline resume, quota failure, saved copy and 40 XP
+  PASS practice from recap preserves original result and previous disk profile
+  PASS 12 consecutive sessions from the course, 60 answers, no payment or account
+tests/grammar.py exit 0
+tests/insights.py exit 0
+tests/journey.py exit 0
+tests/keyboard_course.py exit 0
+  PASS chromium 124 keyboard targets, 6 lessons, 30 responses, offline reload forced colors: True
+  PASS firefox 124 keyboard targets, 6 lessons, 30 responses, offline reload forced colors: True
+  PASS webkit 123 keyboard targets, 6 lessons, 30 responses, offline reload forced colors: True
+tests/learning.py exit 0
+tests/lexicon_mobile.py exit 0
+  PASS three activity choices, due/missed/difficult filters, free practice and unchanged draft
+  PASS chromium 158.0.8127.0 offline search, audio names, touch, focus and profile
+  PASS three activity choices, due/missed/difficult filters, free practice and unchanged draft
+  PASS firefox 153.0 offline search, audio names, touch, focus and profile
+  PASS three activity choices, due/missed/difficult filters, free practice and unchanged draft
+  PASS webkit 26.5 offline search, audio names, touch, focus and profile
+tests/literacy.py exit 0
+tests/medals.py exit 0
+tests/missions.py exit 0
+tests/mobile.py exit 0
+tests/morning.py exit 0
+  PASS chromium 9 activities, transfer choices, replay, exit, offline text and draft
+  PASS firefox 9 activities, transfer choices, replay, exit, offline text and draft
+  PASS webkit 9 activities, transfer choices, replay, exit, offline text and draft
+tests/navigation_audio.py exit 0
+  PASS chromium page titles, keyboard and touch stop, replay and unassisted assessment
+  PASS firefox page titles, keyboard and touch stop, replay and unassisted assessment
+  PASS webkit page titles, keyboard and touch stop, replay and unassisted assessment
+tests/pilot.py exit 0
+tests/platforms.py exit 0
+tests/prepare_audio.py exit 0
+  PASS chromium cancel, truncation, quota, damaged pack repaired, offline playback 5/5, profile unchanged
+  PASS firefox cancel, truncation, quota, damaged pack repaired, offline playback 5/5, profile unchanged
+  PASS webkit cancel, truncation, quota, damaged pack repaired, offline playback 5/5, profile unchanged
+tests/pronunciation.py exit 0
+tests/quality.py exit 0
+  PASS PWA shell, 25 cached URLs, 986058 bytes of first-party assets
+  PASS all 1450 entries, 290 lessons, 797 variants, zero normalised option collisions
+  PASS CSP blocks external script and unapproved connection
+  PASS malicious-looking name escaped, extraneous profile fields discarded, active navigation + heading focus
+  PASS named controls and no horizontal overflow on 20 route/viewport combinations + quiz
+  PASS navigation immediately releases virtual microphone tracks
+  PASS local-only Portuguese voice selection and rejection of remote voice
+  PASS stale-tab write protection and reload recovery
+  PASS failed refresh preserves 1450-entry offline shell
+  PASS cancel and confirm local data deletion, unrelated data preserved
+  PASS no external HTTP requests during default local workflow
+tests/recap.py exit 0
+tests/recording_privacy.py exit 0
+  PASS keyboard cancellation, single request and late permission discarded
+  PASS simulated page restoration discards late permission without stealing focus
+  PASS denied mic, retry and discard during capture
+  PASS playable audio, revocation, no HTTP transfers or localStorage changes
+tests/release.py exit 0
+  PASS version in profile, weekly recap, insights, medals, favourites and missions offline
+  PASS version 3.6.0-rc.1 at /lusoflow/, first-party resources, scoped PWA cache, quiz, XP, assessment and offline resume
+tests/resilience.py exit 0
+  PASS unreadable profile preserved until confirmed
+  PASS delayed reads cancelled on close, new selection and storage conflict
+  PASS late changes during delete and import confirmation survive a stale save
+  PASS simulated cache upgrade, retention of unrelated caches, offline root/index/query and unchanged profile
+tests/srs.py exit 0
+tests/sync_progress.py exit 0
+  PASS chromium consent, resumable quizzes, assessments and divergent drafts
+  PASS firefox consent, resumable quizzes, assessments and divergent drafts
+  PASS webkit consent, resumable quizzes, assessments and divergent drafts
+tests/text_resize.py exit 0
+  PASS chromium 150 screen/width combinations at simulated 200% text
+  PASS firefox 150 screen/width combinations at simulated 200% text
+  PASS webkit 150 screen/width combinations at simulated 200% text
+tests/tutor.py exit 0

@@ -156,6 +156,8 @@ Ces améliorations ont été vérifiées dans Chromium. Une validation complète
 
 ### Mieux comprendre une correction
 
+Après une erreur, ouvre **Mieux comprendre**, puis **Sélectionner la référence de cet exercice**. Tu peux copier le texte sélectionné pour en discuter. La référence contient uniquement la version, le numéro de l’expression, la catégorie de tâche et un indice sur la correction. Ta réponse, ton nom et tes résultats ne sont pas inclus. Aucun envoi automatique.
+
 Après une réponse au quiz ou dans **Révision du jour**, ouvre **Mieux comprendre** sous la correction. Tu peux relire le conseil de la leçon, découvrir les autres formulations acceptées lorsqu’il y en a et essayer une courte activité. Par exemple, pour « S’il vous plaît », tu peux dire « Por favor » ou « Se faz favor ». Pour passer directement à la suite, choisis **Continuer**.
 
 Ces conseils viennent du cours. Ils fonctionnent hors ligne après le premier chargement complet, sans compte ni IA. Ils ne changent ni ta note ni tes XP. Le test de départ et les évaluations de fin de niveau ne proposent pas cette aide.
