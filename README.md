@@ -75,6 +75,8 @@ Appuie sur **Écouter** dans une leçon, un quiz, une révision, le lexique ou u
 
 Pendant la lecture, le bouton **Écouter** devient **Arrêter la lecture**. Tu peux utiliser le même bouton avec le doigt, Entrée ou la barre d’espace. Dans un quiz ou une évaluation, arrêter le son ne révèle pas la phrase. Tu peux la réécouter.
 
+Dans la découverte d’une leçon, **Préparer l’audio hors connexion** indique le volume du groupe de 25 extraits avant le téléchargement. L’application vérifie la copie locale des cinq phrases. Tu peux annuler. La voix de secours est une synthèse pt-PT et le navigateur peut ensuite libérer l’espace. Cette action est facultative et n’utilise pas le micro.
+
 Si aucune voix locale ne fonctionne, **la voix de secours est une synthèse du Portugal**. Son accent diffère des accents angolais. À la première écoute, LusoFlow télécharge depuis le site un groupe de 20 ou 25 extraits (143 à 378 ko). Le navigateur peut le conserver pour les prochaines écoutes hors ligne. Si tu n’as ni réseau ni copie locale, le texte reste accessible et tu peux poursuivre l’activité. En évaluation, afficher la transcription compte comme une aide.
 
 Le site héberge uniquement les extraits du cours. La lecture de secours ne transmet ni ton nom, ni tes réponses, ni ta voix à un service de synthèse.

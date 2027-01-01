@@ -60,3 +60,7 @@ Base 3725967 no PR #35, candidata 3.6.0-rc.1, cache 33. Implementadas as altera�
 ## 11. Revisão e autonomia · 2027-01-01
 
 Base 1bbdc88 no PR #35, cache 34. Léxico filtrado e exercício livre, escolha pontual no plano. As três opções preservam a retoma. Os testes de léxico, plano, revisão espaçada, prática e texto ampliado estão documentados em AUDIT-3.6.0.md. Próximo passo autónomo — preparar a voz de reserva de uma lição a pedido, verificar a cópia e testar falhas. Mantêm-se adiados os ensaios humanos e físicos.
+
+## 12. Preparação de áudio · 2027-01-01
+
+Base 712215b, PR #35 em rascunho, cache 35. As 290 lições oferecem preparação facultativa do pacote de reserva pt-PT. Ver AUDIT-3.6.0.md e tests/prepare_audio.py. As provas técnicas não validam a pronúncia. Próximo passo autónomo — dar acesso directo ao treino dos erros da sessão no balanço, antes das recompensas secundárias. Ensaios físicos e humanos adiados.

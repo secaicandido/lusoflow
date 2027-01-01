@@ -104,3 +104,9 @@ Sobre 3725967, o classificador partilhado pelo quiz e pela avaliação conserva 
 ## Léxico e plano · cache 34 · 2027-01-01
 
 Sobre 1bbdc88, a pesquisa cruza o texto bilingue com o estado derivado das sessões concluídas. Não foi criada outra fila nem foram alteradas as medalhas favoritas. A prova inicial detectou que a classe opt sobrepunha o atributo hidden do botão sem resultados. O CSS passou a respeitar esse atributo. Em Chromium 158, Firefox 153 e WebKit 26.5, tests/lexicon_mobile.py confirmou com o servidor desligado 8 itens vencidos, 3 com erro e 5 a consolidar, as 3 escolhas de actividade, exercício sem pontos, retorno do foco e preservação do perfil e rascunho. tests/free_practice.py voltou a passar. tests/text_resize.py incluiu o ensaio livre e o plano expandido, com 145 combinações por motor (435 ao todo). tests/learning.py e tests/srs.py passaram em Chromium.
+
+## Áudio a pedido · cache 35 · 2027-01-01
+
+Base 712215b. Um grupo de 25 excertos por lição, partilhado com as lições vizinhas. Apenas após acção explícita, a preparação verifica tamanho, resumo SHA-256 e presença das cinco frases na cópia local. A prova tests/prepare_audio.py passou nos três motores em Linux. Servidor desligado após preparação, cinco eventos de reprodução por motor, com saída silenciada. Cancelamento, resposta truncada, quota esgotada e reparação de um pacote alterado com o mesmo tamanho foram exercitados. O perfil manteve-se inalterado. A cache pode ser libertada pelo navegador. Não se promete disponibilidade permanente. A confirmação refere-se à cópia e não à qualidade da voz.
+
+O teste tests/audio.py passou com os leitores existentes. Ao reconstruir pacotes, executar python3 tools/audio.py --manifest e verificar o diff de speech.js. O comando sem opções verifica os 1 570 excertos nos 63 pacotes e a tabela dos 58 pacotes de lições. Os diálogos continuam com cache a pedido durante a escuta.

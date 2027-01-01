@@ -867,6 +867,7 @@ function start(id) {
     l.note +
     '</div>' +
     l.items.map(phraseRow).join('') +
+    lessonAudioControl(l) +
     nuancePractice(l) +
     '<hr><h3>À toi de parler</h3><p>Répète une phrase et compare ta voix au modèle. Enregistrement local de 12 secondes maximum, sans envoi.</p>' +
     recordingControls() +
