@@ -982,7 +982,12 @@ function answer(ok, b) {
   }
 }
 window.addEventListener('pagehide', () => { literacyLeave(); dialogueStop(); stopRecording() })
-window.addEventListener('pageshow', e => { if (e.persisted && route === 'literacy') literacyHome() })
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return
+  // A suspended page may miss storage events. Warn before the next edit.
+  try { savedProfileChanged() } catch { reportProfileConflict() }
+  if (route === 'literacy') literacyHome()
+})
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { dialogueStop(); stopRecording(); labStopSpeech() }
   if (!quiz) return

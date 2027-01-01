@@ -20,7 +20,7 @@ Leia [AUDIT-3.6.0.md](AUDIT-3.6.0.md), [README.md](README.md), [CHANGELOG.md](CH
 - Léxico bilingue: pesquisa sem acentos, resultados/estado vazio, paginação inferior e retorno à pesquisa; nomes acessíveis específicos nos botões de áudio sem revelar respostas.
 - Ampliação a 200%, controlos de toque de 44 px nas áreas revistas, layout/refluxo, navegação por teclado; título por actividade e paragem de áudio.
 - Cancelamento de pedidos de microfone pendentes, interrupção/eliminação de gravações, protecção contra separadores obsoletos/importações destrutivas, retoma local e sincronização simulada com conflitos.
-- Cache 29 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
+- Cache 31 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
 - Evidência já documentada: 405 combinações de texto/largura em Linux (Chromium, Firefox, WebKit), 1.570 excertos, seis migrações locais na primeira revisão e testes específicos de privacidade. A descrição do PR ainda assinala regressão final e matriz de perguntas em execução; confirmar o estado actual e repetir o necessário. Não afirmar que passaram sem logs.
 - Pendentes: aparelhos físicos Android Chrome/TalkBack e iPhone Safari/VoiceOver, alunos francófonos, validação humana da naturalidade pt-AO e do sotaque. Sem observações reais reportadas. Não inventá-las.
 
@@ -36,3 +36,7 @@ Usar as dependências e comandos exactos em [AUDIT-3.6.0.md](AUDIT-3.6.0.md), in
 
 ## 6. Protocolo de continuidade
 Antes de encerrar cada sessão, actualizar este ficheiro com data, versão/branch/commit, o que foi efectivamente concluído, testes e logs (sem dados pessoais), decisões, limitações, próximo passo único e PR/release. Trabalhar autonomamente em melhorias reversíveis e priorizadas; parar quando a tarefa ficar concluída, surgir um bloqueio que exige intervenção ou a sessão/limite não permitir continuar. Não gastar quota artificialmente. Um novo assistente deve usar este documento como índice, validar contra o Git e retomar o primeiro passo pendente, não reconstruir o projecto.
+
+## 7. Regresso a uma página suspensa · 2027-01-01
+
+Na branch audit/v3.6.0-mobile, candidata 3.6.0-rc.1 do PR #35, partimos de f2bc1b9 (cache 30). O teste em tests/quality.py falhou antes da alteração e passou em Chromium 158 com a cache 31. Ao regressar à página com o perfil aberto, o aviso de conflito aparece mesmo sem evento de armazenamento. A transição foi simulada. A migração de f2bc1b9 para 31 preservou o progresso e o áudio offline. Os registos ficam em AUDIT-3.6.0.md. Próximo passo — concluir a regressão nos três motores. A main permanece em 0c3b3a5.

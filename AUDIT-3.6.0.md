@@ -26,6 +26,10 @@ O ensaio do Firefox deixou de detectar o clique no botão de regresso após uma 
 - Na primeira revisão do PR, as migrações para a cache 29 passaram em Chromium a partir das caches 5, 17, 19, 20, 27 e 28, correspondentes à v2.0.0, v3.3.0, v3.4.0, v3.4.1, ao estado após o PR #33 e à v3.5.0. Os ensaios verificaram o perfil antes e depois da actualização, reabertura offline, 40 XP, retomas e importação da cópia anterior. Onde já existiam, foram também verificadas favoritas, gravações de progresso no C1 e a cache de áudio.
 - A [ficha de ensaio](docs/essai-mobile.html) foi verificada nos três motores com respostas sintéticas. O teste comparou o ficheiro descarregado com o texto apresentado, cancelou e confirmou a reposição da ficha e verificou a ausência de pedidos HTTP.
 
+## Retoma da candidata em 2027-01-01
+
+O ponto de partida f2bc1b9 já usava a cache 30. Em Chromium 158, a simulação de pageshow com persisted=true sem evento storage deixou o diálogo de perfil sem aviso. Com a cache 31, [quality.py](tests/quality.py) confirmou o alerta antes de editar, o estado B2 em memória sem substituir C1 no disco e o nível C1 após recarregar offline. O ensaio simula a notificação de regresso e não comprova a suspensão real num telefone. A migração adicional desde f2bc1b9 preservou 40 XP, retomas, áudio e importação anterior.
+
 ## Reproduzir
 
 Na raiz do projecto, usa Bash, Python, Node.js e uma cópia Git com as tags disponíveis. As dependências de teste são instaladas fora do projecto.
@@ -45,7 +49,7 @@ for test in tests/*.py; do
   case "$test" in tests/shell_assets.py|tests/migration.py) continue ;; esac
   python3 "$test"
 done
-for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0; do
+for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0 f2bc1b9; do
   git worktree add --detach "$work/$ref" "$ref"
   LUSO_PREVIOUS="$work/$ref" python3 tests/migration.py
   git worktree remove "$work/$ref"

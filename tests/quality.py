@@ -127,6 +127,18 @@ with sync_playwright() as pw:
     assert ev("JSON.parse(localStorage.getItem(profileKey)).level==='B2'")
     page.reload()
     assert ev("stage==='B2' && !storageConflict")
+    # A suspended page can miss the storage notification. Simulate restoration
+    # after a same-origin change without delivering a storage event.
+    ev('profile()')
+    ev("""()=>{
+      localStorage.setItem(profileKey,JSON.stringify({...p,level:'C1'}))
+      window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))
+    }""")
+    assert 'autre onglet' in page.locator('#profile-warning').inner_text()
+    assert ev("stage==='B2' && JSON.parse(localStorage.getItem(profileKey)).level==='C1'")
+    page.keyboard.press('Escape')
+    page.reload()
+    assert ev("stage==='C1' && !storageConflict")
     other.close()
     print('PASS stale-tab write protection and reload recovery')
     # Failed refresh must retain cached curriculum; explicit offline reload.
@@ -135,7 +147,7 @@ with sync_playwright() as pw:
     assert failed_refresh.wait(8)
     page.wait_for_timeout(350)
     ctx.set_offline(True);page.reload()
-    assert ev('corpus.length===1450 && stage==="B2"')
+    assert ev('corpus.length===1450 && stage==="C1"')
     ctx.set_offline(False);fail_course=False
     print('PASS failed refresh preserves 1450-entry offline shell')
     # Deletion is deliberate and scoped to application keys.
