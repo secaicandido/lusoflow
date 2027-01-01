@@ -878,5 +878,73 @@
       "Si les engagements sont respectés, la collaboration sera durable.",
       "Forem cumpridos est une forme passive au futur du subjonctif."
     ]
+  },
+  "182": {
+    "before": [
+      182,
+      "Não quero.",
+      "Je ne veux pas.",
+      "Não précède quero pour nier le souhait."
+    ],
+    "after": [
+      182,
+      "Não quero.",
+      "Je ne veux pas.",
+      "Não précède quero pour nier le souhait.",
+      [
+        "Eu não quero."
+      ]
+    ]
+  },
+  "466": {
+    "before": [
+      466,
+      "Não posso ir contigo.",
+      "Je ne peux pas venir avec toi.",
+      "Contigo correspond à com et à la personne tutoyée."
+    ],
+    "after": [
+      466,
+      "Não posso ir contigo.",
+      "Je ne peux pas venir avec toi.",
+      "Contigo correspond à com et à la personne tutoyée.",
+      [
+        "Eu não posso ir contigo."
+      ]
+    ]
+  },
+  "688": {
+    "before": [
+      688,
+      "Não quero que fiques triste.",
+      "Je ne veux pas que tu sois triste.",
+      "Quero que introduit le subjonctif fiques."
+    ],
+    "after": [
+      688,
+      "Não quero que fiques triste.",
+      "Je ne veux pas que tu sois triste.",
+      "Quero que introduit le subjonctif fiques.",
+      [
+        "Eu não quero que fiques triste."
+      ]
+    ]
+  },
+  "901": {
+    "before": [
+      901,
+      "Não quero que decidam por mim.",
+      "Je ne veux pas qu’ils décident à ma place.",
+      "Por mim signifie ici à ma place."
+    ],
+    "after": [
+      901,
+      "Não quero que decidam por mim.",
+      "Je ne veux pas qu’ils décident à ma place.",
+      "Por mim signifie ici à ma place.",
+      [
+        "Eu não quero que decidam por mim."
+      ]
+    ]
   }
 }

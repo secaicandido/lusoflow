@@ -884,7 +884,7 @@ function ask() {
   }
   if (type === 4)
     body =
-      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label>${translationField('reply',x)}<p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label>${translationField('reply',x)}<p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Tu peux omettre les accents. Un accent différent peut changer le sens.</p><button class="primary">Vérifier</button></form>` +
       button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel practice"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
@@ -925,6 +925,56 @@ function tokens(focusIndex, removed = false) {
     target?.focus()
   }
 }
+function writtenFeedback(result) {
+  switch (result.reason) {
+    case 'variant': return 'Ta formulation est acceptée. Voici une autre possibilité.'
+    case 'spelling': return 'Réponse acceptée. Observe les accents du modèle.'
+    case 'negation': return 'Formulation non reconnue. Il manque la négation « não ». Elle change le sens de la phrase.'
+    case 'contrast': return 'Formulation non reconnue. Cet accent change le sens ou la forme du mot. Compare avec le modèle.'
+    case 'unknown': return 'Formulation non reconnue. Compare ta réponse avec cet exemple.'
+    default: return ''
+  }
+}
+
+// A local exercise, separate from answer(), checkpoints and assessment scoring.
+function offerRetry(feedback, item) {
+  const panel = document.createElement('details')
+  panel.className = 'retry-practice'
+  panel.innerHTML = '<summary>Réessayer sans points</summary>' +
+    '<p>La première réponse reste dans ton bilan. Cet essai ne sera pas enregistré.</p>' +
+    '<form><label for="retry-text">' + esc(item.fr) + ' · Écris en portugais</label>' +
+    translationField('retry-text', item) +
+    '<button class="opt">Vérifier mon essai</button></form>' +
+    '<p role="status" aria-atomic="true"></p>' +
+    '<button type="button" class="ghost">Retour à la correction</button>'
+  const field = panel.querySelector('#retry-text')
+  field.removeAttribute('aria-label')
+  const status = panel.querySelector('[role=status]')
+  panel.querySelector('form').onsubmit = event => {
+    event.preventDefault()
+    if (!norm(field.value)) {
+      status.textContent = 'Écris une réponse avant de vérifier.'
+      return
+    }
+    const result = classifyAnswer(item, field.value)
+    status.textContent = result.ok ? 'Boa ! Essai réussi, sans points.' :
+      writtenFeedback(result) + ' ' + item.pt
+  }
+  field.oninput = () => { status.textContent = '' }
+  panel.ontoggle = () => {
+    if (!panel.open) {
+      field.value = ''
+      status.textContent = ''
+    }
+  }
+  panel.querySelector('.ghost').onclick = () => {
+    panel.open = false
+    feedback.querySelector('.primary').focus()
+  }
+  const anchor = feedback.parentElement.querySelector('.tutor-help') || feedback
+  anchor.after(panel)
+}
+
 function answer(ok, b) {
   let q = quiz
   if (q.lock) return
@@ -940,16 +990,14 @@ function answer(ok, b) {
     .querySelectorAll('#answers button,#answers input,#answers textarea')
     .forEach((el) => (el.disabled = true))
   if (b) b.classList.add('selected', ok ? 'right-choice' : 'retry-choice')
-  const writtenC1 = $('#answers textarea#reply')
-  const alternative = ok && writtenC1 && norm(writtenC1.value) !== norm(q.x.pt)
-  const writtenNote = alternative ? 'Ta formulation est acceptée. Voici une autre possibilité.'
-    : !ok && writtenC1 ? 'Formulation non reconnue. Compare ta réponse avec cet exemple.' : ''
+  const written = $('#answers #reply')
+  const writtenNote = written ? writtenFeedback(classifyAnswer(q.x, written.value)) : ''
   $('#feedback').innerHTML =
     '<div class="' +
     (ok ? 'good' : 'bad') +
     '"><div class="reaction">' +
     kiala(ok?'cheer':'encourage',true) + '<b>' +
-    (ok ? 'Boa ! +10 XP' : writtenC1 ? 'À revoir' : 'À revoir · La phrase attendue') +
+    (ok ? 'Boa ! +10 XP' : written ? 'À revoir' : 'À revoir · La phrase attendue') +
     '</b></div>' +
     (writtenNote ? '<p class="written-note">' + writtenNote + '</p>' : '') +
     '<div class="row spread">' +
@@ -966,6 +1014,7 @@ function answer(ok, b) {
     )
   tutorHelp?.mount($('#feedback'), q.x.key, ok)
   const feedback = $('#feedback')
+  if (!ok) offerRetry(feedback, q.x)
   const proceed = feedback.querySelector('.primary')
   // In a short viewport Firefox can leave the focused action below the
   // correction after tabbing out of a long answer. Check after native scroll.
@@ -1015,14 +1064,29 @@ function commitSession(q) {
   q.log = log
   if (p.drafts) delete p.drafts[q.id]
   p.logs.push(log)
-  save()
+  q.persisted = save() === true
 }
 function finish() {
   const log = quiz.log
+  const saved = quiz.persisted && !storageConflict && !warning
   quiz = null
   route = 'stats'
   topbar()
   stats(log)
+  const receipt = document.createElement('div')
+  receipt.id = 'session-save'
+  receipt.className = saved ? 'sub' : 'hint'
+  receipt.textContent = saved ? 'Séance enregistrée sur cet appareil.' :
+    'Sauvegarde non confirmée. Exporte ta progression avant de quitter.'
+  if (!saved) {
+    const copy = document.createElement('button')
+    copy.type = 'button'
+    copy.className = 'opt'
+    copy.textContent = 'Exporter une copie de ma progression'
+    copy.onclick = backup
+    receipt.append(copy)
+  }
+  main.querySelector('.recap-actions').before(receipt)
   focusPage()
 }
 function changeDailyGoal(minutes) {

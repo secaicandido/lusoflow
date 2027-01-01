@@ -2,6 +2,8 @@
 
 ## 3.6.0-rc.1 — Em validação
 
+- Quatro variantes adicionais com sujeito explícito, distinção de contrastes acentuados e explicação de uma negação em falta. Tentativa facultativa sem pontuação após erro. O balanço indica o resultado da gravação local e oferece cópia em caso de falha.
+
 - Pesquisa bilingue com contagem de expressões, paginação nos dois extremos da lista e regresso ao campo de pesquisa. Os botões de áudio identificam a frase nos ecrãs de estudo.
 - Alvos de toque de pelo menos 44 píxeis CSS nos controlos revistos e mais espaço no fundo do percurso em telemóveis.
 - Gravação opcional com cancelamento, eliminação e estados acessíveis nas lições e no laboratório. A aplicação ignora uma autorização tardia após cancelamento.

@@ -52,3 +52,7 @@ PR #35 em rascunho, audit/v3.6.0-mobile, v3.6.0-rc.1, código testado em 51b74df
 Passaram as 33 suites, 8 migrações, 1 570 excertos, 405 combinações com texto ampliado, seis matrizes (43 500 respostas) e as 290 lições por teclado em cada motor. Na reprodução anterior, também o ID 252 deixava o botão de balanço fora de vista em Firefox. A nova execução integral passou nos três motores. Os testes de microfone usam áudio virtual e os de contas usam simulação.
 
 Próximo passo único — organizar [o ensaio móvel em francês](docs/ESSAI-MOBILE.md) com perfis fictícios, em Android Chrome/TalkBack e iPhone Safari/VoiceOver, com participantes francófonos. Registar resultados reais antes de ponderar a estabilização. Continuam pendentes a revisão humana do português de Angola e do sotaque. Não integrar nem publicar sem autorização.
+
+## 10. Prática livre · 2027-01-01
+
+Base 3725967 no PR #35, candidata 3.6.0-rc.1, cache 33. Implementadas as alterações descritas no fim de AUDIT-3.6.0.md. Passaram tests/free_practice.py nos três motores, tests/editorial.py, tests/quality.py e duas migrações em Chromium. O formato dos perfis mantém-se. Próximo passo autónomo — ligar a revisão espaçada ao léxico. Em separado, adiar os ensaios físicos, os participantes francófonos e a revisão humana da pronúncia. Não condicionam o desenvolvimento técnico. Main 0c3b3a5 sem integração.

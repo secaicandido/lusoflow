@@ -60,7 +60,7 @@ const courseData = [
     entries: [
       [180,"Quero pão.","Je veux du pain.","Quero est la forme de querer avec eu."],
       [181,"Quero água.","Je veux de l’eau.","Água sans article désigne ici une quantité indéterminée."],
-      [182,"Não quero.","Je ne veux pas.","Não précède quero pour nier le souhait."],
+      [182, "Não quero.", "Je ne veux pas.", "Não précède quero pour nier le souhait.", ["Eu não quero."]],
       [183,"Mais devagar!","Plus lentement !","Mais renforce l’adverbe devagar.",["Mais lentamente!"]],
       [184,"Pode ajudar-me?","Pouvez-vous m’aider ?","Dans ajudar-me, me désigne la personne qui demande de l’aide.",["Pode-me ajudar?"]],
     ],
@@ -937,7 +937,7 @@ const courseData = [
     note: "Décline une invitation sans fermer la porte. Propose une autre date.",
     entries: [
       [465,"Desculpa, estou ocupado.","Désolé, je suis occupé.","Un homme dit ocupado, une femme dit ocupada."],
-      [466, "Não posso ir contigo.", "Je ne peux pas venir avec toi.", "Contigo correspond à com et à la personne tutoyée."],
+      [466, "Não posso ir contigo.", "Je ne peux pas venir avec toi.", "Contigo correspond à com et à la personne tutoyée.", ["Eu não posso ir contigo."]],
       [467, "Tenho de ficar em casa.", "Je dois rester chez moi.", "Ficar em casa signifie rester chez soi.", ["Tenho que ficar em casa."]],
       [468, "Pode ser na sexta-feira?", "Vendredi, ça te va ?", "Pode ser propose ici une possibilité.", ["Pode ser sexta-feira?"]],
       [469, "Combinamos a hora depois.", "On fixera l’heure plus tard.", "Depois reporte la décision à plus tard.", ["Depois combinamos a hora."]],
@@ -1564,7 +1564,7 @@ const courseData = [
       [685,"Obrigado por te lembrares de mim.","Merci d’avoir pensé à moi.","Lembrares est un infinitif personnel dont le sujet est tu.",["Obrigada por te lembrares de mim.","Obrigado por te recordares de mim.","Obrigada por te recordares de mim."]],
       [686, "Gostava muito de ir convosco.", "J’aimerais beaucoup venir avec vous.", "Convosco renvoie ici à plusieurs amis.", ["Gostaria muito de ir convosco."]],
       [687, "Já tinha combinado outra coisa.", "J’avais déjà prévu autre chose.", "Tinha combinado renvoie à un arrangement antérieur.", ["Já tinha feito outros planos."]],
-      [688, "Não quero que fiques triste.", "Je ne veux pas que tu sois triste.", "Quero que introduit le subjonctif fiques."],
+      [688, "Não quero que fiques triste.", "Je ne veux pas que tu sois triste.", "Quero que introduit le subjonctif fiques.", ["Eu não quero que fiques triste."]],
       [689, "Que tal sairmos no domingo?", "Et si on sortait dimanche ?", "Sairmos inclut la personne qui fait la proposition.", ["E se saíssemos no domingo?"]],
     ],
   },
@@ -2175,7 +2175,7 @@ const courseData = [
     note: "Rapporte des attentes familiales sans les présenter comme des obligations universelles.",
     entries: [
       [900,"Os meus pais preferiam que eu estudasse perto de casa.","Mes parents préféraient que j’étudie près de chez moi.","Estudasse est l’imparfait du subjonctif après preferiam que."],
-      [901,"Não quero que decidam por mim.","Je ne veux pas qu’ils décident à ma place.","Por mim signifie ici à ma place."],
+      [901, "Não quero que decidam por mim.", "Je ne veux pas qu’ils décident à ma place.", "Por mim signifie ici à ma place.", ["Eu não quero que decidam por mim."]],
       [902,"Por mais difícil que seja, falaremos disso.","Aussi difficile que ce soit, nous en parlerons.","Por mais que introduit une concession."],
       [903,"Reconheço o esforço que fizeram.","Je reconnais l’effort qu’ils ont fourni.","Fizeram est le passé de fazer."],
       [904,"Cabe-nos encontrar uma solução equilibrada.","Il nous appartient de trouver une solution équilibrée.","Caber a indique à qui revient une responsabilité."],
@@ -3659,7 +3659,40 @@ function buildCurriculum(rows) {
 }
 const { lessons, corpus, tips, alternatives, byLevel } = buildCurriculum(courseData)
 
-function accepts(x, input) {
+// Search can fold every accent. Scoring must distinguish explicit contrasts.
+// Missing accents remain optional for learners with a French keyboard.
+const accentContrasts = new Map([
+  ['avó', 'avô'], ['avô', 'avó'], ['avós', 'avôs'], ['avôs', 'avós'],
+  ['pode', 'pôde'], ['tem', 'têm'], ['vem', 'vêm'], ['por', 'pôr'],
+  ['e', 'é'], ['esta', 'está'], ['estas', 'estás'], ['nos', 'nós'],
+])
+function answerWords(text) {
+  return text.normalize('NFC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) || []
+}
+function classifyAnswer(x, input) {
+  const words = answerWords(input)
   const value = norm(input)
-  return [x.pt, ...(alternatives[x.key] || [])].some(s => norm(s) === value)
+  const forms = [x.pt, ...(alternatives[x.key] || [])]
+  let reason = 'unknown'
+  for (const [i, form] of forms.entries()) {
+    const model = norm(form)
+    if (model !== value) {
+      if (model.split(' ').filter(w => w !== 'nao').join(' ') === value && value)
+        reason = 'negation'
+      continue
+    }
+    const target = answerWords(form)
+    if (target.length !== words.length) continue
+    // A foreign letter must not disappear during ASCII folding.
+    if (target.some((w,j) => norm(w) !== norm(words[j]))) continue
+    if (target.some((w,j) => accentContrasts.get(w) === words[j])) {
+      reason = 'contrast'
+      continue
+    }
+    return {ok:true, reason:i ? 'variant' : target.some((w,j) => w !== words[j]) ? 'spelling' : 'model'}
+  }
+  return {ok:false, reason}
+}
+function accepts(x, input) {
+  return classifyAnswer(x, input).ok
 }

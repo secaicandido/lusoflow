@@ -28,7 +28,7 @@ with sync_playwright() as pw:
                 assert entry==changes[key]['after'],key
                 lesson['entries'][index]=changes[key]['before']
                 count+=1
-    assert count==len(changes)==49
+    assert count==len(changes)==53
     # Original full curriculum fingerprint — includes notes, variants and order.
     assert hashlib.sha256(json.dumps(data,ensure_ascii=False,separators=(',',':')).encode()).hexdigest()=='0993935f0ae7c3c16a4802a511f092a1d1e2b04c3071dfaa345cfebeada44bce'
     assert ev("""()=>corpus.every(x=>{
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
             new Set([x.pt,...variants].map(norm)).size===variants.length+1
     })""")
     assert ev("accepts(corpus[380],'Bem-vindo à equipa!') && accepts(corpus[259],'Muito obrigada, professora!') && !accepts(corpus[465],'Desculpa, estou ocupado agora.')")
-    print('PASS 49 explicitly recorded changes, exact reconstruction of all 250 published lessons, 793 distinct variants accepted')
+    print('PASS 53 explicitly recorded changes, exact reconstruction of all 250 published lessons, 797 distinct variants accepted')
     ev("applyProfile({...fresh(),name:'Camille',ready:true,sound:false})")
     representatives=ev("levels.flatMap(l=>goals.map((_,g)=>byLevel.get(l).find(x=>x.g===g).id))")
     assert len(representatives)==24
