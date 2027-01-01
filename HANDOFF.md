@@ -68,3 +68,7 @@ Base 712215b, PR #35 em rascunho, cache 35. As 290 lições oferecem preparaçã
 ## 13. Balanço · 2027-01-01
 
 Base 973a799, PR #35, cache 36. Treino opcional dos erros da sessão antes das recompensas secundárias. A prova de perfil preservado e as três migrações constam de AUDIT-3.6.0.md. Próximo passo autónomo — experimentar uma sequência facultativa de três diálogos Pré-A1 já existentes, com progresso temporário e sem XP. Sem alterar a main.
+
+## 14. Piloto de diálogos · 2027-01-01
+
+Base b771d3e, cache 37, PR #35. O piloto reutiliza três situações do Pré-A1 e as falas já instaladas. Passaram tests/morning.py nos três motores e tests/dialogues.py em Chromium. Ver AUDIT-3.6.0.md. Próximo passo autónomo — permitir copiar uma referência de correcção sem divulgar a resposta, testar a privacidade e fechar os registos da revisão. A expansão editorial depende de evidência futura.

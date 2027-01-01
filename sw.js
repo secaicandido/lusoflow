@@ -1,4 +1,4 @@
-const cacheName = 'lusoflow-36'
+const cacheName = 'lusoflow-37'
 const cacheRevision = Number(cacheName.slice('lusoflow-'.length))
 const assets = [
   'index.html',

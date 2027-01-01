@@ -60,6 +60,41 @@ function dialogueStop() {
 function dialogueVoice() {
   updateVoiceLabel('#dialogue-voice')
 }
+// References point to existing lesson IDs, not new course or audio keys.
+const morningScenes = [
+  [37, 'Tu pars à l’école à Luanda. Une voisine te salue devant chez toi.'],
+  [47, 'Après avoir salué ta voisine, tu rejoins l’arrêt. Tu cherches un véhicule pour Viana.'],
+  [51, 'Te voilà à l’école. Tu ne sais pas encore où se trouve ta salle.']
+]
+function morningStart(scene) {
+  const row = morningScenes[scene]
+  const item = row && dialogues.find(x=>x.lesson===row[0])
+  if (item) dialogueStart(item.id, scene)
+}
+function morningEnd() {
+  dialogueStop()
+  dialogueSession = null
+  main.innerHTML = '<div class="panel lab-panel dialogue-panel">'+
+    '<h1>Sur le chemin du retour</h1><p>Au marché, tu veux connaître le prix des mangues. Quelle phrase du matin peux-tu réutiliser ?</p>'+
+    '<div id="morning-options"></div><p role="status" id="morning-feedback"></p>'+
+    button('Rejouer la matinée','morningStart(0)','opt')+
+    button('Retour aux situations','dialogueHome()','ghost')+'</div>'
+  const hints = [
+    'Tu dis comment tu vas. Essaie une question sur le prix.',
+    'Boa ! La même question sert à demander le prix du trajet ou des mangues.',
+    'Tu demandes de l’aide. Pour être plus précis, pose la question sur le prix.'
+  ]
+  morningScenes.forEach(([lesson],i)=>{
+    const option = document.createElement('button')
+    option.className = 'opt'
+    option.type = 'button'
+    option.lang = 'pt-AO'
+    option.textContent = dialogues.find(x=>x.lesson===lesson).replies[0]
+    option.onclick = () => { $('#morning-feedback').textContent = hints[i] }
+    $('#morning-options').append(option)
+  })
+  focusPage()
+}
 function dialogueHome() {
   dialogueStop()
   dialogueSession = null
@@ -69,14 +104,17 @@ function dialogueHome() {
     '<h1>Écoute et conversations</h1><p>Choisis une situation. Trois activités par dialogue, sans XP ni certification.</p>'+
     '<div class="card lab-filters"><label for="dialogue-level">Niveau</label><select id="dialogue-level" onchange="dialogueLevel=this.value;dialogueHome();document.querySelector(\'#dialogue-level\').focus()">'+
     levels.map(l=>'<option'+(l===dialogueLevel?' selected':'')+'>'+esc(l)+'</option>').join('')+'</select></div>'+
+    (dialogueLevel===levels[0] ? '<section class="card"><h2>Une matinée à Luanda</h2>'+
+      '<p>Du bairro à l’école en candongueiro. Trois scènes à suivre avec le son ou le texte. Tu peux passer une activité et quitter à tout moment. Rien n’est enregistré.</p>'+
+      button('Commencer la matinée','morningStart(0)','opt')+'</section>' : '')+
     '<div class="grid">'+cards.map(({x,due})=>button('<small>'+esc(goals[x.goal])+(due?' · '+due+' expression(s) à revoir':'')+'</small>'+esc(x.title),'dialogueStart('+x.id+')','opt')).join('')+'</div>'+
     '<p class="sub">Les situations liées à des expressions échues passent en premier. La pratique ne modifie pas le calendrier de révision.</p></div>'
   focusPage()
 }
-function dialogueStart(id) {
+function dialogueStart(id, scene = null) {
   if (!dialogues[id]) return
   dialogueStop()
-  dialogueSession = {x:dialogues[id],step:0,shown:false,heard:false,assisted:false,answers:[],locked:false}
+  dialogueSession = {scene,x:dialogues[id],step:0,shown:false,heard:false,assisted:false,answers:[],locked:false}
   dialogueRender()
 }
 function dialogueLines(s) {
@@ -127,7 +165,8 @@ function dialogueRender() {
   const title=['Compréhension','Dictée','Jeu de rôle'][s.step]
   const instruction=s.step===0?x.question:s.step===1?'Écris exactement la phrase entendue. Les accents et la ponctuation ne bloquent pas la correction.':x.role
   main.innerHTML='<div class="panel lab-panel dialogue-panel">'+button(icon('back')+' Situations','dialogueHome()','ghost')+
-    '<h1>'+esc(x.title)+'</h1><p>'+esc(x.setting)+'</p><div class="card lab-exercise"><small>'+title+' · '+(s.step+1)+' / 3</small>'+
+    (s.scene===null?'':'<p class="sub">Une matinée à Luanda · Scène '+(s.scene+1)+' / 3</p>')+
+    '<h1>'+esc(x.title)+'</h1><p>'+esc(s.scene===null?x.setting:morningScenes[s.scene][1])+'</p><div class="card lab-exercise"><small>'+title+' · '+(s.step+1)+' / 3</small>'+
     '<progress aria-label="Activité" max="3" value="'+(s.step+1)+'"></progress><h2>'+esc(instruction)+'</h2>'+
     '<p id="dialogue-voice" role="status" class="hint"></p><label for="dialogue-rate">Vitesse</label><select id="dialogue-rate" onchange="dialogueRate=Number(this.value);dialogueStop()">'+
     '<option value="0.65"'+(dialogueRate===0.65?' selected':'')+'>Lente</option><option value="0.86"'+(dialogueRate===0.86?' selected':'')+'>Normale</option></select>'+
@@ -171,10 +210,12 @@ function dialogueResults() {
     '<div class="card"><h1>Bilan de la situation</h1><h2>'+score+' / 3 activités réussies</h2>'+
     ['Compréhension','Dictée','Jeu de rôle'].map((label,i)=>'<p>'+esc(label)+' · '+(a[i].skipped?'Passée':a[i].ok?'Réussie':'À retravailler')+(a[i].assisted?' · assistée par le texte':!a[i].heard&&i<2?' · sans écoute complète':'')+'</p>').join('')+
     '<p>Ce bilan est temporaire. Il ne mesure ni un niveau certifié, ni la prononciation.</p></div>'+
+    (s.scene===null?'':s.scene===2?next('Sur le chemin du retour','morningEnd()'):
+      next('Scène suivante · '+(s.scene+2)+' / 3','morningStart('+(s.scene+1)+')'))+
     '<div class="card"><h2>Pour continuer</h2>'+button('Revoir la leçon : '+esc(lessons[x.lesson].title),'start('+x.lesson+')','opt')+
     button('Travailler la prononciation','openPronunciation('+x.lesson+')','opt')+
     (due().length?button('Ouvrir les révisions du jour','start(-1)','opt'):'')+
-    button('Rejouer la situation','dialogueStart('+x.id+')','opt')+'</div></div>'
+    button('Rejouer la situation',s.scene===null?'dialogueStart('+x.id+')':'morningStart('+s.scene+')','opt')+'</div></div>'
   focusPage()
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged', dialogueVoice)

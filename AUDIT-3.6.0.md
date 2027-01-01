@@ -114,3 +114,7 @@ O teste tests/audio.py passou com os leitores existentes. Ao reconstruir pacotes
 ## Balanço e treino dos erros · cache 36 · 2027-01-01
 
 A revisão de 973a799 colocava as acções do balanço depois dos erros, medalhas e missões. Agora o aluno pode regressar ao percurso ou praticar apenas os erros da sessão a partir da zona de resultados. Não há novo histórico de prática. A lista fica oculta durante o exercício e o foco regressa ao botão de origem. As provas tests/free_practice.py e tests/lexicon_mobile.py passaram nos três motores, incluindo falha de quota e perfil inalterado. tests/text_resize.py passou 150 combinações por motor (450 no total). Passaram em Chromium tests/quality.py, tests/resilience.py e as migrações para 36 a partir da v3.5.0, 3725967 e 973a799. Não se mediu a aprendizagem de participantes reais.
+
+## Piloto narrativo · cache 37 · 2027-01-01
+
+Sobre b771d3e, as situações ligadas às lições 37, 47 e 51 formam uma sequência temporária. tests/morning.py percorreu o atalho real de Conversas, nove actividades com texto, uma passagem sem responder, as três escolhas do mercado, repetição e saída, em Chromium, Firefox e WebKit. Servidor desligado, perfil fictício e rascunho preservados. A primeira tentativa procurou apenas parte do nome acessível com correspondência exacta. Corrigido o selector, os três motores passaram. tests/dialogues.py conservou a cobertura das 72 actividades originais. Não houve ensaio de transferência com alunos. Os exemplos são didácticos e não informam preços ou itinerários reais.

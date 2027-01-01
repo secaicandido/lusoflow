@@ -95,6 +95,8 @@ Aucun abonnement, service de synthèse à distance, reconnaissance vocale ou sco
 
 ### Écoute et conversations (phase 3.4)
 
+Dans **Ateliers → Conversations**, sélectionne **Pré-A1**, puis **Commencer la matinée**. Le parcours facultatif **Une matinée à Luanda** relie trois situations du cours. À la fin, essaie de réutiliser une phrase au marché. Le texte suffit pour participer, sans micro ni points. En quittant, tu perds seulement ta place dans cette matinée temporaire.
+
 Depuis **Parcours → Ateliers → Conversations**, choisis l’un des six niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 24 dialogues avec 72 activités supplémentaires, distinctes des 1 450 expressions du parcours.
 
 - **Compréhension** : écoute trois répliques successives et choisis la réponse à une question en français.

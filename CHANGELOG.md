@@ -2,6 +2,7 @@
 
 ## 3.6.0-rc.1 — Em validação
 
+- Piloto Pré-A1 «Une matinée à Luanda» com três situações existentes, nove actividades e uma pergunta de aplicação ao mercado.
 - Acesso directo no balanço às expressões falhadas da sessão, antes das medalhas e missões.
 - Preparação opcional do áudio de reserva de cada lição, com tamanho, cancelamento e verificação local.
 - Filtros do léxico por revisão vencida, última resposta incorrecta e dificuldade. Prática livre e escolha temporária de actividade sem alterar o plano.
