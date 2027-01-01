@@ -33,6 +33,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     page.goto(url)
     ev=page.evaluate
     page.wait_for_function('()=>!!navigator.serviceWorker.controller')
+    page.reload()  # Reopen under the installed controller before starting the session.
     version=page.locator('meta[name=application-version]').get_attribute('content')
     ev("""()=>{
       applyProfile({...fresh(),name:'Mado',ready:true,sound:false})
