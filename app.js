@@ -967,6 +967,14 @@ function answer(ok, b) {
   tutorHelp?.mount($('#feedback'), q.x.key, ok)
   const feedback = $('#feedback')
   const proceed = feedback.querySelector('.primary')
+  // In a short viewport Firefox can leave the focused action below the
+  // correction after tabbing out of a long answer. Check after native scroll.
+  proceed.addEventListener('focus', () => requestAnimationFrame(() => {
+    if (document.activeElement !== proceed) return
+    const rect = proceed.getBoundingClientRect()
+    if (rect.top < 0 || rect.bottom > innerHeight)
+      proceed.scrollIntoView({block:'nearest', behavior:'instant'})
+  }))
   // Keep the correction and action together when possible. If the text
   // alone fills the window, begin reading at the result, not below it.
   const top = feedback.getBoundingClientRect().top

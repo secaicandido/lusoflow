@@ -30,6 +30,12 @@ O ensaio do Firefox deixou de detectar o clique no botão de regresso após uma 
 
 O ponto de partida f2bc1b9 já usava a cache 30. Em Chromium 158, a simulação de pageshow com persisted=true sem evento storage deixou o diálogo de perfil sem aviso. Com a cache 31, [quality.py](tests/quality.py) confirmou o alerta antes de editar, o estado B2 em memória sem substituir C1 no disco e o nível C1 após recarregar offline. O ensaio simula a notificação de regresso e não comprova a suspensão real num telefone. A migração adicional desde f2bc1b9 preservou 40 XP, retomas, áudio e importação anterior.
 
+### Foco após correcções longas · cache 32
+
+Na quinta pergunta da lição de ID 262 em Firefox 153, «Voir mon bilan» tinha foco mas ocupava o intervalo vertical 301,4–361,4 px numa janela de 568 × 250 px, mesmo após 2,5 s. A aplicação verifica a posição no quadro seguinte ao foco e desloca o botão se necessário. O limite de espera e a asserção de visibilidade foram mantidos. A repetição isolada do C1 passou com 40 lições, 200 respostas e 917 alvos. A verificação de privacidade inclui agora uma autorização do microfone virtual concedida após eventos simulados de saída e regresso.
+
+As oito migrações em Chromium 158 das caches 5, 17, 19, 20, 27, 28, 30 e 31 para 32 passaram com 40 XP, retoma de lição e avaliação, reabertura offline e restauro da cópia anterior. Durante a transição para 31, a expectativa independente de cache ainda apontava para 30 e falhou. A expectativa acompanha agora a revisão do instalador.
+
 ## Reproduzir
 
 Na raiz do projecto, usa Bash, Python, Node.js e uma cópia Git com as tags disponíveis. As dependências de teste são instaladas fora do projecto.
@@ -49,7 +55,7 @@ for test in tests/*.py; do
   case "$test" in tests/shell_assets.py|tests/migration.py) continue ;; esac
   python3 "$test"
 done
-for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0 f2bc1b9; do
+for ref in v2.0.0 v3.3.0 v3.4.0 v3.4.1 c087dd4c69d1d6fcca733dba9274df1ce6f6dcf7 v3.5.0 f2bc1b9 02f0a29; do
   git worktree add --detach "$work/$ref" "$ref"
   LUSO_PREVIOUS="$work/$ref" python3 tests/migration.py
   git worktree remove "$work/$ref"

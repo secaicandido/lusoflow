@@ -20,7 +20,7 @@ Leia [AUDIT-3.6.0.md](AUDIT-3.6.0.md), [README.md](README.md), [CHANGELOG.md](CH
 - Léxico bilingue: pesquisa sem acentos, resultados/estado vazio, paginação inferior e retorno à pesquisa; nomes acessíveis específicos nos botões de áudio sem revelar respostas.
 - Ampliação a 200%, controlos de toque de 44 px nas áreas revistas, layout/refluxo, navegação por teclado; título por actividade e paragem de áudio.
 - Cancelamento de pedidos de microfone pendentes, interrupção/eliminação de gravações, protecção contra separadores obsoletos/importações destrutivas, retoma local e sincronização simulada com conflitos.
-- Cache 31 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
+- Cache 32 e preservação da cache de áudio; ficha francesa de ensaio com oito tarefas e exportação voluntária local.
 - Evidência já documentada: 405 combinações de texto/largura em Linux (Chromium, Firefox, WebKit), 1.570 excertos, seis migrações locais na primeira revisão e testes específicos de privacidade. A descrição do PR ainda assinala regressão final e matriz de perguntas em execução; confirmar o estado actual e repetir o necessário. Não afirmar que passaram sem logs.
 - Pendentes: aparelhos físicos Android Chrome/TalkBack e iPhone Safari/VoiceOver, alunos francófonos, validação humana da naturalidade pt-AO e do sotaque. Sem observações reais reportadas. Não inventá-las.
 
@@ -40,3 +40,7 @@ Antes de encerrar cada sessão, actualizar este ficheiro com data, versão/branc
 ## 7. Regresso a uma página suspensa · 2027-01-01
 
 Na branch audit/v3.6.0-mobile, candidata 3.6.0-rc.1 do PR #35, partimos de f2bc1b9 (cache 30). O teste em tests/quality.py falhou antes da alteração e passou em Chromium 158 com a cache 31. Ao regressar à página com o perfil aberto, o aviso de conflito aparece mesmo sem evento de armazenamento. A transição foi simulada. A migração de f2bc1b9 para 31 preservou o progresso e o áudio offline. Os registos ficam em AUDIT-3.6.0.md. Próximo passo — concluir a regressão nos três motores. A main permanece em 0c3b3a5.
+
+## 8. Foco no C1 e privacidade · 2027-01-01
+
+Base 02f0a29 na mesma branch e PR #35. Em Firefox, no ID 262, o botão de balanço ficava fora da janela apesar de ter foco. Após a correcção, as 40 lições C1 passaram por teclado em 568 × 250. O teste regista agora a geometria do foco se o problema reaparecer. Em Chromium, o regresso simulado à página após pedido de microfone pendente descartou uma autorização tardia. Oito migrações para a cache 32 passaram. Ver AUDIT-3.6.0.md. Próximo passo — consolidar a regressão completa da cache 32. Continuam pendentes os ensaios físicos e humanos.

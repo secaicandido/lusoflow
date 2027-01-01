@@ -58,6 +58,25 @@ with ThreadingHTTPServer(('127.0.0.1', 0), Quiet) as server, sync_playwright() a
     assert ev('activeRecording===null')
     expect(player).to_be_hidden()
     print('PASS keyboard cancellation, single request and late permission discarded')
+    # A permission prompt can outlive the page. Resolve it only after the
+    # simulated return, when the original controls are visible again.
+    page.keyboard.press('Enter')
+    assert ev('requests') == 2
+    ev("""async()=>{
+      window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))
+      window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))
+      const stream=await realMic({audio:true})
+      window.returnTracks=stream.getTracks()
+      grant(stream)
+    }""")
+    page.wait_for_function("()=>returnTracks.length>0 && returnTracks.every(t=>t.readyState==='ended')")
+    assert ev('activeRecording===null && !storageConflict')
+    expect(mic).to_be_enabled()
+    expect(mic).to_be_focused()
+    expect(discard).to_be_disabled()
+    expect(player).to_be_hidden()
+    expect(status).to_have_text('Aucun enregistrement conservé.')
+    print('PASS simulated page restoration discards late permission without stealing focus')
     ev("()=>{navigator.mediaDevices.getUserMedia=async()=>{throw Error('denied')}}")
     page.keyboard.press('Enter')
     expect(status).to_contain_text('refusé')

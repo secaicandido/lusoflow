@@ -3,7 +3,7 @@ import os
 import argparse
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import TimeoutError as PlaywrightTimeout, sync_playwright
 
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -34,7 +34,11 @@ def exercise(page, full):
             state = ev(probe, selector)
             if not state[1]:
                 # Some engines scroll inputs asynchronously after a Tab.
-                page.wait_for_function('s=>(' + probe + ')(s)[1]', arg=selector, timeout=2500)
+                try:
+                    page.wait_for_function('s=>(' + probe + ')(s)[1]', arg=selector, timeout=2500)
+                except PlaywrightTimeout as exc:
+                    raise AssertionError((completed, idx, page.title(), selector,
+                                          state, ev(probe, selector))) from exc
                 state = ev(probe, selector)
             assert state[1], (page.title(), selector, state)
             if state[0]:
