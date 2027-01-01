@@ -56,3 +56,7 @@ Próximo passo único — organizar [o ensaio móvel em francês](docs/ESSAI-MOB
 ## 10. Prática livre · 2027-01-01
 
 Base 3725967 no PR #35, candidata 3.6.0-rc.1, cache 33. Implementadas as alterações descritas no fim de AUDIT-3.6.0.md. Passaram tests/free_practice.py nos três motores, tests/editorial.py, tests/quality.py e duas migrações em Chromium. O formato dos perfis mantém-se. Próximo passo autónomo — ligar a revisão espaçada ao léxico. Em separado, adiar os ensaios físicos, os participantes francófonos e a revisão humana da pronúncia. Não condicionam o desenvolvimento técnico. Main 0c3b3a5 sem integração.
+
+## 11. Revisão e autonomia · 2027-01-01
+
+Base 1bbdc88 no PR #35, cache 34. Léxico filtrado e exercício livre, escolha pontual no plano. As três opções preservam a retoma. Os testes de léxico, plano, revisão espaçada, prática e texto ampliado estão documentados em AUDIT-3.6.0.md. Próximo passo autónomo — preparar a voz de reserva de uma lição a pedido, verificar a cópia e testar falhas. Mantêm-se adiados os ensaios humanos e físicos.

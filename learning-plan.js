@@ -80,6 +80,13 @@ function planCard(schedule) {
     plan.remaining+' min restantes sur '+p.time:'Objectif du jour atteint !')+'</p>'+
     (plan.remaining?'<p>Choisis une activité. Les leçons et les révisions terminées alimentent ton compteur.</p><ol>'+options+'</ol>':
       '<p>Tu peux faire une pause ou continuer librement dans le parcours.</p>')+
+    button('Choisir une autre activité', 'togglePlanChoices(this)', 'ghost')
+      .replace('<button','<button aria-controls="plan-choices" aria-expanded="false"')+
+    '<div id="plan-choices" hidden><p class="sub">Pour cette fois seulement. Ton objectif et tes séances en cours sont conservés.</p>'+
+    button('Écouter un dialogue','dialogueOpen()','opt')+
+    button('Lire un document','literacyOpen()','opt')+
+    button('Pratiquer dans le lexique', "go('book')",'opt')+
+    '</div>'+
     '<details><summary>Comment sont choisies les activités ?</summary><p>Priorité aux séances en cours, puis aux révisions et aux difficultés récentes. Une évaluation des 30 derniers jours peut orienter ton entraînement. Tu gardes le choix du niveau.</p>'+
     '<p>Le calcul reste local. Seul ton choix d’activer ces suggestions est ajouté à ton profil.</p>'+toggle+'</details></section>'
 }
@@ -90,4 +97,10 @@ function toggleStudyPlan() {
   save()
   $('#study-plan').outerHTML=planCard()
   $('#plan-title').focus()
+}
+
+function togglePlanChoices(control) {
+  const choices = $('#plan-choices')
+  choices.hidden = !choices.hidden
+  control.setAttribute('aria-expanded', String(!choices.hidden))
 }

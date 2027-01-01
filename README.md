@@ -178,6 +178,8 @@ Si la correction est longue, le curseur du clavier se place au début de la rép
 
 Sur la page **Parcours**, sélectionne **Activer mes suggestions**. Tu verras jusqu’à trois activités et la raison de chaque choix. Une séance interrompue passe en priorité. Si ton objectif de temps est atteint, tu peux faire une pause ou continuer librement. Les exercices des laboratoires restent facultatifs et ne prolongent pas le compteur des leçons.
 
+**Choisir une autre activité** ouvre un dialogue, une lecture ou le lexique pour cette fois seulement. Dans **Mon lexique**, combine la recherche avec les filtres de révision. Une expression peut rester à consolider après une bonne réponse. **Pratiquer sans points** masque la liste pendant que tu écris. Cette pratique ne modifie ni ton historique, ni tes dates de révision, ni ta séance en cours.
+
 Les suggestions sont calculées sur ton appareil, sans IA. Le profil conserve uniquement ton choix d’activation en plus des données habituelles. Pour revenir au parcours classique, ouvre **Comment sont choisies les activités ?** puis sélectionne **Désactiver mes suggestions**. Tes résultats restent disponibles.
 
 ### Défi du jour

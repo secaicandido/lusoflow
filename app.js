@@ -559,6 +559,16 @@ function book() {
         autocapitalize="none" spellcheck="false" oninput="search(this.value)">
       <button type="button" hidden onclick="resetSearch()" aria-label="Effacer la recherche">${icon('close', 20)}</button>
     </div>
+    <label for="review-filter">Mes expressions</label>
+    <select id="review-filter" aria-controls="results" onchange="search(document.getElementById('lexicon-search').value)">
+      <option value="all">Toutes</option>
+      <option value="due">À revoir aujourd’hui</option>
+      <option value="miss">Dernière réponse incorrecte</option>
+      <option value="hard">À consolider</option>
+    </select>
+    <p class="sub" id="filter-reason"></p>
+    <button type="button" class="opt" id="free-start" onclick="freeRecall(0)">Pratiquer sans points</button>
+    <div id="free-recall" hidden></div>
     <div id="results"><p id="search-status" role="status" aria-atomic="true"></p><div id="lexicon-list"></div></div></div>`
   search('')
 }
@@ -592,10 +602,56 @@ function search(s) {
   $('.lexicon-query button').hidden = !s
   lexicon ||= buildLexicon()
   const query = norm(s)
+  const filter = $('#review-filter').value
+  const today = day()
+  const states = filter === 'all' ? null : reviewSchedule(p.logs, today).states
+  const now = reviewOrdinal(today)
+  const reasons = {
+    all: '',
+    due: 'La date de révision est arrivée ou dépassée.',
+    miss: 'Ta dernière réponse en séance terminée était incorrecte.',
+    hard: 'Dernière réponse incorrecte ou difficulté encore élevée après plusieurs erreurs.'
+  }
+  $('#filter-reason').textContent = reasons[filter]
+  function include(row) {
+    if (!row.query.includes(query)) return false
+    if (!states) return true
+    const state = states.get(row.item.key)
+    if (!state) return false
+    if (filter === 'due') return state.due <= now
+    if (filter === 'miss') return state.failed
+    return state.failed || state.difficulty >= 2
+  }
   matches = lexicon.map(({ lesson, rows }) => ({
-    lesson, rows: rows.filter(row => row.query.includes(query))
+    lesson, rows: rows.filter(include)
   })).filter(group => group.rows.length)
+  endRecall(false)
   showPage(0, false)
+}
+function endRecall(focus = true) {
+  const drill = $('#free-recall')
+  drill.replaceChildren()
+  drill.hidden = true
+  $('#results').hidden = false
+  $('#free-start').hidden = !matches.length
+  if (focus) $('#free-start').focus()
+}
+function freeRecall(index) {
+  const rows = matches.flatMap(group => group.rows)
+  const item = rows[index]?.item
+  if (!item) return endRecall()
+  stopPortuguese()
+  $('#free-start').hidden = true
+  $('#results').hidden = true
+  const drill = $('#free-recall')
+  drill.hidden = false
+  drill.innerHTML = '<h2 tabindex="-1">Entraînement libre · '+(index+1)+' / '+rows.length+'</h2>'+
+    '<p class="sub">Sans points. Tes dates de révision restent les mêmes.</p>'+
+    practiceForm(item) +
+    (index+1 < rows.length ? button('Expression suivante','freeRecall('+(index+1)+')','opt') : '') +
+    button('Retour aux résultats','endRecall()','ghost')
+  bindPractice(drill,item)
+  drill.querySelector('h2').focus()
 }
 function showPage(page, moveFocus = true) {
   stopPortuguese()
@@ -937,16 +993,13 @@ function writtenFeedback(result) {
 }
 
 // A local exercise, separate from answer(), checkpoints and assessment scoring.
-function offerRetry(feedback, item) {
-  const panel = document.createElement('details')
-  panel.className = 'retry-practice'
-  panel.innerHTML = '<summary>Réessayer sans points</summary>' +
-    '<p>La première réponse reste dans ton bilan. Cet essai ne sera pas enregistré.</p>' +
-    '<form><label for="retry-text">' + esc(item.fr) + ' · Écris en portugais</label>' +
+function practiceForm(item) {
+  return '<form><label for="retry-text">' + esc(item.fr) + ' · Écris en portugais</label>' +
     translationField('retry-text', item) +
     '<button class="opt">Vérifier mon essai</button></form>' +
-    '<p role="status" aria-atomic="true"></p>' +
-    '<button type="button" class="ghost">Retour à la correction</button>'
+    '<p role="status" aria-atomic="true"></p>'
+}
+function bindPractice(panel,item) {
   const field = panel.querySelector('#retry-text')
   field.removeAttribute('aria-label')
   const status = panel.querySelector('[role=status]')
@@ -957,10 +1010,22 @@ function offerRetry(feedback, item) {
       return
     }
     const result = classifyAnswer(item, field.value)
-    status.textContent = result.ok ? 'Boa ! Essai réussi, sans points.' :
-      writtenFeedback(result) + ' ' + item.pt
+    status.textContent = result.ok ? 'Boa ! Essai réussi, sans points.' : writtenFeedback(result)
+    const model = document.createElement('span')
+    model.lang = 'pt-AO'
+    model.textContent = item.pt
+    status.append(' ', model)
   }
   field.oninput = () => { status.textContent = '' }
+  return {field,status}
+}
+function offerRetry(feedback, item) {
+  const panel = document.createElement('details')
+  panel.className = 'retry-practice'
+  panel.innerHTML = '<summary>Réessayer sans points</summary>' +
+    '<p>La première réponse reste dans ton bilan. Cet essai ne sera pas enregistré.</p>' +
+    practiceForm(item) + '<button type="button" class="ghost">Retour à la correction</button>'
+  const {field,status} = bindPractice(panel,item)
   panel.ontoggle = () => {
     if (!panel.open) {
       field.value = ''

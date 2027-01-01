@@ -84,6 +84,55 @@ def exercise(page):
     assert ev("localStorage.getItem(profileKey)") == before
 
 
+def check_recall(page):
+    ev, loc = page.evaluate, page.locator
+    ev("""()=>{
+      const row=(age,keys,ok)=>({id:-1,date:reviewDate(reviewOrdinal(day())-age),
+        sec:5,answers:keys.map(k=>({k,ok}))})
+      const data={...fresh(),ready:true,name:'Test',level:'A1',sound:false,studyPlan:true,
+        logs:[row(2,[25,26,27,28,29],false),row(1,[25,26,27,28,29],false),
+              row(1,[30,31,32,33,34],true),row(0,[25,26],true)]}
+      if(!valid(data)) throw Error('fixture')
+      applyProfile(data)
+      start(6);ask();answer(true);go('home')
+    }""")
+    saved = ev('localStorage.getItem(profileKey)')
+    for title,route in [('Écouter un dialogue','dialogue'),('Lire un document','literacy'),
+                        ('Pratiquer dans le lexique','book')]:
+        toggle=loc('[aria-controls="plan-choices"]')
+        toggle.click()
+        expect(toggle).to_have_attribute('aria-expanded','true')
+        loc('#plan-choices').get_by_text(title,exact=True).click()
+        assert ev('route')==route
+        if route!='book': ev("go('home')")
+    menu=loc('#review-filter')
+    for mode,count in [('due',8),('miss',3),('hard',5)]:
+        menu.select_option(mode)
+        expect(loc('#search-status')).to_contain_text(f'{count} expressions')
+    query=loc('#lexicon-search')
+    query.fill('zzz')
+    expect(loc('#free-start')).to_be_hidden()
+    query.fill('nao percebo')
+    expect(loc('#search-status')).to_have_text('1 expression · Page 1 / 1')
+    query.fill('')
+    loc('#free-start').tap()
+    expect(loc('#free-recall h2')).to_be_focused()
+    expect(loc('#results')).to_be_hidden()
+    loc('#retry-text').fill('Eu não entendo')
+    loc('#free-recall form button').tap()
+    expect(loc('#free-recall [role=status]')).to_contain_text('Essai réussi')
+    page.get_by_text('Expression suivante',exact=True).click()
+    expect(loc('#retry-text')).to_have_value('')
+    assert ev('document.documentElement.scrollWidth<=innerWidth')
+    page.get_by_text('Retour aux résultats',exact=True).click()
+    expect(loc('#free-start')).to_be_focused()
+    assert ev('localStorage.getItem(profileKey)')==saved
+    page.reload()
+    assert ev('p.drafts[6].answers.length===1 && reviewSchedule(p.logs).queue.length===8')
+    assert ev('localStorage.getItem(profileKey)')==saved
+    print('PASS three activity choices, due/missed/difficult filters, free practice and unchanged draft')
+
+
 with sync_playwright() as pw:
     for engine in ['chromium', 'firefox', 'webkit']:
         browser = getattr(pw, engine).launch(
@@ -103,6 +152,7 @@ with sync_playwright() as pw:
         page.reload()
         page.evaluate("document.fonts.ready")
         exercise(page)
+        check_recall(page)
         assert not errors, errors
         print('PASS', engine, browser.version, 'offline search, audio names, touch, focus and profile')
         browser.close()
