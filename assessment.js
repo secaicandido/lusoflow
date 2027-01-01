@@ -45,10 +45,34 @@ function cleanAssessments(data) {
     delete data.assessmentDraft
   return data
 }
+// Only combine identical attempts or an exact continuation. Never silently
+// replace the single draft slot with a different assessment on another device.
 function mergeAssessments(remote, local, data) {
-  const r = cleanAssessments(structuredClone(remote || {})), l = cleanAssessments(structuredClone(local))
-  data.assessments = [...r.assessments, ...l.assessments]
-  data.assessmentDraft = [r.assessmentDraft,l.assessmentDraft].filter(Boolean).sort((a,b)=>b.created-a.created)[0]
+  const attempts = new Map()
+  for (const profile of [remote, local]) {
+    const {assessments, assessmentDraft} = cleanAssessments(structuredClone(profile || {}))
+    for (const a of [...assessments, ...(assessmentDraft ? [assessmentDraft] : [])]) {
+      const other = attempts.get(a.uid)
+      if (!other) { attempts.set(a.uid, a); continue }
+      const [first, last] = a.answers.length < other.answers.length ? [a, other] : [other, a]
+      if (first.level !== last.level || first.created !== last.created ||
+          first.plan.some(({k, mode}, i) => k !== last.plan[i].k || mode !== last.plan[i].mode) ||
+          first.answers.some(({ok, assisted}, i) =>
+            ok !== last.answers[i].ok || assisted !== last.answers[i].assisted)) return null
+      if (first.revealed) {
+        if (first.answers.length === last.answers.length) last.revealed = true
+        else if (!last.answers[first.answers.length].assisted) return null
+      }
+      attempts.set(a.uid, last)
+    }
+  }
+  data.assessments = []
+  delete data.assessmentDraft
+  for (const a of attempts.values()) {
+    if (a.answers.length === assessmentSize) data.assessments.push(a)
+    else if (data.assessmentDraft) return null
+    else data.assessmentDraft = a
+  }
   return cleanAssessments(data)
 }
 function assessmentSummary(a) {
@@ -108,7 +132,7 @@ function assessmentQuestion() {
     v.words=shuffle(x.pt.split(' '))
     if(v.words.join(' ')===x.pt) v.words.push(v.words.shift())
     body='<p class="sr-only">Choisis les mots dans l’ordre. Sélectionne un mot ajouté pour le retirer.</p><div id="evaluation-tokens" role="group" aria-label="Construction de la phrase"></div><p id="evaluation-token-status" class="sr-only" role="status"></p>'+button('Valider','assessmentSubmit('+n+')','primary')
-  } else body='<form onsubmit="event.preventDefault();assessmentSubmit('+n+')"><label for="evaluation-reply">Ta réponse</label>'+translationField('evaluation-reply',x)+'<p class="sub">Accents et ponctuation facultatifs. Les variantes enregistrées sont acceptées.</p><button class="primary">Valider</button></form>'
+  } else body='<form onsubmit="event.preventDefault();assessmentSubmit('+n+')"><label for="evaluation-reply">Ta réponse</label>'+translationField('evaluation-reply',x)+'<p class="sub">Tu peux omettre les accents. Un accent différent peut changer le sens. Les variantes enregistrées sont acceptées.</p><button class="primary">Valider</button></form>'
   main.innerHTML='<div class="panel assessment-panel"><div class="row wrap spread">'+button('Quitter et garder','go(\'assessment\')','ghost')+'<b>'+d.level+' · '+(n+1)+'/20</b></div><progress aria-label="Progression de l’évaluation" max="20" value="'+n+'"></progress><section class="card"><small>'+assessmentModes[q.mode]+'</small><h2>'+prompts[q.mode]+'</h2><div class="row wrap big">'+prompt+'</div><div class="stack" id="evaluation-answers">'+body+'</div><p class="sub">Les corrections seront affichées à la fin.</p>'+button('Passer cette question','assessmentAnswer(false,'+n+')','ghost')+'</section></div>'
   if(q.mode===3) assessmentTokens()
   if(q.mode===2 && v.assisted) assessmentReveal()

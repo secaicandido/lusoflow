@@ -115,10 +115,23 @@ function sanitizeProfile(data) {
   if(source.assessmentDraft) result.assessmentDraft=copyAttempt(source.assessmentDraft)
   return result
 }
+function savedProfileChanged() {
+  if (!storageConflict && localStorage.getItem(profileKey) === storedProfile) return false
+  reportProfileConflict()
+  return true
+}
 function eraseLocalProfile() {
-  if (!confirm('Effacer définitivement le profil, les séances et les évaluations de ce navigateur ? Les sauvegardes exportées et les comptes en ligne ne sont pas effacés.')) return
-  try { localStorage.removeItem(profileKey); localStorage.removeItem('luso-refresh') }
-  catch { return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>') }
+  try {
+    if (savedProfileChanged()) return
+    if (!confirm('Effacer définitivement le profil, les séances et les évaluations de ce navigateur ? Les sauvegardes exportées et les comptes en ligne ne sont pas effacés.')) return
+    // A second tab can change the profile while the confirmation is visible.
+    if (savedProfileChanged()) return
+    localStorage.removeItem(profileKey)
+    storedProfile = null
+  } catch {
+    return modal('<p>Impossible d’effacer le profil. Vérifie les paramètres de stockage du navigateur.</p>')
+  }
+  try { localStorage.removeItem('luso-refresh') } catch {}
   stopRecording()
   stopPortuguese()
   unreadableProfile=false; storageConflict=false; p=fresh(); editing=null; step=0; sound=true; stage=p.level; quiz=null; route='home'; warning=''
@@ -127,7 +140,7 @@ function eraseLocalProfile() {
 function applyProfile(data) {
   data=sanitizeProfile(data)
   data.logs.sort((a, b) => a.date.localeCompare(b.date))
-  localStorage.setItem(profileKey, JSON.stringify(data))
+  writeProfile(data)
   unreadableProfile = false
   p = data
   storageConflict = false
@@ -147,17 +160,43 @@ async function restore(file) {
     const before = localStorage.getItem(profileKey)
     const text = await file.text()
     if (sequence !== importSequence || !dialog.open || notice !== $('#notice')) return
-    if (storageConflict || before !== localStorage.getItem(profileKey)) {
+    if (savedProfileChanged() || before !== storedProfile) {
       notice.textContent='Profil modifié. Recharge la page avant de réessayer.'
       return
     }
     const data = JSON.parse(text)
     if (!valid(data)) throw Error()
-    if ((!p.ready && before === null) || confirm('Remplacer le profil sur cet appareil ?'))
-      applyProfile(data)
+    if ((p.ready || before !== null) && !confirm('Remplacer le profil sur cet appareil ?')) return
+    if (savedProfileChanged() || before !== storedProfile) {
+      notice.textContent='Profil modifié. Recharge la page avant de réessayer.'
+      return
+    }
+    applyProfile(data)
   } catch {
     if (sequence === importSequence) notice.textContent = 'Sauvegarde invalide ou espace insuffisant.'
   }
+}
+// Work on sanitised copies. A null result keeps both original profiles intact.
+function mergeProgress(remote, local) {
+  const account = remote && sanitizeProfile(remote)
+  const device = sanitizeProfile(local)
+  const sessions = new Map()
+  for (const log of [...(account?.logs || []), ...device.logs]) {
+    const key = log.uid || JSON.stringify(log)
+    if (sessions.has(key) && JSON.stringify(sessions.get(key)) !== JSON.stringify(log)) return null
+    sessions.set(key, log)
+  }
+  const logs = [...sessions.values()].sort((a, b) => a.date.localeCompare(b.date))
+  const drafts = { ...account?.drafts }
+  for (const [key, draft] of Object.entries(device.drafts)) {
+    const other = drafts[key]
+    if (!other) { drafts[key] = draft; continue }
+    const [first, last] = draft.answers.length < other.answers.length ? [draft, other] : [other, draft]
+    if (JSON.stringify(first.keys) !== JSON.stringify(last.keys) ||
+        first.answers.some(({ok}, i) => ok !== last.answers[i].ok)) return null
+    drafts[key] = { ...last, ms: Math.max(first.ms, last.ms) }
+  }
+  return mergeAssessments(account, device, { ...(account || device), logs, drafts })
 }
 async function connect(e) {
   e.preventDefault()
@@ -189,7 +228,7 @@ async function connect(e) {
     })
     if (!res.ok) throw Error()
     const remote = (await res.json())[0]?.data
-    if (!dialog.open || !form.isConnected || storageConflict) {
+    if (!dialog.open || !form.isConnected || savedProfileChanged()) {
       notice.textContent='Profil modifié. Recharge la page avant de synchroniser.'
       return
     }
@@ -199,24 +238,22 @@ async function connect(e) {
         'Compte prêt. Termine ton profil, puis reconnecte-toi pour le sauvegarder.'
       return
     }
-    const local = p.ready ? p : fresh()
-    if (
-      (local.logs.length || local.assessments?.length || local.assessmentDraft) &&
-      !confirm('Envoyer tes séances locales vers ce compte ?')
-    ) {
+    const data = mergeProgress(remote, p.ready ? p : fresh())
+    if (!data) {
+      notice.textContent = 'Deux progressions incompatibles. Aucun envoi. Exporte ta sauvegarde avant de terminer les activités en cours sur chaque appareil.'
+      return
+    }
+    if (!valid(data)) throw Error()
+    if (p.ready && !confirm(remote
+      ? 'Envoyer tes séances, tes leçons en cours et tes évaluations à ce compte ? Les préférences du compte remplaceront celles de cet appareil.'
+      : 'Envoyer ton profil, tes préférences, tes séances et tes activités en cours à ce compte ?')) {
       notice.textContent = 'Synchronisation annulée.'
       return
     }
-    const logs = [
-      ...new Map(
-        [...(remote?.logs || []), ...local.logs].map((l) => [
-          l.uid || JSON.stringify(l),
-          l,
-        ]),
-      ).values(),
-    ].sort((a, b) => a.date.localeCompare(b.date))
-    const data = sanitizeProfile(mergeAssessments(remote, local, { ...(remote || local), logs }))
-    if (!valid(data)) throw Error()
+    if (!dialog.open || !form.isConnected || savedProfileChanged()) {
+      notice.textContent='Profil modifié. Recharge la page avant de synchroniser.'
+      return
+    }
     const snapshot = JSON.stringify(p)
     res = await fetch(url, {
       method: 'POST',
@@ -224,7 +261,7 @@ async function connect(e) {
       body: JSON.stringify({ user_id: auth.user.id, data }),
     })
     if (!res.ok) throw Error()
-    if (!dialog.open || !form.isConnected || storageConflict || JSON.stringify(p) !== snapshot) {
+    if (!dialog.open || !form.isConnected || savedProfileChanged() || JSON.stringify(p) !== snapshot) {
       notice.textContent='Envoi terminé. Le profil local a changé et reste intact.'
       return
     }

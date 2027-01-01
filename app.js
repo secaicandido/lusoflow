@@ -23,12 +23,29 @@ const fresh = () => ({
 })
 let recordingEpoch = 0, activeRecording = null
 let storageConflict = false
+// Keep the last serialised value so a suspended tab can spot a missed storage
+// event before a destructive operation, even with a legacy or unreadable file.
+let storedProfile = null
+function writeProfile(data) {
+  const raw = JSON.stringify(data)
+  localStorage.setItem(profileKey, raw)
+  storedProfile = raw
+}
+function reportProfileConflict() {
+  storageConflict = true
+  warning = 'Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
+  $('#storage').hidden = false
+  $('#storage').textContent = warning
+  const alert = $('dialog[open] #profile-warning')
+  if (alert) alert.textContent = warning
+}
 let warning = '',
   editing = null
 let unreadableProfile = false
 function loadProfile() {
   try {
     const raw = localStorage.getItem(profileKey)
+    storedProfile = raw
     if (raw === null) return fresh()
     const data = JSON.parse(raw)
     if (valid(data)) return sanitizeProfile(data)
@@ -48,20 +65,17 @@ let p = loadProfile(),
   quiz = null
 function save() {
   p.sound = sound
-  if (storageConflict) {
-    warning='Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
-    $('#storage').hidden=false; $('#storage').textContent=warning
-    return
-  }
   try {
-    if (unreadableProfile && localStorage.getItem(profileKey) !== null &&
+    if (savedProfileChanged()) return
+    if (unreadableProfile && storedProfile !== null &&
         !confirm('Un profil illisible existe sur cet appareil. Le remplacer définitivement par ta progression actuelle ?')) {
       warning = 'Ancien profil conservé. Exporte ta progression actuelle avant de quitter.'
       $('#storage').hidden = false
       $('#storage').textContent = warning
       return
     }
-    localStorage.setItem(profileKey, JSON.stringify(p))
+    if (unreadableProfile && savedProfileChanged()) return
+    writeProfile(p)
     unreadableProfile = false
     warning = ''
   } catch {
@@ -75,9 +89,11 @@ function save() {
 }
 window.addEventListener('storage', e => {
   if (e.key !== profileKey && e.key !== null) return
-  storageConflict = true
-  warning = 'Le profil a changé dans un autre onglet. Exporte tes changements si nécessaire, puis recharge cette page.'
-  $('#storage').hidden = false; $('#storage').textContent = warning
+  try {
+    if (e.storageArea && e.storageArea !== localStorage) return
+    if (localStorage.getItem(profileKey) === storedProfile) return
+  } catch {} // If storage became inaccessible, keep the conservative warning.
+  reportProfileConflict()
 })
 function soundLabel() {
   return 'Sons · ' + (sound ? 'activés' : 'désactivés')
@@ -143,6 +159,16 @@ const audioButton = (fn) =>
     '<button',
     '<button aria-label="Écouter"',
   )
+// Reference the visible Portuguese text only in study lists. A listening
+// question must never disclose the answer through its accessible name.
+function phraseRow(x) {
+  const id = 'phrase-' + x.key
+  return `<div class="row spread">
+    <div><b id="${id}" lang="pt-AO">${esc(x.pt)}</b><p>${esc(x.fr)}</p></div>
+    <button type="button" class="round" onclick="say(corpus[${x.key}],this)"
+      aria-label="Écouter" id="play-${x.key}" aria-labelledby="play-${x.key} ${id}">${icon('sound')}</button>
+  </div>`
+}
 function say(item, control) {
   const heard = $('#heard')
   playPortuguese(item, {
@@ -155,7 +181,30 @@ function say(item, control) {
     },
   })
 }
+// Keep personal details, searches, answers and scores out of tab titles.
+function pageTitle() {
+  if (!p.ready) return 'Premiers pas · ' + (step + 1) + '/5'
+  if (quiz) {
+    const name = quiz.id < 0 ? 'Révision' : 'Quiz'
+    return quiz.x
+      ? name + ' · ' + (quiz.answers.length + 1) + '/' + quiz.items.length
+      : 'Découverte · ' + lessons[quiz.id].title
+  }
+  if (route === 'assessment' && $('#evaluation-answers') && p.assessmentDraft)
+    return 'Évaluation · ' + (p.assessmentDraft.answers.length + 1) + '/' + assessmentSize
+  if (route === 'stats' && main.querySelector('.recap')) return 'Bilan de la séance'
+  return {
+    home:'Mon parcours', book:'Mon lexique', stats:'Mes progrès',
+    assessment:'Mes évaluations', pronunciation:'Prononciation',
+    dialogue:'Conversations', grammar:'Grammaire', literacy:'Lecture et écriture',
+  }[route] || 'Portugais d’Angola'
+}
+function updateTitle() {
+  const value = pageTitle() + ' · LusoFlow'
+  if (document.title !== value) document.title = value
+}
 function focusPage(scope = main) {
+  if (scope === main) updateTitle()
   const heading = scope.querySelector('h1, h2') || scope
   heading.tabIndex = -1
   if (scope === main && !dialog.open) window.scrollTo(0, 0)
@@ -285,6 +334,7 @@ function pick(i) {
   }
 }
 function intro() {
+  updateTitle()
   tutorHelp?.clear()
   literacyLeave()
   dialogueStop()
@@ -502,7 +552,24 @@ function book() {
   main.innerHTML =
     '<div class="panel"><h1>Mon lexique</h1><p>' +
     corpus.length +
-    ' expressions · Voix locale ou synthèse de secours pt-PT, selon ton appareil.</p><label for="lexicon-search">Rechercher</label><input id="lexicon-search" aria-label="Rechercher" placeholder="Chercher en français ou en portugais" oninput="search(this.value)"><p class="sr-only" id="search-status" role="status"></p><div id="results"></div></div>'
+    ` expressions · Voix locale ou synthèse de secours pt-PT, selon ton appareil.</p>
+    <label for="lexicon-search">Rechercher</label>
+    <div class="row lexicon-query">
+      <input id="lexicon-search" placeholder="Français ou portugais" aria-controls="results"
+        autocapitalize="none" spellcheck="false" oninput="search(this.value)">
+      <button type="button" hidden onclick="resetSearch()" aria-label="Effacer la recherche">${icon('close', 20)}</button>
+    </div>
+    <label for="review-filter">Mes expressions</label>
+    <select id="review-filter" aria-controls="results" onchange="search(document.getElementById('lexicon-search').value)">
+      <option value="all">Toutes</option>
+      <option value="due">À revoir aujourd’hui</option>
+      <option value="miss">Dernière réponse incorrecte</option>
+      <option value="hard">À consolider</option>
+    </select>
+    <p class="sub" id="filter-reason"></p>
+    <button type="button" class="opt" id="free-start" onclick="freeRecall()">Pratiquer sans points</button>
+    <div id="free-recall" hidden></div>
+    <div id="results"><p id="search-status" role="status" aria-atomic="true"></p><div id="lexicon-list"></div></div></div>`
   search('')
 }
 const norm = (s) =>
@@ -521,39 +588,118 @@ function buildLexicon() { return levels.flatMap(level => byLevel.get(level)).map
   }))
 })) }
 let matches = []
+function returnToSearch() {
+  const input = $('#lexicon-search')
+  input.focus()
+  input.scrollIntoView({block:'center'})
+}
+function resetSearch() {
+  $('#lexicon-search').value = ''
+  search('')
+  returnToSearch()
+}
 function search(s) {
+  $('.lexicon-query button').hidden = !s
   lexicon ||= buildLexicon()
   const query = norm(s)
+  const filter = $('#review-filter').value
+  const today = day()
+  const states = filter === 'all' ? null : reviewSchedule(p.logs, today).states
+  const now = reviewOrdinal(today)
+  const reasons = {
+    all: '',
+    due: 'La date de révision est arrivée ou dépassée.',
+    miss: 'Ta dernière réponse en séance terminée était incorrecte.',
+    hard: 'Dernière réponse incorrecte ou difficulté encore élevée après plusieurs erreurs.'
+  }
+  $('#filter-reason').textContent = reasons[filter]
+  function include(row) {
+    if (!row.query.includes(query)) return false
+    if (!states) return true
+    const state = states.get(row.item.key)
+    if (!state) return false
+    if (filter === 'due') return state.due <= now
+    if (filter === 'miss') return state.failed
+    return state.failed || state.difficulty >= 2
+  }
   matches = lexicon.map(({ lesson, rows }) => ({
-    lesson, rows: rows.filter(row => row.query.includes(query))
+    lesson, rows: rows.filter(include)
   })).filter(group => group.rows.length)
+  endRecall(false)
   showPage(0, false)
+}
+function endRecall(focus = true) {
+  const drill = $('#free-recall')
+  drill.replaceChildren()
+  drill.hidden = true
+  $('#results').hidden = false
+  $('#free-start').hidden = !matches.length
+  if (focus) $('#free-start').focus()
+}
+function freeRecall() {
+  const items = matches.flatMap(group => group.rows.map(row => row.item))
+  if (!items.length) return endRecall()
+  $('#free-start').hidden = true
+  $('#results').hidden = true
+  renderRecall($('#free-recall'), items, 'Retour aux résultats', () => endRecall())
+}
+function renderRecall(drill, items, exitLabel, exit, index = 0) {
+  stopPortuguese()
+  const item = items[index]
+  drill.hidden = false
+  drill.innerHTML = '<h2 tabindex="-1">Entraînement libre · '+(index+1)+' / '+items.length+'</h2>'+
+    '<p class="sub">Sans points. Tes dates de révision restent les mêmes.</p>'+
+    practiceForm(item) +
+    (index+1 < items.length ? '<button type="button" class="opt recall-next">Expression suivante</button>' : '') +
+    '<button type="button" class="ghost">'+esc(exitLabel)+'</button>'
+  bindPractice(drill,item)
+  const advance = drill.querySelector('.recall-next')
+  if (advance) advance.onclick = () => renderRecall(drill, items, exitLabel, exit, index+1)
+  drill.querySelector('.ghost').onclick = exit
+  drill.querySelector('h2').focus()
+}
+function sessionRecall(last) {
+  const items = last.answers.filter(a => !a.ok).map(a => corpus[a.k])
+  if (!items.length) return
+  const trigger = document.createElement('button')
+  trigger.type = 'button'
+  trigger.className = 'opt'
+  trigger.id = 'retry-session'
+  trigger.textContent = 'Reprendre mes erreurs sans points ('+items.length+')'
+  const actions = $('.recap-actions')
+  actions.prepend(trigger)
+  const drill = document.createElement('div')
+  drill.id = 'free-recall'
+  drill.hidden = true
+  actions.after(drill)
+  trigger.onclick = () => {
+    $('#session-answers').hidden = true
+    actions.hidden = true
+    renderRecall(drill, items, 'Retour au bilan', () => {
+      drill.replaceChildren()
+      drill.hidden = true
+      $('#session-answers').hidden = false
+      actions.hidden = false
+      trigger.focus()
+    })
+  }
 }
 function showPage(page, moveFocus = true) {
   stopPortuguese()
   const size = 10
   const pages = Math.ceil(matches.length / size)
-  const controls = pages > 1
-    ? '<div class="row wrap spread">' +
-      (page ? button('Précédent', 'showPage(' + (page - 1) + ')') : '') +
-      '<span aria-live="polite">Page ' + (page + 1) + ' / ' + pages + '</span>' +
-      (page + 1 < pages ? button('Suivant', 'showPage(' + (page + 1) + ')') : '') +
-      '</div>'
-    : ''
+  const controls = (bottom) => {
+    if (pages <= 1) return ''
+    const previous = bottom ? 'Page précédente' : 'Précédent'
+    const nextPage = bottom ? 'Page suivante' : 'Suivant'
+    return `<div class="lexicon-pages" role="group" aria-label="Page ${page + 1} sur ${pages}">
+      ${page ? button(previous, 'showPage(' + (page - 1) + ')') : ''}
+      ${page + 1 < pages ? button(nextPage, 'showPage(' + (page + 1) + ')') : ''}
+    </div>`
+  }
   const cards = matches.slice(page * size, (page + 1) * size)
       .map(({ lesson: l, rows: results }) => {
-        const rows = results.map(row => row.item)
-          .map(
-            (x) =>
-              '<div class="row spread"><div><b lang="pt-AO">' +
-              x.pt +
-              '</b><p>' +
-              x.fr +
-              '</p></div>' +
-              audioButton('say(corpus[' + x.key + '],this)') +
-              '</div>',
-          )
-          .join('')
+        const rows = results.map(row => phraseRow(row.item)).join('')
         return '<div class="card"><small>' +
               l.level +
               '</small><h2>' +
@@ -566,8 +712,12 @@ function showPage(page, moveFocus = true) {
       })
       .join('')
   const status = $('#search-status')
-  status.textContent = pages ? matches.length+' leçon(s) · Page '+(page+1)+' / '+pages : 'Aucune expression trouvée.'
-  $('#results').innerHTML = controls + (cards || '<p>Aucune expression trouvée.</p>')
+  const count = matches.reduce((sum, group) => sum + group.rows.length, 0)
+  status.textContent = count
+    ? `${count} expression${count === 1 ? '' : 's'} · Page ${page + 1} / ${pages}`
+    : 'Aucune expression trouvée.'
+  const back = button('Retour à la recherche', 'returnToSearch()', 'ghost lexicon-back')
+  $('#lexicon-list').innerHTML = controls(false) + cards + controls(true) + (count ? back : '')
   if (moveFocus) {
     const heading = $('#results h2')
     if (heading) { heading.tabIndex = -1; heading.focus() }
@@ -590,6 +740,9 @@ function stats(last) {
     last
       ? sessionBanner(last,badges) + '<div class="card">' +
         metrics(total([last])) +
+        '<div class="recap-actions">' + next('Retour au parcours', "go('home')") +
+        (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') +
+        '</div><div id="session-answers">' +
         last.answers
           .filter((a) => !a.ok)
           .map(
@@ -601,9 +754,7 @@ function stats(last) {
               '</div>',
           )
           .join('') +
-        '</div>' +
-        '<div id="medal-shelf"></div><div id="mission-receipt"></div><div class="recap-actions">' + next('Retour au parcours', "go('home')") +
-        (typeof mountWeek==='function' ? button(icon('stats',19)+'Voir ma semaine', "go('stats')") : '') + '</div>'
+        '</div></div><div id="medal-shelf"></div><div id="mission-receipt"></div>'
       : '<h1>Mes progrès</h1><div id="week-story"></div><div id="medal-shelf"></div><div id="study-insights"></div>'
   }
  <div class="card"><h2>Aujourd’hui</h2>${metrics(today)}<progress id="daily-progress" aria-label="Objectif quotidien" max="${p.time * 60}" value="${today.sec}"></progress><p id="daily-summary">${dailyGoalText(today.sec)}</p></div>
@@ -619,6 +770,7 @@ function stats(last) {
  ${grammarCard()}
  ${literacyCard()}
  <h2 id="history-title" tabindex="-1">Historique quotidien</h2><div id="daily-history">${historyPage(dates,groups)}</div></div>`
+  if (last) sessionRecall(last)
   if (typeof missions!=='undefined') missions.mount(groups,last)
   if (typeof medals!=='undefined') medals.mount($('#medal-shelf'),groups,last)
   if (!last) {
@@ -747,25 +899,12 @@ function start(id) {
     '</h1><div class="hint">' +
     l.note +
     '</div>' +
-    l.items
-      .map(
-        (x) =>
-          '<div class="row spread"><div><b lang="pt-AO">' +
-          x.pt +
-          '</b><p>' +
-          x.fr +
-          '</p></div>' +
-          audioButton('say(corpus[' + x.key + '],this)') +
-          '</div>',
-      )
-      .join('') +
+    l.items.map(phraseRow).join('') +
+    lessonAudioControl(l) +
     nuancePractice(l) +
     '<hr><h3>À toi de parler</h3><p>Répète une phrase et compare ta voix au modèle. Enregistrement local de 12 secondes maximum, sans envoi.</p>' +
-    button('Enregistrer ma voix', 'recordPhrase()', 'opt').replace(
-      '<button',
-      '<button id="mic"',
-    ) +
-    '<audio hidden controls id="listen" onplay="stopPortuguese()" style="max-width:100%"></audio>'+button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt') +
+    recordingControls() +
+    button('Travailler la prononciation de cette leçon', 'openPronunciation('+l.id+')', 'opt') +
     productionPractice(l) + '</div>' +
     next('Passer au quiz', 'ask()') +
     '</div>'
@@ -835,7 +974,7 @@ function ask() {
   }
   if (type === 4)
     body =
-      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label>${translationField('reply',x)}<p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Accents et ponctuation facultatifs.</p><button class="primary">Vérifier</button></form>` +
+      `<form onsubmit="event.preventDefault();if(norm($('#reply').value))answer(accepts(quiz.x,$('#reply').value))"><label for="reply">Ta réponse</label>${translationField('reply',x)}<p class="sub">Traduis la phrase. Certaines variantes sont acceptées. Tu peux omettre les accents. Un accent différent peut changer le sens.</p><button class="primary">Vérifier</button></form>` +
       button('Un indice', "this.lang='pt-AO';this.textContent=quiz.x.pt.slice(0,3)+'…'", 'ghost')
   main.innerHTML = `<div class="panel practice"><div class="row">${button('Quitter', "go('home')", 'ghost')}<progress aria-label="Progression du quiz" value="${i}" max="${q.items.length}"></progress><b>${i + 1}/${q.items.length}</b></div><div class="card"><small>${lessons[x.id].title}</small><h2>${title}</h2><div class="row big wrap">${prompt}</div><div class="stack" id="answers">${body}</div><div id="feedback" aria-live="polite"></div></div></div>`
   if (type === 3) tokens()
@@ -876,6 +1015,65 @@ function tokens(focusIndex, removed = false) {
     target?.focus()
   }
 }
+function writtenFeedback(result) {
+  switch (result.reason) {
+    case 'variant': return 'Ta formulation est acceptée. Voici une autre possibilité.'
+    case 'spelling': return 'Réponse acceptée. Observe les accents du modèle.'
+    case 'negation': return 'Formulation non reconnue. Il manque la négation « não ». Elle change le sens de la phrase.'
+    case 'contrast': return 'Formulation non reconnue. Cet accent change le sens ou la forme du mot. Compare avec le modèle.'
+    case 'unknown': return 'Formulation non reconnue. Compare ta réponse avec cet exemple.'
+    default: return ''
+  }
+}
+
+// A local exercise, separate from answer(), checkpoints and assessment scoring.
+function practiceForm(item) {
+  return '<form><label for="retry-text">' + esc(item.fr) + ' · Écris en portugais</label>' +
+    translationField('retry-text', item) +
+    '<button class="opt">Vérifier mon essai</button></form>' +
+    '<p role="status" aria-atomic="true"></p>'
+}
+function bindPractice(panel,item) {
+  const field = panel.querySelector('#retry-text')
+  field.removeAttribute('aria-label')
+  const status = panel.querySelector('[role=status]')
+  panel.querySelector('form').onsubmit = event => {
+    event.preventDefault()
+    if (!norm(field.value)) {
+      status.textContent = 'Écris une réponse avant de vérifier.'
+      return
+    }
+    const result = classifyAnswer(item, field.value)
+    status.textContent = result.ok ? 'Boa ! Essai réussi, sans points.' : writtenFeedback(result)
+    const model = document.createElement('span')
+    model.lang = 'pt-AO'
+    model.textContent = item.pt
+    status.append(' ', model)
+  }
+  field.oninput = () => { status.textContent = '' }
+  return {field,status}
+}
+function offerRetry(feedback, item) {
+  const panel = document.createElement('details')
+  panel.className = 'retry-practice'
+  panel.innerHTML = '<summary>Réessayer sans points</summary>' +
+    '<p>La première réponse reste dans ton bilan. Cet essai ne sera pas enregistré.</p>' +
+    practiceForm(item) + '<button type="button" class="ghost">Retour à la correction</button>'
+  const {field,status} = bindPractice(panel,item)
+  panel.ontoggle = () => {
+    if (!panel.open) {
+      field.value = ''
+      status.textContent = ''
+    }
+  }
+  panel.querySelector('.ghost').onclick = () => {
+    panel.open = false
+    feedback.querySelector('.primary').focus()
+  }
+  const anchor = feedback.parentElement.querySelector('.tutor-help') || feedback
+  anchor.after(panel)
+}
+
 function answer(ok, b) {
   let q = quiz
   if (q.lock) return
@@ -891,16 +1089,15 @@ function answer(ok, b) {
     .querySelectorAll('#answers button,#answers input,#answers textarea')
     .forEach((el) => (el.disabled = true))
   if (b) b.classList.add('selected', ok ? 'right-choice' : 'retry-choice')
-  const writtenC1 = $('#answers textarea#reply')
-  const alternative = ok && writtenC1 && norm(writtenC1.value) !== norm(q.x.pt)
-  const writtenNote = alternative ? 'Ta formulation est acceptée. Voici une autre possibilité.'
-    : !ok && writtenC1 ? 'Formulation non reconnue. Compare ta réponse avec cet exemple.' : ''
+  const written = $('#answers #reply')
+  const verdict = written && classifyAnswer(q.x, written.value)
+  const writtenNote = verdict ? writtenFeedback(verdict) : ''
   $('#feedback').innerHTML =
     '<div class="' +
     (ok ? 'good' : 'bad') +
     '"><div class="reaction">' +
     kiala(ok?'cheer':'encourage',true) + '<b>' +
-    (ok ? 'Boa ! +10 XP' : writtenC1 ? 'À revoir' : 'À revoir · La phrase attendue') +
+    (ok ? 'Boa ! +10 XP' : written ? 'À revoir' : 'À revoir · La phrase attendue') +
     '</b></div>' +
     (writtenNote ? '<p class="written-note">' + writtenNote + '</p>' : '') +
     '<div class="row spread">' +
@@ -915,9 +1112,18 @@ function answer(ok, b) {
       q.answers.length === q.items.length ? 'Voir mon bilan' : 'Continuer',
       'ask()',
     )
-  tutorHelp?.mount($('#feedback'), q.x.key, ok)
+  tutorHelp?.mount($('#feedback'), q.x.key, ok, verdict?.reason)
   const feedback = $('#feedback')
+  if (!ok) offerRetry(feedback, q.x)
   const proceed = feedback.querySelector('.primary')
+  // In a short viewport Firefox can leave the focused action below the
+  // correction after tabbing out of a long answer. Check after native scroll.
+  proceed.addEventListener('focus', () => requestAnimationFrame(() => {
+    if (document.activeElement !== proceed) return
+    const rect = proceed.getBoundingClientRect()
+    if (rect.top < 0 || rect.bottom > innerHeight)
+      proceed.scrollIntoView({block:'nearest', behavior:'instant'})
+  }))
   // Keep the correction and action together when possible. If the text
   // alone fills the window, begin reading at the result, not below it.
   const top = feedback.getBoundingClientRect().top
@@ -933,7 +1139,12 @@ function answer(ok, b) {
   }
 }
 window.addEventListener('pagehide', () => { literacyLeave(); dialogueStop(); stopRecording() })
-window.addEventListener('pageshow', e => { if (e.persisted && route === 'literacy') literacyHome() })
+window.addEventListener('pageshow', e => {
+  if (!e.persisted) return
+  // A suspended page may miss storage events. Warn before the next edit.
+  try { savedProfileChanged() } catch { reportProfileConflict() }
+  if (route === 'literacy') literacyHome()
+})
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { dialogueStop(); stopRecording(); labStopSpeech() }
   if (!quiz) return
@@ -953,14 +1164,29 @@ function commitSession(q) {
   q.log = log
   if (p.drafts) delete p.drafts[q.id]
   p.logs.push(log)
-  save()
+  q.persisted = save() === true
 }
 function finish() {
   const log = quiz.log
+  const saved = quiz.persisted && !storageConflict && !warning
   quiz = null
   route = 'stats'
   topbar()
   stats(log)
+  const receipt = document.createElement('div')
+  receipt.id = 'session-save'
+  receipt.className = saved ? 'sub' : 'hint'
+  receipt.textContent = saved ? 'Séance enregistrée sur cet appareil.' :
+    'Sauvegarde non confirmée. Exporte ta progression avant de quitter.'
+  if (!saved) {
+    const copy = document.createElement('button')
+    copy.type = 'button'
+    copy.className = 'opt'
+    copy.textContent = 'Exporter une copie de ma progression'
+    copy.onclick = backup
+    receipt.append(copy)
+  }
+  main.querySelector('.recap-actions').before(receipt)
   focusPage()
 }
 function changeDailyGoal(minutes) {
@@ -1010,6 +1236,7 @@ function profile() {
         '<button', '<button aria-pressed="' + sound + '"',
       ) +
       button('Compte et sauvegarde', 'account()', 'opt') +
+      '<p id="profile-warning" role="alert">' + (storageConflict ? esc(warning) : '') + '</p>' +
       button('Effacer mes données locales', 'eraseLocalProfile()', 'opt') +
       '<p>Le profil est enregistré dans ce navigateur. Exporte-le avant d’effacer tes données.</p>' +
       '<p class="sub" id="profile-version">LusoFlow · Version ' +
@@ -1107,6 +1334,23 @@ function assess(choice) {
     button('Je ne sais pas', 'assess(-1)', 'ghost'), '.intro .stack button:last-child')
 }
 // Audio is ephemeral; invalidate pending permission and onstop callbacks on exit.
+function recordingControls() {
+  return `<button type="button" id="mic" class="opt" onclick="recordPhrase()">Enregistrer ma voix</button>
+    <p id="lab-record-status" role="status" aria-atomic="true">Aucun enregistrement conservé.</p>
+    <audio id="listen" hidden controls aria-label="Réécouter ma voix" onplay="labStopSpeech()"></audio>
+    <button type="button" id="lab-delete" class="ghost" onclick="discardRecording()" disabled>Effacer mon enregistrement</button>`
+}
+// Only an explicit discard moves focus. Background and navigation cleanup must not.
+function discardRecording() {
+  stopRecording()
+  $('#mic')?.focus()
+}
+function recordingAction(label) {
+  const discard = $('#lab-delete')
+  if (!discard) return
+  discard.disabled = !label
+  discard.textContent = label || 'Effacer mon enregistrement'
+}
 function clearRecordingAudio() {
   const audio = $('#listen')
   if (audio) {
@@ -1118,12 +1362,12 @@ function clearRecordingAudio() {
     }
     audio.hidden = true
   }
-  if ($('#lab-delete')) $('#lab-delete').disabled = true
+  recordingAction()
 }
 function resetRecordingButton() {
   const control = $('#mic')
   if (control) {
-    control.disabled = false
+    control.removeAttribute('aria-disabled')
     control.textContent = 'Enregistrer ma voix'
     control.onclick = recordPhrase
   }
@@ -1145,13 +1389,18 @@ function stopRecording() {
   if ($('#lab-record-status')) $('#lab-record-status').textContent = 'Aucun enregistrement conservé.'
 }
 async function recordPhrase() {
+  const status = $('#mic')
+  // Keep keyboard focus while the browser requests permission, without
+  // launching a second request when Enter is pressed again.
+  if (!status || document.hidden || status.hasAttribute('aria-disabled')) return
   stopRecording()
   labStopSpeech()
-  const epoch = recordingEpoch, status = $('#mic')
-  if (!status) return
+  const epoch = recordingEpoch
   const report = msg => { if ($('#lab-record-status')) $('#lab-record-status').textContent = msg }
-  status.disabled = true
+  status.setAttribute('aria-disabled', 'true')
   status.textContent = 'Autorisation du micro…'
+  recordingAction('Annuler la demande')
+  report('En attente de l’autorisation du micro. Tu peux continuer sans enregistrer.')
   let stream
   try {
     if (!window.MediaRecorder || !navigator.mediaDevices?.getUserMedia) throw Error()
@@ -1172,12 +1421,12 @@ async function recordPhrase() {
       const a = $('#listen')
       if (!a) return
       resetRecordingButton()
-      if (!parts.length) { report('Aucun son enregistré. Réessaie.'); return }
       clearRecordingAudio()
+      if (!parts.length) { report('Aucun son enregistré. Réessaie.'); return }
       a.src = URL.createObjectURL(new Blob(parts, {type: recorder.mimeType}))
       a.hidden = false
       status.textContent = 'Réessayer'
-      if ($('#lab-delete')) $('#lab-delete').disabled = false
+      recordingAction('Effacer mon enregistrement')
       report('Enregistrement disponible uniquement sur cette page.')
     }
     recorder.onerror = () => {
@@ -1187,15 +1436,17 @@ async function recordPhrase() {
     }
     recorder.start()
     activeRecording = {recorder, stream, timer: setTimeout(finishRecording, 12000)}
-    status.disabled = false
+    status.removeAttribute('aria-disabled')
     status.textContent = 'Arrêter et réécouter'
     status.onclick = finishRecording
+    recordingAction('Annuler et effacer')
     report('Enregistrement en cours · 12 secondes maximum.')
   } catch {
     stream?.getTracks().forEach(t => t.stop())
     if (epoch !== recordingEpoch || !document.contains(status)) return
     resetRecordingButton()
-    status.textContent = $('#lab-record-status') ? 'Réessayer le micro' : 'Micro indisponible · Réessayer'
+    recordingAction()
+    status.textContent = 'Réessayer le micro'
     report('Micro indisponible ou refusé. Tu peux répéter à voix haute.')
   }
 }

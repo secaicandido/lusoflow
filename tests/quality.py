@@ -46,8 +46,8 @@ with sync_playwright() as pw:
       }
       return {levels:levels.map(l=>byLevel.get(l).length),complete:corpus.length===1450&&corpus.every((x,i)=>x.key===i&&norm(x.pt)&&norm(x.fr)&&tips[i].trim()),duplicates,variants,variantCount:Object.values(alternatives).flat().length}
     }""")
-    assert info=={'levels':[20,40,50,60,80,40],'complete':True,'duplicates':[],'variants':[],'variantCount':793}
-    print('PASS all 1450 entries, 290 lessons, 793 variants, zero normalised option collisions')
+    assert info=={'levels':[20,40,50,60,80,40],'complete':True,'duplicates':[],'variants':[],'variantCount':797}
+    print('PASS all 1450 entries, 290 lessons, 797 variants, zero normalised option collisions')
     # CSP must stop external code and unapproved network endpoints, without weakening inline-event policy.
     reached=[]
     def block_probe(route):
@@ -108,12 +108,37 @@ with sync_playwright() as pw:
     print('PASS local-only Portuguese voice selection and rejection of remote voice')
     # Two tabs: an older screen cannot silently overwrite a newer saved profile.
     other=ctx.new_page();other.goto(url)
+    ev('profile()')
     other.evaluate("chooseLevel('B2')")
     page.wait_for_function('()=>storageConflict')
+    # The stale tab must not be able to erase the new profile, even if a
+    # confirmation would be accepted. Warnings must be inside the open dialog.
+    assert 'autre onglet' in page.locator('#profile-warning').inner_text()
+    confirms = []
+    def accept_dialog(d):
+        confirms.append(d.message)
+        d.accept()
+    page.on('dialog', accept_dialog)
+    page.get_by_role('button',name='Effacer mes données locales').click()
+    page.remove_listener('dialog', accept_dialog)
+    assert not confirms and ev("JSON.parse(localStorage.getItem(profileKey)).level==='B2'")
+    page.keyboard.press('Escape')
     ev("chooseLevel('A2')")
     assert ev("JSON.parse(localStorage.getItem(profileKey)).level==='B2'")
     page.reload()
     assert ev("stage==='B2' && !storageConflict")
+    # A suspended page can miss the storage notification. Simulate restoration
+    # after a same-origin change without delivering a storage event.
+    ev('profile()')
+    ev("""()=>{
+      localStorage.setItem(profileKey,JSON.stringify({...p,level:'C1'}))
+      window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))
+    }""")
+    assert 'autre onglet' in page.locator('#profile-warning').inner_text()
+    assert ev("stage==='B2' && JSON.parse(localStorage.getItem(profileKey)).level==='C1'")
+    page.keyboard.press('Escape')
+    page.reload()
+    assert ev("stage==='C1' && !storageConflict")
     other.close()
     print('PASS stale-tab write protection and reload recovery')
     # Failed refresh must retain cached curriculum; explicit offline reload.
@@ -122,7 +147,7 @@ with sync_playwright() as pw:
     assert failed_refresh.wait(8)
     page.wait_for_timeout(350)
     ctx.set_offline(True);page.reload()
-    assert ev('corpus.length===1450 && stage==="B2"')
+    assert ev('corpus.length===1450 && stage==="C1"')
     ctx.set_offline(False);fail_course=False
     print('PASS failed refresh preserves 1450-entry offline shell')
     # Deletion is deliberate and scoped to application keys.

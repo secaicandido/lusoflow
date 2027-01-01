@@ -14,11 +14,13 @@ Foi assim que nasceu o LusoFlow. Escolhi o francês para as explicações e o po
 
 **Cláudio Cândido** · [@secaicandido](https://github.com/secaicandido)
 
-> **LusoFlow 3.5.0** · 290 leçons et 1 450 expressions, du Pré-A1 au C1. [Nouveautés](RELEASE-v3.5.0.md) · [Versions publiées sur GitHub](https://github.com/secaicandido/lusoflow/releases)
+> **Version publique · LusoFlow 3.5.0** · 290 leçons et 1 450 expressions, du Pré-A1 au C1. [Nouveautés](RELEASE-v3.5.0.md) · [Versions publiées sur GitHub](https://github.com/secaicandido/lusoflow/releases)
 
 Découvre le [parcours C1](#pratiquer-le-c1), consulte [tes tendances](#mes-tendances) ou retrouve [tes médailles](#mes-médailles) et [tes missions](#mes-missions). Pour connaître la version installée dans ton navigateur, ouvre **Profil** et regarde en bas de la fenêtre.
 
 Si une mise à jour est prête, termine ton activité puis recharge la page. Avant de changer de navigateur, exporte ton profil dans **Profil → Compte et sauvegarde**. Les brouillons de rédaction libre restent temporaires.
+
+**Version en essai · 3.6.0-rc.1** — [Essai sur téléphone](docs/ESSAI-MOBILE.md) · [Rapport technique](AUDIT-3.6.0.md)
 
 ## Premiers pas
 
@@ -50,7 +52,9 @@ Le défi ne modifie ni tes XP ni tes révisions. Pour rédiger un texte plus lon
 
 Après la découverte de chaque leçon, un défi facultatif propose de produire un court énoncé à l’oral ou à l’écrit, adapté au niveau et à l’objectif. Utilise les mots de la leçon dans une situation personnelle et vérifie si ton message, le vocabulaire et le registre sont appropriés. Ces activités ne rapportent pas de XP et ne sont pas évaluées automatiquement.
 
-La banque contient 793 variantes de réponse. Chacune des 200 phrases du C1 admet une autre formulation enregistrée. Le quiz écrit signale quand ta variante est acceptée et affiche aussi le modèle. Une réponse non reconnue peut être valable. Ouvre **Mieux comprendre** pour comparer les formulations. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
+La banque contient 797 variantes de réponse. Chacune des 200 phrases du C1 admet une autre formulation enregistrée. Le quiz écrit signale quand ta variante est acceptée et affiche aussi le modèle. Une réponse non reconnue peut être valable. Ouvre **Mieux comprendre** pour comparer les formulations. Le français peut préciser le contexte ou le registre d’une expression. L’ordre des mots accepte les variantes enregistrées lorsque tous les mots fournis sont utilisés.
+
+Depuis le bilan, choisis **Reprendre mes erreurs sans points** pour travailler les expressions manquées dans cette séance, puis revenir au même bilan. Après une erreur, ouvre **Réessayer sans points** pour écrire une autre réponse. Seul ton premier résultat compte. Le nouvel essai reste sur la page et disparaît à la fermeture. Tu peux omettre les accents, mais certains accents changent le sens (avó / avô) ou le temps (pode / pôde). Si le bilan ne confirme pas la sauvegarde locale, exporte une copie avant de quitter.
 
 Les niveaux sont des repères de pratique, pas des certifications. Voir le [rapport de la phase 3.1](AUDIT-PHASE-3-1.md) et les [descripteurs du CECRL](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-descriptors).
 
@@ -69,6 +73,10 @@ Ce calendrier est une aide pratique, non une mesure scientifique de mémorisatio
 
 Appuie sur **Écouter** dans une leçon, un quiz, une révision, le lexique ou une évaluation. LusoFlow privilégie la voix locale de l’Angola (pt-AO), puis celles du Portugal (pt-PT), du Brésil (pt-BR) et enfin une voix portugaise sans région (pt). Si le navigateur bloque la lecture automatique, utilise le lecteur qui apparaît sous la phrase.
 
+Pendant la lecture, le bouton **Écouter** devient **Arrêter la lecture**. Tu peux utiliser le même bouton avec le doigt, Entrée ou la barre d’espace. Dans un quiz ou une évaluation, arrêter le son ne révèle pas la phrase. Tu peux la réécouter.
+
+Dans la découverte d’une leçon, **Préparer l’audio hors connexion** indique le volume du groupe de 25 extraits avant le téléchargement. L’application vérifie la copie locale des cinq phrases. Tu peux annuler. La voix de secours est une synthèse pt-PT et le navigateur peut ensuite libérer l’espace. Cette action est facultative et n’utilise pas le micro.
+
 Si aucune voix locale ne fonctionne, **la voix de secours est une synthèse du Portugal**. Son accent diffère des accents angolais. À la première écoute, LusoFlow télécharge depuis le site un groupe de 20 ou 25 extraits (143 à 378 ko). Le navigateur peut le conserver pour les prochaines écoutes hors ligne. Si tu n’as ni réseau ni copie locale, le texte reste accessible et tu peux poursuivre l’activité. En évaluation, afficher la transcription compte comme une aide.
 
 Le site héberge uniquement les extraits du cours. La lecture de secours ne transmet ni ton nom, ni tes réponses, ni ta voix à un service de synthèse.
@@ -86,6 +94,8 @@ Aucun abonnement, service de synthèse à distance, reconnaissance vocale ou sco
 [Rapport technique et tests de la phase 3.3](AUDIT-PHASE-3-3.md).
 
 ### Écoute et conversations (phase 3.4)
+
+Dans **Ateliers → Conversations**, sélectionne **Pré-A1**, puis **Commencer la matinée**. Le parcours facultatif **Une matinée à Luanda** relie trois situations du cours. À la fin, essaie de réutiliser une phrase au marché. Le texte suffit pour participer, sans micro ni points. En quittant, tu perds seulement ta place dans cette matinée temporaire.
 
 Depuis **Parcours → Ateliers → Conversations**, choisis l’un des six niveaux. Chaque niveau propose quatre situations originales dans le contexte angolais : vie quotidienne, voyage, études et travail. Au total, 24 dialogues avec 72 activités supplémentaires, distinctes des 1 450 expressions du parcours.
 
@@ -128,6 +138,16 @@ Les documents liés aux leçons avec des expressions à revoir sont recommandés
 
 [Rapport de tests de la phase 3.6](AUDIT-PHASE-3-6.md).
 
+### Chercher et écouter sur téléphone
+
+Dans **Lexique**, saisis un mot en français ou en portugais. « agua » retrouve aussi « água ». Le nombre d’expressions correspond à toute la recherche. Chaque page regroupe au maximum dix leçons. Tu peux avancer ou reculer en haut et en bas de la liste. **Retour à la recherche** conserve ton texte. La croix **Effacer la recherche** rétablit la liste complète.
+
+Dans le lexique et les leçons, le nom accessible de chaque bouton d’écoute comprend la phrase en portugais. Dans un exercice d’écoute, la réponse reste masquée.
+
+Dans une leçon ou dans le laboratoire de prononciation, le micro est facultatif. **Annuler la demande** indique à LusoFlow d’ignorer une autorisation tardive. Le navigateur peut encore afficher sa propre question. **Annuler et effacer** arrête la prise en cours. **Effacer mon enregistrement** supprime la prise après réécoute.
+
+Si ton profil est ouvert dans deux onglets, un avertissement apparaît quand l’autre onglet enregistre une modification. Exporte les changements que tu souhaites conserver dans **Profil → Compte et sauvegarde**, puis recharge la page. Tant que l’onglet est périmé, l’application bloque la suppression et le remplacement du profil partagé.
+
 ### Accessibilité et performances (phase 3.7)
 
 Utilise le lien d’évitement au clavier pour rejoindre le contenu. Les boutons de construction de phrases annoncent leur action et conservent le focus après chaque modification. L’historique quotidien est paginé par 30 jours. Le lexique est indexé à sa première recherche. Les préférences de mouvement réduit du système sont respectées.
@@ -135,6 +155,8 @@ Utilise le lien d’évitement au clavier pour rejoindre le contenu. Les boutons
 Ces améliorations ont été vérifiées dans Chromium. Une validation complète avec lecteurs d’écran et appareils physiques reste à réaliser. [Rapport de la phase 3.7](AUDIT-PHASE-3-7.md).
 
 ### Mieux comprendre une correction
+
+Après une erreur, ouvre **Mieux comprendre**, puis **Sélectionner la référence de cet exercice**. Tu peux copier le texte sélectionné pour en discuter. La référence contient uniquement la version, le numéro de l’expression, la catégorie de tâche et un indice sur la correction. Ta réponse, ton nom et tes résultats ne sont pas inclus. Aucun envoi automatique.
 
 Après une réponse au quiz ou dans **Révision du jour**, ouvre **Mieux comprendre** sous la correction. Tu peux relire le conseil de la leçon, découvrir les autres formulations acceptées lorsqu’il y en a et essayer une courte activité. Par exemple, pour « S’il vous plaît », tu peux dire « Por favor » ou « Se faz favor ». Pour passer directement à la suite, choisis **Continuer**.
 
@@ -161,6 +183,8 @@ Si la correction est longue, le curseur du clavier se place au début de la rép
 ### Mon plan du jour
 
 Sur la page **Parcours**, sélectionne **Activer mes suggestions**. Tu verras jusqu’à trois activités et la raison de chaque choix. Une séance interrompue passe en priorité. Si ton objectif de temps est atteint, tu peux faire une pause ou continuer librement. Les exercices des laboratoires restent facultatifs et ne prolongent pas le compteur des leçons.
+
+**Choisir une autre activité** ouvre un dialogue, une lecture ou le lexique pour cette fois seulement. Dans **Mon lexique**, combine la recherche avec les filtres de révision. Une expression peut rester à consolider après une bonne réponse. **Pratiquer sans points** masque la liste pendant que tu écris. Cette pratique ne modifie ni ton historique, ni tes dates de révision, ni ta séance en cours.
 
 Les suggestions sont calculées sur ton appareil, sans IA. Le profil conserve uniquement ton choix d’activation en plus des données habituelles. Pour revenir au parcours classique, ouvre **Comment sont choisies les activités ?** puis sélectionne **Désactiver mes suggestions**. Tes résultats restent disponibles.
 
@@ -379,11 +403,11 @@ Cada tipo inclui uma situação de cada objectivo (quotidiano, viagem, estudos, 
 
 O balanço mostra a classificação, o desempenho por tipo de tarefa e situação, as respostas esperadas nas perguntas erradas, as respectivas explicações e ligações às lições de revisão. As correcções aparecem somente no final. É possível passar uma pergunta (conta como errada), retomar a tentativa após recarregar a página ou repeti-la. As avaliações não acrescentam XP, não alteram as estatísticas diárias das lições e não desbloqueiam níveis automaticamente.
 
-As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil local, a exportação/importação e a cache offline. A sincronização opcional combina tentativas pelo identificador e conserva o rascunho mais recente ainda não concluído. Ao iniciar outra tentativa com uma em curso, é pedida confirmação. O perfil antigo continua válido; registos de avaliação inválidos são descartados sem invalidar as lições anteriores.
+As tentativas e o rascunho (uma tentativa activa de cada vez) integram o perfil local, a exportação/importação e a cache offline. Na candidata, a sincronização opcional combina tentativas pelo identificador e mantém a continuação compatível com mais respostas. Se duas avaliações em curso forem incompatíveis, interrompe a operação antes do envio. Ao iniciar outra tentativa com uma em curso, é pedida confirmação. O perfil antigo continua válido; registos de avaliação inválidos são descartados sem invalidar as lições anteriores.
 
 ## Testes
 
-O [relatório da versão 3.5.0](AUDIT-3.5.0.md) explica como repetir a bateria completa, incluindo a migração entre versões. Os comandos abaixo também permitem executar grupos de testes separadamente.
+O [relatório da candidata 3.6.0](AUDIT-3.6.0.md) explica como repetir a bateria completa, incluindo a migração entre versões. Os comandos abaixo também permitem executar grupos de testes separadamente.
 
 O [teste de regressão](tests/audit.py) usa um servidor temporário e perfis isolados do Chromium. Executa os comandos a partir da raiz do projecto, preferencialmente num ambiente virtual.
 
@@ -397,6 +421,7 @@ python3 tests/release.py
 python3 tests/editorial.py
 python3 tests/srs.py
 python3 tests/pronunciation.py
+python3 tests/recording_privacy.py
 python3 tools/audio.py  # requer Node.js para ler as frases do curso
 python3 tests/audio.py chromium
 python3 tests/dialogues.py
@@ -455,7 +480,7 @@ O [teste do C1](tests/c1.py) percorre os 40 modelos comentados e as 120 opções
 - Se outro separador alterar o perfil, o separador antigo mostra um aviso e não volta a gravar até recarregar. Evita edições concorrentes; esta protecção não é um sistema transaccional.
 - A política de segurança de conteúdo limita elementos script à própria origem nos navegadores com suporte para script-src-elem, desactiva avaliação dinâmica de strings e restringe ligações externas aos domínios Supabase autorizados. A aplicação usa eventos inline: esta política é defesa complementar, não protecção completa contra injecção de código. A ajuda local funciona sem IA. Nenhum fornecedor vem configurado. O [contrato da etapa 4.3](AUDIT-PHASE-4-3.md) limita cada pedido autorizado às duas frases do curso e descreve os requisitos para integrar um módulo de confiança.
 - O percurso mantém navegação com etiquetas, barras de progresso identificadas, foco no título ao mudar de página/questão e opção de movimento reduzido. Não constitui declaração de conformidade WCAG.
-- A cache v28 guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
+- A cache v30 da candidata guarda os 25 recursos necessários à prática offline. A cache de áudio é separada e preenchida a pedido. O ícone SVG/manifesto está disponível; a experiência de instalação e a síntese de voz dependem do navegador/dispositivo.
 
 Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os resultados, limites e critérios da publicação.
 
@@ -463,7 +488,7 @@ Consulta o [relatório de auditoria da Fase 2.8](AUDIT-PHASE-2-8.md) para os res
 
 A versão pública funciona em modo local. A autenticação online está desactivada. Para activar numa instalação própria, cria um projecto Supabase, executa [setup.sql](setup.sql), activa a autenticação por e-mail e configura o endereço do site. Preenche apenas `endpoint` e `publicKey` em `sync.js` com o URL e a chave **publicável**. A política de conteúdo permite `https://*.supabase.co`; uma instalação com domínio personalizado necessita de configurar explicitamente esse domínio em `connect-src` no `index.html`. Nunca publiques uma chave secreta ou `service_role`.
 
-A sincronização é manual ao iniciar sessão. O perfil remoto tem prioridade e os históricos de sessões e avaliações são combinados. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
+A sincronização é manual ao iniciar sessão. Na candidata, o aluno confirma o envio do perfil local. As preferências da conta têm prioridade. Os históricos são combinados e os rascunhos de lições diferentes podem coexistir. Duas versões da mesma lição só se juntam quando usam as mesmas perguntas pela mesma ordem e concordam nas respostas comuns. Em caso de conflito, a aplicação interrompe o envio e conserva os dois perfis nos respectivos locais. Exporta uma cópia em cada aparelho antes de resolver as diferenças. Evita edições simultâneas. Antes de abrir o serviço ao público, valida o isolamento entre duas contas, os procedimentos de eliminação de dados e as informações de privacidade.
 
 ## Como contribuir
 
@@ -496,3 +521,4 @@ O [relatório de migração](AUDIT-PHASE-4-0.md) descreve o ensaio com a versão
 - [Etapa 4.7](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.0) reúne as notas de lançamento da versão 3.4.0.
 - [Correcção 3.4.1](https://github.com/secaicandido/lusoflow/releases/tag/v3.4.1) acrescenta a voz de reserva.
 - [Validação da versão 3.5.0](AUDIT-3.5.0.md) reúne a regressão e os ensaios de migração.
+- [Auditoria móvel da candidata 3.6.0](AUDIT-3.6.0.md) e [guião de ensaio em francês](docs/ESSAI-MOBILE.md).

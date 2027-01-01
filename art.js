@@ -1,6 +1,6 @@
 const icon=(name,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${{
 chevron:'M9 6l6 6-6 6',down:'M6 9l6 6 6-6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 7v5l4 2',
-play:'M7 4l12 8-12 8z',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6',
+stop:'M5 5h14v14H5z',play:'M7 4l12 8-12 8z',mic:'M9 6a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3m-3 0h6',
 chat:'M9 4h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1v4l-5-4h-3M3 9h11v8H8l-5 4z',
 edit:'M14 5l5 5m-15 5 12-12a2 2 0 0 1 3 0l2 2a2 2 0 0 1 0 3L9 20l-6 1z',
 type:'M3 17l5-13 5 13M5 13h6M21 10v7m0-4a3.5 3.5 0 1 0 0 1',

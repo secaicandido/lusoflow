@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Essai sur téléphone · LusoFlow</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:auto; padding:1rem; max-width:46rem; background:#fffaf4; color:#202337;
+         font:1.05rem/1.5 system-ui,sans-serif; overflow-wrap:anywhere }
+  h1,h2 { line-height:1.2; margin:.7rem 0 }
+  h1 { font-size:clamp(1.65rem,5vw,2.4rem) }
+  h2 { font-size:1.3rem }
+  header,fieldset,section { margin:1rem 0; padding:clamp(.8rem,4vw,1.35rem); background:white;
+                            border:1px solid #c4bdb3; border-radius:1rem; min-width:0 }
+  header { background:#153e39; color:#fff }
+  header b { color:#ffdf9c; font-size:1.2rem }
+  p { margin:.65rem 0 }
+  summary,button,label { min-height:44px; cursor:pointer }
+  summary { padding:.65rem 0; font-weight:bold }
+  legend { font-weight:bold; color:#075449; background:#fffaf4; padding:0 .4rem; max-width:100% }
+  .choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.5rem }
+  label { display:flex; align-items:center; gap:.6rem; padding:.55rem; border:1px solid #737280; border-radius:.65rem }
+  label:has(:checked) { background:#e4f5ef; border-color:#086858; box-shadow:inset 0 0 0 1px #086858 }
+  input { flex:none; width:1.2rem; height:1.2rem; accent-color:#075449 }
+  button,textarea { color:inherit; font:inherit; border:1px solid #737280; padding:.7rem; border-radius:.7rem; background:#fff }
+  button { font-weight:bold; margin:.35rem 0; max-width:100% }
+  #save { background:#075449; color:white }
+  :focus-visible,label:has(input:focus-visible) { outline:3px solid #235fc2; outline-offset:3px }
+  textarea { width:100%; min-height:14rem; resize:vertical }
+  #count { color:#075449; font-weight:bold }
+  @media print { button, textarea, #report-title, #message { display:none } fieldset { break-inside:avoid } }
+</style>
+<header>
+  <b>LusoFlow · 3.6.0-rc.1</b>
+  <h1>Essaie le cours sur ton téléphone</h1>
+  <p>On teste l’application. Ton niveau de portugais ne sera pas évalué. Prévois environ 15 minutes et arrête quand tu veux.</p>
+</header>
+<main>
+  <p>Utilise un profil de test avec un pseudo. Vérifie la version en bas de <strong>Profil</strong>. Si tu vois 3.5.0, demande le lien de test avant de continuer. Garde cette fiche ouverte à côté du cours.</p>
+  <p>La fiche fonctionne sans réseau. Elle ne lit pas ton profil et n’envoie rien. Les réponses restent dans cet onglet. Télécharge le bilan si tu veux le conserver.</p>
+  <noscript>Active JavaScript pour afficher les tâches et préparer le bilan.</noscript>
+  <form autocomplete="off" id="trial">
+    <fieldset>
+      <legend>Sur quel appareil fais-tu l’essai ?</legend>
+      <div class="choices">
+        <label><input type="radio" name="device" value="Android">Android</label>
+        <label><input type="radio" name="device" value="iPhone">iPhone</label>
+        <label><input type="radio" name="device" value="Autre">Autre appareil</label>
+        <label><input type="radio" name="device" value="Non indiqué" checked>Je préfère ne pas préciser</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Quel lecteur d’écran utilises-tu pour cet essai ?</legend>
+      <div class="choices">
+        <label><input type="radio" name="reader" value="TalkBack">TalkBack</label>
+        <label><input type="radio" name="reader" value="VoiceOver">VoiceOver</label>
+        <label><input type="radio" name="reader" value="Autre">Un autre lecteur</label>
+        <label><input type="radio" name="reader" value="Aucun">Aucun</label>
+        <label><input type="radio" name="reader" value="Non indiqué" checked>Je préfère ne pas préciser</label>
+      </div>
+    </fieldset>
+    <h2>Que peux-tu faire sans aide ?</h2>
+    <p>Choisis « Non essayé » si une tâche ne te convient pas. Le micro est facultatif. Ne coupe le réseau que si cela ne risque pas de te gêner.</p>
+    <div id="tasks"></div>
+    <section>
+      <h2 id="report-title">Ton bilan</h2>
+      <p id="count" role="status" aria-atomic="true"></p>
+      <p>Relis le bilan avant de le partager. Tu peux garder le fichier pour toi. Pour signaler un problème, indique le numéro de la tâche et ce qui t’a surpris, sans joindre de sauvegarde ni d’enregistrement.</p>
+      <textarea readonly aria-labelledby="report-title" id="report"></textarea>
+      <button type="button" id="save">Télécharger le bilan (.txt)</button>
+      <button type="button" id="clear-sheet">Réinitialiser la fiche</button>
+      <p id="message" role="status"></p>
+    </section>
+  </form>
+</main>
+<script>
+  const tasks = [
+    ['Premiers pas', 'Imagine que tu connais seulement « olá ». Choisis ton point de départ et fais une première leçon.'],
+    ['Trouver un mot', 'Cherche « agua » sans accent. Repère le mot portugais et sa traduction. Essaie ensuite « zzzzzzzz » et efface la recherche.'],
+    ['Reconnaître une phrase', 'Dans le lexique, choisis la deuxième expression et écoute-la. Si tu utilises un lecteur d’écran, peux-tu la reconnaître avant de lancer la lecture ?'],
+    ['Naviguer dans la liste', 'Sans recherche en cours, descends en fin de liste. Passe à la page suivante, reviens à la précédente puis retrouve le champ de recherche.'],
+    ['Lire et écrire', 'Agrandis le texte comme tu le souhaites. Tourne ton téléphone et saisis une recherche avec le clavier ouvert. Peux-tu lire le résultat et modifier le texte ?'],
+    ['Garder le contrôle du micro', 'Dans une leçon, vérifie que tu peux refuser le micro et continuer. Si tu le souhaites, enregistre seulement « olá », réécoute et efface cet essai.'],
+    ['Comprendre une correction', 'Réponds à une question du quiz et trouve comment continuer après la correction. Termine la leçon puis retrouve tes points et tes missions.'],
+    ['Reprendre sans réseau', 'Une fois le cours chargé, commence une autre leçon et réponds à une question. Si possible, déconnecte le téléphone, recharge le cours et reprends la leçon. Vérifie tes points puis réactive la connexion.']
+  ]
+  const choices = ['Sans aide', 'Avec aide', 'Bloqué', 'Non essayé']
+  const form = document.querySelector('#trial')
+  const report = document.querySelector('#report')
+  const message = document.querySelector('#message')
+  tasks.forEach(([title, detail], index) => {
+    const group = document.createElement('fieldset')
+    const legend = document.createElement('legend')
+    legend.textContent = (index + 1) + '. ' + title
+    const question = document.createElement('p')
+    question.id = 'task-' + index
+    question.textContent = detail
+    group.setAttribute('aria-describedby', question.id)
+    const list = document.createElement('div')
+    list.className = 'choices'
+    for (const choice of choices) {
+      const option = document.createElement('input')
+      option.type = 'radio'
+      option.name = 'q' + index
+      option.value = choice
+      option.defaultChecked = choice === 'Non essayé'
+      const label = document.createElement('label')
+      label.append(option, choice)
+      list.append(label)
+    }
+    group.append(legend, question, list)
+    document.querySelector('#tasks').append(group)
+  })
+  function update() {
+    const data = new FormData(form)
+    const results = tasks.map((_, i) => data.get('q' + i))
+    const count = results.filter(answer => answer !== 'Non essayé').length
+    document.querySelector('#count').textContent = 'Tâches essayées · ' + count + ' / ' + tasks.length
+    report.value = [
+      'LusoFlow 3.6.0-rc.1 · Essai sur téléphone',
+      'Appareil · ' + data.get('device'), 'Lecteur · ' + data.get('reader'), '',
+      ...tasks.map(([title], i) => (i + 1) + '. ' + title + ' — ' + results[i])
+    ].join('\n')
+    message.textContent = ''
+  }
+  form.addEventListener('change', update)
+  document.querySelector('#clear-sheet').onclick = () => {
+    if (!confirm('Effacer les réponses de cette fiche ? Ton cours et les fichiers téléchargés resteront intacts.')) return
+    form.reset()
+    update()
+    form.querySelector('input:checked').focus()
+  }
+  document.querySelector('#save').onclick = () => {
+    const link = document.createElement('a')
+    link.href = URL.createObjectURL(new Blob([report.value], {type:'text/plain;charset=utf-8'}))
+    link.download = 'LusoFlow-essai-mobile.txt'
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 3000)
+    message.textContent = 'Si le téléchargement ne démarre pas, sélectionne et copie le bilan ci-dessus.'
+  }
+  update()
+</script>
+</html>

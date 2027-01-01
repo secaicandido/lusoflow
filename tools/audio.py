@@ -1,5 +1,7 @@
 """Build or verify LusoFlow's optional first-party pt-PT packs, from the repo root."""
 import argparse
+import base64
+import re
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
 import json
@@ -72,6 +74,7 @@ if __name__ == '__main__':
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument('--model', help='Regenerate with the specified local .onnx file. Default: verify only.')
     cli.add_argument('--jobs', type=int, default=1)
+    cli.add_argument('--manifest', action='store_true', help='Update the size and digest table in speech.js')
     args = cli.parse_args()
     packs = list(phrases())
     if args.model:
@@ -83,3 +86,17 @@ if __name__ == '__main__':
             for name in pool.map(build, packs):
                 print(name, flush=True)
     print('PASS', sum(map(check, packs)), 'Portuguese clips in', len(packs), 'packs')
+
+    table = []
+    for path, _ in packs:
+        if path.name.startswith('c'):
+            assert path.stem == f'c{len(table)}'
+            content = path.read_bytes()
+            table.append([len(content), base64.b64encode(sha256(content).digest()).decode()])
+    player = Path('speech.js')
+    source = player.read_text()
+    line = 'const coursePacks = ' + json.dumps(table, separators=(',', ':'))
+    if args.manifest:
+        player.write_text(re.sub('^const coursePacks = .*$', line, source, flags=re.M))
+    if line not in player.read_text().splitlines():
+        cli.error('Course pack table differs. Run python3 tools/audio.py --manifest after rebuilding audio.')

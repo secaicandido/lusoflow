@@ -58,10 +58,7 @@ function pronunciationHome() {
     '<div class="row wrap"><button id="lab-play" class="primary" onclick="labSpeak()">Écouter le modèle</button>'+
     '<button class="ghost" onclick="labStopSpeech()">Arrêter la lecture</button></div><p id="lab-play-status" role="status"></p>'+
     '<hr><h3>Ta voix</h3><p>Micro facultatif · 12 secondes maximum. Rien n’est envoyé, sauvegardé dans le profil ou noté.</p>'+
-    '<button id="mic" class="opt" onclick="labStopSpeech();recordPhrase()">Enregistrer ma voix</button>'+
-    '<p id="lab-record-status" role="status">Aucun enregistrement conservé.</p>'+
-    '<audio id="listen" hidden controls aria-label="Réécouter ma voix" onplay="labStopSpeech()"></audio>'+
-    '<button id="lab-delete" class="ghost" onclick="stopRecording()" disabled>Effacer mon enregistrement</button>'+
+    recordingControls()+
     '<div class="hint"><h3>Auto-évaluation</h3><p>Le sens est-il clair ? Les syllabes sont-elles reconnaissables ? Compare le rythme et les pauses, sans chercher à copier un accent de remplacement.</p></div>'+
     '<div class="row wrap spread"><button class="opt" onclick="labMove(-1)"'+(labIndex===0?' disabled':'')+'>Précédente</button>'+
     '<button class="opt" onclick="labMove(1)"'+(labIndex===labLesson.items.length-1?' disabled':'')+'>Suivante</button></div></div>'+

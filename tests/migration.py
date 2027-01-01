@@ -1,5 +1,5 @@
 """Upgrade an actual earlier checkout on the same origin. Set LUSO_PREVIOUS."""
-import os, shutil, tempfile, threading
+import argparse, os, shutil, tempfile, threading
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -7,11 +7,19 @@ from playwright.sync_api import sync_playwright
 from shell_assets import ASSETS, CACHE, check_shell
 
 class Handler(SimpleHTTPRequestHandler):
+    offline = False
+    def do_GET(self):
+        if self.offline:
+            return self.send_error(503)
+        super().do_GET()
     def log_message(self,*args): pass
     def end_headers(self):
         self.send_header('Cache-Control','no-store')
         super().end_headers()
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--engine', choices=('chromium','firefox','webkit'), default='chromium')
+engine = parser.parse_args().engine
 old=Path(os.environ['LUSO_PREVIOUS']).resolve()
 assert old != Path.cwd() and (old/'sw.js').is_file()
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
@@ -31,8 +39,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     server=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=tmp))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/lusoflow/'
-    browser=pw.chromium.launch(executable_path=os.getenv('CHROME'))
+    browser=getattr(pw,engine).launch(executable_path=os.getenv('CHROME') if engine=='chromium' else None)
+    print(engine,browser.version,flush=True)
     ctx=browser.new_context()
+    def offline(value):
+        # WebKit's offline emulation also disables some service worker navigations.
+        # Refuse origin requests independently, including fetches from the worker.
+        Handler.offline=value
+        if engine!='webkit':
+            ctx.set_offline(value)
     page=ctx.new_page()
     errors=[]
     page.on('pageerror',lambda e:errors.append(str(e)))
@@ -86,14 +101,14 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     if page.locator('#new-release').count():
         page.locator('#new-release').wait_for(state='visible')
     assert ev("localStorage.getItem(profileKey)")==before
-    ctx.set_offline(True)
+    offline(True)
     page.close()
     page=ctx.new_page()
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(url)
     check_shell(page)
     ev=page.evaluate
-    if version=='3.4.1':
+    if version in ('3.4.1', '3.5.0', '3.6.0-rc.1'):
         assert ev("corpus.map(x=>[x.key,x.id,lessons[x.id].level,x.pt])")[:len(previous_keys)]==previous_keys
         print('PASS',len(previous_keys),'existing expression keys, lesson IDs, levels and Portuguese texts')
     if with_audio:
@@ -111,7 +126,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert ev("quiz.answers.length===1 && quiz.items[1].key===p.drafts[1].keys[1]")
     ev("go('assessment');assessmentQuestion()")
     assert page.get_by_text('B2 · 2/20',exact=True).is_visible()
-    ctx.set_offline(False)
+    offline(False)
     other=browser.new_page()
     other.goto(url)
     other.evaluate('account()')
@@ -119,7 +134,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     other.wait_for_function("()=>p.ready && p.name==='Mado'")
     assert other.evaluate('JSON.stringify(sanitizeProfile(p))')==ev('JSON.stringify(sanitizeProfile(p))')
     if had_c1:
-        ctx.set_offline(True)
+        offline(True)
         ev("go('home');start(251)")
         assert ev("quiz.x.key===1257 && quiz.answers.length===4")
         page.fill('textarea#reply','Terias percebido se me tivesses ouvido até ao fim.')

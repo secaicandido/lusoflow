@@ -1,5 +1,25 @@
 # LusoFlow — notas de versão
 
+## 3.6.0-rc.1 — Em validação
+
+- Referência facultativa de correcção pronta a copiar, sem identificação do aluno, respostas pessoais ou envio de dados. A cache 38 mantém o formato do perfil e a cache separada da voz de reserva.
+
+- Piloto Pré-A1 «Une matinée à Luanda» com três situações existentes, nove actividades e uma pergunta de aplicação ao mercado.
+- Acesso directo no balanço às expressões falhadas da sessão, antes das medalhas e missões.
+- Preparação opcional do áudio de reserva de cada lição, com tamanho, cancelamento e verificação local.
+- Filtros do léxico por revisão vencida, última resposta incorrecta e dificuldade. Prática livre e escolha temporária de actividade sem alterar o plano.
+- Quatro variantes adicionais com sujeito explícito, distinção de contrastes acentuados e explicação de uma negação em falta. Tentativa facultativa sem pontuação após erro. O balanço indica o resultado da gravação local e oferece cópia em caso de falha.
+
+- Pesquisa bilingue com contagem de expressões, paginação nos dois extremos da lista e regresso ao campo de pesquisa. Os botões de áudio identificam a frase nos ecrãs de estudo.
+- Alvos de toque de pelo menos 44 píxeis CSS nos controlos revistos e mais espaço no fundo do percurso em telemóveis.
+- Gravação opcional com cancelamento, eliminação e estados acessíveis nas lições e no laboratório. A aplicação ignora uma autorização tardia após cancelamento.
+- Correcções de leitura com texto ampliado. A navegação e os comandos de inscrição podem ocupar mais de uma linha.
+- Protecção contra a eliminação ou substituição de um perfil actualizado noutro separador, incluindo alterações durante a confirmação.
+- O título do separador identifica a actividade e o número da pergunta sem incluir dados do aluno. O botão de leitura também permite interromper o áudio sem mostrar a transcrição.
+- Em instalações com conta, a sincronização pede confirmação e conserva a retoma de lições e avaliações compatíveis. A versão pública continua local.
+- A cache v30 usa a própria revisão para identificar cópias antigas. O formato do perfil, a cache de áudio e as chaves do curso mantêm-se.
+- [Testes automáticos e limites](AUDIT-3.6.0.md) · [Protocolo para aparelhos físicos](docs/ESSAI-MOBILE.md)
+
 ## 3.5.0 — Português de Angola até ao C1, progresso e conquistas
 
 [Notas de versão em francês](RELEASE-v3.5.0.md) · [Validação da actualização](AUDIT-3.5.0.md)
